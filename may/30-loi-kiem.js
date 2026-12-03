@@ -2397,13 +2397,18 @@ async function itaAudit(over, trangThaiTiep) {
    *   mở lại hồ sơ, bấm nút của bước, điền ô bắt buộc bằng dữ liệu như người dùng nhập, gửi — cửa ghi chỉ mở trong cú bấm này (GHI_THAT.mo).
    *   Đi đúng: chặng của hồ sơ sau bước (suy từ danh sách bước máy chủ trả lại: giao «từ chặng» của các bước) phải là «sang chặng» tài liệu ghi.
    *   Tốc độ: từ lúc bấm gửi tới lúc máy chủ trả lời lệnh ghi > C.nguongBuoc → «Cần xem», mức vừa.
-   * Đúng vai (nút của vai khác) và chặn đúng (ô bắt buộc trống) do phần đối chiếu đặc tả (50-) và P004 M6 kiểm, như ở bộ chỉ đọc. */
+   * Đúng vai: bước máy chủ cho làm mà tài liệu giao vai khác → SAI, không bấm. Chặn đúng: hộp của bước còn ô bắt buộc trống thì bấm gửi một lần trước khi điền.
+   * Cửa ghi chỉ cho qua lệnh mang mã của bước đang bấm; lệnh ghi khác trong lúc đó vẫn bị chặn. */
   const GT_KQ = (trangThaiTiep && trangThaiTiep.gtKq) || [], GT_DA = new Set((trangThaiTiep && trangThaiTiep.gtDa) || []), GT_ID = (trangThaiTiep && trangThaiTiep.gtId) || [];
-  const BUOC_TL = new Map(), CHANG_TL = new Map();
+  const BUOC_TL = new Map(), CHANG_TL = new Map();   // BUOC_TL: mã bước → [bước tài liệu] (một mã có thể ở nhiều quy trình)
   for (const d of (QT_TL || [])) {
     for (const c of d.chang || []) if (c.ma && !CHANG_TL.has(d.ma + '|' + c.ma)) CHANG_TL.set(d.ma + '|' + c.ma, c);
-    for (const b of d.buoc || []) if (b.ma && !BUOC_TL.has(b.ma)) BUOC_TL.set(b.ma, Object.assign({ qt: d.ma, tep: d.tep }, b));
+    for (const b of d.buoc || []) if (b.ma) { const a = BUOC_TL.get(b.ma) || []; a.push(Object.assign({ qt: d.ma, tep: d.tep }, b)); BUOC_TL.set(b.ma, a); }
   }
+  const buocTL = (ma, qt) => { const a = BUOC_TL.get(ma); return a ? (a.find(b => b.qt === qt) || (qt ? null : a[0])) : null; };
+  // quy trình của một hồ sơ: quy trình có nhiều mã bước nhất trong danh sách bước máy chủ trả cho hồ sơ đó
+  const qtCuaDs = ds => { const dem = new Map(); for (const x of ds) for (const b of BUOC_TL.get(x.action) || []) dem.set(b.qt, (dem.get(b.qt) || 0) + 1);
+    let qt = '', n = 0; for (const [k, v] of dem) if (v > n) { qt = k; n = v; } return qt; };
   const canCuGT = b => 'qt-' + b.qt + ' bước ' + b.so + ' (' + b.tep + ' dòng ' + b.dong + ')';
   const nhanChang = (qt, ma) => '«' + ((CHANG_TL.get(qt + '|' + ma) || {}).nhan || ma) + '»';
   const ghiGT = (b, tuyen, kq, muc, qs, ms) => GT_KQ.push({ luot: 'dọc', qt: b.qt, buoc: b.so + ' ' + b.ten, ma: b.ma, can_cu: canCuGT(b), ho_so: tuyen, kq, muc, quan_sat: qs, ms: ms == null ? '' : Math.round(ms) });
@@ -2413,13 +2418,13 @@ async function itaAudit(over, trangThaiTiep) {
       if (Array.isArray(o)) { if (o.length && o.every(x => x && typeof x === 'object' && typeof x.action === 'string' && 'allowed' in x)) { ra.push(...o); return; } for (const x of o.slice(0, 200)) di(x, sau + 1); return; }
       for (const k in o) di(o[k], sau + 1); };
     try { di(j, 0); } catch (e) {} return ra; };
-  // danh sách bước của hồ sơ thuộc quy trình qt, trong các lệnh GET từ thời điểm tu (mới nhất trước); null = chưa thấy lệnh nào
-  const buocHoSo = (qt, tu) => { for (let i = LOG.length - 1; i >= 0; i--) { const l = LOG[i]; if (l.t < tu || !/^GET$/i.test(l.m || 'GET') || !l.j) continue;
-    const ds = buocTrongThan(l.j); if (ds.some(x => (BUOC_TL.get(x.action) || {}).qt === qt)) return ds;
-    if (Array.isArray(l.j.nextActions) && !l.j.nextActions.length) return []; }   // hồ sơ không còn bước nào
+  // danh sách bước của hồ sơ: lệnh GET đúng đường api của hồ sơ (nơi máy chủ trả danh sách bước lúc đầu), từ thời điểm tu, mới nhất trước;
+  // null = chưa thấy lệnh đó. Không gộp danh sách bước của hồ sơ khác cùng nằm trong một phản hồi danh sách.
+  const buocHoSo = (api, tu) => { for (let i = LOG.length - 1; i >= 0; i--) { const l = LOG[i]; if (l.t < tu || !/^GET$/i.test(l.m || 'GET') || !l.j || duongCua(l.u) !== api) continue;
+    return buocTrongThan(l.j); }
     return null; };
-  // chặng suy từ danh sách bước: giao «từ chặng» của mọi bước tài liệu có ghi chặng
-  const changTu = ds => { let s = null; for (const x of ds) { const b = BUOC_TL.get(x.action); if (!b || !(b.tu || []).length) continue; const t = new Set(b.tu); s = s ? new Set([...s].filter(m => t.has(m))) : t; } return s; };
+  // chặng suy từ danh sách bước: giao «từ chặng» của mọi bước tài liệu (cùng quy trình) có ghi chặng
+  const changTu = (ds, qt) => { let s = null; for (const x of ds) { const b = buocTL(x.action, qt); if (!b || !(b.tu || []).length) continue; const t = new Set(b.tu); s = s ? new Set([...s].filter(m => t.has(m))) : t; } return s; };
   // dữ liệu như người dùng nhập: theo mẫu của app (gioi-han-o.json) trước, rồi theo kiểu ô và nhãn. Không bao giờ có tên công cụ.
   const HO_VN = ['Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Phan', 'Vũ', 'Đặng', 'Bùi', 'Đỗ'], DEM_VN = ['Văn', 'Thị', 'Đức', 'Minh', 'Thanh', 'Quốc'], TEN_VN = ['Hùng', 'Lan', 'Dũng', 'Hà', 'Tuấn', 'Hương', 'Nam', 'Thảo'];
   const chon1 = a => a[Math.floor(Math.random() * a.length)];
@@ -2436,7 +2441,7 @@ async function itaAudit(over, trangThaiTiep) {
     else if (t === 'time') v = '08:00';
     else if (t === 'number' || khai.kind === 'number') v = String(Math.max(1, +i.min || 1));
     else if (t === 'tel' || /dien thoai/.test(n)) v = '09' + String(Math.floor(10000000 + Math.random() * 89999999));
-    else if (t === 'email') v = 'bchqs.xa' + Math.floor(10 + Math.random() * 89) + '@gmail.com';
+    else if (t === 'email') v = 'bchqs.xa' + Math.floor(10 + Math.random() * 89) + '@donvi.internal';   // tên miền không có thật: thư báo không tới người lạ
     else if (/ho( va)? ten|ho ten|nguoi (ky|lap|nhan)|can bo/.test(n)) v = chon1(HO_VN) + ' ' + chon1(DEM_VN) + ' ' + chon1(TEN_VN);
     else if (/ly do|ghi chu|noi dung|mo ta|y kien|trich yeu|ket luan|de xuat/.test(n)) v = 'Thực hiện theo kế hoạch của đơn vị';
     else if (/so (van ban|quyet dinh|hieu|ky hieu)|ky hieu/.test(n)) v = Math.floor(10 + Math.random() * 89) + '/QĐ-BCH';
@@ -2476,14 +2481,29 @@ async function itaAudit(over, trangThaiTiep) {
       GT_KQ.push({ luot: 'ngang', qt: '', buoc: '', ma: '', can_cu: 'ngưỡng mở màn ' + C.nguongMoMan + ' ms (người dùng đặt; PM chưa có số)', ho_so: r.url, kq: 'CẦN XEM', muc: 'vừa', quan_sat: 'mở màn «' + r.tab + '» mất ' + r.tai_ms + ' ms', ms: r.tai_ms }); }
     // lượt dọc — cùng điều kiện an toàn với việc bấm nút nghiệp vụ (chưa thấy lệnh đi vòng bộ chặn, chưa ngừng bấm)
     if (!nvOk()) { GT_KQ.push({ luot: 'dọc', qt: '', buoc: '', ma: '', can_cu: '', ho_so: '', kq: 'CHƯA KIỂM', muc: '', quan_sat: 'không bấm bước nào: đã thấy lệnh mạng đi vòng bộ chặn hoặc đã ngừng bấm nút nghiệp vụ ở lần chạy này', ms: '' }); return; }
+    const tenVai = (GT_PHIEN || {}).ten_vai || [], vaiTa = new Set(tenVai.map(canon));
+    const cuaTa = b => vaiCuaBuoc(b).some(v => vaiTa.has(canon(v)));
+    // quy trình của từng hồ sơ đã mở (theo danh sách bước máy chủ trả)
+    const qtTuyen = new Map(); { const theo = new Map(); for (const x of BUOC_MAY) { const a = theo.get(x.tuyen) || []; a.push(x); theo.set(x.tuyen, a); } for (const [t, a] of theo) qtTuyen.set(t, qtCuaDs(a)); }
     const ung = new Map();   // mã bước → nơi máy chủ cho làm (hồ sơ đầu tiên)
-    for (const x of BUOC_MAY) { const b = BUOC_TL.get(x.action);
-      if (!b || !x.allowed || !x.ready || ['done', 'n/a'].includes(x.kind) || ung.has(x.action) || HE_TU_LAM_GT.test(tenAi(b.ai))) continue; ung.set(x.action, { b, x }); }
+    for (const x of BUOC_MAY) { const qt = qtTuyen.get(x.tuyen), b = buocTL(x.action, qt);
+      if (!b || !x.allowed || !x.ready || ['done', 'n/a'].includes(x.kind) || ung.has(x.action) || HE_TU_LAM_GT.test(tenAi(b.ai))) continue;
+      // đúng vai: máy chủ cho tài khoản làm bước tài liệu giao cho vai khác → SAI, không bấm
+      if (!cuaTa(b)) { if (!GT_DA.has('VAI|' + b.ma)) { GT_DA.add('VAI|' + b.ma);
+        ghiGT(b, x.tuyen, 'SAI', 'cao', 'máy chủ cho tài khoản (vai ' + (tenVai.join(', ') || '?') + ') làm bước tài liệu giao cho ' + vaiCuaBuoc(b).join(', ') + ' — công cụ không bấm'); } continue; }
+      ung.set(x.action, { b, x }); }
     const ds = [...ung.values()].sort((p, q) => (NUT_PHA.test(p.b.ten) - NUT_PHA.test(q.b.ten)) || String(p.b.qt).localeCompare(String(q.b.qt)) || (+p.b.so || 0) - (+q.b.so || 0));   // bước xoá / huỷ / rút để cuối
-    const demQT = new Map();
+    const demQT = new Map(), cuaVai = buocCuaVai(tenVai), qtVai = new Set(cuaVai.map(b => b.qt));
     // bước tài liệu giao cho vai này mà máy chủ chưa lần nào cho làm: chưa gặp hồ sơ ở đúng chặng
-    for (const b of buocCuaVai((GT_PHIEN || {}).ten_vai || [])) if (!HE_TU_LAM_GT.test(tenAi(b.ai)) && !ung.has(b.ma) && !GT_DA.has('CHUA|' + b.ma)) { GT_DA.add('CHUA|' + b.ma);
+    for (const b of cuaVai) if (!HE_TU_LAM_GT.test(tenAi(b.ai)) && !ung.has(b.ma) && !GT_DA.has('CHUA|' + b.qt + '|' + b.ma)) { GT_DA.add('CHUA|' + b.qt + '|' + b.ma);
       ghiGT(b, '', 'CHƯA KIỂM', '', 'chưa gặp hồ sơ ở chặng ' + (b.tu || []).map(m => nhanChang(b.qt, m)).join(', ') + ' mà máy chủ cho tài khoản này làm bước «' + b.ten + '»'); }
+    // bước hệ thống tự làm trong các quy trình của vai: không do người bấm
+    for (const d of QT_TL || []) if (qtVai.has(d.ma)) for (const b0 of d.buoc || []) if (b0.ma && HE_TU_LAM_GT.test(tenAi(b0.ai)) && !GT_DA.has('HT|' + d.ma + '|' + b0.ma)) { GT_DA.add('HT|' + d.ma + '|' + b0.ma);
+      ghiGT(Object.assign({ qt: d.ma, tep: d.tep }, b0), '', 'CHƯA KIỂM', '', 'không do người bấm (hệ thống tự làm)'); }
+    const loiChu = l => { const j = l && l.j; return j && typeof j === 'object' ? String(j.message || j.error || j.loi || j.code || '').slice(0, 160) : ''; };
+    const lenhBuoc = (ma, tu) => LOG.filter(l => l.t >= tu - 50 && !/^(GET|HEAD|OPTIONS)$/i.test(l.m || 'GET') && khopMaBuoc(duongCua(l.u), ma));
+    const nutBat = e => vis(e) && !(e.disabled || e.getAttribute('aria-disabled') === 'true');
+    let matMang = false;
     for (const { b, x } of ds) {
       await kiemCo();
       if (GT_DA.has('DOC|' + b.ma)) continue;
@@ -2492,52 +2512,61 @@ async function itaAudit(over, trangThaiTiep) {
       HIENTAI = '[ghi thật] qt-' + b.qt + ' › ' + b.ten; TG_MUC = HIENTAI; CO.tienDo = HIENTAI; capNhatBang(); nk('ghi thật', b.ma + ' ở ' + x.tuyen);
       resetLog(); const tMo = Date.now();
       if (!(await moLaiHoSo(x.tuyen))) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'không mở lại được hồ sơ (app chuyển sang ' + location.pathname + ')'); continue; }
-      const truoc = buocHoSo(b.qt, tMo) || [], tt0 = changTu(truoc);
+      const truoc = buocHoSo(x.api, tMo) || [], tt0 = changTu(truoc, b.qt);
       const conCho = truoc.find(y => y.action === b.ma);
       if (!conCho || !conCho.allowed) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'mở lại hồ sơ thì máy chủ không còn cho làm bước này (hồ sơ đã đổi chặng ở bước trước?)'); continue; }
-      const nhanNut = [conCho.label, b.ten].filter(Boolean), nut = [...mainEl().querySelectorAll('button,[role=button],a')].filter(e => vis(e) && !inDialog(e) && !(e.disabled || e.getAttribute('aria-disabled') === 'true'))
+      const nhanNut = [conCho.label, b.ten].filter(Boolean), nut = [...mainEl().querySelectorAll('button,[role=button],a')].filter(e => nutBat(e) && !inDialog(e))
         .find(e => nhanNut.some(l => canon(tenNut(e)) === canon(l)));
       if (!nut) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'máy chủ cho làm bước nhưng không thấy nút đúng chữ «' + nhanNut.join('» / «') + '» trên màn'); continue; }
-      let tGui = Date.now(), conMo = '', khongDien = [];
-      GHI_THAT.mo = true;
+      let tGui = Date.now(), conMo = '', khongDien = [], trongQua = '';
+      GHI_THAT.ma = b.ma; GHI_THAT.mo = true;   // cửa chỉ cho qua lệnh ghi mang mã bước này (10-la-chan.js)
       try {
         nut.click(); await settle(300);
         const dlg = topDialog();
         if (dlg) {
-          khongDien = dienBatBuoc(dlg); await sleep(200);
-          const gui = [...dlg.querySelectorAll('button,[role=button],input[type=submit]')].filter(e => vis(e) && !(e.disabled || e.getAttribute('aria-disabled') === 'true') && !NUT_THOI.test(tenNut(e) || e.value || ''));
-          const g = gui.find(e => nhanNut.some(l => canon(tenNut(e)) === canon(l))) || gui.filter(e => NUT_GUI.test(tenNut(e) || e.value || '') || e.type === 'submit').pop();
-          if (g) { tGui = Date.now(); g.click(); await settle(300); } else conMo = 'form mở ra nhưng không thấy nút gửi';
-          if (!conMo && topDialog() === dlg && dlg.isConnected) conMo = 'form vẫn mở sau khi bấm gửi';
+          const timGui = () => { const gui = [...dlg.querySelectorAll('button,[role=button],input[type=submit]')].filter(e => nutBat(e) && !NUT_THOI.test(tenNut(e) || e.value || ''));
+            return gui.find(e => nhanNut.some(l => canon(tenNut(e)) === canon(l))) || gui.filter(e => NUT_GUI.test(tenNut(e) || e.value || '') || e.type === 'submit').pop(); };
+          // chặn đúng: còn ô bắt buộc trống thì bấm gửi một lần trước khi điền — app gửi được lệnh ghi là SAI
+          const trong = deepAll(dlg, FIELD_SEL).map(e => [e, innerInput(e) || e]).filter(([e, i]) => i && visField(e, i) && !i.disabled && !i.readOnly && !i.value && (i.required || i.getAttribute('aria-required') === 'true' || nhanTruong(e, i).sao)).map(([e, i]) => nhanTruong(e, i).t || i.name);
+          const g0 = trong.length && timGui();
+          if (g0) { const t0 = Date.now(); g0.click(); await settle(300); const lo = lenhBuoc(b.ma, t0).find(l => typeof l.s === 'number' && l.s < 400); if (lo) { trongQua = trong.slice(0, 3).join(', '); tGui = t0; } }
+          if (!trongQua && dlg.isConnected) {
+            khongDien = dienBatBuoc(dlg); await sleep(200);
+            const g = timGui();
+            if (g) { tGui = Date.now(); g.click(); await settle(300); } else conMo = 'form mở ra nhưng không thấy nút gửi';
+            if (!conMo && topDialog() === dlg && dlg.isConnected) conMo = 'form vẫn mở sau khi bấm gửi';
+          }
         }
-      } finally { GHI_THAT.mo = false; }
+      } finally { GHI_THAT.mo = false; GHI_THAT.ma = ''; }
       if (topDialog()) await closeDialog();
-      const ghiL = LOG.filter(l => l.t >= tGui - 50 && !/^(GET|HEAD|OPTIONS)$/i.test(l.m || 'GET'));
+      const ghiL = lenhBuoc(b.ma, tGui), chanKhac = BLOCK.filter(u => !khopMaBuoc(duongCua(String(u).replace(/^\S+\s+/, '')), b.ma)).length;
       const them = (conMo ? '; ' + conMo : '') + (khongDien.length ? '; ô bắt buộc công cụ chưa điền được: ' + khongDien.slice(0, 4).join(', ') : '');
-      if (!ghiL.length) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'bấm «' + tenNut(nut) + '» nhưng app không gửi lệnh ghi nào' + them); continue; }
-      const w = ghiL[0], ms = (w.t || Date.now()) - tGui, dd = duongCua(w.u), loiMay = ghiL.find(l => l.s === 'NETERR' || l.s >= 500), cam = ghiL.find(l => l.s === 401 || l.s === 403), tuChoi = ghiL.find(l => l.s >= 400);
-      const loiChu = l => { const j = l && l.j; return j && typeof j === 'object' ? String(j.message || j.error || j.loi || j.code || '').slice(0, 160) : ''; };
-      if (loiMay) { ghiGT(b, x.tuyen, 'SAI', 'cao', 'máy chủ lỗi ' + loiMay.s + ' ở ' + loiMay.m + ' ' + duongCua(loiMay.u) + them, ms); continue; }
-      if (cam) { ghiGT(b, x.tuyen, 'SAI', 'cao', 'máy chủ chìa bước này cho tài khoản (allowed) nhưng từ chối lệnh ghi: ' + cam.s + ' ' + duongCua(cam.u) + (loiChu(cam) ? ' — ' + loiChu(cam) : ''), ms); continue; }
-      if (tuChoi) { ghiGT(b, x.tuyen, 'CẦN XEM', '', 'app không nhận dữ liệu công cụ điền: ' + tuChoi.s + ' ' + duongCua(tuChoi.u) + (loiChu(tuChoi) ? ' — ' + loiChu(tuChoi) : '') + them, ms); continue; }
+      if (!ghiL.length) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'bấm «' + tenNut(nut) + '» nhưng không thấy lệnh ghi mang mã bước «' + b.ma + '»' + (chanKhac ? ' (đã chặn ' + chanKhac + ' lệnh ghi khác — đường dẫn không mang mã bước)' : '') + them); continue; }
+      const w = ghiL[0], ms = (w.t || Date.now()) - tGui, dd = duongCua(w.u);
+      if (w.s === 'NETERR') { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'mất kết nối khi gửi ' + w.m + ' ' + dd + ' — dừng lượt dọc, không tính là lỗi máy chủ'); matMang = true; break; }
+      if (trongQua) { ghiGT(b, x.tuyen, 'SAI', 'cao', 'gửi được bước khi ô bắt buộc còn trống («' + trongQua + '»): ' + w.s + ' ' + dd, ms); continue; }
+      if (w.s >= 500) { ghiGT(b, x.tuyen, 'SAI', 'cao', 'máy chủ lỗi ' + w.s + ' ở ' + w.m + ' ' + dd + (loiChu(w) ? ' — ' + loiChu(w) : '') + them, ms); continue; }
+      if (w.s === 401 || w.s === 403) { ghiGT(b, x.tuyen, 'SAI', 'cao', 'máy chủ chìa bước này cho tài khoản (allowed) nhưng từ chối lệnh ghi: ' + w.s + ' ' + dd + (loiChu(w) ? ' — ' + loiChu(w) : ''), ms); continue; }
+      if (w.s >= 400) { ghiGT(b, x.tuyen, 'CẦN XEM', '', 'app không nhận dữ liệu công cụ điền: ' + w.s + ' ' + dd + (loiChu(w) ? ' — ' + loiChu(w) : '') + them, ms); continue; }
       { const j = w.j || {}, id = j.id || (j.data && j.data.id) || ''; GT_ID.push({ qt: b.qt, buoc: b.ma, ho_so: x.tuyen, lenh: w.m + ' ' + dd, ma: String(id).slice(0, 80), luc: new Date().toLocaleString('vi-VN') }); }
       if (ms > C.nguongBuoc) ghiGT(b, x.tuyen, 'CẦN XEM', 'vừa', 'bấm gửi tới lúc máy chủ trả lời mất ' + Math.round(ms) + ' ms (ngưỡng ' + C.nguongBuoc + ' ms, người dùng đặt)', ms);
       // đi đúng: đọc lại chặng
-      let sau = buocHoSo(b.qt, tGui);
-      if (sau === null) { await moLaiHoSo(TRANG_DAU); resetLog(); const t2 = Date.now(); await moLaiHoSo(x.tuyen); sau = buocHoSo(b.qt, t2); }
+      let sau = buocHoSo(x.api, tGui);
+      if (sau === null) { await moLaiHoSo(TRANG_DAU); resetLog(); const t2 = Date.now(); await moLaiHoSo(x.tuyen); sau = buocHoSo(x.api, t2); }
       const mong = b.giu_nguyen ? tt0 : (b.sang ? new Set([b.sang]) : null), tenMong = mong ? [...mong].map(m => nhanChang(b.qt, m)).join(' / ') : '';
       if (!mong || !mong.size) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'đã ghi (' + w.s + ' ' + dd + '); tài liệu không ghi chặng sau bước' + (b.giu_nguyen ? ' và không suy được chặng trước bước' : ''), ms); continue; }
       if (sau === null) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'đã ghi (' + w.s + ' ' + dd + ') nhưng mở lại hồ sơ không thấy danh sách bước, không đọc được chặng', ms); continue; }
       if (!sau.length) {
         const ketThuc = [...mong].some(m => (CHANG_TL.get(b.qt + '|' + m) || {}).ket_thuc);
         ghiGT(b, x.tuyen, ketThuc ? 'ĐẠT' : 'CHƯA KIỂM', '', 'đã ghi (' + w.s + ' ' + dd + '); hồ sơ không còn bước nào' + (ketThuc ? ' — khớp chặng kết thúc ' + tenMong : '; tài liệu ghi sang ' + tenMong + ' (chưa phải chặng kết thúc)'), ms); continue; }
-      const tt1 = changTu(sau);
+      const tt1 = changTu(sau, b.qt);
       if (!tt1 || !tt1.size) { ghiGT(b, x.tuyen, 'CHƯA KIỂM', '', 'đã ghi; danh sách bước sau đó không suy ra được một chặng của tài liệu (' + sau.map(y => y.action).slice(0, 5).join(', ') + ')', ms); continue; }
       const khop = [...tt1].some(m => mong.has(m)), tenThay = [...tt1].map(m => nhanChang(b.qt, m)).join(' / ');
       if (khop) ghiGT(b, x.tuyen, 'ĐẠT', '', 'đã ghi (' + w.s + ' ' + dd + ', ' + Math.round(ms) + ' ms); hồ sơ ở chặng ' + tenMong + (b.giu_nguyen ? ' (giữ nguyên, đúng tài liệu)' : ''), ms);
       else ghiGT(b, x.tuyen, 'SAI', 'cao', 'sau bước, hồ sơ ở chặng ' + tenThay + '; tài liệu ghi ' + (b.giu_nguyen ? 'giữ nguyên ' : 'sang ') + tenMong, ms);
       luuCkpt();
     }
+    if (tenVai.length && !matMang) ghiVaiDaChay(tenVai, (GT_PHIEN || {}).ten || TK);   // vai «đã chạy» chỉ khi lượt dọc đi hết
   }
 
   /* ---------- kịch bản (mức 2) ---------- */

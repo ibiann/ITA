@@ -13,10 +13,11 @@ function moBang() {
   <style>
     :host{all:initial}
     .w{font:13px/1.4 system-ui,Segoe UI,Arial;width:360px;max-height:80vh;display:flex;flex-direction:column;
-        background:#fff;color:#1a1a1a;border:1px solid #ccc;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);overflow:hidden}
-    .h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0b3d66;color:#fff;cursor:move}
+        background:#fff;color:#1a1a1a;border:1px solid #fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);overflow:hidden}
+    .w.gon .tabs,.w.gon .body{display:none}
+    .h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;color:#1a1a1a;border-bottom:1px solid #e3e3e3;cursor:move}
     .h b{flex:1;font-size:13px}
-    .h button{background:transparent;border:0;color:#fff;cursor:pointer;font-size:14px}
+    .h button{background:transparent;border:0;color:#1a1a1a;cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px}.h button:hover{background:#f0f0f0}
     .tabs{display:flex;border-bottom:1px solid #ddd}
     .tabs button{flex:1;padding:7px;border:0;background:#f4f4f4;cursor:pointer;font:inherit}
     .tabs button.on{background:#fff;font-weight:600;box-shadow:inset 0 -2px 0 #0b3d66}
@@ -37,7 +38,7 @@ function moBang() {
     select,input{font:inherit;padding:4px;border:1px solid #ccc;border-radius:4px}
   </style>
   <div class="w">
-    <div class="h" id="h"><b>ITA · kiểm giao diện</b><button id="min" title="Thu gọn (Alt+Shift+D)">▁</button></div>
+    <div class="h" id="h"><b>ITA · kiểm giao diện</b><button id="min" title="Thu gọn — bấm lại để mở (Alt+Shift+D: ẩn / hiện cả bảng)" aria-expanded="true">▁</button></div>
     <div class="tabs">
       <button data-t="run" class="on">Chạy</button>
       <button data-t="cfg">Cấu hình</button>
@@ -52,7 +53,9 @@ function moBang() {
     addEventListener('mousemove', e => { if (!on) return; host.style.left = (ox + e.clientX - sx) + 'px'; host.style.top = (oy + e.clientY - sy) + 'px'; });
     addEventListener('mouseup', () => on = false);
   })();
-  root.getElementById('min').onclick = () => host.style.display = 'none';
+  // [1.9] thu gọn còn thanh tiêu đề (bấm lại để mở); trước đây ẩn cả bảng, chỉ Alt+Shift+D mới hiện lại
+  root.getElementById('min').onclick = () => { const w = root.querySelector('.w'), gon = w.classList.toggle('gon'), b = root.getElementById('min');
+    b.textContent = gon ? '▢' : '▁'; b.title = gon ? 'Mở lại bảng' : 'Thu gọn — bấm lại để mở (Alt+Shift+D: ẩn / hiện cả bảng)'; b.setAttribute('aria-expanded', String(!gon)); };
   root.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { root.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on')); b.classList.add('on'); veThe(b.dataset.t); });
   veThe('run');
 }
@@ -77,7 +80,7 @@ function veThe(t) {
         <button class="g" id="r-napthu" title="Chọn cả một thư mục; công cụ đọc từng tệp bên trong">⇪ Nạp thư mục</button>
       </div>
       <div class="r"><label>Bộ cấu hình:
-        <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>
+        <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>${(window.__itaHoSo || {}).ghi_that ? '<div class="muted" style="width:100%">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>' : ''}
       </div>
       <div class="r"><label title="Chụp ngay lúc kiểm, chỉ màn lỗi mức cao / trung bình, có khung đánh dấu chỗ lỗi. Trình duyệt sẽ hỏi chia sẻ tab: chọn tab hiện tại. Không tắt chia sẻ cho tới hết lần chạy."><input type="checkbox" id="r-chup"> 📷 Chụp ảnh màn lỗi (cao / trung bình)</label></div>
       <div class="r"><button class="g" id="r-anh" disabled title="Tải một tệp ảnh có khung đánh dấu chỗ lỗi (riêng, không nằm trong báo cáo chính). Ảnh được lưu trong trình duyệt, giữ qua tải lại trang.">📷 Tải ảnh lỗi (0)</button><button class="g" id="r-xanh" disabled title="Xoá ảnh lỗi đã lưu của tài khoản này">🗑 Xoá ảnh</button></div>

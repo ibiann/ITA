@@ -8,7 +8,11 @@
 #  - huy:       người dùng bấm Cancel ở hộp xác nhận                 → không chạy, 0 POST
 #  - mien_khac: tên miền không có trong ghi_that.ten_mien            → không chạy, 0 POST
 #  - chuan:     bộ «chuẩn» (chỉ đọc) trên cùng app                   → 0 POST, không có mục ghi thật
-# Vai «Chỉ huy» chưa chạy → có trong «vai chưa chạy».
+#  - sai_vai:   máy chủ cho «Trợ lý» làm cả «Duyệt» (của Chỉ huy) → dòng SAI cao cho approve, KHÔNG có POST approve
+#  - trong_lot: hộp của bước gửi được khi «Lý do *» còn trống     → dòng SAI cao «ô bắt buộc còn trống»
+#  - nen:       app tự POST /api/nen mỗi 50 ms                    → 0 lệnh /api/nen lọt, bước vẫn ĐẠT, thời gian ≥ 0
+#  - khong_vai: máy chủ trả vai không có trong bảng vai            → hộp xác nhận ghi «KHÔNG GHI», 0 POST
+# Vai «Chỉ huy» chưa chạy → có trong «vai chưa chạy». Bước 3 (hệ thống tự làm) → dòng «không do người bấm». Ca sạch: không dòng SAI nào.
 # Chạy: python3 -I kiem/test_ghi_that.py   (cần google-chrome)
 import base64, gzip, json, os, signal, urllib.parse, pathlib, re, subprocess, sys, tempfile, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -34,6 +38,7 @@ QT = """# Duyệt kế hoạch thử
 |---|---|---|---|---|---|---|---|
 | 1 | Gửi duyệt | `submit` | Trợ lý (`tl`) | `NHAP` | `CHO` | — | — |
 | 2 | Duyệt | `approve` | Chỉ huy (`ch`) | `CHO` | `XONG` | — | — |
+| 3 | Lưu trữ hồ sơ | `autoArchive` | Hệ thống tự làm | `XONG` | giữ nguyên | — | — |
 <!-- hết: buoc -->
 """
 TRANG = """<!doctype html><meta charset="utf-8"><body>
@@ -42,7 +47,9 @@ TRANG = """<!doctype html><meta charset="utf-8"><body>
 <div id="hop"></div>
 <script>
   const MODE = %s; window.__THONG_BAO = [];
-  window.confirm = () => MODE !== 'huy'; window.alert = m => { window.__THONG_BAO.push(String(m)); };
+  window.__XAC = []; window.confirm = m => { window.__XAC.push(String(m)); return MODE !== 'huy'; };
+  if (MODE === 'nen') setInterval(() => fetch('/api/nen', { method: 'POST', body: '{}' }).catch(() => {}), 50);   // tự lưu chạy nền
+  window.alert = m => { window.__THONG_BAO.push(String(m)); };
   async function ve() {
     const nd = document.getElementById('nd');
     if (location.pathname !== '/hs/1') { document.getElementById('tde').textContent = 'Trang chủ'; nd.innerHTML = '<p>Chào mừng</p>'; return; }
@@ -55,7 +62,7 @@ TRANG = """<!doctype html><meta charset="utf-8"><body>
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.a) { document.getElementById('hop').innerHTML = '<div role="dialog" style="position:fixed;top:100px;left:300px;background:#fff;border:1px solid #000;padding:20px"><label>Lý do * <textarea name="ly_do" required></textarea></label> <button id="xn" data-hd="' + b.dataset.a + '">Xác nhận</button> <button id="huy">Hủy</button></div>'; return; }
     if (b.id === 'huy') { document.getElementById('hop').innerHTML = ''; return; }
-    if (b.id === 'xn') { const ly = document.querySelector('[name=ly_do]').value; if (!ly) return;
+    if (b.id === 'xn') { const ly = document.querySelector('[name=ly_do]').value; if (!ly && MODE !== 'trong_lot') return;
       try { await fetch('/api/hs/1/actions/' + b.dataset.hd, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ly_do: ly }) }); } catch (x) {}
       document.getElementById('hop').innerHTML = ''; ve(); }
   }, true);
@@ -69,17 +76,17 @@ TRANG = """<!doctype html><meta charset="utf-8"><body>
     try { await ita.chay({ __bo: %s, tenMienDuocChay: null, kiemThietKe: false, kiemNgonTu: false, thuOTim: false, moHoSoDau: false, tuTaiBaoCao: false, kiemTroNang: false }); } catch (e) { error = e.message; }
     const kq = (window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua) || {};
     const gt = kq.ghi_that ? { ket_qua: kq.ghi_that.ket_qua, phien: kq.ghi_that.phien, moi_vai: kq.ghi_that.moi_vai, vai_da_chay: kq.ghi_that.vai_da_chay, ho_so_da_ghi: kq.ghi_that.ho_so_da_ghi } : null;
-    const d = JSON.stringify({ error, gt, thong_bao: window.__THONG_BAO, co_kq: !!kq.url });
+    const d = JSON.stringify({ error, gt, thong_bao: window.__THONG_BAO, xac: window.__XAC, co_kq: !!kq.url });
     fetch('/__kq?d=' + encodeURIComponent(d)).catch(() => {});   // GET: lá chắn để qua
   }, 300));
 </script></body>"""
 
 
 def chay(mode, ho_so, bo='ghi-that'):
-    tt = {'state': 'NHAP', 'post': []}
+    tt = {'state': 'NHAP', 'post': [], 'su': []}   # su: (lúc, việc) theo thứ tự máy chủ nhận
 
     def hanh_dong(state):
-        if state == 'NHAP': return [{'action': 'submit', 'label': 'Gửi duyệt', 'allowed': True, 'ready': True}]
+        if state == 'NHAP': return [{'action': 'submit', 'label': 'Gửi duyệt', 'allowed': True, 'ready': True}] + ([{'action': 'approve', 'label': 'Duyệt', 'allowed': True, 'ready': True}] if mode == 'sai_vai' else [])
         if state == 'CHO': return [{'action': 'approve', 'label': 'Duyệt', 'allowed': False, 'ready': True}]
         return []
 
@@ -100,13 +107,14 @@ def chay(mode, ho_so, bo='ghi-that'):
                 if p == '/__kq':
                     tt['kq'] = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)['d'][0]; return self.gui(200, {})
                 if p == '/tool.js': return self.gui(200, tool, 'text/javascript')
-                if p == '/api/session': return self.gui(200, {'fullName': 'Nguyễn Văn Hùng', 'roles': ['AC-TL']})
+                if p == '/api/session': return self.gui(200, {'fullName': 'Nguyễn Văn Hùng', 'roles': ['AC-XX' if mode == 'khong_vai' else 'AC-TL']})
+                if p == '/api/hs/1': tt['su'].append((time.time(), 'GET hs'))
                 if p == '/api/hs/1': return self.gui(200, {'id': 1, 'state': tt['state'], 'nextActions': hanh_dong(tt['state'])})
                 if p.startswith('/api/'): return self.gui(404, {'message': 'không có'})
                 return self.gui(200, trang, 'text/html; charset=utf-8')
             def do_POST(self):
                 n = int(self.headers.get('content-length') or 0); than = self.rfile.read(n).decode('utf-8', 'replace')
-                tt['post'].append(self.path + ' ' + than)
+                tt['post'].append(self.path + ' ' + than); tt['su'].append((time.time(), 'POST ' + self.path))
                 if mode == 'loi_500': return self.gui(500, {'message': 'Lỗi máy chủ'})
                 if mode == 'cham': time.sleep(2.5)
                 if self.path.endswith('/submit') and mode != 'sai_chang': tt['state'] = 'CHO'
@@ -131,7 +139,7 @@ def chay(mode, ho_so, bo='ghi-that'):
     assert 'kq' in tt, 'Chrome chưa gửi kết quả sau 300 giây (%s)' % mode
     k = json.loads(tt['kq'])
     assert not k['error'], (mode, k['error'])
-    k['post'] = tt['post']
+    k['post'] = tt['post']; k['su'] = tt['su']
     return k
 
 
@@ -148,6 +156,29 @@ assert [x['kq'] for x in d] == ['ĐẠT'] and 'qt-90 bước 1' in d[0]['can_cu'
 assert k['gt']['phien']['ten_vai'] == ['Trợ lý'], k['gt']['phien']
 assert 'Chỉ huy' in k['gt']['moi_vai'] and 'Chỉ huy' not in [x['ten'] for x in k['gt']['vai_da_chay']], k['gt']
 assert len(k['gt']['ho_so_da_ghi']) == 1, k['gt']['ho_so_da_ghi']
+assert not [x for x in k['gt']['ket_qua'] if x['kq'] == 'SAI'], ('ca sạch có dòng SAI', k['gt']['ket_qua'])
+assert any(x['ma'] == 'autoArchive' and 'không do người bấm' in x['quan_sat'] for x in k['gt']['ket_qua']), k['gt']['ket_qua']
+x = k['xac'][0]
+assert all(t in x for t in ('GHI THẬT', '127.0.0.1', 'Nguyễn Văn Hùng', 'Trợ lý', '1 bước / 1 quy trình')), x
+
+k = chay('sai_vai', HS)
+assert not [p for p in k['post'] if '/approve' in p], ('bấm bước của vai khác', k['post'])
+v = [x for x in k['gt']['ket_qua'] if x['ma'] == 'approve' and x['luot'] == 'dọc']
+assert [(x['kq'], x['muc']) for x in v] == [('SAI', 'cao')] and 'Chỉ huy' in v[0]['quan_sat'], v
+assert [x['kq'] for x in doc(k)] == ['ĐẠT'], doc(k)
+
+k = chay('trong_lot', HS); d = doc(k)
+assert [(x['kq'], x['muc']) for x in d] == [('SAI', 'cao')] and 'Lý do' in d[0]['quan_sat'], d
+
+k = chay('nen', HS); d = doc(k)
+# lúc công cụ chạy: từ lệnh GET hồ sơ đầu tiên (trang mở ở trang chủ, chỉ công cụ mở hồ sơ) tới lệnh GET hồ sơ cuối cùng
+gh = [t for t, v in k['su'] if v == 'GET hs']
+lot = [v for t, v in k['su'] if v == 'POST /api/nen' and gh[0] <= t <= gh[-1]]
+assert len(gh) >= 2 and not lot, ('lệnh nền lọt cửa ghi trong lúc chạy', len(lot))
+assert [x['kq'] for x in d] == ['ĐẠT'] and all(x['ms'] == '' or x['ms'] >= 0 for x in d), d
+
+k = chay('khong_vai', HS)
+assert k['post'] == [] and 'KHÔNG GHI' in k['xac'][0], k
 
 k = chay('sai_chang', HS); d = doc(k)
 assert [(x['kq'], x['muc']) for x in d] == [('SAI', 'cao')] and 'Nháp' in d[0]['quan_sat'] and 'Chờ duyệt' in d[0]['quan_sat'], d
@@ -166,4 +197,4 @@ assert k['post'] == [] and not k['co_kq'] and any('khac.vn' in x for x in k['tho
 
 k = chay('chuan', HS, bo='chuan')
 assert k['post'] == [] and k['gt'] is None, k
-print('đạt: đi đúng chặng → ĐẠT · sai chặng → SAI cao · máy chủ 500 → SAI cao · chậm → Cần xem vừa · Cancel / khác tên miền / bộ chỉ đọc → 0 lệnh ghi · dữ liệu gửi không lộ công cụ · vai chưa chạy có «Chỉ huy»')
+print('đạt: vai khác → SAI, không bấm · ô bắt buộc trống gửi được → SAI · lệnh nền không lọt · không rõ vai → không ghi · đi đúng chặng → ĐẠT · sai chặng → SAI cao · máy chủ 500 → SAI cao · chậm → Cần xem vừa · Cancel / khác tên miền / bộ chỉ đọc → 0 lệnh ghi · dữ liệu gửi không lộ công cụ · vai chưa chạy có «Chỉ huy»')

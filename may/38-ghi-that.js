@@ -21,17 +21,23 @@ function tenVaiTL(ma) {
 // «Ai thực hiện» của bước bỏ điều kiện đơn vị trong ngoặc: «Ban DQTV, Bộ CHQS cấp tỉnh (thuộc cấp trên của chủ hồ sơ)» → tên
 const tenAi = s => String(s || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
 const HE_TU_LAM_GT = /^hệ thống tự làm$/i;
+// các tên vai của một bước: «AC-CHT/AC-CTV/…» (nhiều mã) tách theo «/», mã nào có trong ghi_that.vai thì đổi ra tên
+function vaiCuaBuoc(b) {
+  const t = tenAi(b.ai); if (!t) return [];
+  const ds = /^[A-Za-z][\w-]*(\/[A-Za-z][\w-]*)+$/.test(t) ? t.split('/') : [t];
+  return [...new Set(ds.map(x => tenVaiTL(x.trim()) || x.trim()))];
+}
 // bước tài liệu giao cho một trong các tên vai
 function buocCuaVai(tenVai) {
   const ten = new Set((tenVai || []).map(x => canon(x)));
   const ra = [];
-  for (const d of (QT_TL || [])) for (const b of (d.buoc || [])) if (b.ma && ten.has(canon(tenAi(b.ai)))) ra.push(Object.assign({ qt: d.ma, tep: d.tep }, b));
+  for (const d of (QT_TL || [])) for (const b of (d.buoc || [])) if (b.ma && vaiCuaBuoc(b).some(v => ten.has(canon(v)))) ra.push(Object.assign({ qt: d.ma, tep: d.tep }, b));
   return ra;
 }
 // mọi tên vai có bước người bấm trong tài liệu
 function moiVaiTL() {
   const s = new Set();
-  for (const d of (QT_TL || [])) for (const b of (d.buoc || [])) { const t = tenAi(b.ai); if (t && !HE_TU_LAM_GT.test(t)) s.add(t); }
+  for (const d of (QT_TL || [])) for (const b of (d.buoc || [])) for (const t of vaiCuaBuoc(b)) if (t && !HE_TU_LAM_GT.test(t)) s.add(t);
   return [...s].sort((a, b) => a.localeCompare(b, 'vi'));
 }
 const khoaGtVai = () => KEY_GT_VAI + '|' + location.hostname;
@@ -67,13 +73,16 @@ async function xacNhanGhiThat() {
   if (!QT_TL) { window.alert('[ITA] Không chạy «Ghi thật — theo vai»: chưa có tài liệu quy trình (bảng bước) nào được nạp, nên không có đáp án để đối chiếu.'); return false; }
   const ph = await docPhienGT();
   const tenVai = ph.loi ? [] : ph.ten_vai, buoc = buocCuaVai(tenVai), soQT = new Set(buoc.map(b => b.qt)).size;
-  const dong = ph.loi ? 'Vai: chưa đọc được (' + ph.loi + ') — chỉ chạy lượt ngang và đối chiếu chỉ đọc'
-    : 'Tài khoản: ' + (ph.ten || TK || '(không rõ tên)') + '\nVai: ' + (tenVai.join(', ') || ph.vai.join(', ') + ' (tài liệu không có tên vai này)') + '\nTài liệu giao cho vai này: ' + buoc.length + ' bước / ' + soQT + ' quy trình';
-  const ok = window.confirm('⚠ GHI THẬT · ' + location.hostname + '\n\n' + dong + '\n\nCông cụ sẽ bấm thật các bước vai này được làm (mỗi quy trình tối đa ' + cfgHienTai({ __bo: 'ghi-that' }).soHoSoMoiQT + ' bước), điền dữ liệu như người dùng nhập, và gửi lên máy chủ.\nBấm OK để chạy, Cancel để thôi.');
+  // không biết vai thì không biết bước nào là của tài khoản: KHÔNG mở cửa ghi, chỉ chạy lượt ngang (chỉ đọc)
+  const ghi = !ph.loi && tenVai.length > 0;
+  const dong = ph.loi ? 'Vai: chưa đọc được (' + ph.loi + ')'
+    : 'Tài khoản: ' + (ph.ten || TK || '(không rõ tên)') + '\nVai: ' + (tenVai.join(', ') || ph.vai.join(', ') + ' (chưa có trong bảng vai của hồ sơ dự án)') + (ghi ? '\nTài liệu giao cho vai này: ' + buoc.length + ' bước / ' + soQT + ' quy trình' : '');
+  const viec = ghi ? 'Công cụ sẽ bấm thật các bước của vai này (mỗi quy trình tối đa ' + cfgHienTai({ __bo: 'ghi-that' }).soHoSoMoiQT + ' bước), điền dữ liệu như người dùng nhập, và gửi lên máy chủ.'
+    : 'KHÔNG GHI: không rõ vai nên công cụ chỉ chạy lượt ngang (đo thời gian mở màn), mọi lệnh ghi vẫn bị chặn.';
+  const ok = window.confirm((ghi ? '⚠ GHI THẬT · ' : 'Ghi thật — theo vai · ') + location.hostname + '\n\n' + dong + '\n\n' + viec + '\nBấm OK để chạy, Cancel để thôi.');
   if (!ok) return false;
   GT_PHIEN = ph.loi ? { loi: ph.loi, vai: [], ten_vai: [] } : ph;
-  GHI_THAT.duyet = true;
-  if (tenVai.length) ghiVaiDaChay(tenVai, ph.ten || TK);
-  nk('xác nhận ghi thật', location.hostname + ' · ' + (tenVai.join(', ') || '(không rõ vai)'));
+  GHI_THAT.duyet = ghi;
+  nk('xác nhận ghi thật', location.hostname + ' · ' + (tenVai.join(', ') || '(không rõ vai)') + (ghi ? '' : ' · không ghi'));
   return true;
 }

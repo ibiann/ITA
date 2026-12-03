@@ -11,16 +11,20 @@ const postDuocDi = (m, u) => {
   let x; try { x = new URL(String(u), location.href); } catch (e) { return false; }
   return x.origin === location.origin && ((window.__itaHoSo || {}).post_cho_qua || []).includes(x.pathname.replace(/\/+$/, ''));
 };
-// [1.9] GHI THẬT: lệnh ghi của app được đi khi đủ BA điều — người dùng đã xác nhận ở lần chạy này (duyet),
-// công cụ đang ở trong cú bấm một bước của lượt dọc (mo), và tên máy chủ nằm đúng trong ghi_that.ten_mien của hồ sơ dự án.
-// Thiếu một điều là chặn như cũ. Biến nằm trong khối mã (không gắn lên window) để trang không tự mở được.
-const GHI_THAT = { duyet: false, mo: false };
+// [1.9] GHI THẬT: lệnh ghi của app được đi khi đủ BỐN điều — người dùng đã xác nhận ở lần chạy này (duyet),
+// công cụ đang ở trong cú bấm một bước của lượt dọc (mo), tên máy chủ nằm đúng trong ghi_that.ten_mien của hồ sơ dự án,
+// và đường dẫn lệnh có mã của đúng bước đang bấm (ma: «issueAllocation» khớp một đoạn «issue-allocation» hoặc «issueAllocation»).
+// Lệnh ghi khác trong lúc đó (tự lưu, đo đếm, bước khác) vẫn bị chặn. Biến nằm trong khối mã (không gắn lên window) để trang không tự mở được.
+const GHI_THAT = { duyet: false, mo: false, ma: '' };
 const tenMienGhiThat = () => { const g = (window.__itaHoSo || {}).ghi_that; return !!g && Array.isArray(g.ten_mien) && g.ten_mien.includes(location.hostname); };
+const khopMaBuoc = (duong, ma) => { if (!ma) return false; const k = ma.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), m = ma.toLowerCase();
+  return String(duong).toLowerCase().split('/').some(x => x === k || x === m); };
 const ghiThatQua = u => {
   if (!GHI_THAT.duyet || !GHI_THAT.mo || !tenMienGhiThat()) return false;
   let x; try { x = new URL(String(u), location.href); } catch (e) { return false; }
-  return x.origin === location.origin;
+  return x.origin === location.origin && khopMaBuoc(x.pathname, GHI_THAT.ma);
 };
+
 if (!window.__itaLaChan) (function caiLaChan() {
   const LC = window.__itaLaChan = { som: document.readyState === 'loading', quyetDinh: null, chan: [], seen: new Set() };
   const abs = u => { try { return new URL(String(u), location.href).href; } catch (e) { return String(u); } };

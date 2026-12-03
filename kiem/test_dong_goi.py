@@ -67,7 +67,7 @@ SO_172 = 16
 # [1.8] đưa lại chụp ảnh màn lỗi (mô-đun 1.5 / 1.5b của bản DQTV riêng, tệp mới 45-chup-anh.js): dòng móc vào 00-mo-dau, 30-loi-kiem, 40-bang-dieu-khien, 60-bao-cao; số đo từ test
 SO_18 = 53
 # [1.9] bộ «Ghi thật — theo vai»: cửa ghi (10-la-chan), cấu hình + bộ ghi-that (20), lượt dọc (30), lựa chọn hộp chạy (40), xác nhận + mục báo cáo (60), QT_TL + NAP_HUA (70, 90); tệp mới 38-ghi-that.js; số đo từ test
-SO_19 = 189
+SO_19 = 231
 # P004 (kiểm Lưu form, M0–M6, 1.8.x) đổi may/ mà chưa ghi số ở đây: đo ở cb896aa — 1800 − 1499
 SO_P004 = 301
 assert moi == ['35-kieu-app.js', '38-ghi-that.js', '45-chup-anh.js', '70-nap.js'], 'tệp mới trong may/: %s' % moi   # 13c: 35-kieu-app.js; [1.8] 45-chup-anh.js
