@@ -5,6 +5,21 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`, `may/20-cau-hinh.js`), số trong CHANGELOG và số trên gói phát hành phải là **một**.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.9] — 03/12/2026 · bộ «Ghi thật — theo vai» (bấm thật các bước của vai trên bản thử được phép ghi)
+
+Nguồn: Bên B cho phép ghi trên bản thử `dqtv.linksafe.vn` và tự làm mới dữ liệu sau khi xong (03/12). Bỏ bản vá ITA-MR của `dist/draft/ita-dqtv-nhap.js` (bản nháp nay dựng lại từ `may/`). Kế hoạch: `docs/plans/P005-ghi-that-theo-vai/plan.md`.
+
+- Hộp chạy: «Bộ cấu hình» có thêm «Ghi thật — theo vai» — chỉ hiện khi hồ sơ dự án có khối `ghi_that`. Bấm Chạy thì hiện **một** hộp xác nhận: tên máy, tài khoản, vai theo máy chủ, số bước tài liệu giao cho vai. Cancel thì không chạy gì.
+- Cửa ghi (`may/10-la-chan.js`): lệnh ghi của app chỉ đi khi đủ ba điều — đã xác nhận ở lần chạy này, công cụ đang trong cú bấm một bước, tên máy nằm trong `ghi_that.ten_mien`. Thiếu một điều là chặn như mọi bộ khác. Bộ chỉ đọc không đổi.
+- Lượt ngang: màn mở lâu hơn 3 giây → «Cần xem», mức vừa (ngưỡng người dùng đặt, PM chưa có số).
+- Lượt dọc (`may/30-loi-kiem.js`, `luotGhiThat`): mỗi bước máy chủ cho tài khoản làm (nút sáng) mà tài liệu qt-NN có → mở lại hồ sơ, bấm nút đúng chữ, điền ô bắt buộc bằng dữ liệu như người dùng nhập (không có tên công cụ), gửi. Đọc lại chặng từ danh sách bước máy chủ trả lại, so với «Sang chặng» của tài liệu: khác → SAI mức cao; máy chủ 5xx hoặc từ chối bước nó vừa cho → SAI cao; gửi tới lúc máy chủ trả lời quá 2 giây → «Cần xem» vừa. Mỗi quy trình tối đa 5 bước. Bước xoá / huỷ / rút để cuối.
+- Báo cáo: mục «Ghi thật — theo vai» — mỗi dòng có căn cứ «qt-NN bước N (tệp dòng)», danh sách «vai chưa chạy ghi thật trên tên máy này», danh sách hồ sơ công cụ đã ghi.
+- Gói DQTV (`du-an/dqtv/ho-so.json`): khối `ghi_that` — tên máy, đường đọc phiên `/api/session`, bảng 18 mã vai máy chủ → tên vai trong tài liệu (dựng từ khối `roles:` của khai báo app). Không thêm tệp dữ liệu mới.
+- Bộ «ghi thật» đổi giá trị Lưu thử của P004 thành câu tiếng Việt bình thường (trước là `ita-kiem-tra`).
+- `cong-cu/dong_goi.py --bo-chu-thich`: dựng bản nháp không chú thích (dữ liệu gói và axe giữ nguyên).
+- Kiểm: `kiem/test_ghi_that.py` — app giả kiểu rest-buoc có máy chủ thật, 7 ca: đúng chặng → ĐẠT; sai chặng (cài lỗi) → SAI cao; 500 → SAI cao; chậm 2,5 giây → Cần xem; Cancel, khác tên máy, bộ chỉ đọc → 0 lệnh ghi. Đã thử làm hỏng cửa ghi và phần so chặng: bài thử báo lỗi đúng.
+- Chưa làm: bước của vai khác cần đăng nhập vai đó (danh sách «vai chưa chạy» nhắc); bước có nút chữ khác tài liệu và máy chủ thì «Chưa kiểm»; ô chọn tự vẽ chưa điền được (ghi tên ô trong dòng); không thử tải nhiều người.
+
 ## [1.8] — 20/11/2026 · đưa lại chụp ảnh màn lỗi cho bản DQTV
 
 Không thêm phép kiểm mới. Chụp ảnh màn lỗi (bước 19, bản 1.5 / 1.5b) vốn chỉ có ở bản DQTV riêng («dqtv-script (only)», `dqtv-kiem-thu-1.7.js` = lõi ITA 1.4 + mô-đun chụp ảnh); ITA 1.7.x chưa từng có. Nay ghép vào lõi ITA 1.7.2 để một tệp có cả hai. Mô-đun chép **nguyên văn** từ `dqtv-kiem-thu-1.7.js` (1.5b), không kèm phần đo bố cục 1.7 của bản riêng (đó là phép kiểm mới, chờ qua cổng).

@@ -47,9 +47,69 @@ def goi_san(du_an):
     return ra
 
 
+# [1.9] bỏ chú thích trong mã máy kiểm (bản nháp dist/draft): đọc theo ký tự, giữ nguyên chuỗi '…' "…" `…${…}…`
+# và biểu thức chính quy /…/; bỏ // và /* */; bỏ dòng trống còn lại. Dữ liệu gói và axe ở phần đầu không qua đây.
+TU_TRUOC_RE = {'return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await'}
+
+
+def bo_chu_thich(ma):
+    ra, i, n = [], 0, len(ma)
+    ngoac = []          # 'tpl' = đang trong ${…} của chuỗi `…`, '{' = ngoặc thường
+    truoc = ''          # ký tự / từ có nghĩa gần nhất: quyết định «/» là chia hay mở biểu thức chính quy
+
+    def doc_tpl(i):     # từ sau dấu ` (hoặc sau } của ${…}) tới hết chuỗi hoặc tới ${ ; trả (vị trí, mở_biểu_thức)
+        while i < n:
+            c = ma[i]
+            if c == '\\': i += 2; continue
+            if c == '`': return i + 1, False
+            if c == '$' and i + 1 < n and ma[i + 1] == '{': return i + 2, True
+            i += 1
+        return i, False
+
+    while i < n:
+        c = ma[i]
+        if c == '/' and i + 1 < n and ma[i + 1] == '/':
+            j = ma.find('\n', i); i = n if j < 0 else j; continue
+        if c == '/' and i + 1 < n and ma[i + 1] == '*':
+            j = ma.find('*/', i + 2); i = n if j < 0 else j + 2; ra.append(' '); continue
+        if c in '\'"':
+            j = i + 1
+            while j < n and ma[j] != c and ma[j] != '\n': j += 2 if ma[j] == '\\' else 1
+            ra.append(ma[i:j + 1]); i = j + 1; truoc = 'x'; continue
+        if c == '`' or (c == '}' and ngoac and ngoac[-1] == 'tpl'):
+            if c == '}': ngoac.pop()
+            j, mo = doc_tpl(i + 1)
+            ra.append(ma[i:j]); i = j
+            if mo: ngoac.append('tpl'); truoc = '('
+            else: truoc = 'x'
+            continue
+        if c == '/':
+            if truoc == '' or truoc in '(,=:[!&|?{};+-*%<>~^' or truoc in TU_TRUOC_RE:
+                j, lop = i + 1, False
+                while j < n and ma[j] != '\n':
+                    if ma[j] == '\\': j += 2; continue
+                    if ma[j] == '[': lop = True
+                    elif ma[j] == ']': lop = False
+                    elif ma[j] == '/' and not lop: break
+                    j += 1
+                j += 1
+                while j < n and (ma[j].isalpha()): j += 1
+                ra.append(ma[i:j]); i = j; truoc = 'x'; continue
+        if c == '{': ngoac.append('{')
+        elif c == '}' and ngoac: ngoac.pop()
+        if c.isalnum() or c in '_$':
+            j = i
+            while j < n and (ma[j].isalnum() or ma[j] in '_$'): j += 1
+            tu = ma[i:j]; ra.append(tu); i = j; truoc = tu if tu in TU_TRUOC_RE else 'x'; continue
+        if not c.isspace(): truoc = c if c != ')' and c != ']' else 'x'
+        ra.append(c); i += 1
+    return '\n'.join(l.rstrip() for l in ''.join(ra).split('\n') if l.strip()) + '\n'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--du-an', default='', help='không ghi: chỉ máy kiểm, nạp gói dự án bằng nút «Nạp thư mục»')
+    ap.add_argument('--bo-chu-thich', action='store_true', help='bỏ chú thích trong mã máy kiểm (bản nháp dist/draft)')
     ap.add_argument('--ra', help='tệp ra; mặc định dist/chung/ita.js hoặc dist/rieng/ita-<dự án>.js')
     a = ap.parse_args()
     may = sorted((GOC / 'may').glob('*.js'))
@@ -82,6 +142,7 @@ def main():
         print('kèm sẵn %d tệp quy trình / TC (nén %d byte)' % (len(gs), sum(len(x['gz']) for x in gs)))
     ra = pathlib.Path(a.ra) if a.ra else (GOC / 'dist/rieng' / ('ita-%s.js' % a.du_an) if a.du_an else GOC / 'dist/chung/ita.js')
     ra.parent.mkdir(parents=True, exist_ok=True)
+    if a.bo_chu_thich: ma = bo_chu_thich(ma)
     ra.write_text(''.join(dau) + ma, encoding='utf-8')
     print('Đã ghi %s (%d byte)' % (ra, ra.stat().st_size))
 

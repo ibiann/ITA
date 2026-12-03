@@ -66,8 +66,12 @@ SO_B14_17 = 838
 SO_172 = 16
 # [1.8] đưa lại chụp ảnh màn lỗi (mô-đun 1.5 / 1.5b của bản DQTV riêng, tệp mới 45-chup-anh.js): dòng móc vào 00-mo-dau, 30-loi-kiem, 40-bang-dieu-khien, 60-bao-cao; số đo từ test
 SO_18 = 53
-assert moi == ['35-kieu-app.js', '45-chup-anh.js', '70-nap.js'], 'tệp mới trong may/: %s' % moi   # 13c: 35-kieu-app.js; [1.8] 45-chup-anh.js
-assert len(khac) == 33 + SO_B4 + SO_B5 + SO_B6 + SO_B8 + SO_B9 + SO_B10 + SO_B11 + SO_B12 + SO_B13A + SO_B13B + SO_B13CDE + SO_B14_17 + SO_172 + SO_18,'số dòng đổi so với 3.26 là %d' % len(khac)
+# [1.9] bộ «Ghi thật — theo vai»: cửa ghi (10-la-chan), cấu hình + bộ ghi-that (20), lượt dọc (30), lựa chọn hộp chạy (40), xác nhận + mục báo cáo (60), QT_TL + NAP_HUA (70, 90); tệp mới 38-ghi-that.js; số đo từ test
+SO_19 = 189
+# P004 (kiểm Lưu form, M0–M6, 1.8.x) đổi may/ mà chưa ghi số ở đây: đo ở cb896aa — 1800 − 1499
+SO_P004 = 301
+assert moi == ['35-kieu-app.js', '38-ghi-that.js', '45-chup-anh.js', '70-nap.js'], 'tệp mới trong may/: %s' % moi   # 13c: 35-kieu-app.js; [1.8] 45-chup-anh.js
+assert len(khac) == 33 + SO_B4 + SO_B5 + SO_B6 + SO_B8 + SO_B9 + SO_B10 + SO_B11 + SO_B12 + SO_B13A + SO_B13B + SO_B13CDE + SO_B14_17 + SO_172 + SO_18 + SO_P004 + SO_19,'số dòng đổi so với 3.26 là %d' % len(khac)
 print('đạt: may/ khác 3.26 %d dòng đã định, thêm tệp mới %s' % (len(khac), ', '.join(moi)))
 
 # 6. dòng mã (không tính chú thích) trong may/ không còn chữ riêng DQTV
