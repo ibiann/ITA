@@ -5,6 +5,19 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`, `may/20-cau-hinh.js`), số trong CHANGELOG và số trên gói phát hành phải là **một**.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10] — 03/12/2026 · ITA tự học hồ sơ dự án (chỉ đề xuất, có căn cứ)
+
+Nguồn: người dùng chọn «tính năng mới: tự học» → «tự soạn hồ sơ dự án» (03/12). Bản nháp DQTV khôn nhờ `du-an/dqtv/ho-so.json` viết tay; trên app lạ `dist/chung/ita.js` chưa có hồ sơ nên mọi phép kiểm thiếu căn cứ. Vượt quy tắc 4 của roadmap theo lựa chọn của người dùng.
+
+- Lõi (`may/39-hoc-ho-so.js`, mới): trong lúc chạy, nghe các phản hồi GET lõi đã đọc, các lệnh ghi bị chặn, các màn sập, các màn đã kiểm. Hết lần chạy thì gộp vào kho của tên máy (`ita.hoc.v1|<origin>`, nhiều lần chạy cộng dồn) và soạn bản nháp `ho-so.json`.
+- Học được (mỗi mục có `_nguon` = điều thấy được + số đếm + ngưỡng): `ten_mien`; `goc_duong_dan` (≥ 3 màn, tất cả cùng một gốc); `kieu_app` rest-buoc (GET có danh sách `{action, allowed}`) hoặc openslides (`/system/autoupdate`, `who-am-i`); `ghi_that.phien` {duong_dan, vai, ten} + mã vai (GET có khoá vai là mảng mã ngắn và khoá tên là chuỗi, cả khoá lồng như `user.roles`); `mau_man_loi` (≥ 2 màn sập cùng một dòng chữ).
+- Không áp: bản nháp không bao giờ vào `apHoSo`, `post_cho_qua`, cửa ghi thật hay chữ kết luận. `post_cho_qua` của bản nháp luôn rỗng, các lệnh ghi đã bị chặn chỉ liệt kê trong `_nguon` để người duyệt xét. `ghi_that` của bản nháp không có `ten_mien` nên cửa ghi thật vẫn đóng.
+- Không lưu dữ liệu cá nhân: chỉ tên khoá, đường dẫn (số / mã dài đổi thành `:id`), mã vai, số đếm; không lưu giá trị tên, thư, mã phiên, thân phản hồi.
+- Báo cáo: mục «Hồ sơ dự án ITA tự học — chờ duyệt»: mục · giá trị đề xuất · căn cứ; khi đã nạp hồ sơ thật thì thêm cột «so với hồ sơ đang dùng» (khớp / khác / hồ sơ chưa có); nút «⤓ Tải bản nháp ho-so.json» ngay trong báo cáo; dòng «ITA chưa tự học được» (tên vai, lệnh ghi an toàn, màn việc chung, tiền tố tài khoản, mã yêu cầu, kiểm lưu).
+- Console: `ita.hoc()` xem bản nháp từ kho, `ita.hoc('xoa')` quên; `ita.xuat('ho-so')` tải bản nháp.
+- Chạy tiếp sau tải lại trang: phần đã nghe đi theo điểm dừng.
+- Kiểm: `kiem/test_hoc_ho_so.py` — hàm tìm phiên (khoá lồng, không nhận câu dài làm mã vai); app giả dáng DQTV không hồ sơ, 2 lần chạy → gốc /dqtv, rest-buoc, /api/session roles + fullName, chữ màn sập, 0 lệnh ghi tới máy chủ, hồ sơ vẫn là giao diện thuần, không lộ tên / thư / mã phiên, liên kết tải = bản nháp; app sạch → không đề xuất thêm; nạp hồ sơ DQTV thật (đổi tên máy) → 6/6 mục khớp. `kiem/test_ghi_that.py` vẫn đạt.
+
 ## [1.9] — 03/12/2026 · bộ «Ghi thật — theo vai» (bấm thật các bước của vai trên bản thử được phép ghi)
 
 Nguồn: Bên B cho phép ghi trên bản thử `dqtv.linksafe.vn` và tự làm mới dữ liệu sau khi xong (03/12). Bỏ bản vá ITA-MR của `dist/draft/ita-dqtv-nhap.js` (bản nháp nay dựng lại từ `may/`). Kế hoạch: `docs/plans/P005-ghi-that-theo-vai/plan.md`.
