@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:11:00+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:11:38+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
 if (!window.axe) {
 /*! axe v4.14.0
  * Copyright (c) 2015 - 2026 Deque Systems, Inc.
@@ -3908,7 +3908,7 @@ function veThe(t) {
         <label>Lọc: <select id="f-muc"><option value="">tất cả</option><option>Sai</option><option>Lệch chuẩn</option><option>Không thống nhất</option><option>Cần xem</option><option value="__truong">trường có lỗi</option><option value="__thieu">thiếu trường</option><option value="__mau">theo mẫu lỗi</option><option value="__ds">thiết kế &amp; ngôn từ</option></select></label>
       </div>
       <div class="r">
-        <button class="g" id="x-json">JSON</button><button class="g" id="x-csv">CSV</button><button class="g" id="x-html">HTML</button><button class="g" id="x-mau">Mẫu lỗi (CSV)</button><button class="b" id="x-truong">Danh mục trường (CSV)</button>
+        <button class="g" id="x-json">JSON</button><button class="g" id="x-csv">CSV</button><button class="g" id="x-html">HTML</button><button class="g" id="x-mau">Mẫu lỗi (CSV)</button><button class="b" id="x-truong">Danh mục trường (CSV)</button>${kq.ho_so_hoc ? '<button class="g" id="x-hoso" title="Bản nháp ho-so.json ITA tự soạn từ những gì thấy khi chạy, mỗi mục kèm căn cứ. Chỉ là đề xuất: duyệt rồi mới lưu vào du-an/&lt;tên dự án&gt;/">⤓ Hồ sơ tự học (' + kq.ho_so_hoc.dong.length + ' mục)</button>' : ''}
       </div>
       <div class="r"><button class="g" id="x-gon" title="Đổi giữa bảng đầy đủ và chỉ dải trạng thái (rê chuột lên nhãn để thấy tên màn, bấm để mở màn)"></button></div></div>`);
     let gon = true;   // [1.7.2] true (mặc định) = chỉ dải trạng thái; bấm nút để mở rộng thành bảng
@@ -3964,6 +3964,7 @@ function veThe(t) {
     root.getElementById('x-html').onclick = () => ita.xuat('html');
     root.getElementById('x-mau').onclick = () => ita.xuat('mau');
     root.getElementById('x-truong').onclick = () => ita.xuat('truong');
+    if (kq.ho_so_hoc) root.getElementById('x-hoso').onclick = () => ita.xuat('ho-so');   // [1.10] seam: bỏ nút này là bỏ lối tải trên bảng (báo cáo HTML và ita.xuat('ho-so') vẫn còn)
     render();
   }
 }
