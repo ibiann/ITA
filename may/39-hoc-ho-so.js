@@ -1,0 +1,151 @@
+/* ============================================================= *
+ * 3d. TỰ HỌC HỒ SƠ DỰ ÁN (bản 1.10)                               *
+ * Trên app chưa có hồ sơ (hoặc có rồi, để đối chiếu), máy kiểm     *
+ * nghe các phản hồi GET đã đọc sẵn, các màn đã kiểm, lệnh ghi bị   *
+ * chặn, màn sập → soạn bản nháp ho-so.json, mỗi mục có _nguon =    *
+ * điều quan sát được + số đếm. Gộp qua nhiều lần chạy trên cùng    *
+ * tên máy (localStorage 'ita.hoc.v1|<origin>').                    *
+ * CHỈ LÀ ĐỀ XUẤT: không bao giờ đưa vào apHoSo, post_cho_qua,      *
+ * GHI_THAT hay chữ kết luận. post_cho_qua của bản nháp luôn rỗng;  *
+ * ghi_that của bản nháp không có ten_mien (cửa ghi vẫn đóng).      *
+ * Chỉ lưu tên khoá, đường dẫn, mã vai, số đếm — không lưu giá trị  *
+ * tên người, thư, mã phiên, thân phản hồi.                         *
+ * ============================================================= */
+const KEY_HOC = 'ita.hoc.v1';
+const khoaHoc = () => KEY_HOC + '|' + location.origin;
+const KHOA_VAI_HOC = /^(roles?|vai|vai_?tro|quyen|permissions?|authorities|groups?)$/i;
+const KHOA_TEN_HOC = /^(full_?name|display_?name|name|ten|ho_?ten|username|user_?name)$/i;
+const MA_VAI_HOC = /^[\p{L}\d][\p{L}\d_.:\-]{0,39}$/u;   // mã vai: một từ ngắn, không khoảng trắng (không phải câu, không phải tên người)
+const TRAN_HOC = { phien: 10, vai: 50, chan: 30, sap: 20, tuyen: 50 };
+// mẫu ghi của lần chạy đang diễn ra (gộp vào kho khi lần chạy xong)
+let HOC_LUOT = null;
+const hocMoi = () => ({ phien: {}, buoc: {}, os: {}, sap: {}, chan: {} });
+const tangHoc = (o, k, n = 1, tran = 50) => { if (k in o || Object.keys(o).length < tran) o[k] = (o[k] || 0) + n; };
+const duongApi = u => { try { const x = new URL(String(u), location.href); return x.origin === location.origin ? x.pathname.replace(/\/+$/, '') || '/' : ''; } catch (e) { return ''; } };
+// số / mã dài trong đường dẫn → «:id», để /api/hs/1 và /api/hs/2 là một
+const gonDuong = p => p.split('/').map(x => /^\d+$|^[0-9a-f-]{16,}$/i.test(x) ? ':id' : x).join('/');
+
+// tìm khối «phiên»: một đối tượng có khoá vai (mảng mã ngắn) và khoá tên (chuỗi). Trả { vai: 'user.roles', ten: 'user.fullName', ma: [...] }
+function timPhienHoc(j) {
+  const di = (o, duong, sau) => {
+    if (!o || typeof o !== 'object' || Array.isArray(o) || sau > 3) return null;
+    const ks = Object.keys(o).slice(0, 60);
+    const kv = ks.find(k => KHOA_VAI_HOC.test(k) && Array.isArray(o[k]) && o[k].length && o[k].length <= TRAN_HOC.vai && o[k].every(x => typeof x === 'string' && MA_VAI_HOC.test(x)));
+    const kt = ks.find(k => KHOA_TEN_HOC.test(k) && typeof o[k] === 'string' && o[k].trim());
+    if (kv && kt) return { vai: duong + kv, ten: duong + kt, ma: o[kv].slice(0, TRAN_HOC.vai) };
+    for (const k of ks) { const r = di(o[k], duong + k + '.', sau + 1); if (r) return r; }
+    return null;
+  };
+  return di(j, '', 0);
+}
+// có mảng {action, allowed} (danh sách bước máy chủ trả — dấu hiệu kiểu app rest-buoc, xem 35-kieu-app.js)
+function coBuocHoc(j) {
+  const di = (o, sau) => {
+    if (!o || typeof o !== 'object' || sau > 4) return false;
+    if (Array.isArray(o)) return (o.length && o.every(x => x && typeof x === 'object' && typeof x.action === 'string' && 'allowed' in x)) || o.slice(0, 50).some(x => di(x, sau + 1));
+    return Object.keys(o).slice(0, 60).some(k => di(o[k], sau + 1));
+  };
+  return di(j, 0);
+}
+
+// gọi từ móc fetch / XHR của lõi kiểm (30-loi-kiem.js) với mỗi phản hồi đã đọc. Không bao giờ ném lỗi ra ngoài.
+function hocNghe(m, u, s, j) {
+  try {
+    if (!HOC_LUOT || !/^GET$/i.test(m || 'GET')) return;
+    const p = duongApi(u); if (!p) return;
+    if (/^\/system\/(autoupdate|auth\/who-am-i)$/.test(p)) HOC_LUOT.os[p] = 1;   // dấu hiệu kiểu app openslides (35-kieu-app.js)
+    if (!(s >= 200 && s < 300) || !j || typeof j !== 'object') return;
+    const g = gonDuong(p);
+    if (coBuocHoc(j)) HOC_LUOT.buoc[g] = 1;
+    const ph = timPhienHoc(j);
+    if (ph && (g in HOC_LUOT.phien || Object.keys(HOC_LUOT.phien).length < TRAN_HOC.phien)) {
+      const c = HOC_LUOT.phien[g] = HOC_LUOT.phien[g] || { vai: ph.vai, ten: ph.ten, ma: [] };
+      for (const x of ph.ma) if (!c.ma.includes(x) && c.ma.length < TRAN_HOC.vai) c.ma.push(x);
+    }
+  } catch (e) {}
+}
+// gọi khi lõi kiểm chặn một lệnh ghi (BLOCK.push): «POST /api/search» — để người duyệt xét post_cho_qua
+function hocChan(m, u) {
+  try { if (!HOC_LUOT) return; const p = duongApi(u); if (p) { HOC_LUOT.chan = HOC_LUOT.chan || {}; tangHoc(HOC_LUOT.chan, String(m || 'POST').toUpperCase() + ' ' + gonDuong(p), 1, TRAN_HOC.chan); } } catch (e) {}
+}
+// gọi khi một màn bị đánh dấu sập: dòng chữ đầu tiên của vùng chính (ngắn) — để tìm chữ màn báo lỗi chung của app
+function hocSap() {
+  try {
+    if (!HOC_LUOT) return;
+    const vung = document.querySelector('main') || document.body; if (!vung) return;
+    const host = document.getElementById('ita-panel-host');
+    const t = (vung.innerText || vung.textContent || '').replace(host ? host.textContent || '' : '', '').split('\n').map(x => x.trim()).find(x => x.length >= 6 && x.length <= 120);
+    if (t) HOC_LUOT.sap[t] = (HOC_LUOT.sap[t] || 0) + 1;   // số màn sập hiện dòng này
+  } catch (e) {}
+}
+const hocBatDau = tiep => { HOC_LUOT = (tiep && tiep.hoc) || hocMoi(); };   // chạy tiếp sau tải lại trang: lấy lại phần đã nghe từ điểm dừng
+
+const docKhoHoc = () => { try { const k = JSON.parse(localStorage.getItem(khoaHoc()) || 'null'); return k && k.v === 1 ? k : null; } catch (e) { return null; } };
+const khoHocRong = () => ({ v: 1, lan_chay: 0, tu: '', den: '', so_man: 0, tuyen: {}, phien: {}, buoc: {}, os: {}, chan: {}, sap: {} });
+const reTxt = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// gộp lần chạy này vào kho, soạn bản nháp. Gọi MỘT lần khi lần chạy xong (30-loi-kiem.js). Trả ketQua.ho_so_hoc.
+function hocKetThuc(manDaKiem) {
+  const luot = HOC_LUOT || hocMoi(); HOC_LUOT = null;
+  const k = docKhoHoc() || khoHocRong(), nay = new Date().toLocaleString('vi-VN');
+  k.lan_chay += 1; k.tu = k.tu || nay; k.den = nay;
+  // màn đã kiểm → đoạn đầu đường dẫn
+  for (const r of (manDaKiem || [])) { const p = duongApi(r.url || ''); if (!p) continue; k.so_man += 1; tangHoc(k.tuyen, p.split('/')[1] ? '/' + p.split('/')[1] : '/', 1, TRAN_HOC.tuyen); }
+  for (const [g, c] of Object.entries(luot.phien)) {
+    if (!(g in k.phien) && Object.keys(k.phien).length >= TRAN_HOC.phien) continue;
+    const o = k.phien[g] = k.phien[g] || { vai: c.vai, ten: c.ten, ma: [], lan: 0 };
+    o.lan += 1; o.vai = c.vai; o.ten = c.ten; for (const x of c.ma) if (!o.ma.includes(x) && o.ma.length < TRAN_HOC.vai) o.ma.push(x);
+  }
+  for (const g of Object.keys(luot.buoc)) tangHoc(k.buoc, g, 1, 20);
+  for (const g of Object.keys(luot.os)) tangHoc(k.os, g, 1, 5);
+  for (const [t, n] of Object.entries(luot.sap)) tangHoc(k.sap, t, n, TRAN_HOC.sap);
+  for (const x of Object.keys(luot.chan || {})) tangHoc(k.chan, x, 1, TRAN_HOC.chan);   // số lần chạy có thấy lệnh này bị chặn
+  let luu = true; try { localStorage.setItem(khoaHoc(), JSON.stringify(k)); } catch (e) { luu = false; }
+  return Object.assign(soanHoSoHoc(k), { luu });
+}
+
+// kho → bản nháp ho-so.json + các dòng cho báo cáo. Mỗi mục chỉ có khi đủ căn cứ (ngưỡng ghi trong _nguon).
+function soanHoSoHoc(k) {
+  const h = location.hostname, L = k.lan_chay, lc = n => n + '/' + L + ' lần chạy';
+  const ho_so = { ten: h + ' (ITA tự học)', ten_mien: h, post_cho_qua: [] }, ng = {};
+  ng.ten_mien = 'tên máy đang mở (location.hostname), ' + L + ' lần chạy từ ' + k.tu + ' đến ' + k.den;
+  ng.ten = 'tên tạm do ITA đặt — người duyệt đổi thành tên dự án';
+  const tuyen = Object.entries(k.tuyen).sort((a, b) => b[1] - a[1]);
+  if (k.so_man >= 3 && tuyen.length === 1 && tuyen[0][0] !== '/') { ho_so.goc_duong_dan = tuyen[0][0]; ng.goc_duong_dan = k.so_man + '/' + k.so_man + ' màn đã kiểm bắt đầu bằng ' + tuyen[0][0] + ' (' + lc(L) + '; ngưỡng: ≥ 3 màn và tất cả cùng một gốc)'; }
+  const bu = Object.entries(k.buoc).sort((a, b) => b[1] - a[1]), os = Object.entries(k.os);
+  if (bu.length && !os.length) { ho_so.kieu_app = 'rest-buoc'; ng.kieu_app = 'phản hồi GET có danh sách bước {action, allowed}: ' + bu.slice(0, 3).map(([g, n]) => g + ' (' + lc(n) + ')').join(', '); }
+  else if (os.length && !bu.length) { ho_so.kieu_app = 'openslides'; ng.kieu_app = 'app gọi ' + os.map(([g, n]) => g + ' (' + lc(n) + ')').join(', ') + '. Muốn đọc quyền thì người duyệt phải thêm /system/auth/who-am-i vào post_cho_qua'; }
+  const ph = Object.entries(k.phien).sort((a, b) => b[1].lan - a[1].lan || b[1].ma.length - a[1].ma.length)[0];
+  if (ph) {
+    const [g, o] = ph;
+    ho_so.ghi_that = { phien: { duong_dan: g, vai: o.vai, ten: o.ten }, vai: Object.fromEntries(o.ma.map(x => [x, ''])) };
+    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã: ' + o.ma.join(', ') + ') và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + '. Chưa có ten_mien CÓ CHỦ Ý: cửa ghi thật vẫn đóng cho tới khi người có quyền thêm tên máy được phép ghi. Tên vai (giá trị "") lấy từ tài liệu dự án, ITA không đoán';
+  }
+  const sapChung = Object.entries(k.sap).sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 2);
+  if (sapChung) { ho_so.mau_man_loi = reTxt(sapChung[0]); ng.mau_man_loi = 'dòng chữ đầu của vùng chính trên ' + sapChung[1] + ' màn sập (ngưỡng: ≥ 2 màn cùng một dòng)'; }
+  const chan = Object.entries(k.chan).sort((a, b) => b[1] - a[1]);
+  ng.post_cho_qua = 'để trống CÓ CHỦ Ý: ITA không tự cho lệnh ghi nào đi. ' + (chan.length ? 'Lệnh ghi đã bị chặn khi chạy (người duyệt xét lệnh nào chỉ đọc, ví dụ tìm kiếm, rồi mới thêm): ' + chan.slice(0, 10).map(([x, n]) => x + ' (' + lc(n) + ')').join(', ') : 'chưa thấy lệnh ghi nào bị chặn');
+  ho_so._nguon = ng;
+  ho_so._hoc = { ban: PHIEN_BAN, lan_chay: L, tu: k.tu, den: k.den, ghi_chu: 'Bản nháp ITA tự soạn từ quan sát. Chưa duyệt: xem từng dòng _nguon, sửa, rồi lưu vào du-an/<tên dự án>/ho-so.json' };
+  // dòng cho báo cáo, kèm đối chiếu với hồ sơ đang dùng (nếu đã nạp hồ sơ thật)
+  const dang = window.__itaHoSo && !window.__itaHoSo.giao_dien_thuan ? window.__itaHoSo : null;
+  const lay = (o, d) => d.split('.').reduce((x, y) => x == null ? x : x[y], o);
+  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : JSON.stringify(lay(dang, d)) === JSON.stringify(v) ? 'khớp' : 'khác (hồ sơ: ' + JSON.stringify(lay(dang, d)).slice(0, 80) + ')';
+  const dong = [['ten_mien', 'ten_mien', h]];
+  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d]]);
+  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien.duong_dan', 'ghi_that', p.duong_dan], ['ghi_that.phien.vai', 'ghi_that', p.vai], ['ghi_that.phien.ten', 'ghi_that', p.ten]); }
+  dong.push(['post_cho_qua', 'post_cho_qua', []]);
+  return {
+    ho_so, lan_chay: L, doi_chieu: !!dang,
+    dong: dong.map(([d, n, v]) => ({ khoa: d, gia_tri: Array.isArray(v) ? '[] (rỗng)' : String(v), can_cu: ng[n] || '', so_voi: soVoi(d, v) })),
+    chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy (man_viec_chung)', 'tiền tố tên tài khoản (tien_to_tai_khoan)', 'mã yêu cầu sửa (ma_yeu_cau)', 'bật kiểm lưu form (kiem_luu)'],
+  };
+}
+// ita.hoc(): xem bản nháp từ kho (không cần chạy lại); ita.hoc('xoa'): quên mọi thứ đã học trên tên máy này
+function hocLenh(lenh) {
+  if (lenh === 'xoa') { try { localStorage.removeItem(khoaHoc()); } catch (e) {} console.info('[ita] Đã quên mọi điều tự học trên ' + location.hostname + '.'); return null; }
+  const k = docKhoHoc(); if (!k) { console.info('[ita] Chưa học được gì trên ' + location.hostname + '. Chạy kiểm một lần rồi gõ lại ita.hoc().'); return null; }
+  const r = soanHoSoHoc(k);
+  console.table(r.dong.map(x => ({ 'mục': x.khoa, 'giá trị': x.gia_tri, 'căn cứ': x.can_cu, ...(r.doi_chieu ? { 'so với hồ sơ': x.so_voi } : {}) })));
+  return r.ho_so;
+}

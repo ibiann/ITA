@@ -91,6 +91,18 @@ function htmlViecCanSua(kq) {
   if (!top.length) return dau + '<p>Không có lỗi có căn cứ chắc chắn ở các màn đã kiểm.</p>' + cuoi;
   return dau + '<table><thead><tr><th>#</th><th>Kết luận</th><th>Lỗi</th><th>Số màn</th><th>Ví dụ màn</th></tr></thead><tbody>' + top.map((m, i) => '<tr class="' + (m.muc_do === 'cao' ? 'cao' : m.muc_do === 'trung bình' ? 'tb' : '') + '"><td>' + (i + 1) + '</td><td>' + klHien(m) + (m.muc_do && m.muc_do !== 'ghi nhận' ? '<div class=m>' + esc(m.muc_do) + '</div>' : '') + '</td><td><b>' + esc(tenLoi(m.loai)) + '</b>' + (m.chi_tiet ? ' — ' + esc(m.chi_tiet) : '') + '<div class=m>' + esc(m.nguyen_tac || '') + '</div></td><td>' + esc(m.so_man) + '</td><td>' + esc((m.ds_man || m.vi_du_man || []).slice(0, 3).join(' · ')) + '</td></tr>').join('') + '</tbody></table>' + cuoi;
 }
+// [1.10] mục «Hồ sơ học được — chờ duyệt» (39-hoc-ho-so.js): mỗi dòng một mục đề xuất + căn cứ; tải bản nháp ho-so.json ngay trong báo cáo
+function htmlHocHoSo(kq) {
+  const h = kq.ho_so_hoc; if (!h || !h.ho_so) return '';
+  const tai = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(h.ho_so, null, 2));
+  const sv = x => !x ? '' : x === 'khớp' ? '<span style="color:#1b5e20">khớp</span>' : x === 'hồ sơ chưa có' ? '<span class=m>hồ sơ chưa có</span>' : '<b style="color:#8a4b00">' + esc(x) + '</b>';
+  return `<h2 style="font-size:16px;margin-top:28px">Hồ sơ dự án ITA tự học — chờ duyệt (${h.dong.length} mục, ${h.lan_chay} lần chạy)</h2>
+<p class=m>ITA soạn từ những gì thấy khi chạy trên ${esc(location.hostname)}. Đây là đề xuất, <b>không phải kết luận</b> và <b>chưa được dùng</b>: lần chạy này vẫn theo hồ sơ ${kq.ho_so_hoc.doi_chieu ? 'đã nạp' : 'tạm «giao diện thuần» (mọi lệnh ghi bị chặn)'}. Mục nào chưa đủ căn cứ thì để trống, không đoán.${h.luu ? '' : ' <b>Trình duyệt hết chỗ: chỉ có phần học của lần chạy này, chưa gộp với lần trước.</b>'}</p>
+<table><thead><tr><th>Mục</th><th>Giá trị đề xuất</th><th>Căn cứ</th>${h.doi_chieu ? '<th>So với hồ sơ đang dùng</th>' : ''}</tr></thead><tbody>${h.dong.map(x => `<tr><td><code>${esc(x.khoa)}</code></td><td><b>${esc(x.gia_tri)}</b></td><td>${esc(x.can_cu)}</td>${h.doi_chieu ? '<td>' + sv(x.so_voi) + '</td>' : ''}</tr>`).join('')}</tbody></table>
+<p><a download="ho-so.json" href="${tai}" style="display:inline-block;padding:6px 12px;border:1px solid #0b3d66;border-radius:4px;color:#0b3d66;text-decoration:none;font-weight:600">⤓ Tải bản nháp ho-so.json</a>
+<span class=m> — duyệt từng dòng «_nguon», đổi «ten», điền tên vai, rồi lưu vào du-an/&lt;tên dự án&gt;/ và nạp bằng «⇪ Nạp thư mục». Trong Console: ita.hoc() xem lại, ita.hoc('xoa') quên.</span></p>
+<p class=m>ITA chưa tự học được: ${h.chua_hoc.map(esc).join(' · ')}.</p>`;
+}
 function sangHTML(kq) {
   const rows = kq.van_de || [];
   const ds = kq.danh_muc_truong || [];
@@ -127,6 +139,7 @@ ${kq.cau_hinh ? '<p class=m><b>Cấu hình:</b> bộ «' + esc(kq.cau_hinh.bo) +
 <p class=m>${esc(kq.url)} · ${esc(kq.luc)} · ${kq.so_man_da_kiem} màn đã kiểm · ${kq.man_co_van_de} màn có vấn đề${kq.dem_ket_luan ? ' · mẫu lỗi: ' + Object.entries(kq.dem_ket_luan).map(([k, n]) => esc(k) + ' ' + n).join(', ') : ''} · ${kq.o_nhap_co_loi} lỗi ô nhập · ${kq.doi_chieu_dac_ta ? 'đối chiếu đặc tả: ' + esc(gonMaDT(kq.doi_chieu_dac_ta.quy_trinh.map(q => q.ma))) : 'mức quy trình ' + kq.muc_quy_trinh + (kq.co_dac_ta ? ' (có đặc tả)' : ' (chưa nạp đặc tả)')}</p>
 <p class=m><b>Dữ liệu đã nạp:</b> ${(kq.du_lieu_nap || []).length ? Object.values(kq.du_lieu_nap.reduce((g, x) => { const k = x.bo_doc + (x.goi_san ? '|g' : ''); (g[k] = g[k] || []).push(x); return g; }, {})).map(n => n.length > 3 ? esc(n.length + ' tệp ' + n[0].bo_doc + (n[0].goi_san ? ' (đóng gói sẵn trong tệp dán)' : ' (đã nạp)') + ': ' + n.slice(0, 3).map(x => x.tep).join(', ') + '…') : n.map(x => esc(x.tep) + ' (bộ đọc ' + esc(x.bo_doc) + ', ' + (x.so_bang ? x.so_bang + ' bảng, ' : '') + (x.so_muc ? x.so_muc + ' mục, ' : '') + 'mã băm ' + esc(x.bam) + ', ' + (x.goi_san ? 'đóng gói sẵn ' : 'nạp ') + esc(x.luc) + ')').join('; ')).join('; ') : 'không có. Chỉ kiểm giao diện chung, không đối chiếu quy trình / UC / TC.'}</p>
 ${htmlGhiThat(kq)}
+${htmlHocHoSo(kq)}
 ${(kq.du_lieu_du_an || []).length ? '<h2 style="font-size:16px;margin-top:28px">Dữ liệu dự án — ' + kq.du_lieu_du_an.filter(x => x.co).length + '/' + kq.du_lieu_du_an.length + ' loại có</h2><table><thead><tr><th>Loại</th><th>Có</th><th>Chi tiết</th><th>Nguồn</th><th>Dùng cho</th></tr></thead><tbody>' + kq.du_lieu_du_an.map(x => '<tr class="' + (x.co ? '' : 'tb') + '"><td>' + esc(x.muc) + '</td><td>' + (x.co ? 'có' : 'KHÔNG') + '</td><td>' + esc(x.chi_tiet) + '</td><td>' + esc(x.nguon) + '</td><td>' + esc(x.dung_cho) + '</td></tr>').join('') + '</tbody></table>' + ((kq.tep_khong_nap_duoc || []).length ? '<p class=m><b>Tệp không nạp được ở lần nạp gần nhất (' + kq.tep_khong_nap_duoc.length + '):</b> ' + kq.tep_khong_nap_duoc.map(x => esc(x.tep) + ' — ' + esc(x.ly_do)).join('; ') + '</p>' : '') : ''}
 ${htmlDacTa(kq)}
 <p class=m><b>Kết luận</b> theo căn cứ: <b>Sai</b> = sự việc (máy chủ, trang báo lỗi…), chuẩn công khai (WCAG, ghi điều khoản) hoặc đặc tả / quy cách của dự án · <b>Lệch chuẩn</b> = trái điều các hệ thiết kế lớn cùng làm, dự án chưa định (mức thấp) · <b>Không thống nhất</b> = khác số đông trong chính app · <b>Cần xem</b> = ITA không chắc hoặc ngưỡng do ITA tự đặt, kèm lý do. Chỉ «Sai» và «Lệch chuẩn» có mức (cao / trung bình / thấp) và được tính là lỗi.</p>
@@ -280,6 +293,7 @@ window.ita = {
   },
   xuat(kieu) {
     const ts = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+    if (kieu === 'ho-so') { const r = (window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua && window.__ITA_AUDIT.ketQua.ho_so_hoc) || (docKhoHoc() && soanHoSoHoc(docKhoHoc())); if (!r) { console.warn('[ita] Chưa học được gì trên ' + location.hostname + '. Chạy kiểm một lần trước.'); return; } taiTep('ho-so.json', JSON.stringify(r.ho_so, null, 2), 'application/json'); console.log('[ita] Đã xuất bản nháp ho-so.json (chờ duyệt).'); return r.ho_so; }   // [1.10]
     if (kieu === 'truong-tay') { const ds = docTay(); if (!ds.length) { console.warn('[ita] Chưa có lần quét tay nào.'); return; } taiTep('ita-truong-quet-tay-' + ts + '.csv', sangCSVTruong(ds), 'text/csv'); console.log('[ita] Đã xuất ' + ds.length + ' trường quét tay.'); return; }
     let kq; try { kq = doChuoi(localStorage.getItem(KEY_LAST) || 'null'); } catch (e) {}
     kq = (window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua) || kq;
@@ -294,6 +308,7 @@ window.ita = {
     console.log('[ita] Đã xuất ' + (kieu || 'json') + '.');
   },
   bang() { moBang(); return this; },
+  hoc(lenh) { return hocLenh(lenh); },   // [1.10] xem / quên hồ sơ tự học (39-hoc-ho-so.js)
 
   /* --- quét tay: anh tự mở form / hồ sơ / hộp thoại rồi gõ lệnh này --- */
   async quetManNay(ten) {

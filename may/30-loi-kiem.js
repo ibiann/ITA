@@ -34,6 +34,7 @@ async function itaAudit(over, trangThaiTiep) {
   const scen = [], skipped = [], missing = [];
   const VISITED = new Set((trangThaiTiep && trangThaiTiep.visited) || []);
   const DA_XONG = new Set((trangThaiTiep && trangThaiTiep.xong) || []);
+  hocBatDau(trangThaiTiep);   // [1.10] tự học hồ sơ dự án (39-hoc-ho-so.js): chỉ nghe, không đổi gì của lần chạy
   // [10a] lượt chạy giữ một mã qua các lần tải lại; chạy tiếp từ bản gọn mà không đọc lại được bản đầy đủ thì các mục đã xong mất kết quả → báo cáo ghi rõ
   const LUOT = (trangThaiTiep && trangThaiTiep.luot) || Date.now();
   const MAT_KQ = [].concat((trangThaiTiep && trangThaiTiep.matKq) || [], trangThaiTiep && trangThaiTiep.gon ? (trangThaiTiep.xong || []).filter(m => !((trangThaiTiep.matKq || []).includes(m))) : []);
@@ -92,7 +93,7 @@ async function itaAudit(over, trangThaiTiep) {
     const rec = { man, duong_dan: tuyen, url: location.pathname + location.search, loi: String(loi).replace(/\s+/g, ' ').slice(0, 400), cach_nhan: cach,
       vai_tren_giao_dien: TK || '', luc: new Date().toLocaleString('vi-VN'),
       loi_da_biet: biet ? { ma: biet.ma, yc: biet.yc || '', mo_ta: biet.mo_ta || '' } : null };
-    SAP_MOI = rec;
+    SAP_MOI = rec; hocSap();   // [1.10] dòng chữ màn sập → đề xuất mau_man_loi khi ≥ 2 màn cùng chữ
     if (!SAP.some(y => y.duong_dan === tuyen && y.man === man)) { SAP.push(rec); SAP_TEN.add(man); SAP_TUYEN.add(tuyen); luuSap(); try { luuCkpt(); } catch (e) {} }
     nk('màn sập', man + ' — ' + tuyen + (biet ? ' — LỖI ĐÃ BIẾT ' + biet.ma : ''));
     console.warn('%c[ita] MÀN SẬP: ' + man + ' (' + tuyen + ')' + (biet ? ' — LỖI ĐÃ BIẾT ' + biet.ma + (biet.yc ? ' / ' + biet.yc : '') : '') + '. Bỏ qua màn này, chạy tiếp mục sau.', 'color:#fff;background:#c62828;padding:2px 6px');
@@ -186,12 +187,12 @@ async function itaAudit(over, trangThaiTiep) {
     const url = String((input && input.url) || input), m = (init && init.method) || (input && input.method) || 'GET';
     ghiQua(url);
     if (giaLoi(m, url)) { const e = new TypeError('Failed to fetch'); e.__ita = true; return Promise.reject(e); }
-    if (isWrite(m, url)) { BLOCK.push(m + ' ' + url.replace(location.origin, '')); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh((init && init.body) !== undefined ? init.body : null)); if (init && typeof init.body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], init.body.slice(0, 50000)); } nk('chặn ghi', m + ' ' + url.replace(location.origin, '')); const e = new TypeError('itaAudit: chặn ' + m); e.__ita = true; return Promise.reject(e); }
+    if (isWrite(m, url)) { BLOCK.push(m + ' ' + url.replace(location.origin, '')); hocChan(m, url); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh((init && init.body) !== undefined ? init.body : null)); if (init && typeof init.body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], init.body.slice(0, 50000)); } nk('chặn ghi', m + ' ' + url.replace(location.origin, '')); const e = new TypeError('itaAudit: chặn ' + m); e.__ita = true; return Promise.reject(e); }
     const t0 = performance.now(); inflight++;
     const p = of.apply(this, arguments);
     p.then(r => {
       const entry = { u: url, m, s: r.status, ms: performance.now() - t0, j: null, t: Date.now() }; demDV(url);
-      LOG.push(entry); DEM_API++;
+      LOG.push(entry); DEM_API++; hocNghe(m, url, r.status, null);
       ghiMaQuyen(r.status, url);
       const ct = String((r.headers && r.headers.get && r.headers.get('content-type')) || '');
       if (LUONG_CT.test(ct)) { entry.luong = ct.split(';')[0].trim(); baoLuong(url, 'kiểu ' + entry.luong); return; }   // [GĐ 8] luồng: không đọc, không chờ
@@ -202,7 +203,7 @@ async function itaAudit(over, trangThaiTiep) {
       if (!r.bodyUsed) { try { c = r.clone(); } catch (e) { c = null; } }
       if (!c) { entry.khong_doc = 'thân đã được đọc trước'; baoLuong(url, 'không đọc được thân (app đã đọc trước), bỏ qua'); return; }
       pendingJson++;
-      docThan(c, entry, url).then(j => { if (j !== undefined) { entry.j = j; ghiBuocMay(j, url); } }).catch(() => {}).finally(() => { pendingJson--; });
+      docThan(c, entry, url).then(j => { if (j !== undefined) { entry.j = j; ghiBuocMay(j, url); hocNghe(m, url, r.status, j); } }).catch(() => {}).finally(() => { pendingJson--; });
     }, () => { LOG.push({ u: url, m, s: 'NETERR', ms: performance.now() - t0, t: Date.now() }); DEM_API++; DEM_NETERR++; })
       .finally(() => { inflight--; lastNet = Date.now(); });
     return p;   // ứng dụng nhận promise gốc, không bị can thiệp
@@ -214,7 +215,7 @@ async function itaAudit(over, trangThaiTiep) {
   XMLHttpRequest.prototype.send = function (body) {
     if (giaLoi(this.__m, this.__u)) { xhrHong(this); return; }
     if (isWrite(this.__m, this.__u)) {
-      BLOCK.push(this.__m + ' ' + this.__u.replace(location.origin, '')); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh(body)); if (typeof body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], body.slice(0, 50000)); } nk('chặn ghi', this.__m + ' ' + this.__u.replace(location.origin, ''));
+      BLOCK.push(this.__m + ' ' + this.__u.replace(location.origin, '')); hocChan(this.__m, this.__u); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh(body)); if (typeof body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], body.slice(0, 50000)); } nk('chặn ghi', this.__m + ' ' + this.__u.replace(location.origin, ''));
       xhrHong(this);   // SỬA LỖI 5: giả readyState=4 rồi phát đủ sự kiện để thư viện không treo ở "đang tải"
       return;
     }
@@ -228,7 +229,7 @@ async function itaAudit(over, trangThaiTiep) {
     this.addEventListener('loadend', () => {
       if (!daTru) inflight--; daTru = true; lastNet = Date.now();
       let j = null; try { j = this.responseType === 'json' ? this.response : JSON.parse(this.responseText); } catch (e) {}
-      LOG.push({ u: this.__u, m: this.__m, s: this.status || 'NETERR', ms: performance.now() - t0, j, t: Date.now() }); demDV(this.__u); ghiBuocMay(j, this.__u); DEM_API++; if (!this.status) DEM_NETERR++;
+      LOG.push({ u: this.__u, m: this.__m, s: this.status || 'NETERR', ms: performance.now() - t0, j, t: Date.now() }); demDV(this.__u); ghiBuocMay(j, this.__u); hocNghe(this.__m, this.__u, this.status, j); DEM_API++; if (!this.status) DEM_NETERR++;
       ghiMaQuyen(this.status, this.__u);
     });
     return XS.apply(this, arguments);
@@ -2706,7 +2707,7 @@ async function itaAudit(over, trangThaiTiep) {
   function luuCkpt() {
     const goc = { origin: location.origin, tk: TK, ts: Date.now(), luot: LUOT, matKq: MAT_KQ, dang: DANG, sap: SAP, boQuaDoTaiLai: BO_DO_TAI_LAI, ngungBam: DUNG_BAM || NGUNG_BAM_TRUOC, xong: [...DA_XONG], visited: [...VISITED], ds: DS, nt: NT, doTg: DO_TG };
     let chu = '';
-    try { chu = hoaChuoi(Object.assign({ res, inputs, truong: TRUONG, tcKq: TC_KQ, tcDa: [...TC_DA], koKq: KO_KQ, koDa: [...KO_DA], koDem: KO_DEM, buocMay: BUOC_MAY, gtKq: GT_KQ, gtDa: [...GT_DA], gtId: GT_ID, axeKq: AXE_KQ, b17: b17Luu() }, goc)); localStorage.setItem(ckptKey(), chu); CKPT_GON = false; return; } catch (e) {}
+    try { chu = hoaChuoi(Object.assign({ res, inputs, truong: TRUONG, tcKq: TC_KQ, tcDa: [...TC_DA], koKq: KO_KQ, koDa: [...KO_DA], koDem: KO_DEM, buocMay: BUOC_MAY, hoc: HOC_LUOT, gtKq: GT_KQ, gtDa: [...GT_DA], gtId: GT_ID, axeKq: AXE_KQ, b17: b17Luu() }, goc)); localStorage.setItem(ckptKey(), chu); CKPT_GON = false; return; } catch (e) {}
     // [10a] localStorage hết chỗ: bản đầy đủ sang IndexedDB (kho lớn), localStorage chỉ giữ bản gọn để biết tiến độ
     if (chu) luuCkptLon(ckptKey(), chu).catch(e => nk('điểm dừng đầy đủ không lưu được', String(e && e.message || e)));
     // [S2] đầy chỗ: vẫn giữ tiến độ + màn sập (bản gọn) để tải lại không chạy lại từ đầu; kết quả chi tiết chỉ còn trong trang
@@ -2861,6 +2862,7 @@ async function itaAudit(over, trangThaiTiep) {
   const dsDT = docDacTa();
   if (dsDT.length) { try { ketQua.doi_chieu_dac_ta = doiChieuDacTa(ketQua, dsDT); } catch (e) { console.warn('[ita] Lỗi khi đối chiếu đặc tả: ' + e.message); } }
   if (ketQua.doi_chieu_dac_ta) { try { ketQua.phu_danh_muc_tc = phuDanhMucTC(ketQua, ketQua.doi_chieu_dac_ta); } catch (e) { console.warn('[ita] Lỗi khi đối chiếu danh mục TC: ' + e.message); } }
+  try { ketQua.ho_so_hoc = hocKetThuc(ketQua.man_da_kiem); } catch (e) { console.warn('[ita] Tự học hồ sơ: ' + e.message); }   // [1.10] chỉ đề xuất, không áp
   window.__ITA_AUDIT = { res, inputs, scen, skipped, ketQua };
   // lưu kết quả; nếu vượt dung lượng trình duyệt thì lưu bản rút gọn (bỏ danh sách lựa chọn)
   // lưu "kết quả gần nhất" chung và một bản riêng của tài khoản này (để đổi tài khoản không mất kết quả cũ)
