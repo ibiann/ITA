@@ -108,39 +108,39 @@ function hocKetThuc(manDaKiem) {
 function soanHoSoHoc(k) {
   const h = location.hostname, L = k.lan_chay, lc = n => n + '/' + L + ' lần chạy';
   const ho_so = { ten: h + ' (ITA tự học)', ten_mien: h, post_cho_qua: [] }, ng = {};
-  ng.ten_mien = 'tên máy đang mở (location.hostname), ' + L + ' lần chạy từ ' + k.tu + ' đến ' + k.den;
+  ng.ten_mien = 'tên máy trên thanh địa chỉ khi chạy, ' + L + ' lần chạy từ ' + k.tu + ' đến ' + k.den;
   ng.ten = 'tên tạm do ITA đặt — người duyệt đổi thành tên dự án';
   const tuyen = Object.entries(k.tuyen).sort((a, b) => b[1] - a[1]);
   if (k.so_man >= 3 && tuyen.length === 1 && tuyen[0][0] !== '/') { ho_so.goc_duong_dan = tuyen[0][0]; ng.goc_duong_dan = k.so_man + '/' + k.so_man + ' màn đã kiểm bắt đầu bằng ' + tuyen[0][0] + ' (' + lc(L) + '; ngưỡng: ≥ 3 màn và tất cả cùng một gốc)'; }
   const bu = Object.entries(k.buoc).sort((a, b) => b[1] - a[1]), os = Object.entries(k.os);
-  if (bu.length && !os.length) { ho_so.kieu_app = 'rest-buoc'; ng.kieu_app = 'phản hồi GET có danh sách bước {action, allowed}: ' + bu.slice(0, 3).map(([g, n]) => g + ' (' + lc(n) + ')').join(', '); }
+  if (bu.length && !os.length) { ho_so.kieu_app = 'rest-buoc'; ng.kieu_app = 'máy chủ trả danh sách bước kèm cờ «được làm» ({action, allowed}) ở: ' + bu.slice(0, 3).map(([g, n]) => g + ' (' + lc(n) + ')').join(', '); }
   else if (os.length && !bu.length) { ho_so.kieu_app = 'openslides'; ng.kieu_app = 'app gọi ' + os.map(([g, n]) => g + ' (' + lc(n) + ')').join(', ') + '. Muốn đọc quyền thì người duyệt phải thêm /system/auth/who-am-i vào post_cho_qua'; }
   const ph = Object.entries(k.phien).sort((a, b) => b[1].lan - a[1].lan || b[1].ma.length - a[1].ma.length)[0];
   if (ph) {
     const [g, o] = ph;
     ho_so.ghi_that = { phien: { duong_dan: g, vai: o.vai, ten: o.ten }, vai: Object.fromEntries(o.ma.map(x => [x, ''])) };
-    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã: ' + o.ma.join(', ') + ') và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + '. Chưa có ten_mien CÓ CHỦ Ý: cửa ghi thật vẫn đóng cho tới khi người có quyền thêm tên máy được phép ghi. Tên vai (giá trị "") lấy từ tài liệu dự án, ITA không đoán';
+    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã: ' + o.ma.join(', ') + ') và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + '. Tên vai để trống: lấy từ tài liệu dự án, ITA không đoán. Bản nháp không có ghi_that.ten_mien nên cửa ghi thật vẫn đóng';
   }
   const sapChung = Object.entries(k.sap).sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 2);
   if (sapChung) { ho_so.mau_man_loi = reTxt(sapChung[0]); ng.mau_man_loi = 'dòng chữ đầu của vùng chính trên ' + sapChung[1] + ' màn sập (ngưỡng: ≥ 2 màn cùng một dòng)'; }
   const chan = Object.entries(k.chan).sort((a, b) => b[1] - a[1]);
-  ng.post_cho_qua = 'để trống CÓ CHỦ Ý: ITA không tự cho lệnh ghi nào đi. ' + (chan.length ? 'Lệnh ghi đã bị chặn khi chạy (người duyệt xét lệnh nào chỉ đọc, ví dụ tìm kiếm, rồi mới thêm): ' + chan.slice(0, 10).map(([x, n]) => x + ' (' + lc(n) + ')').join(', ') : 'chưa thấy lệnh ghi nào bị chặn');
+  ng.post_cho_qua = 'ITA cố ý để trống, không tự cho lệnh ghi nào đi. ' + (chan.length ? 'Lệnh ghi đã bị chặn khi chạy (người duyệt xét lệnh nào chỉ đọc, ví dụ tìm kiếm, rồi mới thêm): ' + chan.slice(0, 10).map(([x, n]) => x + ' (' + lc(n) + ')').join(', ') : 'Chưa thấy lệnh ghi nào bị chặn');
   ho_so._nguon = ng;
   ho_so._hoc = { ban: PHIEN_BAN, lan_chay: L, tu: k.tu, den: k.den, ghi_chu: 'Bản nháp ITA tự soạn từ quan sát. Chưa duyệt: xem từng dòng _nguon, sửa, rồi lưu vào du-an/<tên dự án>/ho-so.json' };
   // dòng cho báo cáo, kèm đối chiếu với hồ sơ đang dùng (nếu đã nạp hồ sơ thật)
   const dang = window.__itaHoSo && !window.__itaHoSo.giao_dien_thuan ? window.__itaHoSo : null;
   const chuanSo = x => JSON.stringify(x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x);   // không phụ thuộc thứ tự khoá
   const lay = (o, d) => d.split('.').reduce((x, y) => x == null ? x : x[y], o);
-  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : chuanSo(lay(dang, d)) === chuanSo(v) ? 'khớp' : 'khác (hồ sơ: ' + JSON.stringify(lay(dang, d)).slice(0, 80) + ')';
+  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : chuanSo(lay(dang, d)) === chuanSo(v) ? 'khớp' : 'khác (hồ sơ: ' + String(typeof lay(dang, d) === 'string' ? lay(dang, d) : JSON.stringify(lay(dang, d))).slice(0, 80) + ')';
   // một dòng mỗi mục; tên đọc được + khoá trong ho-so.json. «phiên» gộp một dòng (đường dẫn, khoá vai, khoá tên cùng một căn cứ)
   const TEN = { ten_mien: 'Tên máy', goc_duong_dan: 'Gốc đường dẫn của app', kieu_app: 'Kiểu app', 'ghi_that.phien': 'Nơi đọc vai của tài khoản', mau_man_loi: 'Chữ màn báo lỗi', post_cho_qua: 'Lệnh ghi được cho đi' };
   const dong = [['ten_mien', 'ten_mien', h, h]];
-  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d], ho_so[d]]);
+  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d], d === 'mau_man_loi' ? sapChung[0] : ho_so[d]]);   // chữ màn báo lỗi: hiện nguyên chữ, không hiện dấu \ của biểu thức
   if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien', 'ghi_that', p, 'GET ' + p.duong_dan + ' · vai: ' + p.vai + ' · tên: ' + p.ten]); }
   dong.push(['post_cho_qua', 'post_cho_qua', [], 'để trống']);
   return {
     ho_so, lan_chay: L, doi_chieu: !!dang,
-    dong: dong.map(([d, n, v, hien]) => ({ khoa: d, ten: TEN[d] || d, gia_tri: String(hien), can_cu: ng[n] || '', so_voi: d === 'post_cho_qua' && dang ? 'ITA cố ý để trống (hồ sơ: ' + (dang.post_cho_qua || []).length + ' lệnh)' : soVoi(d, v) })),
+    dong: dong.map(([d, n, v, hien]) => ({ khoa: d, ten: TEN[d] || d, gia_tri: String(hien), can_cu: ng[n] || '', so_voi: d === 'post_cho_qua' && dang ? ((dang.post_cho_qua || []).length ? 'khác — hồ sơ cho ' + dang.post_cho_qua.length + ' lệnh đi, ITA cố ý không đề xuất lệnh nào' : 'khớp') : soVoi(d, v) })),
     chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy (man_viec_chung)', 'tiền tố tên tài khoản (tien_to_tai_khoan)', 'mã yêu cầu sửa (ma_yeu_cau)', 'bật kiểm lưu form (kiem_luu)'],
   };
 }

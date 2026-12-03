@@ -162,7 +162,7 @@ tt = chay('sach')
 k = tt['ra'][0]; hs = k['xuat']
 assert tt['post'] == [], tt['post']
 assert set(hs) == {'ten', 'ten_mien', 'post_cho_qua', '_nguon', '_hoc'}, ('app sạch mà đề xuất thêm', {x: hs[x] for x in hs if x not in ('_nguon', '_hoc')})
-assert 'chưa thấy lệnh ghi nào' in hs['_nguon']['post_cho_qua'], hs['_nguon']
+assert 'Chưa thấy lệnh ghi nào' in hs['_nguon']['post_cho_qua'], hs['_nguon']
 kiem_nguon(hs)
 
 # --- doi_chieu: hồ sơ DQTV thật (đổi tên máy) → khớp
