@@ -141,6 +141,12 @@ const ket = [];
   }
   { const m = moi({ vung: { innerText: 'Hệ thống gặp lỗi, vui lòng thử lại' } }); m.f('hocBatDau')(null); m.f('hocSap')(); m.f('hocKetThuc')([]);
     assert.ok(!m.kho['ita.hoc.v1|http://may.vi-du'].includes('Hệ thống gặp lỗi'), 'T9: kho giữ chữ màn lỗi khi mới 1 màn'); }
+  // F7: một màn mở lại 3 lần không đủ ngưỡng «≥ 3 màn»
+  x = chay(() => {}, ['/q', '/q', '/q']); assert.ok(!('goc_duong_dan' in x.hs), 'T9: đếm lượt mở thay vì màn');
+  // F6: kho hỏng → học lại, không ném, mục tự học vẫn có
+  { const m = moi(); m.kho['ita.hoc.v1|http://may.vi-du'] = '{"v":2,"lan_chay":"x","tuyen":null}'; m.f('hocBatDau')(null);
+    const r = m.f('hocKetThuc')(man(['/a'])); assert.equal(r.lan_chay, 1, 'T9: kho hỏng làm mất mục tự học');
+    m.kho['ita.hoc.v1|http://may.vi-du'] = '{hỏng'; assert.equal(m.f('hocLenh')(), null); }
   ket.push('T9 không học dữ liệu riêng, không học nhầm');
 }
 // T7: trình duyệt hết chỗ
