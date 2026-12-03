@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:30:24+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:39:10+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
 if (!window.axe) {
 /*! axe v4.14.0
  * Copyright (c) 2015 - 2026 Deque Systems, Inc.
@@ -3635,13 +3635,15 @@ const MA_VAI_HOC = /^[\p{L}\d][\p{L}\d_.:\-]{0,39}$/u;   // mã vai: một từ 
 const TRAN_HOC = { phien: 10, vai: 50, chan: 30, sap: 20, tuyen: 50 };
 // mẫu ghi của lần chạy đang diễn ra (gộp vào kho khi lần chạy xong)
 let HOC_LUOT = null;
+const HOC_TEN_NGUOI = new Set();   // giá trị dưới khoá tên thấy trong lần chạy — CHỈ trong bộ nhớ, không bao giờ lưu; để loại dòng chữ lỗi có tên người
 const hocMoi = () => ({ phien: {}, buoc: {}, os: {}, sap: {}, chan: {} });
 const tangHoc = (o, k, n = 1, tran = 50) => { if (k in o || Object.keys(o).length < tran) o[k] = (o[k] || 0) + n; };
 const duongApi = u => { try { const x = new URL(String(u), location.href); return x.origin === location.origin ? x.pathname.replace(/\/+$/, '') || '/' : ''; } catch (e) { return ''; } };
 // số / mã dài trong đường dẫn → «:id», để /api/hs/1 và /api/hs/2 là một
 // đoạn có dáng giá trị riêng (thư @, có dấu chấm như tran.thi.hoa, ≥ 6 chữ số liền như số điện thoại, quá 24 ký tự) cũng thành «:id»
 // — không lưu giá trị cá nhân nằm trong đường dẫn. Giới hạn: một tên đăng nhập chỉ gồm chữ thường (vd «maihoa») không phân biệt được với tên đoạn đường dẫn.
-const gonDuong = p => p.split('/').map(x => /^\d+$|^[0-9a-f-]{16,}$|@|\.|\d{6,}|^.{25,}$/i.test(x) ? ':id' : x).join('/');
+const TU_NGUOI = /^(accounts?|users?|me|profiles?|members?|employees?|people|persons?|nhan-vien|nguoi-dung|can-bo|tai-khoan|ho-so-ca-nhan)$/i;   // đoạn sau từ này thường là mã / tên một người
+const gonDuong = p => { const d = p.split('/'); return d.map((x, i) => /^\d+$|^[0-9a-f-]{16,}$|@|\.|\d{6,}|^.{25,}$/i.test(x) || (i > 0 && x && TU_NGUOI.test(d[i - 1]) && !TU_NGUOI.test(x)) ? ':id' : x).join('/'); };
 
 // tìm khối «phiên»: một đối tượng có khoá vai (mảng mã ngắn) và khoá tên (chuỗi). Trả { vai: 'user.roles', ten: 'user.fullName', ma: [...] }
 function timPhienHoc(j) {
@@ -3653,6 +3655,7 @@ function timPhienHoc(j) {
     const laMa = x => typeof x === 'string' && MA_VAI_HOC.test(x) && !/@|^\+?\d{6,}$/.test(x) && !rieng.has(x.toLowerCase());
     const kv = ks.find(k => KHOA_VAI_HOC.test(k) && Array.isArray(o[k]) && o[k].length && o[k].length <= TRAN_HOC.vai && o[k].every(laMa));
     const kt = ks.find(k => KHOA_TEN_NGUOI.test(k) && typeof o[k] === 'string' && o[k].trim()) || ks.find(k => KHOA_TEN_HOC.test(k) && typeof o[k] === 'string' && o[k].trim());
+    if (kt) for (const x of String(o[kt]).split(/\s+/).concat(String(o[kt]))) if (x.length >= 2 && HOC_TEN_NGUOI.size < 200) HOC_TEN_NGUOI.add(x.toLowerCase());
     if (kv && kt) return { vai: duong + kv, ten: duong + kt, ma: o[kv].slice(0, TRAN_HOC.vai), nguoi: KHOA_TEN_NGUOI.test(kt) };
     for (const k of ks) { const r = di(o[k], duong + k + '.', sau + 1); if (r) return r; }
     return null;
@@ -3682,7 +3685,7 @@ function hocNghe(m, u, s, j) {
     if (ph && (g in HOC_LUOT.phien || Object.keys(HOC_LUOT.phien).length < TRAN_HOC.phien)) {
       const c = HOC_LUOT.phien[g] = HOC_LUOT.phien[g] || { vai: ph.vai, ten: ph.ten, nguoi: ph.nguoi, ma: [], trang: {} };
       for (const x of ph.ma) if (!c.ma.includes(x) && c.ma.length < TRAN_HOC.vai) c.ma.push(x);
-      tangHoc(c.trang = c.trang || {}, bamHoc(location.pathname), 1, 50);   // màn nào gọi lệnh này (phiên được đọc ở mọi màn, một bản ghi chỉ ở màn của nó)
+      tangHoc(c.trang = c.trang || {}, bamHoc(gonDuong(String(location.pathname || '/'))), 1, 50);   // màn nào gọi lệnh này (phiên được đọc ở mọi màn, một bản ghi chỉ ở màn của nó)
     }
   } catch (e) {}
 }
@@ -3698,7 +3701,9 @@ function hocSap() {
     const vung = document.querySelector('main, [role=main]'); if (!vung) return;   // chỉ vùng chính; không lấy cả trang (đầu trang có tên người dùng)
     const host = document.getElementById('ita-panel-host');
     const t = (vung.innerText || vung.textContent || '').replace(host ? host.textContent || '' : '', '').split('\n').map(x => x.trim())
-      .find(x => x.length >= 6 && x.length <= 120 && CHU_LOI_HOC.test(x) && !/@|\d{6,}/.test(x));
+      .find(x => x.length >= 6 && x.length <= 120 && CHU_LOI_HOC.test(x) && !/@|\d{6,}/.test(x)
+        && !/\p{Lu}\p{Ll}*\s+\p{Lu}\p{Ll}*/u.test(x.replace(/^\s*\p{Lu}/u, 'x'))   // ≥ 2 chữ hoa đầu từ liền nhau (ngoài chữ đầu câu): dáng tên người
+        && !x.toLowerCase().split(/[\s,.:;!?()«»"']+/).some(w => w.length >= 3 && HOC_TEN_NGUOI.has(w)));
     if (t) HOC_LUOT.sap[t] = (HOC_LUOT.sap[t] || 0) + 1;   // số màn sập hiện dòng này
   } catch (e) {}
 }
@@ -3729,7 +3734,8 @@ function hocKetThuc(manDaKiem) {
   for (const [g, c] of Object.entries(luot.phien)) {
     if (!(g in k.phien) && Object.keys(k.phien).length >= TRAN_HOC.phien) continue;
     const o = k.phien[g] = k.phien[g] || { vai: c.vai, ten: c.ten, ma: [], lan: 0, man: 0 };
-    o.lan += 1; o.man = (o.man || 0) + Object.keys(c.trang || {}).length; o.vai = c.vai; o.ten = c.ten; o.nguoi = !!c.nguoi; for (const x of c.ma) if (!o.ma.includes(x) && o.ma.length < TRAN_HOC.vai) o.ma.push(x);
+    o.lan += 1; o.ds_man = o.ds_man && typeof o.ds_man === 'object' ? o.ds_man : {}; for (const h of Object.keys(c.trang || {})) tangHoc(o.ds_man, h, 1, 100); o.man = Object.keys(o.ds_man).length;
+    o.vai = c.vai; o.ten = c.ten; o.nguoi = !!c.nguoi; for (const x of c.ma) if (!o.ma.includes(x) && o.ma.length < TRAN_HOC.vai) o.ma.push(x);   // o.man: số màn khác nhau có đọc phiên, không cộng dồn lượt
   }
   for (const g of Object.keys(luot.buoc)) tangHoc(k.buoc, g, 1, 20);
   for (const g of Object.keys(luot.os)) tangHoc(k.os, g, 1, 5);
@@ -3761,7 +3767,8 @@ function soanHoSoHoc(k) {
   if (ph) {
     const [g, o] = ph;
     ho_so.ghi_that = { phien: { duong_dan: g, vai: o.vai, ten: o.ten }, vai: Object.fromEntries(o.ma.map(x => [x, ''])) };
-    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã: ' + o.ma.join(', ') + ') và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + ', đọc ở ' + (o.man || 0) + ' màn' + (DUONG_PHIEN.test(g) ? '' : ' (đường dẫn không có dáng phiên: người duyệt kiểm lại)') + '. Tên vai để trống: lấy từ tài liệu dự án, ITA không đoán. Bản nháp không có ghi_that.ten_mien nên cửa ghi thật vẫn đóng';
+    ng['ghi_that.vai'] = 'mã trong khoá «' + o.vai + '», thấy ở ' + lc(o.lan) + '. Tên vai để trống: lấy từ tài liệu dự án, ITA không đoán';
+    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã) và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + ', đọc ở ' + (o.man || 0) + ' màn' + (DUONG_PHIEN.test(g) ? '' : ' (đường dẫn không có dáng phiên: người duyệt kiểm lại)') + '. Bản nháp không có ghi_that.ten_mien nên cửa ghi thật vẫn đóng';
   }
   const sc = Object.values(k.sap).filter(o => o && o.t && o.n >= 2).sort((a, b) => b.n - a.n)[0], sapChung = sc ? [sc.t, sc.n] : null;
   if (sapChung) { ho_so.mau_man_loi = reTxt(sapChung[0]); ng.mau_man_loi = 'dòng chữ nói về lỗi đầu tiên trong vùng chính, giống nhau trên ' + sapChung[1] + ' màn sập (ngưỡng: ≥ 2 màn)'; }
@@ -3783,12 +3790,12 @@ function soanHoSoHoc(k) {
   const TEN = { 'ghi_that.vai': 'Mã vai đã thấy', ten_mien: 'Tên máy', goc_duong_dan: 'Gốc đường dẫn của app', kieu_app: 'Kiểu app', 'ghi_that.phien': 'Nơi đọc vai của tài khoản', mau_man_loi: 'Chữ màn báo lỗi', post_cho_qua: 'Lệnh ghi được cho đi' };
   const dong = [['ten_mien', 'ten_mien', h, h]];
   for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d], d === 'mau_man_loi' ? sapChung[0] : ho_so[d]]);   // chữ màn báo lỗi: hiện nguyên chữ, không hiện dấu \ của biểu thức
-  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien', 'ghi_that', p, 'GET ' + p.duong_dan + ' · vai: ' + p.vai + ' · tên: ' + p.ten], ['ghi_that.vai', 'ghi_that', ho_so.ghi_that.vai, Object.keys(ho_so.ghi_that.vai).join(', ')]); }
+  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien', 'ghi_that', p, 'GET ' + p.duong_dan + ' · vai: ' + p.vai + ' · tên: ' + p.ten], ['ghi_that.vai', 'ghi_that.vai', ho_so.ghi_that.vai, Object.keys(ho_so.ghi_that.vai).join(', ')]); }
   dong.push(['post_cho_qua', 'post_cho_qua', [], 'để trống']);
   return {
     ho_so, lan_chay: L, doi_chieu: !!dang,
     dong: dong.map(([d, n, v, hien]) => ({ khoa: d, ten: TEN[d] || d, gia_tri: String(hien), can_cu: ng[n] || '', so_voi: d === 'ghi_that.vai' && dang ? soVai(v) : d === 'mau_man_loi' && dang ? soMau(hien) : d === 'post_cho_qua' && dang ? ((dang.post_cho_qua || []).length ? 'khác — hồ sơ cho ' + dang.post_cho_qua.length + ' lệnh đi, ITA cố ý không đề xuất lệnh nào' : 'khớp') : soVoi(d, v) })),
-    chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy', 'tiền tố tên tài khoản', 'mã yêu cầu sửa', 'có bật kiểm lưu form hay không'],
+    chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'vai dạng đối tượng ({id, name}, {authority}) — chưa đọc', 'tên người viết liền chữ thường trong đường dẫn ở chỗ khác ngoài sau users / account / nhân viên… — xem bản nháp trước khi lưu', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy', 'tiền tố tên tài khoản', 'mã yêu cầu sửa', 'có bật kiểm lưu form hay không'],
   };
 }
 // ita.hoc(): xem bản nháp từ kho (không cần chạy lại); ita.hoc('xoa'): quên mọi thứ đã học trên tên máy này

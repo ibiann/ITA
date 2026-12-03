@@ -86,7 +86,7 @@ def chay(kieu, ho_so=None, so_lan=1):
             def do_GET(self):
                 p = self.path.split('?')[0]
                 if p == '/tool.js': return self.gui(200, tool, 'text/javascript')
-                if p == '/api/session' and kieu != 'sach': return self.gui(200, {'fullName': TEN_NGUOI, 'email': THU, 'token': MA_PHIEN, 'roles': ['AC-TL', 'AC-CH']})
+                if p == '/api/session' and kieu != 'sach': return self.gui(200, {'fullName': TEN_NGUOI, 'email': THU, 'token': MA_PHIEN, 'roles': ['AC-CHT', 'AC-TLQL']})
                 if p == '/api/hs/1' and kieu != 'sach': return self.gui(200, {'id': 1, 'state': 'NHAP', 'nextActions': [{'action': 'submit', 'label': 'Gửi duyệt', 'allowed': True}]})
                 if p.startswith('/api/'): return self.gui(404, {'message': 'không có'})
                 if p == '/favicon.ico': return self.gui(404, b'', 'text/plain')
@@ -143,7 +143,7 @@ assert k1['hoc']['lan_chay'] == 1 and k2['hoc']['lan_chay'] == 2 and hs['_hoc'][
 assert hs['ten_mien'] == '127.0.0.1' and hs['post_cho_qua'] == [] and isinstance(hs['ten'], str), hs
 assert hs.get('goc_duong_dan') == '/dqtv', hs
 assert hs.get('kieu_app') == 'rest-buoc', hs
-assert hs.get('ghi_that') == {'phien': {'duong_dan': '/api/session', 'vai': 'roles', 'ten': 'fullName'}, 'vai': {'AC-TL': '', 'AC-CH': ''}}, hs.get('ghi_that')
+assert hs.get('ghi_that') == {'phien': {'duong_dan': '/api/session', 'vai': 'roles', 'ten': 'fullName'}, 'vai': {'AC-CHT': '', 'AC-TLQL': ''}}, hs.get('ghi_that')
 assert 'ten_mien' not in hs['ghi_that'], 'bản nháp mở cửa ghi thật'
 assert hs.get('mau_man_loi') and __import__('re').search(hs['mau_man_loi'], CHU_SAP), hs.get('mau_man_loi')
 assert 'POST /api/search' in hs['_nguon']['post_cho_qua'], hs['_nguon']['post_cho_qua']
@@ -174,6 +174,7 @@ k = tt['ra'][0]
 assert set(tt['post']) <= {'/api/search'}, ('chỉ lệnh hồ sơ DQTV cho qua (post_cho_qua) được tới máy chủ', tt['post'])
 assert k['hoc']['doi_chieu'] is True, k['hoc']
 sv = {d['khoa']: d['so_voi'] for d in k['hoc']['dong']}
+assert sv.get('ghi_that.vai', '').startswith('khớp — 2/'), sv
 for x in ('ten_mien', 'goc_duong_dan', 'kieu_app', 'ghi_that.phien'):
     assert sv.get(x) == 'khớp', (x, sv.get(x), sv)
 assert k['ho_so_sau']['ten'] == 'DQTV', 'hồ sơ đang dùng bị thay'

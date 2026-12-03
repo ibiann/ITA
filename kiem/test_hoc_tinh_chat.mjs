@@ -17,7 +17,7 @@ const BAT = 'Nguyễn Thị Bí Mật', THU = 'bimat@vi-du.invalid', TOK = 'eyJh
 function moi(opt = {}) {
   const kho = {};
   const ls = { getItem: k => k in kho ? kho[k] : null, setItem: (k, v) => { if (opt.day) throw new Error('QuotaExceeded'); kho[k] = String(v); }, removeItem: k => { delete kho[k]; } };
-  const ctx = { location: { href: 'http://may.vi-du/app/', origin: 'http://may.vi-du', hostname: 'may.vi-du' }, localStorage: ls, PHIEN_BAN: 'thu', console, URL, JSON, Object, Array, String, Math, Set, Date,
+  const ctx = { location: { href: 'http://may.vi-du/app/', pathname: '/app/', origin: 'http://may.vi-du', hostname: 'may.vi-du' }, localStorage: ls, PHIEN_BAN: 'thu', console, URL, JSON, Object, Array, String, Math, Set, Date,
     document: { querySelector: () => opt.vung || null, getElementById: () => null } };
   ctx.window = ctx; vm.createContext(ctx); vm.runInContext(MA, ctx);
   return { ctx, kho, f: n => ctx[n] || vm.runInContext(n, ctx) };
@@ -46,6 +46,7 @@ const ket = [];
     assert.ok(!('ten_mien' in hs.ghi_that), 'T4: ghi_that không được có ten_mien');
     assert.equal(hs.goc_duong_dan, '/app'); assert.equal(hs.kieu_app, 'rest-buoc');
     assert.deepEqual(hs.ghi_that.phien, { duong_dan: '/api/session', vai: 'roles', ten: 'fullName' });
+    assert.deepEqual(hs.ghi_that.vai, { 'AC-TL': '', 'AC-CH': '' }, 'T4: mất mã vai khi gộp');
     assert.match(hs._nguon.post_cho_qua, /POST \/api\/search/);
     const toan = JSON.stringify(kho) + JSON.stringify(hs) + JSON.stringify(r.dong);
     for (const x of [BAT, THU, TOK, 'bimat']) assert.ok(!toan.includes(x), 'T5: lộ ' + x);
@@ -147,6 +148,18 @@ const ket = [];
   { const m = moi(); m.kho['ita.hoc.v1|http://may.vi-du'] = '{"v":2,"lan_chay":"x","tuyen":null}'; m.f('hocBatDau')(null);
     const r = m.f('hocKetThuc')(man(['/a'])); assert.equal(r.lan_chay, 1, 'T9: kho hỏng làm mất mục tự học');
     m.kho['ita.hoc.v1|http://may.vi-du'] = '{hỏng'; assert.equal(m.f('hocLenh')(), null); }
+  // vòng 2 F1: tên người nằm trong chính dòng báo lỗi → không học, không lưu
+  for (const dong of ['Không thể tải hồ sơ của Trần Thị Hoa', 'Lỗi khi mở hồ sơ hoa2']) {
+    const m = moi({ vung: { innerText: dong } });
+    for (let i = 0; i < 2; i++) { m.f('hocBatDau')(null); m.f('hocNghe')('GET', '/api/session', 200, { username: 'hoa2', roles: ['QT'] }); m.f('hocSap')(); m.f('hocSap')(); m.f('hocKetThuc')([]); }
+    const k = JSON.stringify(m.kho); assert.ok(!/Trần Thị Hoa|hoa2/.test(k), 'T9: lưu tên người trong dòng lỗi: ' + dong); }
+  // vòng 2 F2: tên người viết liền trong đường dẫn sau users / account / nhan-vien → :id
+  x = chay(f => { f('hocNghe')('GET', '/api/account/tran-thi-hoa', 200, { fullName: BAT, roles: ['QT'] }); f('hocChan')('POST', '/api/nhan-vien/tran-thi-hoa/khoa'); f('hocChan')('DELETE', '/api/users/maihoa'); });
+  assert.ok(!/tran-thi-hoa|maihoa/.test(x.kho + JSON.stringify(x.hs)), 'T9: lộ tên trong đường dẫn');
+  assert.equal(x.hs.ghi_that.phien.duong_dan, '/api/account/:id');
+  // vòng 2 F3: số màn đọc phiên đếm màn khác nhau
+  { const m = moi(); for (let lan = 0; lan < 3; lan++) { m.f('hocBatDau')(null); for (let i = 0; i < 4; i++) m.f('hocNghe')('GET', '/api/session', 200, { fullName: BAT, roles: ['QT'] }); m.f('hocKetThuc')([]); }
+    assert.equal(JSON.parse(m.kho['ita.hoc.v1|http://may.vi-du']).phien['/api/session'].man, 1, 'T9: đếm lượt thay vì màn'); }
   ket.push('T9 không học dữ liệu riêng, không học nhầm');
 }
 // T7: trình duyệt hết chỗ
