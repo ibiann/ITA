@@ -141,7 +141,7 @@ function soanHoSoHoc(k) {
   return {
     ho_so, lan_chay: L, doi_chieu: !!dang,
     dong: dong.map(([d, n, v, hien]) => ({ khoa: d, ten: TEN[d] || d, gia_tri: String(hien), can_cu: ng[n] || '', so_voi: d === 'post_cho_qua' && dang ? ((dang.post_cho_qua || []).length ? 'khác — hồ sơ cho ' + dang.post_cho_qua.length + ' lệnh đi, ITA cố ý không đề xuất lệnh nào' : 'khớp') : soVoi(d, v) })),
-    chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy (man_viec_chung)', 'tiền tố tên tài khoản (tien_to_tai_khoan)', 'mã yêu cầu sửa (ma_yeu_cau)', 'bật kiểm lưu form (kiem_luu)'],
+    chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy', 'tiền tố tên tài khoản', 'mã yêu cầu sửa', 'có bật kiểm lưu form hay không'],
   };
 }
 // ita.hoc(): xem bản nháp từ kho (không cần chạy lại); ita.hoc('xoa'): quên mọi thứ đã học trên tên máy này

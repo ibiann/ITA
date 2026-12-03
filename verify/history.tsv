@@ -1,0 +1,17 @@
+ts	id	event	commit	hash	note	result
+2026-12-03T07:17:41Z	hoc-bat-bien	add	a7764ed	e73b874ef83fd63c	kho tự học chỉ có số đếm nguyên có trần; không lưu tên/thư/mã phiên; nghe không bao giờ ném; cửa ghi và apHoSo không đọc bộ tự học (T1 T5 T6 T8)	unchecked
+2026-12-03T07:17:41Z	hoc-chuyen	add	a7764ed	e73b874ef83fd63c	mỗi lần hocKetThuc cộng lan_chay đúng 1; hocNghe không ghi kho (T2)	unchecked
+2026-12-03T07:17:41Z	hoc-dieu-kien	add	a7764ed	e73b874ef83fd63c	gốc đường dẫn chỉ khi ≥3 màn cùng một gốc khác /; chữ màn lỗi khi ≥2 màn; kiểu app không đoán khi hai dấu hiệu; chỉ học từ GET 2xx (T3)	unchecked
+2026-12-03T07:17:41Z	hoc-ket-qua	add	a7764ed	e73b874ef83fd63c	bản nháp qua bộ đọc hồ sơ, post_cho_qua rỗng, mọi mục có _nguon, ghi_that không có ten_mien (T4)	unchecked
+2026-12-03T07:17:42Z	hoc-song	add	a7764ed	e73b874ef83fd63c	trình duyệt hết chỗ vẫn trả bản nháp của lần chạy, luu=false (T7)	unchecked
+2026-12-03T07:17:44Z	hoc-ket-qua	mutate	a7764ed	e73b874ef83fd63c	killed 2, survived 10, invalid 0. 12 planted of 520 possible, seed 1. Report in verify/mutation/hoc-ket-qua.txt	killed 2 of 12
+2026-12-03T07:18:09Z	hoc-bat-bien	mutate	a7764ed	e73b874ef83fd63c	killed 11, survived 14, invalid 0. 25 planted of 520 possible, seed 2. Report in verify/mutation/hoc-bat-bien.txt	killed 11 of 25
+2026-12-03T07:18:14Z	hoc-chuyen	mutate	a7764ed	e73b874ef83fd63c	killed 11, survived 14, invalid 0. 25 planted of 520 possible, seed 2. Report in verify/mutation/hoc-chuyen.txt	killed 11 of 25
+2026-12-03T07:18:19Z	hoc-dieu-kien	mutate	a7764ed	e73b874ef83fd63c	killed 11, survived 14, invalid 0. 25 planted of 520 possible, seed 2. Report in verify/mutation/hoc-dieu-kien.txt	killed 11 of 25
+2026-12-03T07:18:23Z	hoc-ket-qua	mutate	a7764ed	e73b874ef83fd63c	killed 11, survived 14, invalid 0. 25 planted of 520 possible, seed 2. Report in verify/mutation/hoc-ket-qua.txt	killed 11 of 25
+2026-12-03T07:18:28Z	hoc-song	mutate	a7764ed	e73b874ef83fd63c	killed 11, survived 14, invalid 0. 25 planted of 520 possible, seed 2. Report in verify/mutation/hoc-song.txt	killed 11 of 25
+2026-12-03T07:19:06Z	hoc-bat-bien	run	a7764ed	e73b874ef83fd63c	exit 0, 0.1 s	holds
+2026-12-03T07:19:06Z	hoc-chuyen	run	a7764ed	e73b874ef83fd63c	exit 0, 0.1 s	holds
+2026-12-03T07:19:07Z	hoc-dieu-kien	run	a7764ed	e73b874ef83fd63c	exit 0, 0.1 s	holds
+2026-12-03T07:19:07Z	hoc-ket-qua	run	a7764ed	e73b874ef83fd63c	exit 0, 0.1 s	holds
+2026-12-03T07:19:07Z	hoc-song	run	a7764ed	e73b874ef83fd63c	exit 0, 0.1 s	holds
