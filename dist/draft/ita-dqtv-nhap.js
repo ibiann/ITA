@@ -4675,3 +4675,436 @@ apDungNap().then(() => { if (!window.__itaHoSo && docHoSoTam()) { apHoSo(docHoSo
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', khoiDong, { once: true }); else khoiDong();
 
 })();
+/* ============================================================
+   ITA-MR PATCH · Module mở rộng thử nghiệm
+   - Dán SAU ita-dqtv-nhap.js (không sửa file gốc)
+   - Mặc định: MÔ PHỎNG (không gửi lệnh ghi thật)
+   - UC nằm trong ho-so.json → khối "mo_rong"
+   ============================================================ */
+(function () {
+  'use strict';
+
+  // ---------- helpers ----------
+  const HS  = () => (window.__itaHoSo || {});
+  const MR  = () => (HS().mo_rong || {});
+  const bat = () => MR().bat === true;
+  const KEY_CKPT = 'ita.mr.ckpt.v1';
+
+  const cheNhayCam = s => String(s || '')
+    .replace(/\b\d{9,12}\b/g, '***')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '***@***')
+    .replace(/\b0\d{8,9}\b/g, '***');
+
+  const esc = s => String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+  // ---------- trạng thái dùng chung ----------
+  const LOG = [];
+  const ID_TEST = [];
+  let DUNG = false;
+  let DEM_GHI = 0;
+  let DEM_CHAN = 0;
+  let MOC_PHUT = Date.now();
+  let GHI_PHUT = 0;
+
+  // ============================================================
+  // 1. BỌC FETCH — cổng ghi duy nhất
+  // ============================================================
+  const fetchGoc = window.fetch;
+  window.fetch = function (input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const m   = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    let u; try { u = new URL(url, location.href); } catch (e) { return fetchGoc.apply(this, arguments); }
+
+    const laGhi = /^(POST|PUT|PATCH|DELETE)$/.test(m) && u.origin === location.origin;
+    if (!laGhi || !bat()) return fetchGoc.apply(this, arguments);
+
+    const path = u.pathname.replace(/\/+$/, '');
+    const rawBody = (init && init.body);
+    const bodyStr = typeof rawBody === 'string' ? rawBody
+                  : (rawBody instanceof FormData ? '[FormData]' : JSON.stringify(rawBody || {}));
+    const bodyChe = cheNhayCam(bodyStr).slice(0, 800);
+
+    const g = MR().ghi || {};
+    let chan = '';
+
+    if ((g.cam_duong_dan || []).some(p => path.startsWith(p)))
+      chan = 'đường dẫn cấm';
+    else if (g.che_do_ghi === 'mo_phong' || !g.che_do_ghi)
+      chan = 'MÔ PHỎNG';
+    else if (g.che_do_ghi === 'chan')
+      chan = 'chế độ chặn';
+    else if (g.che_do_ghi === 'cho_qua' && !(g.post_cho_qua || []).includes(path))
+      chan = 'ngoài allowlist';
+    else if (g.nhan_test_bat_buoc && bodyStr.indexOf(g.nhan_test_bat_buoc) < 0)
+      chan = 'thiếu nhãn ' + g.nhan_test_bat_buoc;
+
+    if (Date.now() - MOC_PHUT > 60000) { MOC_PHUT = Date.now(); GHI_PHUT = 0; }
+    const gh = g.gioi_han || {};
+    if (!chan && DEM_GHI >= (gh.so_lenh_ghi_toi_da || 120)) chan = 'vượt hạn mức tổng';
+    if (!chan && GHI_PHUT >= (gh.so_lenh_ghi_moi_phut || 20)) chan = 'vượt nhịp/phút';
+
+    const entry = { ts: Date.now(), m, path, body: bodyChe, http: null, ms: 0, chan };
+
+    if (chan) {
+      DEM_CHAN++;
+      LOG.push(entry);
+      console.warn('[ita-mr] CHẶN', m, path, '·', chan);
+      return Promise.resolve(new Response(JSON.stringify({ __ita_mr_chan: true, ly_do: chan }),
+        { status: 403, headers: { 'content-type': 'application/json' } }));
+    }
+
+    DEM_GHI++; GHI_PHUT++;
+    const t0 = performance.now();
+    return fetchGoc.apply(this, arguments).then(r => {
+      entry.http = r.status;
+      entry.ms = Math.round(performance.now() - t0);
+      LOG.push(entry);
+
+      if (/^POST$/i.test(m) && r.status >= 200 && r.status < 300) {
+        r.clone().text().then(t => {
+          try {
+            const j = JSON.parse(t);
+            const id = j && (j.id || j.data && j.data.id || j.ho_so && j.ho_so.id);
+            if (id) ID_TEST.push({ id, path, ts: Date.now() });
+          } catch (e) {}
+        }).catch(() => {});
+      }
+
+      const dk = MR().dung_khi || {};
+      if (r.status === 401 && dk.mat_phien_401) { DUNG = true; console.error('[ita-mr] mất phiên → dừng'); }
+      if (r.status >= 500  && dk.http_5xx)      { DUNG = true; console.error('[ita-mr] 5xx → dừng'); }
+      return r;
+    });
+  };
+
+  // ============================================================
+  // 2. CHIỀU DỌC — duyệt phân trang đến hết
+  // ============================================================
+  async function chieuDoc(opts) {
+    if (!bat()) return console.warn('[ita-mr] chưa bật mo_rong.bat');
+    const c = MR().chieu_doc; if (!c) return console.warn('[ita-mr] thiếu chieu_doc');
+    const ts = c.tham_so || {};
+    const urlGoc = new URL(c.duong_dan, location.origin);
+
+    const thay = new Set();
+    const loi = [];
+    const chiTiet = [];
+    let trang = (opts && opts.tu_trang) || 1;
+    let tong = null, soDong = 0, cham = 0;
+    const max = c.max_trang === 'all' ? Infinity : (c.max_trang || 5);
+    const nguong = c.nguong_ms || 3000;
+    const maxCham = c.dung_sau_trang_cham_lien_tiep || 3;
+    const tranID = c.tran_id_toi_da || 20000;
+
+    DUNG = false;
+    while (trang <= max && !DUNG) {
+      const u = new URL(urlGoc);
+      u.searchParams.set(ts.trang || 'page', trang);
+      u.searchParams.set(ts.co_trang || 'size', ts.co_trang_gia_tri || 50);
+
+      const t0 = performance.now();
+      let r, j;
+      try {
+        r = await fetchGoc(u.href, { credentials: 'include' });
+        j = await r.json();
+      } catch (e) {
+        loi.push({ trang, loi: 'fetch lỗi: ' + e.message }); break;
+      }
+      const ms = Math.round(performance.now() - t0);
+
+      if (!r.ok) { loi.push({ trang, loi: 'HTTP ' + r.status }); break; }
+
+      const rows = (ts.duong_dan_rows || 'data').split('.').reduce((o, k) => o && o[k], j) || [];
+      if (tong === null) {
+        tong = (ts.duong_dan_tong || 'total').split('.').reduce((o, k) => o && o[k], j);
+      }
+      if (!rows.length) break;
+
+      let trungTrang = 0;
+      for (const d of rows) {
+        const id = d[ts.truong_id || 'id'];
+        if (id == null) continue;
+        if (thay.has(id)) { trungTrang++; loi.push({ trang, loi: 'trùng ID ' + id }); }
+        if (thay.size < tranID) thay.add(id);
+      }
+      soDong += rows.length;
+
+      chiTiet.push({ trang, soDong: rows.length, ms, trung: trungTrang });
+
+      if (ms > nguong) { cham++; loi.push({ trang, ms, loi: 'chậm' }); }
+      else cham = 0;
+      if (cham >= maxCham) { loi.push({ loi: 'dừng: ' + cham + ' trang chậm liên tiếp' }); break; }
+
+      trang++;
+      await new Promise(r => setTimeout(r, 50));
+    }
+
+    if (tong != null && soDong !== tong)
+      loi.push({ loi: 'lệch tổng: thực ' + soDong + ' ≠ màn ' + tong });
+
+    console.table(chiTiet);
+    console.log('[ita-mr] chiều dọc:', trang - 1, 'trang ·', soDong, 'dòng ·', loi.length, 'lỗi');
+    if (loi.length) console.table(loi);
+    return { soTrang: trang - 1, soDong, tong, loi, chiTiet };
+  }
+
+  // ============================================================
+  // 3. CHIỀU NGANG — mở popup theo khổ, đọc DOM
+  // ============================================================
+  function doMan(w) {
+    const d = w.document, loi = [];
+    if (d.documentElement.scrollWidth > w.innerWidth + 2)
+      loi.push('tràn ngang ' + (d.documentElement.scrollWidth - w.innerWidth) + 'px');
+    const nut = [...d.querySelectorAll('button,[role=button],a.btn,input[type=submit]')]
+      .filter(e => e.offsetParent && e.offsetWidth > 0);
+    for (let i = 0; i < nut.length; i++) for (let j = i + 1; j < nut.length; j++) {
+      const a = nut[i].getBoundingClientRect(), b = nut[j].getBoundingClientRect();
+      if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+        const t1 = (nut[i].innerText || nut[i].value || '').trim().slice(0, 20);
+        const t2 = (nut[j].innerText || nut[j].value || '').trim().slice(0, 20);
+        loi.push('nút chồng: «' + t1 + '» × «' + t2 + '»');
+      }
+    }
+    d.querySelectorAll('*').forEach(e => {
+      if (!e.offsetParent) return;
+      const s = w.getComputedStyle(e);
+      if ((s.overflow === 'hidden' || s.textOverflow === 'ellipsis')
+          && e.scrollWidth > e.clientWidth + 2
+          && (e.textContent || '').trim())
+        loi.push('chữ cụt: ' + e.textContent.trim().slice(0, 30));
+    });
+    return loi;
+  }
+
+  async function chieuNgang(opts) {
+    if (!bat()) return console.warn('[ita-mr] chưa bật mo_rong.bat');
+    const c = MR().chieu_ngang; if (!c) return console.warn('[ita-mr] thiếu chieu_ngang');
+    const danhSachMan = (opts && opts.man) || c.duong_dan_man || [location.pathname];
+    const ra = [];
+    for (const dd of danhSachMan) {
+      for (const k of (c.khong || [])) {
+        const url = location.origin + dd;
+        const p = window.open(url, 'itamr_' + k.w + 'x' + k.h,
+          'width=' + k.w + ',height=' + (k.h || 800));
+        if (!p) { ra.push({ dd, w: k.w, loi: 'popup bị chặn — cho phép popup rồi chạy lại' }); continue; }
+        await new Promise(r => setTimeout(r, c.cho_ms || 1500));
+        try { p.resizeTo(k.w, k.h || 800); } catch (e) {}
+        await new Promise(r => setTimeout(r, 500));
+        let loi = [];
+        try { loi = doMan(p); } catch (e) { loi = ['không đọc được popup: ' + e.message]; }
+        ra.push({
+          dd, w: k.w, h: k.h || 800,
+          ket_qua: loi.length ? loi.join(' | ') : 'ĐẠT',
+          so_loi: loi.length
+        });
+        try { p.close(); } catch (e) {}
+        await new Promise(r => setTimeout(r, 200));
+      }
+    }
+    console.table(ra);
+    return ra;
+  }
+
+  // ============================================================
+  // 4. VÒNG KHÉP KÍN
+  // ============================================================
+  const nutTheo = ten => [...document.querySelectorAll('button,[role=button],a,input[type=submit]')]
+    .find(e => (e.innerText || e.value || '').trim().toLowerCase()
+      .includes(String(ten).toLowerCase()));
+
+  const choText = (txt, ms) => {
+    const t0 = Date.now();
+    return new Promise(ok => {
+      const iv = setInterval(() => {
+        if (document.body.innerText.includes(txt)) { clearInterval(iv); ok(true); }
+        else if (Date.now() - t0 > (ms || 8000)) { clearInterval(iv); ok(false); }
+      }, 200);
+    });
+  };
+
+  async function chayVong(ma, opts) {
+    if (!bat()) return console.warn('[ita-mr] chưa bật mo_rong.bat');
+    const v = (MR().quy_trinh_khep_kin || []).find(x => x.ma === ma);
+    if (!v) return console.warn('[ita-mr] không có vòng ' + ma);
+
+    const tuBuoc = (opts && opts.tu_buoc) || 0;
+    const ckpt = JSON.parse(localStorage.getItem(KEY_CKPT) || '{}');
+    const batDauTai = ckpt.ma === ma ? (ckpt.i + 1) : tuBuoc;
+
+    DUNG = false;
+    const kq = [];
+    for (let i = batDauTai; i < v.buoc.length; i++) {
+      if (DUNG) break;
+      const b = v.buoc[i];
+      localStorage.setItem(KEY_CKPT, JSON.stringify({ ma, i, ts: Date.now() }));
+
+      if (b.kieu === 'doi_vai') {
+        console.warn('[ita-mr] TẠM DỪNG tại bước ' + b.ma + ': đổi sang vai ' + b.vai +
+          ', rồi gõ  ita.mr.tiep()');
+        return { tamDung: true, buoc: i, kq };
+      }
+      if (b.kieu === 'dung') {
+        console.warn('[ita-mr] DỪNG tại bước ' + b.ma + ': ' + (b.mo_ta || ''));
+        return { dung: true, buoc: i, kq };
+      }
+      if (b.kieu === 'kiem') {
+        kq.push({ buoc: b.ma, kieu: 'kiểm', mo_ta: b.mo_ta, kq: 'CHƯA KIỂM' });
+        continue;
+      }
+
+      if (b.duong_dan && location.pathname !== b.duong_dan) {
+        location.href = b.duong_dan;
+        return { taiLai: true, buoc: i, kq };
+      }
+
+      const n = nutTheo(b.nut);
+      if (!n) {
+        kq.push({ buoc: b.ma, kq: 'LỖI: không thấy nút «' + b.nut + '»' });
+        break;
+      }
+
+      const truocLog = LOG.length;
+      const t0 = performance.now();
+      n.click();
+
+      const ok = b.mong_doi && b.mong_doi.dom_co
+        ? await choText(b.mong_doi.dom_co, b.nguong_ms || 8000)
+        : await new Promise(r => setTimeout(r, 1200));
+
+      const ms = Math.round(performance.now() - t0);
+      const moi = LOG.slice(truocLog);
+      const http = moi.map(x => x.http || ('chan:' + x.chan)).join(',');
+
+      let ketLuan = 'ĐẠT';
+      if (!ok) ketLuan = 'LỖI: không thấy kết quả mong đợi';
+      else if (b.nguong_ms && ms > b.nguong_ms) ketLuan = 'LỆCH: chậm ' + ms + 'ms';
+
+      kq.push({
+        buoc: b.ma, nut: b.nut, ms,
+        http: http || '(không gọi API)',
+        ket_luan: ketLuan
+      });
+    }
+
+    console.table(kq);
+    localStorage.removeItem(KEY_CKPT);
+    return { kq };
+  }
+
+  // ============================================================
+  // 5. CHẠY TẤT CẢ UC
+  // ============================================================
+  async function chayTatCaUC() {
+    if (!bat()) return console.warn('[ita-mr] chưa bật mo_rong.bat');
+    const ucs = MR().uc_te_nhat || [];
+    if (!ucs.length) return console.warn('[ita-mr] không có uc_te_nhat');
+    const kq = [];
+    for (const uc of ucs) {
+      if (DUNG) break;
+      console.log('[ita-mr] ▶', uc.ma, uc.mo_ta);
+      let r;
+      try {
+        if (uc.loai === 'chieu_doc')    r = await chieuDoc();
+        else if (uc.loai === 'chieu_ngang') r = await chieuNgang();
+        else if (uc.loai === 'quy_trinh')   r = await chayVong(uc.vong);
+        else r = { kq: 'KHÔNG BIẾT loại ' + uc.loai };
+      } catch (e) { r = { loi: e.message }; }
+      kq.push({ ma: uc.ma, loai: uc.loai, mo_ta: uc.mo_ta, ket_qua: r });
+    }
+    console.log('[ita-mr] xong', kq.length, 'UC');
+    return kq;
+  }
+
+  // ============================================================
+  // 6. DỌN DỮ LIỆU TEST
+  // ============================================================
+  async function donDep() {
+    const dd = MR().don_dep || {};
+    if (!dd.co) return console.warn('[ita-mr] don_dep.co = false · ID đã tạo:', ID_TEST);
+    if (!ID_TEST.length) return console.log('[ita-mr] không có ID nào để dọn');
+    let ok = 0, fail = 0;
+    for (const x of ID_TEST) {
+      try {
+        const body = (dd.mau_body || '{"id":"{{id}}"}').replace(/\{\{id\}\}/g, x.id);
+        const r = await fetchGoc(location.origin + dd.api, {
+          method: dd.method || 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body
+        });
+        if (r.ok) ok++; else fail++;
+      } catch (e) { fail++; }
+    }
+    console.log('[ita-mr] dọn:', ok, 'thành công ·', fail, 'thất bại');
+    return { ok, fail };
+  }
+
+  // ============================================================
+  // 7. BÁO CÁO HTML
+  // ============================================================
+  function xuatBC() {
+    const html = `<!doctype html><meta charset=utf-8><title>ITA-MR</title>
+<style>body{font:13px system-ui;max-width:1100px;margin:20px auto}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#f4f4f4}
+.ok{color:#1b5e20}.bad{color:#b71c1c}.warn{color:#e65100}
+</style>
+<h1>ITA-MR · Báo cáo lúc ${new Date().toLocaleString('vi-VN')}</h1>
+<p>Tài khoản: ${esc(location.origin)} · Chế độ ghi: ${esc((MR().ghi||{}).che_do_ghi||'mo_phong')}</p>
+<h2>Log lệnh ghi (${LOG.length})</h2>
+<table><thead><tr><th>Giờ</th><th>Method</th><th>Path</th><th>HTTP</th><th>ms</th><th>Chặn?</th><th>Body (rút gọn)</th></tr></thead>
+<tbody>${LOG.slice(-500).map(e => `<tr>
+  <td>${new Date(e.ts).toLocaleTimeString()}</td>
+  <td>${esc(e.m)}</td><td>${esc(e.path)}</td>
+  <td class="${e.http>=500?'bad':e.http>=400?'warn':'ok'}">${e.http||'-'}</td>
+  <td>${e.ms}</td>
+  <td class="${e.chan?'warn':''}">${esc(e.chan||'')}</td>
+  <td><code>${esc(e.body||'').slice(0,200)}</code></td>
+</tr>`).join('')}</tbody></table>
+<h2>ID hồ sơ test đã tạo (${ID_TEST.length})</h2>
+<ul>${ID_TEST.map(x => `<li>${esc(x.id)} · ${esc(x.path)} · ${new Date(x.ts).toLocaleTimeString()}</li>`).join('')}</ul>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ita-mr-' + new Date().toISOString().slice(0,16).replace(/[:T]/g,'-') + '.html';
+    a.click();
+  }
+
+  // ============================================================
+  // 8. GẮN API
+  // ============================================================
+  const mr = {
+    phienBan: '0.1-patch',
+    trangThai: () => ({
+      bat: bat(),
+      che_do_ghi: (MR().ghi || {}).che_do_ghi || 'mo_phong',
+      dem_ghi_that: DEM_GHI,
+      dem_chan: DEM_CHAN,
+      so_log: LOG.length,
+      so_id_test: ID_TEST.length,
+      dung: DUNG
+    }),
+    bat: () => { HS().mo_rong = Object.assign({}, MR(), { bat: true }); console.log('[ita-mr] đã bật'); },
+    tat: () => { HS().mo_rong = Object.assign({}, MR(), { bat: false }); console.log('[ita-mr] đã tắt'); },
+    dung: () => { DUNG = true; },
+    chieuDoc, chieuNgang, chayVong, chayTatCaUC,
+    tiep: () => { try { return chayVong(); } catch (e) { console.warn(e); } },
+    donDep,
+    logGhi: () => { console.table(LOG.slice(-200)); return LOG; },
+    idTest: () => ID_TEST,
+    xuat: xuatBC
+  };
+
+  const gan = setInterval(() => {
+    if (window.ita) {
+      window.ita.mr = mr;
+      clearInterval(gan);
+      console.log('%c[ita-mr] sẵn sàng · mặc định MÔ PHỎNG', 'color:#0d47a1;font-weight:bold');
+      console.log('Gõ: ita.mr.trangThai()   · ita.mr.chieuDoc()   · ita.mr.chieuNgang()');
+      console.log('     ita.mr.chayVong("VONG-QT1-KHEP-KIN")   · ita.mr.chayTatCaUC()   · ita.mr.xuat()');
+    }
+  }, 300);
+})();
