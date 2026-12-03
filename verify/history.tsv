@@ -30,3 +30,80 @@ ts	id	event	commit	hash	note	result
 2026-12-03T07:39:10Z	hoc-dieu-kien	run	46aa4cc	1021e78c8985de79	exit 0, 0.1 s	holds
 2026-12-03T07:39:10Z	hoc-ket-qua	run	46aa4cc	1021e78c8985de79	exit 0, 0.1 s	holds
 2026-12-03T07:39:10Z	hoc-song	run	46aa4cc	1021e78c8985de79	exit 0, 0.1 s	holds
+2026-12-03T07:39:37Z	hoc-bat-bien	run	e02ae58	1021e78c8985de79	exit 0, 0.1 s	holds
+2026-12-03T07:39:37Z	hoc-bat-bien	sync	e02ae58	1021e78c8985de79	vòng chấm 2 đã đọc: hocSap lọc tên, gonDuong TU_NGUOI, ds_man, dòng gộp mã vai; T4/T9 thêm	holds
+2026-12-03T07:39:38Z	hoc-chuyen	run	e02ae58	1021e78c8985de79	exit 0, 0.1 s	holds
+2026-12-03T07:39:38Z	hoc-chuyen	sync	e02ae58	1021e78c8985de79	vòng chấm 2 đã đọc: hocSap lọc tên, gonDuong TU_NGUOI, ds_man, dòng gộp mã vai; T4/T9 thêm	holds
+2026-12-03T07:39:38Z	hoc-dieu-kien	run	e02ae58	1021e78c8985de79	exit 0, 0.1 s	holds
+2026-12-03T07:39:38Z	hoc-dieu-kien	sync	e02ae58	1021e78c8985de79	vòng chấm 2 đã đọc: hocSap lọc tên, gonDuong TU_NGUOI, ds_man, dòng gộp mã vai; T4/T9 thêm	holds
+2026-12-03T07:39:39Z	hoc-ket-qua	run	e02ae58	1021e78c8985de79	exit 0, 0.1 s	holds
+2026-12-03T07:39:39Z	hoc-ket-qua	sync	e02ae58	1021e78c8985de79	vòng chấm 2 đã đọc: hocSap lọc tên, gonDuong TU_NGUOI, ds_man, dòng gộp mã vai; T4/T9 thêm	holds
+2026-12-03T07:39:39Z	hoc-song	run	e02ae58	1021e78c8985de79	exit 0, 0.1 s	holds
+2026-12-03T07:39:39Z	hoc-song	sync	e02ae58	1021e78c8985de79	vòng chấm 2 đã đọc: hocSap lọc tên, gonDuong TU_NGUOI, ds_man, dòng gộp mã vai; T4/T9 thêm	holds
+2026-12-03T07:39:47Z	waived-kiem-test-hoc-ho-so-py	waive	e02ae58		these are the checks themselves (ledger command + e2e)	waived
+2026-12-03T07:39:47Z	waived-kiem-test-hoc-tinh-chat-mjs	waive	e02ae58		these are the checks themselves (ledger command + e2e)	waived
+2026-12-03T07:39:47Z	waived-may-20-cau-hinh-js	waive	e02ae58		1.10 changed only PHIEN_BAN = '1.10'	waived
+2026-12-03T07:39:47Z	waived-may-30-loi-kiem-js	waive	e02ae58		1.10 added 6 call lines into the learner (hocBatDau/hocNghe/hocChan/hocSap/hocKetThuc, checkpoint field); behaviour checked end to end by kiem/test_hoc_ho_so.py, unchanged paths by kiem/test_ghi_that.py	waived
+2026-12-03T07:39:47Z	waived-may-40-bang-dieu-khien-js	waive	e02ae58		panel button and report HTML: layout and copy, judged by screenshots in polish and review rounds	waived
+2026-12-03T07:39:47Z	waived-may-60-bao-cao-js	waive	e02ae58		panel button and report HTML: layout and copy, judged by screenshots in polish and review rounds	waived
+2026-12-03T07:39:48Z	waived-bo-doc-05-ho-so-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-06-quy-cach-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-07-ho-so-mau-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-08-du-lieu-app-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-10-dac-ta-json-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-20-quy-trinh-md-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-30-v7-tc-csv-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-bo-doc-90-ghep-v7-tai-lieu-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-doi-ten-ita-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-dong-goi-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-ma-tran-nang-luc-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-sinh-gioi-han-o-mjs	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-sinh-trang-thai-qt-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-so-truoc-sau-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-cong-cu-tach-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-ban-thu-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-mo-chrome-mjs	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-bao-cao-ro-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc10-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc11-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc13-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc13d-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc14-mjs	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc14-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc16-mjs	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc17-mjs	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc5-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc6-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc7-mjs	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc8-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-buoc9-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-chup-anh-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-cuoc-hop-openslides-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-dinh-tuyen-hash-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-dong-goi-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-du-cho-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-ghi-that-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-gia-loi-doc-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-ket-luan-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-link-lap-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-logo-tren-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luong-khong-dung-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m0-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m1-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m2-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m3-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m4-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m5-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-luu-m6-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-nut-nghiep-vu-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-tai-tep-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-kiem-test-tham-do-py	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-00-mo-dau-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-10-la-chan-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-35-kieu-app-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-38-ghi-that-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-45-chup-anh-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-50-doi-chieu-dac-ta-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-70-nap-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-may-90-khoi-dong-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-03T07:39:48Z	waived-thu-vien-axe-core-4-14-0-axe-min-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
