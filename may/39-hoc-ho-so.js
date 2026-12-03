@@ -13,8 +13,12 @@
  * ============================================================= */
 const KEY_HOC = 'ita.hoc.v1';
 const khoaHoc = () => KEY_HOC + '|' + location.origin;
-const KHOA_VAI_HOC = /^(roles?|vai|vai_?tro|quyen|permissions?|authorities|groups?)$/i;
-const KHOA_TEN_HOC = /^(full_?name|display_?name|name|ten|ho_?ten|username|user_?name)$/i;
+const KHOA_VAI_HOC = /^(roles?|vai|vai_?tro|quyen|permissions?|authorities)$/i;   // không nhận «groups»: hay chứa tên người dùng
+const KHOA_TEN_HOC = /^(full_?name|display_?name|ho_?ten|username|user_?name|name|ten)$/i;
+const KHOA_TEN_NGUOI = /^(full_?name|display_?name|ho_?ten|username|user_?name)$/i;   // khoá chắc chắn là tên tài khoản; «name» / «ten» trơn chỉ nhận khi đường dẫn có dáng phiên
+const DUONG_PHIEN = /(^|\/)(session|sessions|me|whoami|who-am-i|current(-?user)?|profile|account|auth|user(info)?)(\/|$)/i;
+const CHU_LOI_HOC = /lỗi|sự cố|không thể|đã dừng|gián đoạn|error|exception|failed|wrong|crash/i;   // chữ màn báo lỗi phải nói về lỗi (đầu trang, lời chào… thì không)
+const bamHoc = s => { let h = 5381; for (const c of String(s)) h = ((h << 5) + h + c.codePointAt(0)) >>> 0; return h.toString(36); };
 const MA_VAI_HOC = /^[\p{L}\d][\p{L}\d_.:\-]{0,39}$/u;   // mã vai: một từ ngắn, không khoảng trắng (không phải câu, không phải tên người)
 const TRAN_HOC = { phien: 10, vai: 50, chan: 30, sap: 20, tuyen: 50 };
 // mẫu ghi của lần chạy đang diễn ra (gộp vào kho khi lần chạy xong)
@@ -23,16 +27,21 @@ const hocMoi = () => ({ phien: {}, buoc: {}, os: {}, sap: {}, chan: {} });
 const tangHoc = (o, k, n = 1, tran = 50) => { if (k in o || Object.keys(o).length < tran) o[k] = (o[k] || 0) + n; };
 const duongApi = u => { try { const x = new URL(String(u), location.href); return x.origin === location.origin ? x.pathname.replace(/\/+$/, '') || '/' : ''; } catch (e) { return ''; } };
 // số / mã dài trong đường dẫn → «:id», để /api/hs/1 và /api/hs/2 là một
-const gonDuong = p => p.split('/').map(x => /^\d+$|^[0-9a-f-]{16,}$/i.test(x) ? ':id' : x).join('/');
+// đoạn có dáng giá trị riêng (thư @, có dấu chấm như tran.thi.hoa, ≥ 6 chữ số liền như số điện thoại, quá 24 ký tự) cũng thành «:id»
+// — không lưu giá trị cá nhân nằm trong đường dẫn. Giới hạn: một tên đăng nhập chỉ gồm chữ thường (vd «maihoa») không phân biệt được với tên đoạn đường dẫn.
+const gonDuong = p => p.split('/').map(x => /^\d+$|^[0-9a-f-]{16,}$|@|\.|\d{6,}|^.{25,}$/i.test(x) ? ':id' : x).join('/');
 
 // tìm khối «phiên»: một đối tượng có khoá vai (mảng mã ngắn) và khoá tên (chuỗi). Trả { vai: 'user.roles', ten: 'user.fullName', ma: [...] }
 function timPhienHoc(j) {
   const di = (o, duong, sau) => {
     if (!o || typeof o !== 'object' || Array.isArray(o) || sau > 3) return null;
     const ks = Object.keys(o).slice(0, 60);
-    const kv = ks.find(k => KHOA_VAI_HOC.test(k) && Array.isArray(o[k]) && o[k].length && o[k].length <= TRAN_HOC.vai && o[k].every(x => typeof x === 'string' && MA_VAI_HOC.test(x)));
-    const kt = ks.find(k => KHOA_TEN_HOC.test(k) && typeof o[k] === 'string' && o[k].trim());
-    if (kv && kt) return { vai: duong + kv, ten: duong + kt, ma: o[kv].slice(0, TRAN_HOC.vai) };
+    // giá trị chuỗi của chính đối tượng (tên, thư…): mã vai trùng một giá trị đó thì không phải mã vai
+    const rieng = new Set(ks.filter(k => typeof o[k] === 'string').flatMap(k => [o[k], ...o[k].split(/[\s@.]+/)]).map(x => String(x).toLowerCase()).filter(x => x.length >= 3));
+    const laMa = x => typeof x === 'string' && MA_VAI_HOC.test(x) && !/@|^\+?\d{6,}$/.test(x) && !rieng.has(x.toLowerCase());
+    const kv = ks.find(k => KHOA_VAI_HOC.test(k) && Array.isArray(o[k]) && o[k].length && o[k].length <= TRAN_HOC.vai && o[k].every(laMa));
+    const kt = ks.find(k => KHOA_TEN_NGUOI.test(k) && typeof o[k] === 'string' && o[k].trim()) || ks.find(k => KHOA_TEN_HOC.test(k) && typeof o[k] === 'string' && o[k].trim());
+    if (kv && kt) return { vai: duong + kv, ten: duong + kt, ma: o[kv].slice(0, TRAN_HOC.vai), nguoi: KHOA_TEN_NGUOI.test(kt) };
     for (const k of ks) { const r = di(o[k], duong + k + '.', sau + 1); if (r) return r; }
     return null;
   };
@@ -59,8 +68,9 @@ function hocNghe(m, u, s, j) {
     if (coBuocHoc(j)) HOC_LUOT.buoc[g] = 1;
     const ph = timPhienHoc(j);
     if (ph && (g in HOC_LUOT.phien || Object.keys(HOC_LUOT.phien).length < TRAN_HOC.phien)) {
-      const c = HOC_LUOT.phien[g] = HOC_LUOT.phien[g] || { vai: ph.vai, ten: ph.ten, ma: [] };
+      const c = HOC_LUOT.phien[g] = HOC_LUOT.phien[g] || { vai: ph.vai, ten: ph.ten, nguoi: ph.nguoi, ma: [], trang: {} };
       for (const x of ph.ma) if (!c.ma.includes(x) && c.ma.length < TRAN_HOC.vai) c.ma.push(x);
+      tangHoc(c.trang = c.trang || {}, bamHoc(location.pathname), 1, 50);   // màn nào gọi lệnh này (phiên được đọc ở mọi màn, một bản ghi chỉ ở màn của nó)
     }
   } catch (e) {}
 }
@@ -72,16 +82,17 @@ function hocChan(m, u) {
 function hocSap() {
   try {
     if (!HOC_LUOT) return;
-    const vung = document.querySelector('main') || document.body; if (!vung) return;
+    const vung = document.querySelector('main, [role=main]'); if (!vung) return;   // chỉ vùng chính; không lấy cả trang (đầu trang có tên người dùng)
     const host = document.getElementById('ita-panel-host');
-    const t = (vung.innerText || vung.textContent || '').replace(host ? host.textContent || '' : '', '').split('\n').map(x => x.trim()).find(x => x.length >= 6 && x.length <= 120);
+    const t = (vung.innerText || vung.textContent || '').replace(host ? host.textContent || '' : '', '').split('\n').map(x => x.trim())
+      .find(x => x.length >= 6 && x.length <= 120 && CHU_LOI_HOC.test(x) && !/@|\d{6,}/.test(x));
     if (t) HOC_LUOT.sap[t] = (HOC_LUOT.sap[t] || 0) + 1;   // số màn sập hiện dòng này
   } catch (e) {}
 }
 const hocBatDau = tiep => { HOC_LUOT = (tiep && tiep.hoc) || hocMoi(); };   // chạy tiếp sau tải lại trang: lấy lại phần đã nghe từ điểm dừng
 
-const docKhoHoc = () => { try { const k = JSON.parse(localStorage.getItem(khoaHoc()) || 'null'); return k && k.v === 1 ? k : null; } catch (e) { return null; } };
-const khoHocRong = () => ({ v: 1, lan_chay: 0, tu: '', den: '', so_man: 0, tuyen: {}, phien: {}, buoc: {}, os: {}, chan: {}, sap: {} });
+const docKhoHoc = () => { try { const k = JSON.parse(localStorage.getItem(khoaHoc()) || 'null'); return k && k.v === 2 ? k : null; } catch (e) { return null; } };
+const khoHocRong = () => ({ v: 2, lan_chay: 0, tu: '', den: '', so_man: 0, tuyen: {}, phien: {}, buoc: {}, os: {}, chan: {}, sap: {} });
 const reTxt = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // gộp lần chạy này vào kho, soạn bản nháp. Gọi MỘT lần khi lần chạy xong (30-loi-kiem.js). Trả ketQua.ho_so_hoc.
@@ -93,12 +104,14 @@ function hocKetThuc(manDaKiem) {
   for (const r of (manDaKiem || [])) { const p = duongApi(r.url || ''); if (!p) continue; k.so_man += 1; tangHoc(k.tuyen, p.split('/')[1] ? '/' + p.split('/')[1] : '/', 1, TRAN_HOC.tuyen); }
   for (const [g, c] of Object.entries(luot.phien)) {
     if (!(g in k.phien) && Object.keys(k.phien).length >= TRAN_HOC.phien) continue;
-    const o = k.phien[g] = k.phien[g] || { vai: c.vai, ten: c.ten, ma: [], lan: 0 };
-    o.lan += 1; o.vai = c.vai; o.ten = c.ten; for (const x of c.ma) if (!o.ma.includes(x) && o.ma.length < TRAN_HOC.vai) o.ma.push(x);
+    const o = k.phien[g] = k.phien[g] || { vai: c.vai, ten: c.ten, ma: [], lan: 0, man: 0 };
+    o.lan += 1; o.man = (o.man || 0) + Object.keys(c.trang || {}).length; o.vai = c.vai; o.ten = c.ten; o.nguoi = !!c.nguoi; for (const x of c.ma) if (!o.ma.includes(x) && o.ma.length < TRAN_HOC.vai) o.ma.push(x);
   }
   for (const g of Object.keys(luot.buoc)) tangHoc(k.buoc, g, 1, 20);
   for (const g of Object.keys(luot.os)) tangHoc(k.os, g, 1, 5);
-  for (const [t, n] of Object.entries(luot.sap)) tangHoc(k.sap, t, n, TRAN_HOC.sap);
+  // chữ màn sập: kho chỉ giữ mã băm + số màn; chữ thật chỉ lưu khi đã đủ ngưỡng (≥ 2 màn)
+  for (const [t, n] of Object.entries(luot.sap)) { const h = bamHoc(t); if (!(h in k.sap) && Object.keys(k.sap).length >= TRAN_HOC.sap) continue;
+    const o = k.sap[h] = k.sap[h] && typeof k.sap[h] === 'object' ? k.sap[h] : { n: 0 }; o.n += n; if (o.n >= 2) o.t = t; }
   for (const x of Object.keys(luot.chan || {})) tangHoc(k.chan, x, 1, TRAN_HOC.chan);   // số lần chạy có thấy lệnh này bị chặn
   let luu = true; try { localStorage.setItem(khoaHoc(), JSON.stringify(k)); } catch (e) { luu = false; }
   return Object.assign(soanHoSoHoc(k), { luu });
@@ -111,18 +124,23 @@ function soanHoSoHoc(k) {
   ng.ten_mien = 'tên máy trên thanh địa chỉ khi chạy, ' + L + ' lần chạy từ ' + k.tu + ' đến ' + k.den;
   ng.ten = 'tên tạm do ITA đặt — người duyệt đổi thành tên dự án';
   const tuyen = Object.entries(k.tuyen).sort((a, b) => b[1] - a[1]);
-  if (k.so_man >= 3 && tuyen.length === 1 && tuyen[0][0] !== '/') { ho_so.goc_duong_dan = tuyen[0][0]; ng.goc_duong_dan = k.so_man + '/' + k.so_man + ' màn đã kiểm bắt đầu bằng ' + tuyen[0][0] + ' (' + lc(L) + '; ngưỡng: ≥ 3 màn và tất cả cùng một gốc)'; }
+  // gốc đường dẫn: ≥ 3 màn và ≥ 90 % màn cùng một gốc khác «/» (một màn lạc như trang đăng nhập không xoá mất đề xuất)
+  const tl = tuyen.length ? tuyen[0][1] / k.so_man : 0;
+  if (k.so_man >= 3 && tuyen.length && tuyen[0][0] !== '/' && tl >= 0.9) { ho_so.goc_duong_dan = tuyen[0][0]; ng.goc_duong_dan = tuyen[0][1] + '/' + k.so_man + ' màn đã kiểm (' + Math.round(tl * 100) + ' %) bắt đầu bằng ' + tuyen[0][0] + ' (' + lc(L) + '; ngưỡng: ≥ 3 màn và ≥ 90 % cùng một gốc)'; }
   const bu = Object.entries(k.buoc).sort((a, b) => b[1] - a[1]), os = Object.entries(k.os);
   if (bu.length && !os.length) { ho_so.kieu_app = 'rest-buoc'; ng.kieu_app = 'máy chủ trả danh sách bước kèm cờ «được làm» ({action, allowed}) ở: ' + bu.slice(0, 3).map(([g, n]) => g + ' (' + lc(n) + ')').join(', '); }
   else if (os.length && !bu.length) { ho_so.kieu_app = 'openslides'; ng.kieu_app = 'app gọi ' + os.map(([g, n]) => g + ' (' + lc(n) + ')').join(', ') + '. Muốn đọc quyền thì người duyệt phải thêm /system/auth/who-am-i vào post_cho_qua'; }
-  const ph = Object.entries(k.phien).sort((a, b) => b[1].lan - a[1].lan || b[1].ma.length - a[1].ma.length)[0];
+  // nơi đọc vai: đường dẫn có dáng phiên (session, me, profile, auth…), hoặc khoá tên chắc là tên tài khoản và được đọc ở ≥ 2 màn.
+  // Xếp: dáng phiên trước, rồi số màn có gọi, rồi số lần chạy — một bản ghi (đơn vị, phòng ban có name + permissions) chỉ hiện ở màn của nó.
+  const ph = Object.entries(k.phien).filter(([g, o]) => DUONG_PHIEN.test(g) || (o.nguoi && (o.man || 0) >= 2))
+    .sort((a, b) => DUONG_PHIEN.test(b[0]) - DUONG_PHIEN.test(a[0]) || (b[1].man || 0) - (a[1].man || 0) || b[1].lan - a[1].lan)[0];
   if (ph) {
     const [g, o] = ph;
     ho_so.ghi_that = { phien: { duong_dan: g, vai: o.vai, ten: o.ten }, vai: Object.fromEntries(o.ma.map(x => [x, ''])) };
-    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã: ' + o.ma.join(', ') + ') và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + '. Tên vai để trống: lấy từ tài liệu dự án, ITA không đoán. Bản nháp không có ghi_that.ten_mien nên cửa ghi thật vẫn đóng';
+    ng.ghi_that = 'GET ' + g + ' trả khoá «' + o.vai + '» (mảng mã: ' + o.ma.join(', ') + ') và khoá «' + o.ten + '» (chuỗi) — ' + lc(o.lan) + ', đọc ở ' + (o.man || 0) + ' màn' + (DUONG_PHIEN.test(g) ? '' : ' (đường dẫn không có dáng phiên: người duyệt kiểm lại)') + '. Tên vai để trống: lấy từ tài liệu dự án, ITA không đoán. Bản nháp không có ghi_that.ten_mien nên cửa ghi thật vẫn đóng';
   }
-  const sapChung = Object.entries(k.sap).sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 2);
-  if (sapChung) { ho_so.mau_man_loi = reTxt(sapChung[0]); ng.mau_man_loi = 'dòng chữ đầu của vùng chính trên ' + sapChung[1] + ' màn sập (ngưỡng: ≥ 2 màn cùng một dòng)'; }
+  const sc = Object.values(k.sap).filter(o => o && o.t && o.n >= 2).sort((a, b) => b.n - a.n)[0], sapChung = sc ? [sc.t, sc.n] : null;
+  if (sapChung) { ho_so.mau_man_loi = reTxt(sapChung[0]); ng.mau_man_loi = 'dòng chữ nói về lỗi đầu tiên trong vùng chính, giống nhau trên ' + sapChung[1] + ' màn sập (ngưỡng: ≥ 2 màn)'; }
   const chan = Object.entries(k.chan).sort((a, b) => b[1] - a[1]);
   ng.post_cho_qua = 'ITA cố ý để trống, không tự cho lệnh ghi nào đi. ' + (chan.length ? 'Lệnh ghi đã bị chặn khi chạy (người duyệt xét lệnh nào chỉ đọc, ví dụ tìm kiếm, rồi mới thêm): ' + chan.slice(0, 10).map(([x, n]) => x + ' (' + lc(n) + ')').join(', ') : 'Chưa thấy lệnh ghi nào bị chặn');
   ho_so._nguon = ng;

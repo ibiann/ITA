@@ -22,6 +22,7 @@ TRANG = """<!doctype html><meta charset="utf-8"><title>App thử</title><body>
 <main style="margin-left:200px"><h1 id="tde">Trang</h1><div id="nd"></div></main>
 <script>
   const KIEU = %(kieu)s, GOC_APP = %(goc)s; window.__XAC = []; window.confirm = m => { window.__XAC.push(String(m)); return true; }; window.alert = () => {};
+  { const C0 = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.hasAttribute('download')) return; return C0.apply(this, arguments); }; }   // bài thử: không tải tệp về ~/Downloads
   window.__F = window.fetch; window.__BLOB = null; const COU = URL.createObjectURL; URL.createObjectURL = b => { window.__BLOB = b; return COU.call(URL, b); };
   async function ve(dau) {   // dau: lần vẽ đầu khi trang tải (trước khi công cụ chạy) → không tự gửi lệnh ghi
     const p = location.pathname, nd = document.getElementById('nd'), tde = document.getElementById('tde');
@@ -127,7 +128,7 @@ const b = timPhienHoc({ name: 'X', roles: ['một câu dài có khoảng trắng
 const c = timPhienHoc({ roles: ['QT'] });
 console.log(JSON.stringify({ a, b, c, buoc: coBuocHoc({ x: [{ action: 'a', allowed: true }] }), khong: coBuocHoc({ x: [{ action: 'a' }] }) }));"""
 r = json.loads(subprocess.run(['node', '-e', 'globalThis.location={href:"http://h/",origin:"http://h",hostname:"h"};' + js], capture_output=True, text=True, check=True).stdout)
-assert r['a'] == {'vai': 'data.user.roles', 'ten': 'data.user.fullName', 'ma': ['QT', 'NV']}, r['a']
+assert r['a'] == {'vai': 'data.user.roles', 'ten': 'data.user.fullName', 'ma': ['QT', 'NV'], 'nguoi': True}, r['a']
 assert r['b'] is None and r['c'] is None and r['buoc'] is True and r['khong'] is False, r
 
 # --- hoc: không hồ sơ, 2 lần chạy

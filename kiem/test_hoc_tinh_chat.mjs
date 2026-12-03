@@ -78,7 +78,7 @@ const ket = [];
   assert.ok(Object.keys(k.phien).length <= 10 && Object.values(k.phien).every(p => p.ma.length <= 50), 'T1: trần phiên / mã vai');
   assert.ok(Object.keys(k.chan).length <= 30 && Object.keys(k.tuyen).length <= 50, 'T1: trần lệnh chặn / gốc');
   const so = o => Object.values(o).every(n => Number.isInteger(n) && n >= 0);
-  assert.ok(so(k.tuyen) && so(k.buoc) && so(k.os) && so(k.chan) && so(k.sap) && Number.isInteger(k.lan_chay), 'T1: số đếm nguyên ≥ 0');
+  assert.ok(so(k.tuyen) && so(k.buoc) && so(k.os) && so(k.chan) && Object.values(k.sap).every(o => Number.isInteger(o.n) && o.n >= 0) && Number.isInteger(k.lan_chay), 'T1: số đếm nguyên ≥ 0');
   ket.push('T1 trần');
 }
 // T6: không ném
@@ -112,6 +112,36 @@ const ket = [];
   ctx.window.__itaHoSo = null;
   f('hocLenh')('xoa'); assert.equal(kho['ita.hoc.v1|http://may.vi-du'], undefined, 'ita.hoc("xoa") phải quên');
   ket.push('T3b độ sâu, gộp, đối chiếu, quên');
+}
+// T9 (người chấm vòng 1): không học dữ liệu riêng, không học nhầm
+{
+  const EMAIL = 'maihoa@vi-du.invalid', SDT = '0912345678';
+  const chay = (fn, ds = []) => { const m = moi(fn.opt || {}); m.f('hocBatDau')(null); fn(m.f); const r = m.f('hocKetThuc')(man(ds)); return { r, hs: JSON.parse(JSON.stringify(r.ho_so)), kho: JSON.stringify(m.kho) }; };
+  // F2: thư / tên có dấu chấm / số điện thoại trong đường dẫn và trong lệnh chặn → «:id»
+  let x = chay(f => { f('hocNghe')('GET', '/api/users/' + EMAIL, 200, { fullName: BAT, roles: ['QT'] }); f('hocChan')('POST', '/api/users/' + EMAIL + '/reset');
+    f('hocNghe')('GET', '/api/profile/tran.thi.maihoa', 200, { username: 'u', roles: ['QT'] }); f('hocNghe')('GET', '/api/sdt/' + SDT, 200, {}); });
+  for (const v of [EMAIL, 'maihoa', 'tran.thi', SDT]) assert.ok(!x.kho.includes(v) && !JSON.stringify(x.hs).includes(v), 'T9: lộ ' + v);
+  // F2: «groups» chứa tên đăng nhập / số điện thoại không phải mã vai; mã vai trùng giá trị của chính đối tượng bị bỏ
+  x = chay(f => { f('hocNghe')('GET', '/api/me', 200, { name: 'maihoa', groups: ['maihoa', 'tran.thi.maihoa', SDT] });
+    f('hocNghe')('GET', '/api/session', 200, { username: 'hoa2', roles: ['hoa2', SDT] }); });
+  assert.ok(!('ghi_that' in x.hs) && !x.kho.includes(SDT), 'T9: nhận tên người / số điện thoại làm mã vai');
+  // F3: bản ghi đơn vị (name + permissions, một màn) không thắng nơi đọc phiên; đứng một mình thì không đề xuất
+  x = chay(f => { f('hocNghe')('GET', '/api/session', 200, { fullName: BAT, roles: ['QT'] });
+    for (let i = 0; i < 3; i++) f('hocNghe')('GET', '/api/don-vi/7', 200, { name: 'Phòng Tài chính', permissions: ['xem', 'sua', 'xoa', 'duyet'] }); });
+  assert.equal(x.hs.ghi_that.phien.duong_dan, '/api/session', 'T9: bản ghi thắng phiên');
+  x = chay(f => f('hocNghe')('GET', '/api/don-vi/7', 200, { name: 'Phòng Tài chính', permissions: ['xem', 'sua'] }));
+  assert.ok(!('ghi_that' in x.hs), 'T9: bản ghi đơn vị bị đề xuất làm nơi đọc vai');
+  // F4: một màn lạc không xoá gốc đường dẫn
+  x = chay(() => {}, [...Array.from({ length: 20 }, (_, i) => '/app/m' + i), '/dang-nhap']);
+  assert.equal(x.hs.goc_duong_dan, '/app', 'T9: một màn lạc xoá mất gốc');
+  // F1: không có vùng chính → không học; dòng không nói về lỗi (lời chào có tên) → không học; kho không giữ chữ trước khi đủ ngưỡng
+  for (const vung of [null, { innerText: 'Xin chào ' + BAT + ' · Đăng xuất\nMàn trống' }]) {
+    const m = moi({ vung }); for (let i = 0; i < 2; i++) { m.f('hocBatDau')(null); m.f('hocSap')(); m.f('hocSap')(); m.f('hocKetThuc')([]); }
+    const k = JSON.stringify(m.kho); assert.ok(!k.includes(BAT) && !('mau_man_loi' in m.f('soanHoSoHoc')(JSON.parse(m.kho['ita.hoc.v1|http://may.vi-du']))), 'T9: học lời chào / cả trang làm chữ màn lỗi');
+  }
+  { const m = moi({ vung: { innerText: 'Hệ thống gặp lỗi, vui lòng thử lại' } }); m.f('hocBatDau')(null); m.f('hocSap')(); m.f('hocKetThuc')([]);
+    assert.ok(!m.kho['ita.hoc.v1|http://may.vi-du'].includes('Hệ thống gặp lỗi'), 'T9: kho giữ chữ màn lỗi khi mới 1 màn'); }
+  ket.push('T9 không học dữ liệu riêng, không học nhầm');
 }
 // T7: trình duyệt hết chỗ
 {
