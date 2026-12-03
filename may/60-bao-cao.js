@@ -41,6 +41,21 @@ const TEN_SC = { '1.1.1': 'chữ thay thế cho ảnh, biểu tượng', '1.2.2'
   '2.1.1': 'dùng được bằng bàn phím', '2.2.1': 'thời gian điều chỉnh được', '2.2.2': 'dừng, ẩn nội dung chuyển động', '2.4.1': 'bỏ qua khối lặp', '2.4.2': 'tiêu đề trang', '2.4.4': 'mục đích liên kết',
   '2.5.3': 'nhãn trùng tên hiện', '2.5.8': 'cỡ vùng bấm (tối thiểu)', '3.1.1': 'ngôn ngữ của trang', '3.1.2': 'ngôn ngữ của đoạn', '3.3.2': 'nhãn hoặc hướng dẫn', '4.1.2': 'tên, vai trò, giá trị' };
 const MUC_AXE_VN = { critical: 'nghiêm trọng nhất', serious: 'nghiêm trọng', moderate: 'vừa', minor: 'nhẹ' };
+// [1.9] mục «Ghi thật — theo vai»: lượt ngang (màn mở lâu) + lượt dọc (từng bước bấm thật), vai đã / chưa chạy, hồ sơ đã ghi
+function htmlGhiThat(kq) {
+  const g = kq.ghi_that; if (!g) return '';
+  const thu = { 'SAI': 0, 'CẦN XEM': 1, 'CHƯA KIỂM': 2, 'ĐẠT': 3 }, ds = (g.ket_qua || []).slice().sort((a, b) => (thu[a.kq] ?? 9) - (thu[b.kq] ?? 9));
+  const ph = g.phien || {}, daChay = new Set((g.vai_da_chay || []).map(x => x.ten)), chua = (g.moi_vai || []).filter(t => !daChay.has(t));
+  const muc = x => x.muc === 'cao' ? '<b style="color:#b3261e">cao</b>' : x.muc === 'vừa' ? 'vừa' : '';
+  return `<h2 style="font-size:16px;margin-top:28px">Ghi thật — theo vai (${ds.length})</h2>
+<p class=m>Tài khoản: ${esc(ph.ten || kq.tai_khoan || '')} · vai theo máy chủ: ${esc((ph.ten_vai || []).join(', ') || (ph.vai || []).join(', ') || ph.loi || 'không rõ')} · ${demHien(ds)}.
+Ngưỡng (người dùng đặt, PM chưa có số — vượt ngưỡng là «Cần xem»): mở màn ${g.nguong.mo_man_ms} ms, bấm bước ${g.nguong.buoc_ms} ms; mỗi quy trình bấm tối đa ${g.nguong.so_ho_so_moi_qt} bước.
+Đáp án là bảng bước của tài liệu quy trình (cột «Căn cứ»); chặng sau bước suy từ danh sách bước máy chủ trả lại. Đúng vai (nút của vai khác) và ô bắt buộc trống: xem «Đối chiếu đặc tả quy trình» và «Kiểm ô».
+Giới hạn: chỉ bấm bước có nút đúng chữ trên màn; bước của vai khác cần đăng nhập vai đó; một người dùng, không thử tải nhiều người.</p>
+${ds.length ? `<table><thead><tr><th>Kết quả</th><th>Mức</th><th>Lượt</th><th>Bước</th><th>Hồ sơ / màn</th><th>Quan sát</th><th>ms</th><th>Căn cứ</th></tr></thead><tbody>${ds.map(x => `<tr class="${x.kq === 'SAI' ? 'tb' : ''}"><td>${esc(chuHien(x.kq))}</td><td>${muc(x)}</td><td>${esc(x.luot)}</td><td>${esc(x.buoc)}<div class=m>${esc(x.ma)}</div></td><td>${esc(x.ho_so)}</td><td>${esc(x.quan_sat)}</td><td>${esc(x.ms)}</td><td class=m>${esc(x.can_cu)}</td></tr>`).join('')}</tbody></table>` : ''}
+<p class=m><b>Vai chưa chạy ghi thật trên ${esc(location.hostname)} (${chua.length}/${(g.moi_vai || []).length}):</b> ${chua.map(esc).join(' · ') || '—'}</p>
+${(g.ho_so_da_ghi || []).length ? `<details><summary>Hồ sơ công cụ đã ghi (${g.ho_so_da_ghi.length}) — chỉ có trong báo cáo này</summary><table><thead><tr><th>Lúc</th><th>Quy trình › bước</th><th>Hồ sơ</th><th>Lệnh</th><th>Mã</th></tr></thead><tbody>${g.ho_so_da_ghi.map(x => `<tr><td>${esc(x.luc)}</td><td>qt-${esc(x.qt)} › ${esc(x.buoc)}</td><td>${esc(x.ho_so)}</td><td>${esc(x.lenh)}</td><td>${esc(x.ma)}</td></tr>`).join('')}</tbody></table></details>` : ''}`;
+}
 function htmlTroNang(kq) {
   const o = kq.kiem_tro_nang; if (!o) return '';
   const ds = o.ds || [], chay = ds.filter(x => x.vi_pham), loi = ds.filter(x => x.loi), g = {};
@@ -111,6 +126,7 @@ ${kq.cau_hinh ? '<p class=m><b>Cấu hình:</b> bộ «' + esc(kq.cau_hinh.bo) +
 <p class=m>Công cụ bản ${esc(kq.phien_ban || '≤3.10')} · nạp bằng ${esc(kq.cach_nap || '?')} · cửa sổ ${esc(kq.cua_so || '?')}${kq.ngung_bam_do_di_vong ? ' · <b style="color:#c62828">có phần chạy ở chế độ ngừng bấm nút nghiệp vụ (bản dán Console gặp yêu cầu mạng đi vòng bộ chặn) — form chưa kiểm đủ (xem mục «Yêu cầu mạng không đi qua bộ chặn» bên dưới)</b>' : ''}</p>
 <p class=m>${esc(kq.url)} · ${esc(kq.luc)} · ${kq.so_man_da_kiem} màn đã kiểm · ${kq.man_co_van_de} màn có vấn đề${kq.dem_ket_luan ? ' · mẫu lỗi: ' + Object.entries(kq.dem_ket_luan).map(([k, n]) => esc(k) + ' ' + n).join(', ') : ''} · ${kq.o_nhap_co_loi} lỗi ô nhập · ${kq.doi_chieu_dac_ta ? 'đối chiếu đặc tả: ' + esc(gonMaDT(kq.doi_chieu_dac_ta.quy_trinh.map(q => q.ma))) : 'mức quy trình ' + kq.muc_quy_trinh + (kq.co_dac_ta ? ' (có đặc tả)' : ' (chưa nạp đặc tả)')}</p>
 <p class=m><b>Dữ liệu đã nạp:</b> ${(kq.du_lieu_nap || []).length ? Object.values(kq.du_lieu_nap.reduce((g, x) => { const k = x.bo_doc + (x.goi_san ? '|g' : ''); (g[k] = g[k] || []).push(x); return g; }, {})).map(n => n.length > 3 ? esc(n.length + ' tệp ' + n[0].bo_doc + (n[0].goi_san ? ' (đóng gói sẵn trong tệp dán)' : ' (đã nạp)') + ': ' + n.slice(0, 3).map(x => x.tep).join(', ') + '…') : n.map(x => esc(x.tep) + ' (bộ đọc ' + esc(x.bo_doc) + ', ' + (x.so_bang ? x.so_bang + ' bảng, ' : '') + (x.so_muc ? x.so_muc + ' mục, ' : '') + 'mã băm ' + esc(x.bam) + ', ' + (x.goi_san ? 'đóng gói sẵn ' : 'nạp ') + esc(x.luc) + ')').join('; ')).join('; ') : 'không có. Chỉ kiểm giao diện chung, không đối chiếu quy trình / UC / TC.'}</p>
+${htmlGhiThat(kq)}
 ${(kq.du_lieu_du_an || []).length ? '<h2 style="font-size:16px;margin-top:28px">Dữ liệu dự án — ' + kq.du_lieu_du_an.filter(x => x.co).length + '/' + kq.du_lieu_du_an.length + ' loại có</h2><table><thead><tr><th>Loại</th><th>Có</th><th>Chi tiết</th><th>Nguồn</th><th>Dùng cho</th></tr></thead><tbody>' + kq.du_lieu_du_an.map(x => '<tr class="' + (x.co ? '' : 'tb') + '"><td>' + esc(x.muc) + '</td><td>' + (x.co ? 'có' : 'KHÔNG') + '</td><td>' + esc(x.chi_tiet) + '</td><td>' + esc(x.nguon) + '</td><td>' + esc(x.dung_cho) + '</td></tr>').join('') + '</tbody></table>' + ((kq.tep_khong_nap_duoc || []).length ? '<p class=m><b>Tệp không nạp được ở lần nạp gần nhất (' + kq.tep_khong_nap_duoc.length + '):</b> ' + kq.tep_khong_nap_duoc.map(x => esc(x.tep) + ' — ' + esc(x.ly_do)).join('; ') + '</p>' : '') : ''}
 ${htmlDacTa(kq)}
 <p class=m><b>Kết luận</b> theo căn cứ: <b>Sai</b> = sự việc (máy chủ, trang báo lỗi…), chuẩn công khai (WCAG, ghi điều khoản) hoặc đặc tả / quy cách của dự án · <b>Lệch chuẩn</b> = trái điều các hệ thiết kế lớn cùng làm, dự án chưa định (mức thấp) · <b>Không thống nhất</b> = khác số đông trong chính app · <b>Cần xem</b> = ITA không chắc hoặc ngưỡng do ITA tự đặt, kèm lý do. Chỉ «Sai» và «Lệch chuẩn» có mức (cao / trung bình / thấp) và được tính là lỗi.</p>
@@ -189,6 +205,8 @@ window.ita = {
     if (!window.__itaHoSo && window.confirm('[ITA] Chưa có hồ sơ dự án.\n\nKiểm GIAO DIỆN THUẦN trên «' + location.hostname + '»?\n— Chỉ dùng trên môi trường kiểm thử.\n— Mọi lệnh POST bị chặn; phần quy trình / UC / TC ghi «Chưa kiểm».')) { apHoSo(taoHoSoTam()); nk('hồ sơ tạm', location.hostname); }
     if (!window.__itaHoSo) { const t = 'Không chạy: chưa có hồ sơ dự án. Bấm «⇪ Nạp thư mục» và chọn du-an/<tên dự án>/ (có ho-so.json), hoặc dán bản đóng gói sẵn dist/rieng/ita-<dự án>.js.'; console.warn('[ita] ' + t); CO.tienDo = t; capNhatBang(); return; }   // [13b]
     if (CO.bo && !(over && over.__bo)) over = Object.assign({}, over || {}, { __bo: CO.bo });   // [1.2] bộ đã chọn đi theo lần chạy (cả khi chạy tiếp sau tải lại)
+    // [1.9] ghi thật: hỏi xác nhận MỘT lần mỗi lần chạy (cả khi chạy tiếp sau tải lại trang); không đồng ý thì không chạy gì
+    if (BO_TEN[(over && over.__bo) || ''] === 'ghi-that' && !(await xacNhanGhiThat())) { console.log('[ita] Không chạy: «Ghi thật — theo vai» chưa được xác nhận.'); return; }
     TK = taiKhoan();
     MAT_PHIEN = ''; APP_SAP = '';
     nk('bắt đầu chạy', TK);
@@ -206,7 +224,8 @@ window.ita = {
     catch (e) { console.log('%c[ita] LỖI: ' + (e && e.message || e), 'color:#fff;background:#b00;padding:2px 6px'); }
     // tới được đây là lần chạy đã kết thúc trong trang (xong, dừng hoặc lỗi) → bỏ cờ "đang chạy";
     // nếu trang tự tải lại giữa chừng thì không tới được đây, cờ còn lại để lần nạp sau chạy tiếp
-    finally { try { await ketThucChup(); } catch (e) {}   // [1.8] tắt chia sẻ tab, lưu ảnh (trước cả khi trang tự tải lại)
+    finally { GHI_THAT.duyet = false; GHI_THAT.mo = false;   // [1.9] cửa ghi chỉ sống trong lần chạy đã xác nhận
+      try { await ketThucChup(); } catch (e) {}   // [1.8] tắt chia sẻ tab, lưu ảnh (trước cả khi trang tự tải lại)
     if (window.__itaGoHook) window.__itaGoHook(); CO.dangChay = false; CO.lanTiep = 0; if (!window.__itaDangRoi && !APP_SAP) { try { localStorage.removeItem(KEY_RUN); } catch (e) {} }   // [1.1] mất phiên: xoá cờ, không tự chạy tiếp
     if (APP_SAP) console.log('%c[ita] ỨNG DỤNG SẬP Ở "' + APP_SAP + '" — TRANG SẼ TẢI LẠI.\nAPP KẸT MÀN BÁO LỖI SANG CẢ MÀN KHÁC.\nSAU KHI TRANG TẢI XONG: DÁN LẠI ĐÚNG TỆP BUNDLE NÀY (bản ' + PHIEN_BAN + ') VÀO CONSOLE. Công cụ tự chạy tiếp từ mục đang dở và bỏ qua các màn đã sập.', 'color:#fff;background:#c62828;font-size:14px;font-weight:bold;padding:6px 10px');
     if (APP_SAP) { CO.tienDo = '⚠ Ứng dụng sập ở "' + APP_SAP + '". Đang tải lại trang để chạy tiếp (bản dán Console: dán lại tệp sau khi trang tải xong).'; setTimeout(() => { try { location.assign(location.origin + '/' + (location.pathname.split('/')[1] || '')); } catch (e) {} }, 1500); } if (MAT_PHIEN) { CO.tienDo = '⚠ Dừng vì mất phiên: ' + MAT_PHIEN + '. Đăng nhập lại cùng tài khoản — công cụ tự chạy tiếp.'; /* [1.1] không tự chờ đăng nhập rồi chạy tiếp */ } capNhatBang(); }
