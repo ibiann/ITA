@@ -129,15 +129,18 @@ function soanHoSoHoc(k) {
   ho_so._hoc = { ban: PHIEN_BAN, lan_chay: L, tu: k.tu, den: k.den, ghi_chu: 'Bản nháp ITA tự soạn từ quan sát. Chưa duyệt: xem từng dòng _nguon, sửa, rồi lưu vào du-an/<tên dự án>/ho-so.json' };
   // dòng cho báo cáo, kèm đối chiếu với hồ sơ đang dùng (nếu đã nạp hồ sơ thật)
   const dang = window.__itaHoSo && !window.__itaHoSo.giao_dien_thuan ? window.__itaHoSo : null;
+  const chuanSo = x => JSON.stringify(x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x);   // không phụ thuộc thứ tự khoá
   const lay = (o, d) => d.split('.').reduce((x, y) => x == null ? x : x[y], o);
-  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : JSON.stringify(lay(dang, d)) === JSON.stringify(v) ? 'khớp' : 'khác (hồ sơ: ' + JSON.stringify(lay(dang, d)).slice(0, 80) + ')';
-  const dong = [['ten_mien', 'ten_mien', h]];
-  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d]]);
-  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien.duong_dan', 'ghi_that', p.duong_dan], ['ghi_that.phien.vai', 'ghi_that', p.vai], ['ghi_that.phien.ten', 'ghi_that', p.ten]); }
-  dong.push(['post_cho_qua', 'post_cho_qua', []]);
+  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : chuanSo(lay(dang, d)) === chuanSo(v) ? 'khớp' : 'khác (hồ sơ: ' + JSON.stringify(lay(dang, d)).slice(0, 80) + ')';
+  // một dòng mỗi mục; tên đọc được + khoá trong ho-so.json. «phiên» gộp một dòng (đường dẫn, khoá vai, khoá tên cùng một căn cứ)
+  const TEN = { ten_mien: 'Tên máy', goc_duong_dan: 'Gốc đường dẫn của app', kieu_app: 'Kiểu app', 'ghi_that.phien': 'Nơi đọc vai của tài khoản', mau_man_loi: 'Chữ màn báo lỗi', post_cho_qua: 'Lệnh ghi được cho đi' };
+  const dong = [['ten_mien', 'ten_mien', h, h]];
+  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d], ho_so[d]]);
+  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien', 'ghi_that', p, 'GET ' + p.duong_dan + ' · vai: ' + p.vai + ' · tên: ' + p.ten]); }
+  dong.push(['post_cho_qua', 'post_cho_qua', [], 'để trống']);
   return {
     ho_so, lan_chay: L, doi_chieu: !!dang,
-    dong: dong.map(([d, n, v]) => ({ khoa: d, gia_tri: Array.isArray(v) ? '[] (rỗng)' : String(v), can_cu: ng[n] || '', so_voi: soVoi(d, v) })),
+    dong: dong.map(([d, n, v, hien]) => ({ khoa: d, ten: TEN[d] || d, gia_tri: String(hien), can_cu: ng[n] || '', so_voi: d === 'post_cho_qua' && dang ? 'ITA cố ý để trống (hồ sơ: ' + (dang.post_cho_qua || []).length + ' lệnh)' : soVoi(d, v) })),
     chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy (man_viec_chung)', 'tiền tố tên tài khoản (tien_to_tai_khoan)', 'mã yêu cầu sửa (ma_yeu_cau)', 'bật kiểm lưu form (kiem_luu)'],
   };
 }
@@ -146,6 +149,6 @@ function hocLenh(lenh) {
   if (lenh === 'xoa') { try { localStorage.removeItem(khoaHoc()); } catch (e) {} console.info('[ita] Đã quên mọi điều tự học trên ' + location.hostname + '.'); return null; }
   const k = docKhoHoc(); if (!k) { console.info('[ita] Chưa học được gì trên ' + location.hostname + '. Chạy kiểm một lần rồi gõ lại ita.hoc().'); return null; }
   const r = soanHoSoHoc(k);
-  console.table(r.dong.map(x => ({ 'mục': x.khoa, 'giá trị': x.gia_tri, 'căn cứ': x.can_cu, ...(r.doi_chieu ? { 'so với hồ sơ': x.so_voi } : {}) })));
+  console.table(r.dong.map(x => ({ 'mục': x.ten + ' (' + x.khoa + ')', 'giá trị': x.gia_tri, 'căn cứ': x.can_cu, ...(r.doi_chieu ? { 'so với hồ sơ': x.so_voi } : {}) })));
   return r.ho_so;
 }

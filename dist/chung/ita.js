@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:11:38+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:14:03+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
 if (!window.axe) {
 /*! axe v4.14.0
  * Copyright (c) 2015 - 2026 Deque Systems, Inc.
@@ -3741,15 +3741,18 @@ function soanHoSoHoc(k) {
   ho_so._hoc = { ban: PHIEN_BAN, lan_chay: L, tu: k.tu, den: k.den, ghi_chu: 'Bản nháp ITA tự soạn từ quan sát. Chưa duyệt: xem từng dòng _nguon, sửa, rồi lưu vào du-an/<tên dự án>/ho-so.json' };
   // dòng cho báo cáo, kèm đối chiếu với hồ sơ đang dùng (nếu đã nạp hồ sơ thật)
   const dang = window.__itaHoSo && !window.__itaHoSo.giao_dien_thuan ? window.__itaHoSo : null;
+  const chuanSo = x => JSON.stringify(x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x);   // không phụ thuộc thứ tự khoá
   const lay = (o, d) => d.split('.').reduce((x, y) => x == null ? x : x[y], o);
-  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : JSON.stringify(lay(dang, d)) === JSON.stringify(v) ? 'khớp' : 'khác (hồ sơ: ' + JSON.stringify(lay(dang, d)).slice(0, 80) + ')';
-  const dong = [['ten_mien', 'ten_mien', h]];
-  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d]]);
-  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien.duong_dan', 'ghi_that', p.duong_dan], ['ghi_that.phien.vai', 'ghi_that', p.vai], ['ghi_that.phien.ten', 'ghi_that', p.ten]); }
-  dong.push(['post_cho_qua', 'post_cho_qua', []]);
+  const soVoi = (d, v) => !dang ? '' : lay(dang, d) == null ? 'hồ sơ chưa có' : chuanSo(lay(dang, d)) === chuanSo(v) ? 'khớp' : 'khác (hồ sơ: ' + JSON.stringify(lay(dang, d)).slice(0, 80) + ')';
+  // một dòng mỗi mục; tên đọc được + khoá trong ho-so.json. «phiên» gộp một dòng (đường dẫn, khoá vai, khoá tên cùng một căn cứ)
+  const TEN = { ten_mien: 'Tên máy', goc_duong_dan: 'Gốc đường dẫn của app', kieu_app: 'Kiểu app', 'ghi_that.phien': 'Nơi đọc vai của tài khoản', mau_man_loi: 'Chữ màn báo lỗi', post_cho_qua: 'Lệnh ghi được cho đi' };
+  const dong = [['ten_mien', 'ten_mien', h, h]];
+  for (const d of ['goc_duong_dan', 'kieu_app', 'mau_man_loi']) if (d in ho_so) dong.push([d, d, ho_so[d], ho_so[d]]);
+  if (ho_so.ghi_that) { const p = ho_so.ghi_that.phien; dong.push(['ghi_that.phien', 'ghi_that', p, 'GET ' + p.duong_dan + ' · vai: ' + p.vai + ' · tên: ' + p.ten]); }
+  dong.push(['post_cho_qua', 'post_cho_qua', [], 'để trống']);
   return {
     ho_so, lan_chay: L, doi_chieu: !!dang,
-    dong: dong.map(([d, n, v]) => ({ khoa: d, gia_tri: Array.isArray(v) ? '[] (rỗng)' : String(v), can_cu: ng[n] || '', so_voi: soVoi(d, v) })),
+    dong: dong.map(([d, n, v, hien]) => ({ khoa: d, ten: TEN[d] || d, gia_tri: String(hien), can_cu: ng[n] || '', so_voi: d === 'post_cho_qua' && dang ? 'ITA cố ý để trống (hồ sơ: ' + (dang.post_cho_qua || []).length + ' lệnh)' : soVoi(d, v) })),
     chua_hoc: ['tên vai trong tài liệu (chỉ có mã vai)', 'lệnh ghi nào an toàn để cho qua', 'màn «việc chung» mọi vai đều thấy (man_viec_chung)', 'tiền tố tên tài khoản (tien_to_tai_khoan)', 'mã yêu cầu sửa (ma_yeu_cau)', 'bật kiểm lưu form (kiem_luu)'],
   };
 }
@@ -3758,7 +3761,7 @@ function hocLenh(lenh) {
   if (lenh === 'xoa') { try { localStorage.removeItem(khoaHoc()); } catch (e) {} console.info('[ita] Đã quên mọi điều tự học trên ' + location.hostname + '.'); return null; }
   const k = docKhoHoc(); if (!k) { console.info('[ita] Chưa học được gì trên ' + location.hostname + '. Chạy kiểm một lần rồi gõ lại ita.hoc().'); return null; }
   const r = soanHoSoHoc(k);
-  console.table(r.dong.map(x => ({ 'mục': x.khoa, 'giá trị': x.gia_tri, 'căn cứ': x.can_cu, ...(r.doi_chieu ? { 'so với hồ sơ': x.so_voi } : {}) })));
+  console.table(r.dong.map(x => ({ 'mục': x.ten + ' (' + x.khoa + ')', 'giá trị': x.gia_tri, 'căn cứ': x.can_cu, ...(r.doi_chieu ? { 'so với hồ sơ': x.so_voi } : {}) })));
   return r.ho_so;
 }
 /* ============================================================= *
@@ -4941,10 +4944,10 @@ function htmlViecCanSua(kq) {
 function htmlHocHoSo(kq) {
   const h = kq.ho_so_hoc; if (!h || !h.ho_so) return '';
   const tai = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(h.ho_so, null, 2));
-  const sv = x => !x ? '' : x === 'khớp' ? '<span style="color:#1b5e20">khớp</span>' : x === 'hồ sơ chưa có' ? '<span class=m>hồ sơ chưa có</span>' : '<b style="color:#8a4b00">' + esc(x) + '</b>';
+  const sv = x => !x ? '' : x === 'khớp' ? '<span style="color:#1b5e20">khớp</span>' : x === 'hồ sơ chưa có' || /^ITA cố ý/.test(x) ? '<span class=m>' + esc(x) + '</span>' : '<b style="color:#8a4b00">' + esc(x) + '</b>';
   return `<h2 style="font-size:16px;margin-top:28px">Hồ sơ dự án ITA tự học — chờ duyệt (${h.dong.length} mục, ${h.lan_chay} lần chạy)</h2>
 <p class=m>ITA soạn từ những gì thấy khi chạy trên ${esc(location.hostname)}. Đây là đề xuất, <b>không phải kết luận</b> và <b>chưa được dùng</b>: lần chạy này vẫn theo hồ sơ ${kq.ho_so_hoc.doi_chieu ? 'đã nạp' : 'tạm «giao diện thuần» (mọi lệnh ghi bị chặn)'}. Mục nào chưa đủ căn cứ thì để trống, không đoán.${h.luu ? '' : ' <b>Trình duyệt hết chỗ: chỉ có phần học của lần chạy này, chưa gộp với lần trước.</b>'}</p>
-<table><thead><tr><th>Mục</th><th>Giá trị đề xuất</th><th>Căn cứ</th>${h.doi_chieu ? '<th>So với hồ sơ đang dùng</th>' : ''}</tr></thead><tbody>${h.dong.map(x => `<tr><td><code>${esc(x.khoa)}</code></td><td><b>${esc(x.gia_tri)}</b></td><td>${esc(x.can_cu)}</td>${h.doi_chieu ? '<td>' + sv(x.so_voi) + '</td>' : ''}</tr>`).join('')}</tbody></table>
+<table><thead><tr><th>Mục</th><th>Giá trị đề xuất</th><th>Căn cứ</th>${h.doi_chieu ? '<th>So với hồ sơ đang dùng</th>' : ''}</tr></thead><tbody>${h.dong.map(x => `<tr><td><b>${esc(x.ten)}</b><br><code class=m style="font-size:12px">${esc(x.khoa)}</code></td><td><code>${esc(x.gia_tri)}</code></td><td>${esc(x.can_cu)}</td>${h.doi_chieu ? '<td>' + sv(x.so_voi) + '</td>' : ''}</tr>`).join('')}</tbody></table>
 <p><a download="ho-so.json" href="${tai}" style="display:inline-block;padding:6px 12px;border:1px solid #0b3d66;border-radius:4px;color:#0b3d66;text-decoration:none;font-weight:600">⤓ Tải bản nháp ho-so.json</a>
 <span class=m> — duyệt từng dòng «_nguon», đổi «ten», điền tên vai, rồi lưu vào du-an/&lt;tên dự án&gt;/ và nạp bằng «⇪ Nạp thư mục». Trong Console: ita.hoc() xem lại, ita.hoc('xoa') quên.</span></p>
 <p class=m>ITA chưa tự học được: ${h.chua_hoc.map(esc).join(' · ')}.</p>`;

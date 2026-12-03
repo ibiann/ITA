@@ -173,8 +173,9 @@ k = tt['ra'][0]
 assert set(tt['post']) <= {'/api/search'}, ('chỉ lệnh hồ sơ DQTV cho qua (post_cho_qua) được tới máy chủ', tt['post'])
 assert k['hoc']['doi_chieu'] is True, k['hoc']
 sv = {d['khoa']: d['so_voi'] for d in k['hoc']['dong']}
-for x in ('ten_mien', 'goc_duong_dan', 'kieu_app', 'ghi_that.phien.duong_dan', 'ghi_that.phien.vai', 'ghi_that.phien.ten'):
+for x in ('ten_mien', 'goc_duong_dan', 'kieu_app', 'ghi_that.phien'):
     assert sv.get(x) == 'khớp', (x, sv.get(x), sv)
 assert k['ho_so_sau']['ten'] == 'DQTV', 'hồ sơ đang dùng bị thay'
+(RA / 'hoc-doi-chieu.html').write_text(k['html'], encoding='utf-8')
 (RA / 'hoc-doi-chieu.txt').write_text('\n'.join('%-26s %-40s %s' % (d['khoa'], d['gia_tri'][:40], d['so_voi']) for d in k['hoc']['dong']) + '\n', encoding='utf-8')
-print('đạt: hàm tìm phiên (khoá lồng, bỏ câu dài) · học 2 lần trên app dáng DQTV: gốc /dqtv, rest-buoc, /api/session roles+fullName, chữ màn sập, 0 lệnh ghi, không áp, không lộ tên/thư/mã phiên, liên kết tải = bản nháp · app sạch: không đề xuất thêm · đối chiếu hồ sơ DQTV: 6/6 mục khớp')
+print('đạt: hàm tìm phiên (khoá lồng, bỏ câu dài) · học 2 lần trên app dáng DQTV: gốc /dqtv, rest-buoc, /api/session roles+fullName, chữ màn sập, 0 lệnh ghi, không áp, không lộ tên/thư/mã phiên, liên kết tải = bản nháp · app sạch: không đề xuất thêm · đối chiếu hồ sơ DQTV: 4/4 mục khớp (phiên gộp một dòng)')

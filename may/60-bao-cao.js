@@ -95,10 +95,10 @@ function htmlViecCanSua(kq) {
 function htmlHocHoSo(kq) {
   const h = kq.ho_so_hoc; if (!h || !h.ho_so) return '';
   const tai = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(h.ho_so, null, 2));
-  const sv = x => !x ? '' : x === 'khớp' ? '<span style="color:#1b5e20">khớp</span>' : x === 'hồ sơ chưa có' ? '<span class=m>hồ sơ chưa có</span>' : '<b style="color:#8a4b00">' + esc(x) + '</b>';
+  const sv = x => !x ? '' : x === 'khớp' ? '<span style="color:#1b5e20">khớp</span>' : x === 'hồ sơ chưa có' || /^ITA cố ý/.test(x) ? '<span class=m>' + esc(x) + '</span>' : '<b style="color:#8a4b00">' + esc(x) + '</b>';
   return `<h2 style="font-size:16px;margin-top:28px">Hồ sơ dự án ITA tự học — chờ duyệt (${h.dong.length} mục, ${h.lan_chay} lần chạy)</h2>
 <p class=m>ITA soạn từ những gì thấy khi chạy trên ${esc(location.hostname)}. Đây là đề xuất, <b>không phải kết luận</b> và <b>chưa được dùng</b>: lần chạy này vẫn theo hồ sơ ${kq.ho_so_hoc.doi_chieu ? 'đã nạp' : 'tạm «giao diện thuần» (mọi lệnh ghi bị chặn)'}. Mục nào chưa đủ căn cứ thì để trống, không đoán.${h.luu ? '' : ' <b>Trình duyệt hết chỗ: chỉ có phần học của lần chạy này, chưa gộp với lần trước.</b>'}</p>
-<table><thead><tr><th>Mục</th><th>Giá trị đề xuất</th><th>Căn cứ</th>${h.doi_chieu ? '<th>So với hồ sơ đang dùng</th>' : ''}</tr></thead><tbody>${h.dong.map(x => `<tr><td><code>${esc(x.khoa)}</code></td><td><b>${esc(x.gia_tri)}</b></td><td>${esc(x.can_cu)}</td>${h.doi_chieu ? '<td>' + sv(x.so_voi) + '</td>' : ''}</tr>`).join('')}</tbody></table>
+<table><thead><tr><th>Mục</th><th>Giá trị đề xuất</th><th>Căn cứ</th>${h.doi_chieu ? '<th>So với hồ sơ đang dùng</th>' : ''}</tr></thead><tbody>${h.dong.map(x => `<tr><td><b>${esc(x.ten)}</b><br><code class=m style="font-size:12px">${esc(x.khoa)}</code></td><td><code>${esc(x.gia_tri)}</code></td><td>${esc(x.can_cu)}</td>${h.doi_chieu ? '<td>' + sv(x.so_voi) + '</td>' : ''}</tr>`).join('')}</tbody></table>
 <p><a download="ho-so.json" href="${tai}" style="display:inline-block;padding:6px 12px;border:1px solid #0b3d66;border-radius:4px;color:#0b3d66;text-decoration:none;font-weight:600">⤓ Tải bản nháp ho-so.json</a>
 <span class=m> — duyệt từng dòng «_nguon», đổi «ten», điền tên vai, rồi lưu vào du-an/&lt;tên dự án&gt;/ và nạp bằng «⇪ Nạp thư mục». Trong Console: ita.hoc() xem lại, ita.hoc('xoa') quên.</span></p>
 <p class=m>ITA chưa tự học được: ${h.chua_hoc.map(esc).join(' · ')}.</p>`;
