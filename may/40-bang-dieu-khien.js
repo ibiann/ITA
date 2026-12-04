@@ -82,6 +82,7 @@ function veThe(t) {
       <div class="r"><label>Bộ cấu hình:
         <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>${(window.__itaHoSo || {}).ghi_that ? '<div class="muted" style="width:100%">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>' : ''}
       </div>
+      <div class="r" id="r-ghi-dong" style="display:none"><label title="Cổng ghi của hồ sơ dự án: chỉ bật khi đúng tên miền và tài khoản trong mục «ghi» của hồ sơ, rồi bấm Chạy và xác nhận. Không lưu: tải lại trang là tắt." style="color:#b71c1c;font-weight:600"><input type="checkbox" id="r-ghi"> ✍ Ghi thật (lệnh ghi không bị chặn)</label> <span class="muted" id="r-ghi-ly"></span></div>
       <div class="r"><label title="Chụp ngay lúc kiểm, chỉ màn lỗi mức cao / trung bình, có khung đánh dấu chỗ lỗi. Trình duyệt sẽ hỏi chia sẻ tab: chọn tab hiện tại. Không tắt chia sẻ cho tới hết lần chạy."><input type="checkbox" id="r-chup"> 📷 Chụp ảnh màn lỗi (cao / trung bình)</label></div>
       <div class="r"><button class="g" id="r-anh" disabled title="Tải một tệp ảnh có khung đánh dấu chỗ lỗi (riêng, không nằm trong báo cáo chính). Ảnh được lưu trong trình duyệt, giữ qua tải lại trang.">📷 Tải ảnh lỗi (0)</button><button class="g" id="r-xanh" disabled title="Xoá ảnh lỗi đã lưu của tài khoản này">🗑 Xoá ảnh</button></div>
       <div class="prog" id="r-prog">Chưa chạy.</div>
@@ -89,7 +90,9 @@ function veThe(t) {
     </div>`));
     // [1.8] ô «📷»: xin quyền chia sẻ tab NGAY trong cú bấm (đồng bộ, trước mọi await), xong mới chạy; không được quyền thì vẫn chạy, không ảnh
     const batChupNeuChon = () => root.getElementById('r-chup').checked ? ita.batChup() : Promise.resolve(true);
-    root.getElementById('r-chay').onclick = () => { const h = root.getElementById('r-hoso').value; batChupNeuChon().then(() => ita.chay(h ? { __bo: h } : undefined)); };   // [1.2] bộ áp cho lần chạy, không lưu
+    // [1.8.1] cổng ghi: chỉ cú bấm THẬT của người (isTrusted) khi ô «✍ Ghi thật» đang tích mới đặt GHI_BAM; đọc xong bỏ tích (không lưu)
+    const xinGhi = ev => { const o = root.getElementById('r-ghi'); GHI_BAM = (ev && ev.isTrusted && o && o.checked && root.getElementById('r-ghi-dong').style.display !== 'none') ? Date.now() : 0; if (o) o.checked = false; };
+    root.getElementById('r-chay').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; batChupNeuChon().then(() => ita.chay(h ? { __bo: h } : undefined)); };   // [1.2] bộ áp cho lần chạy, không lưu
     root.getElementById('r-tham').onclick = async () => {   // 3.6
       const rows = await ita.thamDo(); if (!rows) return;
       let box = root.getElementById('r-thamdo'); if (!box) { box = document.createElement('div'); box.id = 'r-thamdo'; root.getElementById('r-tham').closest('div').parentElement.appendChild(box); }
@@ -97,14 +100,14 @@ function veThe(t) {
     };
     root.getElementById('r-tam').onclick = () => { if (CO.tamDung) { ita.tiep(); root.getElementById('r-tam').textContent = '⏸ Tạm dừng'; } else { ita.tamDung(); root.getElementById('r-tam').textContent = '▶ Tiếp'; } };
     root.getElementById('r-dung').onclick = () => ita.dung();
-    root.getElementById('r-loi').onclick = () => { batChupNeuChon().then(() => ita.chayLaiLoi()); };
+    root.getElementById('r-loi').onclick = ev => { xinGhi(ev); batChupNeuChon().then(() => ita.chayLaiLoi()); };
     root.getElementById('r-nk').onclick = () => { const ds = docNK(); taiTep('ita-nhat-ky-' + slugTK() + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv', '\ufeffgiờ,tài khoản,loại,nội dung,url\n' + ds.map(x => [x.t, x.tk, x.loai, x.nd, x.url].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); ita.nhatKy(); };
     root.getElementById('r-nap').onclick = () => ita.nap();
     root.getElementById('r-napthu').onclick = () => ita.napThuMuc();
-    root.getElementById('r-dau').onclick = () => { const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
+    root.getElementById('r-dau').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
     root.getElementById('r-anh').onclick = () => ita.taiAnhLoi();
     root.getElementById('r-xanh').onclick = () => { const d = demAnh(); if (window.confirm('Xoá ' + d.n + ' ảnh lỗi đã lưu của tài khoản này?')) ita.xoaAnhLoi(); };
-    capNhatNutAnh();
+    capNhatNutAnh(); capNhatOGhi();   // [1.8.1]
     root.getElementById('r-tay').onclick = async () => { const n = root.getElementById('r-note'); n.textContent = 'Đang quét màn này…'; const ds = await ita.quetManNay(); n.textContent = 'Quét tay: ' + (ds ? ds.length : 0) + ' trường. Gom được ' + docTay().length + ' trường. Xuất: ita.xuat("truong-tay")'; };
     // gợi ý tiếp tục nếu có điểm dừng
     TK = taiKhoan();
@@ -211,6 +214,15 @@ function capNhatBang() {
   const p = root.getElementById('r-prog'); if (p) p.textContent = CO.dangChay ? ('Đang: ' + CO.tienDo) : (CO.tienDo || 'Xong.');
   const onRes = root.querySelector('.tabs button[data-t=res].on'); if (onRes) veThe('res');
   capNhatNutAnh();   // [1.8]
+  capNhatOGhi();   // [1.8.1]
+}
+// [1.8.1] ô «✍ Ghi thật»: chỉ hiện khi hồ sơ khai «ghi»; khoá (kèm lý do) khi sai tên miền / tài khoản
+function capNhatOGhi() {
+  if (!root) return;
+  const d = root.getElementById('r-ghi-dong'); if (!d) return;
+  const dk = dieuKienGhi(taiKhoan()); d.style.display = dk.co ? '' : 'none';
+  const o = root.getElementById('r-ghi'); if (o) { o.disabled = !dk.ok || !!CO.dangChay; if (!dk.ok) o.checked = false; }
+  const ly = root.getElementById('r-ghi-ly'); if (ly) ly.textContent = dk.co && !dk.ok ? '(không bật được: ' + dk.ly_do + ')' : '';
 }
 
 // In đối tượng JS có kèm /regex/ cho dễ đọc

@@ -5,6 +5,33 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`, `may/20-cau-hinh.js`), số trong CHANGELOG và số trên gói phát hành phải là **một**.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.1] — 04/12/2026 · bản PMS bắt kịp mã chung
+
+Nguồn: người dùng yêu cầu 04/12: `dist/rieng/ita-pms.js` (1.8.1) quá cũ so với bản DQTV và bản chung; cải thiện có căn cứ.
+
+- `dist/rieng/ita-pms.js` đóng gói lại từ `may/` (có 1.9 và 1.10: tự học hồ sơ dự án, bảng thu gọn «▁», viền trắng). `dist/chung/ita.js` và `dist/rieng/ita-dqtv.js` không dựng lại.
+- Đưa vào mã gốc hai phần trước chỉ có trong tệp PMS 1.8.1, ghép ba chiều từ chính tệp đó (nền `a7cf3e9`): cổng «✍ Ghi thật» (hồ sơ khối `ghi`, bốn điều như 1.8.1, bảng «Lệnh ghi đã gửi») và phần kiểm menu con trong nội dung (PMS «Cài đặt»).
+- Đổi tên khi ghép, vì 1.9 đã dùng tên cũ: biến đúng/sai `GHI_THAT` → `GHI_TICH`; trường kết quả `ghi_that` → `ghi_tich`; khoá điểm dừng `ghiThat` → `ghiTich`.
+- Khác 1.8.1: ô «✍ Ghi thật» không mở chồng lên bộ «Ghi thật — theo vai» (bộ đó có cửa ghi riêng, hẹp hơn).
+- Khác 1.8.1: bảng «Lệnh ghi đã gửi» không còn liệt kê POST chỉ đọc đã khai ở `post_cho_qua` (vd `who-am-i`): đó không phải lệnh ghi.
+- Hồ sơ PMS (`du-an/pms/ho-so.json`): thêm khối `ghi` (chép từ tệp 1.8.1) và `kiem_luu: true` (phép kiểm form Sửa / Lưu của P004; 26/11 chốt chỉ DQTV, 04/12 bật thêm cho PMS).
+- Khi đang «Ghi thật»: phép bấm Lưu thử và đổi công tắc không chạy (nếu chạy sẽ lưu thật); báo cáo ghi một dòng «không chạy» kèm lý do.
+- Sửa: dự án không có `gioi-han-o.json` (PMS) mà bật `kiem_luu` thì kết quả Lưu thử không hiện trong báo cáo. Nay hiện ở mục «Kiểm ô: lưu form · khớp dữ liệu máy chủ».
+- Sửa câu chữ: phép công tắc từng ghi «màn không báo lỗi nào» cả khi thông báo cũ còn trên màn (công cụ đã bấm công tắc đó trước). Nay ghi rõ thông báo có sẵn; mức vẫn «Cần xem».
+- Sửa lỗ ghi có sẵn từ 1.8.1: Dừng giữa lúc «Ghi thật» rồi bấm Chạy **không tích ô** (hoặc gọi `ita.chay()`) thì công cụ vẫn ghi và không hỏi. Nay chạy tiếp như vậy chỉ đọc; muốn ghi tiếp phải tích ô và xác nhận lại. Báo cáo có dải đỏ «CÓ PHẦN CHẠY GHI THẬT» và vẫn liệt kê lệnh đã ghi trước đó.
+- Sửa: lệnh đã ghi ngay trước khi trang tự tải lại bị rơi khỏi bảng «Lệnh ghi đã gửi». Nay lưu ngay. Danh sách đầy 500 thì dải đỏ ghi «từ 500 (danh sách cắt ở 500)».
+- Kiểm: `kiem/test_cong_ghi.mjs` — app giả dáng PMS, máy chủ đếm lệnh ghi, bấm chuột thật: không tích, Cancel, nút bị bấm bằng mã, gọi `ita.chay()`, sai tài khoản, sai tên máy → 0 lệnh ghi; tích + OK → lệnh ghi đi, 0 lần Lưu, 0 lần đổi công tắc; dừng rồi Chạy không tích → 0 lệnh ghi; tải lại khi công cụ nạp từ đầu trang → tự chạy tiếp vẫn ghi. Bài thử cũng đòi `dist/rieng/ita-pms.js` đúng bằng bản đóng gói lại. `verify/cong-ghi.mjs` — `dieuKienGhi` trên 616 tổ hợp.
+
+**Chưa kiểm / giới hạn**
+- Chưa chạy lần nào trên `pms.lab.linksafe.vn`.
+- Ô của PMS có mang thuộc tính `name` hay không: chưa xác nhận. Không có thì phép so ô với máy chủ và «lệnh lưu mang đúng ô» ra «Chưa thử được».
+- Công cụ nạp từ đầu trang (không phải dán Console), đang «Ghi thật» mà trang tự tải lại: tự chạy tiếp vẫn ghi, không hỏi lại (giữ như 1.8.1). Dán Console thì sau tải lại phải dán lại, bấm Chạy, tích ô và xác nhận.
+- Cổng nhận tài khoản theo tên hiện trên đầu trang. Nếu PMS cho đổi tên hiển thị thì người đổi tên thành «ITA …» qua được điều kiện tài khoản (như 1.8.1; chưa kiểm trên PMS).
+- `may/` đang là 1.10.1; lần sau dựng lại `ita.js` / `ita-dqtv.js` thì hai tệp đó cũng nhận cổng ghi và chốt «không bấm Lưu khi ghi thật».
+- «Ghi thật — theo vai» chưa dùng được cho PMS.
+- Bài thử hỏng sẵn từ trước, vẫn hỏng y như `d2ca265`: `test_dong_goi`, `test_luu_m1` (đòi đúng một dòng, thực tế mỗi màn một dòng, mức chấm đúng), `test_luu_m5` (thông báo cũ còn trên màn nên không ra «Đạt»), `test_luu_m6` (xem dòng dưới), `test_buoc7/14/16/17.mjs` (máy này thiếu tệp ngoài và gói `jsdom`). `test_buoc8/9` không chạy (ghi đè `du-an/dqtv/`).
+- Chờ người dùng quyết: ô bắt buộc để trống, app không hiện gì, chỉ trình duyệt đánh dấu → đang chấm «Đạt» (theo chốt 26/11, P004 M6); `test_luu_m6` lại đòi «Cần xem».
+
 ## [1.10] — 03/12/2026 · ITA tự học hồ sơ dự án (chỉ đề xuất, có căn cứ)
 
 Nguồn: người dùng chọn «tính năng mới: tự học» → «tự soạn hồ sơ dự án» (03/12). Bản nháp DQTV khôn nhờ `du-an/dqtv/ho-so.json` viết tay; trên app lạ `dist/chung/ita.js` chưa có hồ sơ nên mọi phép kiểm thiếu căn cứ. Vượt quy tắc 4 của roadmap theo lựa chọn của người dùng.
@@ -37,6 +64,15 @@ Nguồn: Bên B cho phép ghi trên bản thử `dqtv.linksafe.vn` và tự làm
 - Kiểm: `kiem/test_ghi_that.py` — app giả kiểu rest-buoc có máy chủ thật, 11 ca: đúng chặng → ĐẠT, không dòng SAI nào; sai chặng → SAI cao; 500 → SAI cao; chậm 2,5 giây → Cần xem; vai khác → SAI, không bấm; ô bắt buộc trống gửi được → SAI; app tự POST mỗi 50 ms → 0 lệnh lọt lúc chạy; không rõ vai → «KHÔNG GHI»; Cancel, khác tên máy, bộ chỉ đọc → 0 lệnh ghi. Làm hỏng có chủ ý (đóng cửa, bỏ so chặng, bỏ lọc vai, mở cửa không theo mã bước — 405 lệnh nền lọt): bài thử đều báo lỗi.
 - Bài thử hỏng sẵn từ trước 1.9 (y hệt ở cb896aa): `test_buoc8`, `test_buoc9`, `test_luu_m1`, `test_luu_m5`, `test_luu_m6`. `test_dong_goi` hỏng sẵn vì P004 chưa ghi số dòng — đã ghi bù.
 - Chưa làm: bước của vai khác cần đăng nhập vai đó (danh sách «vai chưa chạy» nhắc); bước có nút chữ khác tài liệu và máy chủ thì «Chưa kiểm»; ô chọn tự vẽ chưa điền được (ghi tên ô trong dòng); không thử tải nhiều người.
+
+## [1.8.1] — 25/11/2026 · chỉ bản PMS (`dist/rieng/ita-pms.js`) · cổng ghi thật
+
+Ghi bù ngày 04/12: commit `138cabb` («update») không có mục CHANGELOG. Nội dung đọc lại từ mã. Thay đổi **chỉ có trong tệp đóng gói này**: `may/` và `du-an/pms/ho-so.json` không có.
+
+- Thêm: cổng ghi thật. Mặc định vẫn chỉ đọc. Ghi chỉ bật khi đủ bốn điều: (1) hồ sơ khai `"ghi": { "ten_mien": [...], "tai_khoan": [...] }`; (2) đúng tên miền và đúng tài khoản đang đăng nhập; (3) tích ô «✍ Ghi thật» rồi bấm thật nút Chạy (lệnh Console hay `ita.dat` không bật được); (4) bấm OK ở hộp hỏi lại. Ô không lưu lại: tải lại trang là tắt.
+- Hồ sơ đóng gói: `pms.lab.linksafe.vn`, 6 tài khoản «ITA Thư ký / Chủ tọa / Đại biểu / Không nhóm / Quản trị tổ chức / Quản lý ủy ban».
+- Khi ghi thật vẫn không bấm: xoá / đặt lại / reset / đăng xuất, nút Lưu / gửi form.
+- Khác 1.9: 1.9 dùng khối `ghi_that` (trong `may/`, cho DQTV), không dùng khối `ghi` này.
 
 ## [1.8] — 20/11/2026 · đưa lại chụp ảnh màn lỗi cho bản DQTV
 

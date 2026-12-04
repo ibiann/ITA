@@ -65,7 +65,8 @@ async function chayTiepSauTaiLai(choRaTruoc) {
   // 3.5: chỉ TỰ chạy tiếp khi lá chắn có từ đầu trang; dán Console thì hiện nút để người bấm
   if (!(LC && LC.som)) { nhaLaChan(); CO.tienDo = 'Có lượt chạy dở của "' + TK + '" — bấm Chạy để chạy tiếp.'; capNhatBang(); console.info('[ita] ' + CO.tienDo); return; }
   console.info('[ita] Trang vừa tải lại giữa lúc chạy — tự chạy tiếp cho tài khoản "' + TK + '" (lần ' + (CO.lanTiep || 1) + ').');
-  await ita.chay(run.over);
+  GHI_TU_TIEP = true;   // [1.10.1] chỉ đường tự chạy tiếp này được dùng lại xác nhận ghi của lượt đang dở
+  try { await ita.chay(run.over); } finally { GHI_TU_TIEP = false; }
 }
 window.__itaChoDangNhap = chayTiepSauTaiLai;
 // [3.26.1] đọc lại dữ liệu đã nạp (IndexedDB) trước, để lượt chạy tiếp sau tải lại có đủ bảng đặc tả
