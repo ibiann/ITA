@@ -135,17 +135,21 @@ async function docCkptLon(ck) {
 const boDocCua = (ten, chu) => BO_DOC.find(b => { try { return b.nhan(ten, chu); } catch (e) { return false; } });
 
 // Đọc lại mọi tệp đã nạp rồi đưa bảng đặc tả vào phần đối chiếu. Mỗi bảng mang tên tệp (__tep) để báo cáo ghi căn cứ.
+let NAP_HUA = null;   // [1.9] lần nạp lúc khởi động (90-khoi-dong.js): hộp xác nhận ghi thật chờ nó xong để có bảng bước tài liệu
 async function apDungNap() {
   let ds;
   try { ds = (await kho('readonly', st => st.getAll())) || []; } catch (e) { console.warn('[ita] Không đọc được dữ liệu đã nạp: ' + e.message); ds = []; }
   // tệp đóng gói sẵn: chỉ dùng loại (bộ đọc) mà người dùng chưa tự nạp — nạp thư mục quy trình mới thì thay bộ quy trình đóng gói
   const goi = await docGoiSan(), loaiNap = new Set(ds.map(t => t.bo_doc));
   for (const t of goi) { const bd = boDocCua(t.ten, t.chu); if (bd && !loaiNap.has(bd.ten)) ds.push(Object.assign({ bo_doc: bd.ten }, t)); }
-  NAP_DA_DUNG = []; DM_V7 = null; DO_PHU = null; QUY_CACH = null; HO_SO_MAU = null;
+  NAP_DA_DUNG = []; DM_V7 = null; DO_PHU = null; QUY_CACH = null; HO_SO_MAU = null; QT_TL = null;
   // [1.1] hồ sơ mẫu đóng gói sẵn (dist/rieng/ita-<dự án>.js); tệp ho-so-mau.json người dùng tự nạp sẽ thay bên dưới
   { const g = window.__itaHoSoMau; if (g && g.loai === 'ho-so-mau' && Array.isArray(g.ho_so)) HO_SO_MAU = g.ho_so.filter(h => h && h.ma && /^\//.test(String(h.duong_dan || ''))).map(h => Object.assign({ quy_trinh: '', chang: '', nhan_chang: '', vai: '', tai_khoan: '' }, h)); }
   TT_QT_CO = !!window.__itaTrangThaiQT;
   if (!ds.length) return;   // chưa nạp gì: giữ nguyên (đặc tả dán Console, nếu có)
+  // [1.7.1] cùng loại (bộ đọc) + cùng nội dung (mã băm) — vd «ho-so.json» nạp lẻ rồi «du-an/ho-so.json» trong thư mục: dùng và liệt kê một lần.
+  // Giữ bản SAU CÙNG: loại nào cũng lấy tệp cuối («tệp sau thắng»), giữ bản đầu thì một tệp khác nằm giữa hai bản trùng sẽ thắng sai.
+  { const da = new Set(); ds = ds.reverse().filter(t => { if (!t.bam) return true; const k = t.bo_doc + '|' + t.bam; if (da.has(k)) return false; da.add(k); return true; }).reverse(); }
   const bang = [], gop = {};
   for (const t of ds) {
     const bd = BO_DOC.find(b => b.ten === t.bo_doc) || boDocCua(t.ten, t.chu);
@@ -161,6 +165,7 @@ async function apDungNap() {
   if (gop.ho_so && gop.ho_so.length) apHoSo(gop.ho_so[gop.ho_so.length - 1]);   // [13b] hồ sơ đã nạp thay hồ sơ đóng gói sẵn
   if (gop.quy_cach && gop.quy_cach.length) QUY_CACH = gop.quy_cach[gop.quy_cach.length - 1];
   if (gop.ho_so_mau && gop.ho_so_mau.length) HO_SO_MAU = gop.ho_so_mau;   // [1.1] dataset hồ sơ mẫu
+  QT_TL = gop.quy_trinh_tl && gop.quy_trinh_tl.length ? gop.quy_trinh_tl : null;   // [1.9] đáp án lượt dọc ghi thật
   // [1.3] sổ lỗi đã biết, giới hạn ô, trạng thái quy trình: tệp đã nạp thay bản đóng gói sẵn
   { const sau = k => gop[k] && gop[k].length ? gop[k][gop[k].length - 1] : null;
     if (sau('loi_da_biet')) window.__itaQuyTac = sau('loi_da_biet');

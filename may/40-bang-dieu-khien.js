@@ -13,10 +13,11 @@ function moBang() {
   <style>
     :host{all:initial}
     .w{font:13px/1.4 system-ui,Segoe UI,Arial;width:360px;max-height:80vh;display:flex;flex-direction:column;
-        background:#fff;color:#1a1a1a;border:1px solid #ccc;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);overflow:hidden}
-    .h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0b3d66;color:#fff;cursor:move}
+        background:#fff;color:#1a1a1a;border:1px solid #fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);overflow:hidden}
+    .w.gon .tabs,.w.gon .body{display:none}
+    .h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;color:#1a1a1a;border-bottom:1px solid #e3e3e3;cursor:move}
     .h b{flex:1;font-size:13px}
-    .h button{background:transparent;border:0;color:#fff;cursor:pointer;font-size:14px}
+    .h button{background:transparent;border:0;color:#1a1a1a;cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px}.h button:hover{background:#f0f0f0}
     .tabs{display:flex;border-bottom:1px solid #ddd}
     .tabs button{flex:1;padding:7px;border:0;background:#f4f4f4;cursor:pointer;font:inherit}
     .tabs button.on{background:#fff;font-weight:600;box-shadow:inset 0 -2px 0 #0b3d66}
@@ -32,11 +33,12 @@ function moBang() {
     tr.cao td{background:#fdecea}tr.tb td{background:#fff6e5}tr.row{cursor:pointer}tr.row:hover td{background:#eef5ff}
     .muted{color:#777;font-size:12px}
     .pill{display:inline-block;padding:1px 6px;border-radius:9px;font-size:11px}
+    .pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.pills .pill{cursor:pointer;font-size:12px;padding:2px 8px}
     .pill.cao{background:#c62828;color:#fff}.pill.tb{background:#e08600;color:#fff}.pill.thap{background:#777;color:#fff}
     select,input{font:inherit;padding:4px;border:1px solid #ccc;border-radius:4px}
   </style>
   <div class="w">
-    <div class="h" id="h"><b>ITA · kiểm giao diện</b><button id="min" title="Thu gọn (Alt+Shift+D)">▁</button></div>
+    <div class="h" id="h"><b>ITA · kiểm giao diện</b><button id="min" title="Thu gọn — bấm lại để mở (Alt+Shift+D: ẩn / hiện cả bảng)" aria-expanded="true">▁</button></div>
     <div class="tabs">
       <button data-t="run" class="on">Chạy</button>
       <button data-t="cfg">Cấu hình</button>
@@ -51,12 +53,15 @@ function moBang() {
     addEventListener('mousemove', e => { if (!on) return; host.style.left = (ox + e.clientX - sx) + 'px'; host.style.top = (oy + e.clientY - sy) + 'px'; });
     addEventListener('mouseup', () => on = false);
   })();
-  root.getElementById('min').onclick = () => host.style.display = 'none';
+  // [1.9] thu gọn còn thanh tiêu đề (bấm lại để mở); trước đây ẩn cả bảng, chỉ Alt+Shift+D mới hiện lại
+  root.getElementById('min').onclick = () => { const w = root.querySelector('.w'), gon = w.classList.toggle('gon'), b = root.getElementById('min');
+    b.textContent = gon ? '▢' : '▁'; b.title = gon ? 'Mở lại bảng' : 'Thu gọn — bấm lại để mở (Alt+Shift+D: ẩn / hiện cả bảng)'; b.setAttribute('aria-expanded', String(!gon)); };
   root.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { root.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on')); b.classList.add('on'); veThe(b.dataset.t); });
   veThe('run');
 }
 
-function el(html) { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+// [1.7.2] dùng <template>: trong <div>, trình duyệt vứt <tr>/<td> đứng ngoài <table> → hàng bảng kết quả chỉ còn cái nhãn rơi ra ngoài bảng
+function el(html) { const d = document.createElement('template'); d.innerHTML = html.trim(); return d.content.firstElementChild; }
 function esc(s) { return cheChuoi(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 function veThe(t) {
@@ -75,12 +80,16 @@ function veThe(t) {
         <button class="g" id="r-napthu" title="Chọn cả một thư mục; công cụ đọc từng tệp bên trong">⇪ Nạp thư mục</button>
       </div>
       <div class="r"><label>Bộ cấu hình:
-        <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option></select></label>
+        <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>${(window.__itaHoSo || {}).ghi_that ? '<div class="muted" style="width:100%">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>' : ''}
       </div>
+      <div class="r"><label title="Chụp ngay lúc kiểm, chỉ màn lỗi mức cao / trung bình, có khung đánh dấu chỗ lỗi. Trình duyệt sẽ hỏi chia sẻ tab: chọn tab hiện tại. Không tắt chia sẻ cho tới hết lần chạy."><input type="checkbox" id="r-chup"> 📷 Chụp ảnh màn lỗi (cao / trung bình)</label></div>
+      <div class="r"><button class="g" id="r-anh" disabled title="Tải một tệp ảnh có khung đánh dấu chỗ lỗi (riêng, không nằm trong báo cáo chính). Ảnh được lưu trong trình duyệt, giữ qua tải lại trang.">📷 Tải ảnh lỗi (0)</button><button class="g" id="r-xanh" disabled title="Xoá ảnh lỗi đã lưu của tài khoản này">🗑 Xoá ảnh</button></div>
       <div class="prog" id="r-prog">Chưa chạy.</div>
       <div class="muted" id="r-note"></div>
     </div>`));
-    root.getElementById('r-chay').onclick = () => { const h = root.getElementById('r-hoso').value; ita.chay(h ? { __bo: h } : undefined); };   // [1.2] bộ áp cho lần chạy, không lưu
+    // [1.8] ô «📷»: xin quyền chia sẻ tab NGAY trong cú bấm (đồng bộ, trước mọi await), xong mới chạy; không được quyền thì vẫn chạy, không ảnh
+    const batChupNeuChon = () => root.getElementById('r-chup').checked ? ita.batChup() : Promise.resolve(true);
+    root.getElementById('r-chay').onclick = () => { const h = root.getElementById('r-hoso').value; batChupNeuChon().then(() => ita.chay(h ? { __bo: h } : undefined)); };   // [1.2] bộ áp cho lần chạy, không lưu
     root.getElementById('r-tham').onclick = async () => {   // 3.6
       const rows = await ita.thamDo(); if (!rows) return;
       let box = root.getElementById('r-thamdo'); if (!box) { box = document.createElement('div'); box.id = 'r-thamdo'; root.getElementById('r-tham').closest('div').parentElement.appendChild(box); }
@@ -88,11 +97,14 @@ function veThe(t) {
     };
     root.getElementById('r-tam').onclick = () => { if (CO.tamDung) { ita.tiep(); root.getElementById('r-tam').textContent = '⏸ Tạm dừng'; } else { ita.tamDung(); root.getElementById('r-tam').textContent = '▶ Tiếp'; } };
     root.getElementById('r-dung').onclick = () => ita.dung();
-    root.getElementById('r-loi').onclick = () => ita.chayLaiLoi();
+    root.getElementById('r-loi').onclick = () => { batChupNeuChon().then(() => ita.chayLaiLoi()); };
     root.getElementById('r-nk').onclick = () => { const ds = docNK(); taiTep('ita-nhat-ky-' + slugTK() + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv', '\ufeffgiờ,tài khoản,loại,nội dung,url\n' + ds.map(x => [x.t, x.tk, x.loai, x.nd, x.url].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); ita.nhatKy(); };
     root.getElementById('r-nap').onclick = () => ita.nap();
     root.getElementById('r-napthu').onclick = () => ita.napThuMuc();
-    root.getElementById('r-dau').onclick = () => { const h = root.getElementById('r-hoso').value; ita.chayLaiTuDau(h ? { __bo: h } : undefined); };
+    root.getElementById('r-dau').onclick = () => { const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
+    root.getElementById('r-anh').onclick = () => ita.taiAnhLoi();
+    root.getElementById('r-xanh').onclick = () => { const d = demAnh(); if (window.confirm('Xoá ' + d.n + ' ảnh lỗi đã lưu của tài khoản này?')) ita.xoaAnhLoi(); };
+    capNhatNutAnh();
     root.getElementById('r-tay').onclick = async () => { const n = root.getElementById('r-note'); n.textContent = 'Đang quét màn này…'; const ds = await ita.quetManNay(); n.textContent = 'Quét tay: ' + (ds ? ds.length : 0) + ' trường. Gom được ' + docTay().length + ' trường. Xuất: ita.xuat("truong-tay")'; };
     // gợi ý tiếp tục nếu có điểm dừng
     TK = taiKhoan();
@@ -127,18 +139,21 @@ function veThe(t) {
     kq = (window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua) || kq;
     if (!kq) { body.appendChild(el('<div class="muted">Chưa có kết quả.</div>')); return; }
     const head = el(`<div>
-      <div class="r muted">${esc(kq.luc)} · ${kq.so_man_da_kiem} màn · cao ${kq.man_cao}, TB ${kq.man_trung_binh} · ô lỗi ${kq.o_nhap_co_loi}</div>
+      <div class="r muted">${esc(kq.luc)} · ${kq.so_man_da_kiem} màn · ${kq.man_co_van_de} có vấn đề · ô lỗi ${kq.o_nhap_co_loi}</div>
       <div class="r muted">Kiểm kê: ${kq.so_truong || 0} trường · ${kq.truong_co_loi || 0} trường có lỗi · ${kq.so_form_da_mo || 0} form đã mở${(kq.thieu_truong_so_voi_mong_doi || []).length ? ' · <b style="color:#c62828">thiếu ' + kq.thieu_truong_so_voi_mong_doi.length + ' trường</b>' : ''}</div>
       <div class="r">
         <label>Lọc: <select id="f-muc"><option value="">tất cả</option><option>Sai</option><option>Lệch chuẩn</option><option>Không thống nhất</option><option>Cần xem</option><option value="__truong">trường có lỗi</option><option value="__thieu">thiếu trường</option><option value="__mau">theo mẫu lỗi</option><option value="__ds">thiết kế &amp; ngôn từ</option></select></label>
       </div>
       <div class="r">
-        <button class="g" id="x-json">JSON</button><button class="g" id="x-csv">CSV</button><button class="g" id="x-html">HTML</button><button class="g" id="x-mau">Mẫu lỗi (CSV)</button><button class="b" id="x-truong">Danh mục trường (CSV)</button>
-      </div></div>`);
+        <button class="g" id="x-json">JSON</button><button class="g" id="x-csv">CSV</button><button class="g" id="x-html">HTML</button><button class="g" id="x-mau">Mẫu lỗi (CSV)</button><button class="b" id="x-truong">Danh mục trường (CSV)</button>${kq.ho_so_hoc ? '<button class="g" id="x-hoso" title="Bản nháp ho-so.json ITA tự soạn từ những gì thấy khi chạy, mỗi mục kèm căn cứ. Chỉ là đề xuất: duyệt rồi mới lưu vào du-an/&lt;tên dự án&gt;/">⤓ Hồ sơ tự học (' + kq.ho_so_hoc.dong.length + ' mục)</button>' : ''}
+      </div>
+      <div class="r"><button class="g" id="x-gon" title="Đổi giữa bảng đầy đủ và chỉ dải trạng thái (rê chuột lên nhãn để thấy tên màn, bấm để mở màn)"></button></div></div>`);
+    let gon = true;   // [1.7.2] true (mặc định) = chỉ dải trạng thái; bấm nút để mở rộng thành bảng
     body.appendChild(head);
     const wrap = el('<div id="res-tbl"></div>'); body.appendChild(wrap);
     const render = () => {
       const f = root.getElementById('f-muc').value;
+      const nx = root.getElementById('x-gon'); nx.textContent = gon ? '▤ Mở rộng bảng' : '▭ Gọn: chỉ trạng thái'; nx.disabled = f.startsWith('__');
       if (f === '__mau' || f === '__ds') {   // 3.6
         if (f === '__ds') { wrap.innerHTML = htmlThietKe(kq) || '<div class="muted">Không có dữ liệu (bản chạy cũ hoặc đã tắt).</div>'; return; }
         const ml = kq.mau_loi || []; wrap.innerHTML = ml.length ? '' : '<div class="muted">Không có mục khớp.</div>'; if (!ml.length) return;
@@ -159,6 +174,11 @@ function veThe(t) {
       const rows = (kq.van_de || []).filter(r => !f || r.ket_luan === f);
       wrap.innerHTML = rows.length ? '' : '<div class="muted">Không có mục khớp.</div>';
       if (!rows.length) return;
+      if (gon) {
+        const dai = el('<div class="pills"></div>');
+        rows.forEach(r => { const sp = el(`<span class="pill ${r.ket_luan === 'Sai' ? 'cao' : r.ket_luan === 'Lệch chuẩn' ? 'tb' : 'thap'}" title="${esc(r.tab)}">${esc(r.ket_luan || r.muc_do)}</span>`); sp.onclick = () => ita.moMan(r.url, r.tab); dai.appendChild(sp); });
+        wrap.appendChild(dai); return;
+      }
       const tb = el('<table><thead><tr><th>Màn</th><th>Kết luận</th><th>Vấn đề</th></tr></thead><tbody></tbody></table>');
       const body2 = tb.querySelector('tbody');
       rows.forEach(r => {
@@ -175,11 +195,13 @@ function veThe(t) {
       wrap.appendChild(tb);
     };
     root.getElementById('f-muc').onchange = render;
+    root.getElementById('x-gon').onclick = () => { gon = !gon; render(); };
     root.getElementById('x-json').onclick = () => ita.xuat('json');
     root.getElementById('x-csv').onclick = () => ita.xuat('csv');
     root.getElementById('x-html').onclick = () => ita.xuat('html');
     root.getElementById('x-mau').onclick = () => ita.xuat('mau');
     root.getElementById('x-truong').onclick = () => ita.xuat('truong');
+    if (kq.ho_so_hoc) root.getElementById('x-hoso').onclick = () => ita.xuat('ho-so');   // [1.10] seam: bỏ nút này là bỏ lối tải trên bảng (báo cáo HTML và ita.xuat('ho-so') vẫn còn)
     render();
   }
 }
@@ -188,6 +210,7 @@ function capNhatBang() {
   if (!root) return;
   const p = root.getElementById('r-prog'); if (p) p.textContent = CO.dangChay ? ('Đang: ' + CO.tienDo) : (CO.tienDo || 'Xong.');
   const onRes = root.querySelector('.tabs button[data-t=res].on'); if (onRes) veThe('res');
+  capNhatNutAnh();   // [1.8]
 }
 
 // In đối tượng JS có kèm /regex/ cho dễ đọc
@@ -206,7 +229,7 @@ function taiTep(ten, noiDung, kieu) {
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 function sangCSV(kq) {
-  const rows = kq.van_de || []; const cols = ['tab', 'url', 'ket_luan', 'can_cu', 'du_lieu_nhay_cam', 'api_loi', 'js_loi', 'quy_trinh_loi', 'quy_trinh_trang_thai', 'rong_nhung_api_loi', 'gia_loi_doc', 'o_khong_nhan', 'tieu_de_bi_cat', 'chu_la', 'phan_tram_vo_ly', 'so_dong_vuot_tong', 'van_dang_tai', 'tran_ngang', 'chan_ghi', 'nghi_ngo_so_lech',
+  const rows = kq.van_de || []; const cols = ['tab', 'url', 'ket_luan', 'can_cu', 'du_lieu_nhay_cam', 'api_loi', 'js_loi', 'quy_trinh_loi', 'quy_trinh_trang_thai', 'rong_nhung_api_loi', 'gia_loi_doc', 'o_khong_nhan', 'tieu_de_bi_cat', 'chu_la', 'phan_tram_vo_ly', 'so_dong_vuot_tong', 'van_dang_tai', 'tran_ngang', 'chan_ghi', 'chan_ghi_noi_dung', 'nghi_ngo_so_lech',
     'ma_enum_lo', 'cat_chu_khong_tooltip', 'chuoi_dai_khong_ngat', 'dinh_dang_ngay_tron', 'dinh_dang_so_tron', 'tieu_de_lech_menu', 'nut_chinh_nhieu', 'can_xac_nhan'];
   const q = v => '"' + cheChuoi(v == null ? '' : v).replace(/"/g, '""') + '"';
   return '\ufeff' + cols.join(',') + '\n' + rows.map(r => cols.map(c => q(r[c])).join(',')).join('\n');

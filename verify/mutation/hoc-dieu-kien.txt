@@ -1,0 +1,58 @@
+$ node kiem/test_hoc_tinh_chat.mjs
+mutate hoc-dieu-kien
+files may/39-hoc-ho-so.js
+planted 25 of 520 possible edits (sampled, seed 2, at most 25).
+killed    11. The check failed on a planted defect.
+survived  14. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     11 of 25 caught of the defects that ran, 44%.
+
+survivors. Each is a defect the check did not notice.
+  may/39-hoc-ho-so.js:19  number: 20 becomes 21
+  may/39-hoc-ho-so.js:31  operand: delete !o ||
+  may/39-hoc-ho-so.js:31  logic: || becomes &&
+  may/39-hoc-ho-so.js:32  number: 60 becomes 61
+  may/39-hoc-ho-so.js:44  operand: delete || typeof o !== 'object'
+  may/39-hoc-ho-so.js:57  number: 300 becomes 301
+  may/39-hoc-ho-so.js:69  logic: || becomes &&
+  may/39-hoc-ho-so.js:76  word: 'ita-panel-host' becomes 'string'
+  may/39-hoc-ho-so.js:115  number: 1 becomes 0
+  may/39-hoc-ho-so.js:117  arithmetic: + becomes -
+  may/39-hoc-ho-so.js:124  arithmetic: - becomes +
+  may/39-hoc-ho-so.js:134  word: 'string' becomes 'object'
+  may/39-hoc-ho-so.js:138  word: 'kieu_app' becomes 'string'
+  may/39-hoc-ho-so.js:139  arithmetic: + becomes -
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    may/39-hoc-ho-so.js:15  arithmetic: + becomes -. exit 1
+  survived  may/39-hoc-ho-so.js:19  number: 20 becomes 21
+  killed    may/39-hoc-ho-so.js:23  number: 0 becomes 1. exit 1
+  survived  may/39-hoc-ho-so.js:31  operand: delete !o ||
+  survived  may/39-hoc-ho-so.js:31  logic: || becomes &&
+  killed    may/39-hoc-ho-so.js:31  word: 'object' becomes 'main'. exit 1
+  survived  may/39-hoc-ho-so.js:32  number: 60 becomes 61
+  killed    may/39-hoc-ho-so.js:36  number: 1 becomes 0. exit 1
+  survived  may/39-hoc-ho-so.js:44  operand: delete || typeof o !== 'object'
+  killed    may/39-hoc-ho-so.js:45  word: 'object' becomes 'string'. exit 1
+  killed    may/39-hoc-ho-so.js:45  word: 'allowed' becomes 'main'. exit 1
+  killed    may/39-hoc-ho-so.js:56  condition: /^\/system\/(autoupdate|auth\/who-am-i)$/.test(p) becomes true. exit 1
+  killed    may/39-hoc-ho-so.js:56  condition: /^\/system\/(autoupdate|auth\/who-am-i)$/.test(p) becomes false. exit 1
+  survived  may/39-hoc-ho-so.js:57  number: 300 becomes 301
+  survived  may/39-hoc-ho-so.js:69  logic: || becomes &&
+  survived  may/39-hoc-ho-so.js:76  word: 'ita-panel-host' becomes 'string'
+  killed    may/39-hoc-ho-so.js:114  operand: delete && tuyen.length === 1. exit 1
+  survived  may/39-hoc-ho-so.js:115  number: 1 becomes 0
+  killed    may/39-hoc-ho-so.js:116  word: 'rest-buoc' becomes 'string'. exit 1
+  survived  may/39-hoc-ho-so.js:117  arithmetic: + becomes -
+  survived  may/39-hoc-ho-so.js:124  arithmetic: - becomes +
+  killed    may/39-hoc-ho-so.js:127  arithmetic: + becomes -. exit 1
+  survived  may/39-hoc-ho-so.js:134  word: 'string' becomes 'object'
+  survived  may/39-hoc-ho-so.js:138  word: 'kieu_app' becomes 'string'
+  survived  may/39-hoc-ho-so.js:139  arithmetic: + becomes -
