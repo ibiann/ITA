@@ -117,3 +117,11 @@ ts	id	event	commit	hash	note	result
 2026-12-04T09:53:58Z	cong-ghi-bat-bien	amend	113f7a7	409cd813336d7b16	was {"property":"không tích ô / Cancel / nút bị bấm bằng mã / ita.chay() / sai tài khoản / sai tên máy: 0 lệnh ghi tới máy chủ và lần chạy vẫn xong; tích + bấm thật + OK: một lần chạy ghi, bấm Lưu và công tắc 0 lần, báo cáo liệt kê đúng số lệnh, ô tự bỏ tích; menu con «Cài đặt» được mở","covers":"may/30-loi-kiem.js","command":"node kiem/test_cong_ghi.mjs","level":"sampled"} evidence: covers list was recorded with one file only	unchecked
 2026-12-04T09:54:01Z	cong-ghi-bat-bien	run	113f7a7	409cd813336d7b16	exit 0, 97.3 s	holds
 2026-12-04T10:05:06Z	cong-ghi-bat-bien	mutate	113f7a7	409cd813336d7b16	killed 4, survived 1, invalid 0. 5 planted. Report in verify/mutation/cong-ghi-bat-bien.txt	killed 4 of 5
+2026-12-04T10:05:35Z	waived-kiem-test-cong-ghi-mjs	waive	12867b7		a test file: it is the check of cong-ghi-bat-bien itself	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-dqtv-kiem-tra-dacta-5-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-dqtv-kiem-tra-dacta-3-26-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-dqtv-kiem-tra-dacta-3-30-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-dqtv-kiem-tra-dacta-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-dqtv-kiem-tra-v3-1-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-dqtv-kiem-tra-v3-6-user-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
+2026-12-04T10:05:35Z	waived-base-script-scrap-kiemui-v4-js	waive	12867b7		owner's archive of old scripts, not built into any bundle and not touched by this run	waived
