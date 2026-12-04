@@ -1,0 +1,7 @@
+[
+ { "file": "may/30-loi-kiem.js", "find": "    if (!chanGhi) return khong('đang «Ghi thật»: bấm Lưu thử sẽ lưu thật');   // [1.10.1]\n    if (!nvOk())", "replace": "    if (!nvOk())", "why": "bỏ chốt trong bamLuuThu" },
+ { "file": "may/30-loi-kiem.js", "find": "    if (!DU_AN.kiem_luu || !chanGhi || !nvOk()) return;", "replace": "    if (!DU_AN.kiem_luu || !nvOk()) return;", "why": "đổi công tắc khi đang ghi thật" },
+ { "file": "may/40-bang-dieu-khien.js", "find": "GHI_BAM = (ev && ev.isTrusted && o", "replace": "GHI_BAM = (ev && o", "why": "nhận cả cú bấm bằng mã" },
+ { "file": "may/30-loi-kiem.js", "find": "    return window.confirm('[ITA] CHẾ ĐỘ GHI THẬT", "replace": "    return true || window.confirm('[ITA] CHẾ ĐỘ GHI THẬT", "why": "bỏ hộp hỏi lại" },
+ { "file": "may/30-loi-kiem.js", "find": "else if (TUYEN_MUC && TUYEN_MUC !== '/'", "replace": "else if (false && TUYEN_MUC !== '/'", "why": "bỏ phần mở menu con trong «Cài đặt»" }
+]

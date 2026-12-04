@@ -17,7 +17,14 @@ let n = 0, duoc = 0;
 for (const g of GHI) for (const host of HOST) for (const tk of TK) {
   const r = tao({ ghi: g }, { hostname: host })(tk); n++; if (r.ok) duoc++;
   assert.equal(r.ok, luat(g, host, tk), JSON.stringify({ g, host, tk, r }));
-  if (!r.ok) assert.ok(r.ly_do, 'từ chối mà không nói lý do');
+  const coGhi = !!(g && typeof g === 'object');
+  assert.equal(r.co, coGhi, 'co (hiện ô trên bảng) sai: ' + JSON.stringify({ g, r }));
+  // lý do phải đúng chỗ hỏng: người đọc nhìn dòng này dưới ô bị khoá
+  const tmDung = coGhi && Array.isArray(g.ten_mien) && g.ten_mien.map(chuan).includes(host.toLowerCase());
+  const coTk = coGhi && Array.isArray(g.tai_khoan) && g.tai_khoan.map(chuan).some(Boolean);
+  const mong = r.ok ? '' : !coGhi ? 'hồ sơ dự án không khai «ghi»' : !tmDung ? 'tên miền «' + host + '» không nằm trong ghi.ten_mien của hồ sơ'
+    : !coTk ? 'hồ sơ chưa khai ghi.tai_khoan (tài khoản kiểm thử được phép ghi)' : 'tài khoản «' + (tk || '(không nhận ra)') + '» không nằm trong ghi.tai_khoan của hồ sơ';
+  assert.equal(r.ly_do, mong, JSON.stringify({ g, host, tk }));
 }
 assert.ok(duoc > 0 && duoc < n);
 console.log('đạt: dieuKienGhi khớp luật trên', n, 'tổ hợp,', duoc, 'được ghi');

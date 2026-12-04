@@ -107,3 +107,13 @@ ts	id	event	commit	hash	note	result
 2026-12-03T07:39:48Z	waived-may-70-nap-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
 2026-12-03T07:39:48Z	waived-may-90-khoi-dong-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
 2026-12-03T07:39:48Z	waived-thu-vien-axe-core-4-14-0-axe-min-js	waive	e02ae58		changed on dev before this run (1.9 and earlier, commits up to b147d28); outside the 1.10 brief, not touched by it	waived
+2026-12-04T09:51:41Z	cong-ghi-dieu-kien	add	113f7a7	11610a724b212b4d	dieuKienGhi chỉ trả ok khi hồ sơ khai ghi.ten_mien chứa đúng tên máy và ghi.tai_khoan chứa đúng tài khoản (so cả chuỗi, không phân biệt hoa thường); từ chối thì có lý do	unchecked
+2026-12-04T09:51:41Z	cong-ghi-dieu-kien	run	113f7a7	11610a724b212b4d	exit 0, 0.1 s	holds
+2026-12-04T09:51:45Z	cong-ghi-dieu-kien	mutate	113f7a7	11610a724b212b4d	killed 21, survived 11, invalid 0. 32 planted. Report in verify/mutation/cong-ghi-dieu-kien.txt	killed 21 of 32
+2026-12-04T09:52:01Z	cong-ghi-dieu-kien	run	113f7a7	11610a724b212b4d	exit 0, 0.1 s	holds
+2026-12-04T09:52:05Z	cong-ghi-dieu-kien	mutate	113f7a7	11610a724b212b4d	killed 31, survived 1, invalid 0. 32 planted. Report in verify/mutation/cong-ghi-dieu-kien.txt	killed 31 of 32
+2026-12-04T09:52:05Z	cong-ghi-bat-bien	add	113f7a7	c7439db898062b04	không tích ô / Cancel / nút bị bấm bằng mã / ita.chay() / sai tài khoản / sai tên máy: 0 lệnh ghi tới máy chủ và lần chạy vẫn xong; tích + bấm thật + OK: một lần chạy ghi, bấm Lưu và công tắc 0 lần, báo cáo liệt kê đúng số lệnh, ô tự bỏ tích; menu con «Cài đặt» được mở	unchecked
+2026-12-04T09:52:15Z	cong-ghi-bat-bien	run	113f7a7	c7439db898062b04	exit 0, 96.3 s	holds
+2026-12-04T09:53:58Z	cong-ghi-bat-bien	amend	113f7a7	409cd813336d7b16	was {"property":"không tích ô / Cancel / nút bị bấm bằng mã / ita.chay() / sai tài khoản / sai tên máy: 0 lệnh ghi tới máy chủ và lần chạy vẫn xong; tích + bấm thật + OK: một lần chạy ghi, bấm Lưu và công tắc 0 lần, báo cáo liệt kê đúng số lệnh, ô tự bỏ tích; menu con «Cài đặt» được mở","covers":"may/30-loi-kiem.js","command":"node kiem/test_cong_ghi.mjs","level":"sampled"} evidence: covers list was recorded with one file only	unchecked
+2026-12-04T09:54:01Z	cong-ghi-bat-bien	run	113f7a7	409cd813336d7b16	exit 0, 97.3 s	holds
+2026-12-04T10:05:06Z	cong-ghi-bat-bien	mutate	113f7a7	409cd813336d7b16	killed 4, survived 1, invalid 0. 5 planted. Report in verify/mutation/cong-ghi-bat-bien.txt	killed 4 of 5
