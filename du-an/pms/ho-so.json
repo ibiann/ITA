@@ -9,6 +9,11 @@
     "/system/presenter/handle_request"
   ],
   "cuoc_hop_mau": 87,
+  "kiem_luu": true,
+  "ghi": {
+    "ten_mien": ["pms.lab.linksafe.vn"],
+    "tai_khoan": ["ITA Thư ký", "ITA Chủ tọa", "ITA Đại biểu", "ITA Không nhóm", "ITA Quản trị tổ chức", "ITA Quản lý ủy ban"]
+  },
   "tai_khoan": [
     { "dang_nhap": "ita.thuky", "ten_hien": "ITA Thư ký", "vai": "CHU_TOA_QUAN_TRI", "nhom_app": "Quản trị viên" },
     { "dang_nhap": "ita.chutoa", "ten_hien": "ITA Chủ tọa", "vai": "CHU_TOA_QUAN_TRI", "nhom_app": "Chủ tọa" },
@@ -18,6 +23,8 @@
     { "dang_nhap": "ita.qluyban", "ten_hien": "ITA Quản lý ủy ban", "vai": "QUAN_LY_UY_BAN", "nhom_app": "" }
   ],
   "_nguon": {
+    "ghi": "Trung 25/11: PMS lab cho phép ghi. Chỉ các tài khoản kiểm thử ita.* (tên hiện ở đầu trang, so cả chuỗi); tài khoản khác (Administrator…) vẫn chỉ đọc. Bật bằng ô «✍ Ghi thật» trên bảng + xác nhận đầu lần chạy.",
+    "kiem_luu": "Trung 04/12: bản PMS bắt kịp bản mới nhất. Các phép kiểm form Sửa / Lưu (P004, 26/11 chốt cho DQTV) nay bật cho PMS; chỉ chạy khi lá chắn đang chặn ghi. Chưa chạy trên PMS thật.",
     "ten_mien": "lab của dự án (DOCS/80-setup-3-cuoc-hop-demo-khach-hang-2026-07-12.md)",
     "kieu_app": "OpenSlides 4: dữ liệu đi qua SharedWorker (openslides-client/client/src/app/openslides-main-module/services/shared-worker.service.ts:108); ITA đọc nhóm + quyền qua who-am-i + autoupdate (35-kieu-app.js)",
     "chon_tai_khoan": "openslides-client/client/src/app/site/modules/global-headbar/components/account-button/account-button.component.html: span đầu tiên có title = tên ngắn của tài khoản, span sau = nhóm",
