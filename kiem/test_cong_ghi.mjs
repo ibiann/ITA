@@ -8,7 +8,9 @@
 //  - console:   tích ô rồi gọi ita.chay() → không hỏi, 0 lệnh ghi
 //  - sai_tk:    tài khoản ngoài ghi.tai_khoan → ô bị khoá, 0 lệnh ghi
 //  - sai_mien:  tên máy ngoài ghi.ten_mien    → ô bị khoá, 0 lệnh ghi
-// Chạy: node kiem/test_cong_ghi.mjs                 (cần google-chrome, python3)
+//  - dung_chay: đang ghi thì Dừng, rồi bấm Chạy thật KHÔNG tích (chạy tiếp từ điểm dừng) → không hỏi, 0 lệnh ghi mới, báo cáo vẫn liệt kê lệnh đã ghi trước đó
+//  - tai_lai:   công cụ nạp từ đầu trang, trang tải lại giữa lúc ghi → tự chạy tiếp vẫn ghi (giữ như 1.8.1)
+// Chạy: node kiem/test_cong_ghi.mjs                 (cần google-chrome, python3; CHI=<tên ca,…> chạy riêng vài ca)
 //       node kiem/test_cong_ghi.mjs <tệp ITA.js>    kiểm một bản đóng gói khác (dùng để cho thấy bài thử báo lỗi trên bản bị làm hỏng)
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -21,6 +23,10 @@ import assert from 'node:assert/strict';
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const T = mkdtempSync(join(tmpdir(), 'ita-cong-'));
 const tep = process.argv[2] ? resolve(process.argv[2]) : join(T, 'tool.js');
+// tệp đã giao phải đúng bằng bản đóng gói lại từ may/ (bỏ dòng đầu có giờ đóng gói)
+if (!process.argv[2]) { const moi = join(T, 'pms.js'); execFileSync('python3', ['-I', join(GOC, 'cong-cu/dong_goi.py'), '--du-an', 'pms', '--ra', moi], { stdio: 'ignore' });
+  const than = f => readFileSync(f, 'utf8').split('\n').slice(1).join('\n');
+  assert.ok(than(moi) === than(join(GOC, 'dist/rieng/ita-pms.js')), 'dist/rieng/ita-pms.js khác bản đóng gói lại: chạy python3 -I cong-cu/dong_goi.py --du-an pms'); }
 if (!process.argv[2]) execFileSync('python3', ['-I', join(GOC, 'cong-cu/dong_goi.py'), '--ra', tep], { stdio: 'ignore' });
 let TOOL = readFileSync(tep, 'utf8').trimEnd();
 assert.ok(TOOL.endsWith('})();'));
@@ -59,7 +65,7 @@ const TRANG = (hoSo, tk) => `<!doctype html><meta charset="utf-8"><body>
 
 const nghi = ms => new Promise(r => setTimeout(r, ms));
 
-async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich = false, bam = 'that', traLoi = true } = {}) {
+async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich = false, bam = 'that', traLoi = true, giua = '' } = {}) {
   const ghi = [], ghe = [];
   const hoSo = { ...PMS, ten_mien: '127.0.0.1', ghi: { ...PMS.ghi, ten_mien: tenMienGhi } };
   const sv = createServer((q, r) => {
@@ -106,14 +112,27 @@ async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich 
     if (bam === 'that') await bamThat('r-chay');
     else if (bam === 'may') await goiHam('r-chay', 'function(){ this.click(); }');
     else await tinh('ita.chay(); true');
-    const het = Date.now() + 240000; let xong = false;
-    while (!xong && Date.now() < het) { await nghi(700); xong = await tinh('!!(window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua)'); }
-    assert.ok(xong, ca + ': chạy quá 240 giây');
+    const choXong = async () => {
+      const het = Date.now() + 240000; let xong = false;
+      while (!xong && Date.now() < het) { await nghi(700); xong = await tinh('!!(window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua)').catch(() => false); }
+      assert.ok(xong, ca + ': chạy quá 240 giây');
+    };
+    let truoc = 0;
+    if (giua) {   // cắt ngang ngay sau lệnh ghi đầu tiên
+      for (let i = 0; i < 600 && !ghi.some(x => x.includes('user.set_present')); i++) await nghi(100);
+      assert.ok(ghi.some(x => x.includes('user.set_present')), ca + ': chưa thấy lệnh ghi nào để cắt ngang');
+      if (giua === 'dung') {
+        await tinh('ita.dung(); true'); await choXong(); await nghi(1500);
+        truoc = ghi.length; ghi.length = 0; await tinh('window.__ITA_AUDIT = null; true');
+        await bamThat('r-chay');
+      } else { await goi('Page.reload'); await nghi(1000); truoc = ghi.length; ghi.length = 0; }
+    }
+    await choXong();
     const kq = await tinh(`(() => { const k = window.__ITA_AUDIT.ketQua; return { ghi_tich: k.ghi_tich, lenh: k.lenh_ghi_da_gui || [], o_nhap: JSON.stringify(k).match(/LUU_[A-Z_]+|CONG_TAC_TRA_LAI/g) || [], html: window.__itaThu.html(k), xac: window.__XAC, bq: (k.bo_qua_khong_bam || []).map(x => x.chu + ': ' + x.ly_do), khoa: Object.keys(k).join(' ') }; })()`);
     await nghi(500);
     o.tichSau = await goiHam('r-ghi', 'function(){ return this.checked; }');
     so.close();
-    return { ghi: [...ghi], ghe, kq, ...o };
+    return { ghi: [...ghi], ghe, kq, truoc, ...o };
   } finally {
     const tat = new Promise(r => c.once('exit', r)); c.kill('SIGKILL'); await tat; sv.closeAllConnections(); sv.close();
   }
@@ -122,6 +141,7 @@ async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich 
 const dem = (k, a) => k.ghi.filter(x => x.includes(a)).length;
 const loi = [];
 async function ca(ten, tuy, kiem) {
+  if (process.env.CHI && !process.env.CHI.split(',').includes(ten)) return;
   try { const k = await chay(ten, tuy); console.log(ten.padEnd(9), '· lệnh ghi tới máy chủ:', k.ghi.length, '(Lưu', dem(k, 'meeting.update') + ', công tắc', dem(k, 'meeting.toggle') + ', Có mặt', dem(k, 'user.set_present') + ') · hỏi', k.kq.xac.length, '· ô khoá', k.khoa); kiem(k); }
   catch (e) { loi.push(ten + ': ' + e.message.split('\n').slice(0, 6).join(' | ').slice(0, 600)); console.log(ten.padEnd(9), '✗'); }
 }
@@ -149,7 +169,15 @@ await ca('bam_may', { tich: true, bam: 'may' }, k => { chiDoc(k); assert.equal(k
 await ca('console', { tich: true, bam: 'console' }, k => { chiDoc(k); assert.equal(k.kq.xac.length, 0); });
 await ca('sai_tk', { tk: 'Administrator', tich: true }, k => { chiDoc(k); assert.equal(k.khoa, true); assert.equal(k.kq.xac.length, 0); });
 await ca('sai_mien', { tenMienGhi: ['khac.vn'], tich: true }, k => { chiDoc(k); assert.equal(k.khoa, true); assert.equal(k.kq.xac.length, 0); });
+await ca('dung_chay', { tich: true, giua: 'dung' }, k => {
+  assert.deepEqual(k.ghi, [], 'chạy tiếp không tích ô mà vẫn ghi'); assert.equal(k.kq.ghi_tich, false); assert.equal(k.kq.xac.length, 1, 'chỉ được hỏi ở lần đầu');
+  assert.ok(k.truoc >= 1); assert.equal(k.kq.lenh.length, k.truoc, 'báo cáo giấu lệnh đã ghi trước khi dừng');
+  assert.ok(k.kq.html.includes('GHI THẬT') && k.kq.html.includes('trước khi dừng') && k.kq.html.includes('user.set_present'), 'báo cáo không nói phần trước đã ghi thật');
+});
+await ca('tai_lai', { tich: true, giua: 'tai_lai' }, k => {
+  assert.equal(k.kq.ghi_tich, true, 'tự chạy tiếp sau tải lại mất chế độ ghi'); assert.equal(k.kq.xac.length, 0); assert.ok(k.kq.lenh.length >= k.truoc + k.ghi.length);
+});
 
 try { rmSync(T, { recursive: true, force: true }); } catch (e) {}
 if (loi.length) { console.error('HỎNG:\n- ' + loi.join('\n- ')); process.exit(1); }
-console.log('đạt: chỉ ghi khi đủ bốn điều · ghi thật không bấm Lưu / công tắc · báo cáo liệt kê đủ lệnh · menu con «Cài đặt» được mở');
+console.log('đạt: chỉ ghi khi đủ bốn điều · dừng rồi Chạy không tích thì không ghi · ghi thật không bấm Lưu / công tắc · báo cáo liệt kê đủ lệnh · menu con «Cài đặt» được mở');

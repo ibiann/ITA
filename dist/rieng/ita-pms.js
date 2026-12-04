@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10.1, đóng gói 2026-12-04T09:49:50+00:00; gói dự án: pms; kèm sẵn 0 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10.1, đóng gói 2026-12-04T10:16:05+00:00; gói dự án: pms; kèm sẵn 0 tệp tài liệu / TC (nén)
 window.__itaHoSo = {"ten":"LANCS PMS","ten_mien":"pms.lab.linksafe.vn","kieu_app":"openslides","chon_tai_khoan":"os-account-button span[title]","post_cho_qua":["/system/auth/login","/system/auth/who-am-i","/system/presenter/handle_request"],"cuoc_hop_mau":87,"kiem_luu":true,"ghi":{"ten_mien":["pms.lab.linksafe.vn"],"tai_khoan":["ITA Thư ký","ITA Chủ tọa","ITA Đại biểu","ITA Không nhóm","ITA Quản trị tổ chức","ITA Quản lý ủy ban"]},"tai_khoan":[{"dang_nhap":"ita.thuky","ten_hien":"ITA Thư ký","vai":"CHU_TOA_QUAN_TRI","nhom_app":"Quản trị viên"},{"dang_nhap":"ita.chutoa","ten_hien":"ITA Chủ tọa","vai":"CHU_TOA_QUAN_TRI","nhom_app":"Chủ tọa"},{"dang_nhap":"ita.daibieu","ten_hien":"ITA Đại biểu","vai":"DAI_BIEU","nhom_app":"Đại biểu"},{"dang_nhap":"ita.khongnhom","ten_hien":"ITA Không nhóm","vai":"KHONG_QUYEN","nhom_app":"Mặc định"},{"dang_nhap":"ita.qttochuc","ten_hien":"ITA Quản trị tổ chức","vai":"QUAN_TRI_TO_CHUC","nhom_app":""},{"dang_nhap":"ita.qluyban","ten_hien":"ITA Quản lý ủy ban","vai":"QUAN_LY_UY_BAN","nhom_app":""}],"_nguon":{"ghi":"Trung 25/11: PMS lab cho phép ghi. Chỉ các tài khoản kiểm thử ita.* (tên hiện ở đầu trang, so cả chuỗi); tài khoản khác (Administrator…) vẫn chỉ đọc. Bật bằng ô «✍ Ghi thật» trên bảng + xác nhận đầu lần chạy.","kiem_luu":"Trung 04/12: bản PMS bắt kịp bản mới nhất. Các phép kiểm form Sửa / Lưu (P004, 26/11 chốt cho DQTV) nay bật cho PMS; chỉ chạy khi lá chắn đang chặn ghi. Chưa chạy trên PMS thật.","ten_mien":"lab của dự án (DOCS/80-setup-3-cuoc-hop-demo-khach-hang-2026-07-12.md)","kieu_app":"OpenSlides 4: dữ liệu đi qua SharedWorker (openslides-client/client/src/app/openslides-main-module/services/shared-worker.service.ts:108); ITA đọc nhóm + quyền qua who-am-i + autoupdate (35-kieu-app.js)","chon_tai_khoan":"openslides-client/client/src/app/site/modules/global-headbar/components/account-button/account-button.component.html: span đầu tiên có title = tên ngắn của tài khoản, span sau = nhóm","post_cho_qua":"đọc mà dùng POST: đăng nhập, who-am-i (auth-service public-controller.ts:41), presenter (openslides-backend/openslides_backend/presenter/: không presenter nào ghi dữ liệu, rà 07/11/2026). Mọi lệnh ghi đi qua /system/action/handle_request, /system/vote, /system/media, dịch vụ LPM (/api/gateway…, bóc băng, Drive) → bị chặn khi chạy. Lưu ý: lab có thể chạy bản backend khác repo (lab tạo 6 nhóm khi tạo cuộc họp, repo tạo 4)","cuoc_hop_mau":"cuộc họp «ITA – cuộc họp mẫu» dựng 07/11/2026 cho ITA: 3 mục chương trình, 2 kiến nghị, 1 bình bầu","tai_khoan":"tài khoản ita.* dựng 07/11/2026 (id 38–43). Vai theo hướng dẫn sử dụng (DOCS/ui-ux/huong-dan-su-dung/HUONG-DAN-SU-DUNG-LANCS-PMS.md mục 2, Phụ lục A): «Chủ tọa / Quản trị cuộc họp» gần như mọi quyền (người dùng chốt 07/11) — gán cho cả ita.thuky (nhóm Quản trị viên) và ita.chutoa (nhóm Chủ tọa, 12 quyền) để thấy chỗ nhóm Chủ tọa của app thiếu so với tài liệu. Không ghi mật khẩu."}};
 if (!window.axe) {
 /*! axe v4.14.0
@@ -427,6 +427,7 @@ let TK = '';
  *  4. bấm OK ở hộp hỏi lại đầu lần chạy.
  * Ô không lưu: tải lại trang là tắt. Chạy tiếp sau tải lại thì theo lần đã xác nhận (điểm dừng ghi ghiTich). */
 let GHI_BAM = 0;   // lúc bấm Chạy (có tích ô) — chỉ đặt từ trình xử lý cú bấm của bảng; lõi dùng một lần trong 15 giây
+let GHI_TU_TIEP = false;   // [1.10.1] chỉ bật khi công cụ TỰ chạy tiếp sau tải lại (90-khoi-dong). Điểm dừng nhớ «đang ghi» không đủ để ghi lại: người bấm Chạy phải tích ô và xác nhận lại.
 function dieuKienGhi(tk) {
   const g = DU_AN && DU_AN.ghi;
   if (!g || typeof g !== 'object') return { co: false, ok: false, ly_do: 'hồ sơ dự án không khai «ghi»' };
@@ -630,8 +631,8 @@ async function itaAudit(over, trangThaiTiep) {
   // so tên máy chủ CHÍNH XÁC (so «chứa chuỗi» thì khai tên ngắn là khớp cả hệ thống thật)
   // bản 3.26.1 → 1.8: luôn chỉ đọc. [1.8.1] ghi thật chỉ qua cổng (20-cau-hinh: dieuKienGhi + ô «✍ Ghi thật» + hỏi lại).
   const GHI_TICH = (() => {
-    const tiep = !!(trangThaiTiep && trangThaiTiep.ghiTich === true), bam = GHI_BAM && Date.now() - GHI_BAM < 15000;
-    GHI_BAM = 0;   // một cú bấm cho một lần chạy
+    const tiep = GHI_TU_TIEP && !!(trangThaiTiep && trangThaiTiep.ghiTich === true), bam = GHI_BAM && Date.now() - GHI_BAM < 15000;
+    GHI_BAM = 0; GHI_TU_TIEP = false;   // một cú bấm / một lần tự chạy tiếp cho một lần chạy
     if (C.__thamDo || C.__bo === 'ghi-that' || !(tiep || bam)) return false;   // [1.10.1] bộ «ghi-that» có cửa riêng (10-la-chan.js), không mở chồng
     const dk = dieuKienGhi(TK);
     if (!dk.ok) { console.warn('[ita] Không bật ghi thật: ' + dk.ly_do + ' → lần chạy này chỉ đọc.'); nk('ghi thật', 'không bật: ' + dk.ly_do); return false; }
@@ -641,6 +642,7 @@ async function itaAudit(over, trangThaiTiep) {
       + '— Vẫn không bấm: xoá / đặt lại / reset / đăng xuất, nút Lưu / gửi form.\n— Mọi lệnh ghi đã gửi được liệt kê trong báo cáo.\n\n'
       + 'OK = chạy GHI THẬT · Cancel = chạy chỉ đọc như thường');
   })();
+  const DA_GHI_TRUOC = !!(trangThaiTiep && (trangThaiTiep.ghiTich || trangThaiTiep.daGhi));   // [1.10.1] lượt này đã có phần chạy ghi thật
   const choGhiMoiTruong = GHI_TICH;
   const chanGhi = !GHI_TICH;
   if (GHI_TICH) console.warn('%c[ita] CHẾ ĐỘ GHI THẬT: lệnh ghi không bị chặn trong lần chạy này (' + location.hostname + ', ' + TK + ').', 'color:#fff;background:#b71c1c;font-weight:bold;padding:4px 8px');
@@ -660,7 +662,10 @@ async function itaAudit(over, trangThaiTiep) {
     const duong = String(url).replace(location.origin, '').split('?')[0];
     const rec = { luc: new Date().toLocaleTimeString('vi-VN'), man: HIENTAI || CO.tienDo || location.pathname, nut: NUT_BAM ? 'công cụ bấm «' + NUT_BAM + '»' : 'app tự gửi',
       lenh: String(m).toUpperCase() + ' ' + duong.slice(0, 120), action: tenAction(body) || (duong.match(/\/([a-z][\w-]*)\/?$/i) || [])[1] || '', ma: '', phan_hoi: '' };   // action: thân kiểu OpenSlides, không có thì đoạn cuối đường dẫn (…/sign)
-    if (GHI_DA_GUI.length < 500) GHI_DA_GUI.push(rec); nk('ghi thật', rec.lenh + (rec.action ? ' · ' + rec.action : '') + ' · ' + rec.nut); return rec; };
+    if (GHI_DA_GUI.length < 500) GHI_DA_GUI.push(rec);
+    // [1.10.1] ghi ngay vào điểm dừng: trang tải lại trước lần lưu kế tiếp thì lệnh này vẫn còn trong báo cáo
+    try { const k = localStorage.getItem(ckptKey()); if (k) localStorage.setItem(ckptKey(), hoaChuoi(Object.assign(doChuoi(k), { ghiTich: true, ghiDaGui: GHI_DA_GUI }))); } catch (e) {}
+    nk('ghi thật', rec.lenh + (rec.action ? ' · ' + rec.action : '') + ' · ' + rec.nut); return rec; };
   const res = (trangThaiTiep && trangThaiTiep.res) || [];
   const inputs = (trangThaiTiep && trangThaiTiep.inputs) || [];
   const scen = [], skipped = [], missing = [];
@@ -2039,6 +2044,7 @@ async function itaAudit(over, trangThaiTiep) {
       d.push({ kq: 'CHƯA KIỂM', man: '(cả lần chạy)', form: '', o: '', name: '', ca: 'LUU_TAT_KHI_GHI_THAT', gia_tri: '', mong_doi: 'phép bấm Lưu thử và đổi công tắc', quan_sat: 'không chạy: đang «Ghi thật», bấm Lưu hay đổi công tắc sẽ ghi thật', can_cu: 'ô «✍ Ghi thật» đã xác nhận ở lần chạy này' });
       return d;
     }
+    if (DA_GHI_TRUOC) d.push({ kq: 'CHƯA KIỂM', man: '(phần chạy trước khi dừng)', form: '', o: '', name: '', ca: 'LUU_TAT_KHI_GHI_THAT', gia_tri: '', mong_doi: 'phép bấm Lưu thử và đổi công tắc', quan_sat: 'các mục đã xong lúc đang «Ghi thật» không được bấm Lưu thử / đổi công tắc; muốn kiểm đủ thì ita.chayLaiTuDau()', can_cu: 'điểm dừng của lượt chạy' });
     const co = ca => d.some(x => x.ca === ca);
     if (!co('LUU_KHONG_XOA_KHOA')) d.push({ kq: 'CHƯA KIỂM', man: '(cả lần chạy)', form: '', o: '', name: '', ca: 'LUU_KHONG_XOA_KHOA', gia_tri: '', mong_doi: 'lệnh lưu không xoá khoá đang lưu', quan_sat: 'chưa gặp form «Sửa…» có ô mật khẩu / khoá bí mật để trống', can_cu: '' });
     if (!co('CONG_TAC_TRA_LAI')) d.push({ kq: 'CHƯA KIỂM', man: '(cả lần chạy)', form: '', o: '', name: '', ca: 'CONG_TAC_TRA_LAI', gia_tri: '', mong_doi: 'lưu không thành thì công tắc trả về giá trị cũ và báo lỗi', quan_sat: 'chưa gặp công tắc tự lưu trên màn nào', can_cu: '' });
@@ -3353,7 +3359,7 @@ async function itaAudit(over, trangThaiTiep) {
   }
 
   function luuCkpt() {
-    const goc = { origin: location.origin, tk: TK, ts: Date.now(), ghiTich: GHI_TICH, ghiDaGui: GHI_DA_GUI, luot: LUOT, matKq: MAT_KQ, dang: DANG, sap: SAP, boQuaDoTaiLai: BO_DO_TAI_LAI, ngungBam: DUNG_BAM || NGUNG_BAM_TRUOC, xong: [...DA_XONG], visited: [...VISITED], ds: DS, nt: NT, doTg: DO_TG };
+    const goc = { origin: location.origin, tk: TK, ts: Date.now(), ghiTich: GHI_TICH, daGhi: DA_GHI_TRUOC, ghiDaGui: GHI_DA_GUI, luot: LUOT, matKq: MAT_KQ, dang: DANG, sap: SAP, boQuaDoTaiLai: BO_DO_TAI_LAI, ngungBam: DUNG_BAM || NGUNG_BAM_TRUOC, xong: [...DA_XONG], visited: [...VISITED], ds: DS, nt: NT, doTg: DO_TG };
     let chu = '';
     try { chu = hoaChuoi(Object.assign({ res, inputs, truong: TRUONG, tcKq: TC_KQ, tcDa: [...TC_DA], koKq: KO_KQ, koDa: [...KO_DA], koDem: KO_DEM, buocMay: BUOC_MAY, hoc: HOC_LUOT, gtKq: GT_KQ, gtDa: [...GT_DA], gtId: GT_ID, axeKq: AXE_KQ, b17: b17Luu() }, goc)); localStorage.setItem(ckptKey(), chu); CKPT_GON = false; return; } catch (e) {}
     // [10a] localStorage hết chỗ: bản đầy đủ sang IndexedDB (kho lớn), localStorage chỉ giữ bản gọn để biết tiến độ
@@ -3470,7 +3476,7 @@ async function itaAudit(over, trangThaiTiep) {
     du_lieu_du_an: tomTatDuLieu(), tep_khong_nap_duoc: khongNhanGanNhat().slice(0, 50),   // [1.3]
     cau_hinh: { bo: C.__bo, khac_mac_dinh: Object.entries(C.__nguon || {}).map(([k, n]) => ({ khoa: k, gia_tri: hoaChuoi(C[k]).slice(0, 120), nguon: n })), da_luu: Object.keys(docCfgLuu()) },   // [1.2]
     mat_phien: MAT_PHIEN, mat_phien_can_cu: MAT_PHIEN_LY_DO, mat_phien_lap_lai: MAT_PHIEN_LAP, loi_403: MA403.slice(0, 100),
-    ghi_tich: GHI_TICH, lenh_ghi_da_gui: GHI_DA_GUI.slice(),   // [1.8.1]
+    ghi_tich: GHI_TICH, ghi_truoc_do: !GHI_TICH && DA_GHI_TRUOC, lenh_ghi_da_gui: GHI_DA_GUI.slice(),   // [1.8.1]
     dich_vu_401: DV401.map(x => Object.assign({ phien_chinh_con: PHIEN_CON.has(x.dv) }, x)), ho_so_mau: HSM_KQ.slice(), giao_dien_thuan: !!DU_AN.giao_dien_thuan,   // [1.1]
     ghi_that: C.__bo === 'ghi-that' ? { phien: GT_PHIEN, ket_qua: GT_KQ, ho_so_da_ghi: GT_ID, vai_da_chay: docVaiDaChay(), moi_vai: moiVaiTL(), nguong: { mo_man_ms: C.nguongMoMan, buoc_ms: C.nguongBuoc, so_ho_so_moi_qt: C.soHoSoMoiQT } } : null,
     man_loi_nang: SAP, man_sap: SAP, diem_dung_gon: CKPT_GON, muc_mat_ket_qua: MAT_KQ, buoc_may_chu: BUOC_MAY, quy_tac: (window.__itaQuyTac || {}).meta || null, thao_tac_cuoi: docNK().slice(-15),
@@ -5103,8 +5109,8 @@ function sangHTML(kq) {
 <style>body{font:14px system-ui;margin:24px;color:#1a1a1a}h1{font-size:18px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}tr.cao td{background:#fdecea}tr.tb td{background:#fff6e5}.m{color:#666}</style>
 <h1>ITA — kết quả kiểm giao diện</h1>
 ${kq.nguon_menu && !/^menu trái$/.test(kq.nguon_menu) ? '<p style="color:#8a4b00"><b>Nguồn menu: ' + esc(kq.nguon_menu) + '</b>' + (/link nội bộ|chỉ màn/.test(kq.nguon_menu) ? ' — công cụ không thấy menu trái / thanh điều hướng trên; màn chỉ vào được qua nút / form sẽ không được ghé.' : '') + '</p>' : ''}
-${kq.ghi_tich ? '<p style="color:#fff;background:#b71c1c;padding:6px 10px"><b>CHẾ ĐỘ GHI THẬT</b> (cổng ghi của hồ sơ, đã xác nhận): lệnh ghi không bị chặn — ' + (kq.lenh_ghi_da_gui || []).length + ' lệnh ghi đã gửi, xem bảng «Lệnh ghi đã gửi» ngay dưới. Phép bấm Lưu thử và đổi công tắc không chạy ở chế độ này.</p>' : ''}
-${kq.ghi_tich ? `<h2 style="font-size:16px;margin-top:28px">Lệnh ghi đã gửi (${(kq.lenh_ghi_da_gui || []).length})</h2><table><tr><th>Lúc</th><th>Màn</th><th>Ai gửi</th><th>Lệnh</th><th>Action</th><th>Mã</th><th>Máy chủ trả</th></tr>${(kq.lenh_ghi_da_gui || []).map(x => '<tr><td>' + esc(x.luc) + '</td><td>' + esc(x.man) + '</td><td>' + esc(x.nut) + '</td><td>' + esc(x.lenh) + '</td><td>' + esc(x.action || '') + '</td><td>' + esc(String(x.ma)) + '</td><td>' + esc(x.phan_hoi || '') + '</td></tr>').join('') || '<tr><td colspan=7>không có lệnh ghi nào</td></tr>'}</table>` : ''}
+${kq.ghi_tich ? '<p style="color:#fff;background:#b71c1c;padding:6px 10px"><b>CHẾ ĐỘ GHI THẬT</b> (cổng ghi của hồ sơ, đã xác nhận): lệnh ghi không bị chặn — ' + ((kq.lenh_ghi_da_gui || []).length >= 500 ? 'từ 500 (danh sách cắt ở 500)' : (kq.lenh_ghi_da_gui || []).length) + ' lệnh ghi đã gửi, xem bảng «Lệnh ghi đã gửi» ngay dưới. Phép bấm Lưu thử và đổi công tắc không chạy ở chế độ này.</p>' : kq.ghi_truoc_do ? '<p style="color:#fff;background:#b71c1c;padding:6px 10px"><b>CÓ PHẦN CHẠY GHI THẬT</b>: lượt này đã chạy GHI THẬT trước khi dừng — ' + ((kq.lenh_ghi_da_gui || []).length >= 500 ? 'từ 500 (danh sách cắt ở 500)' : (kq.lenh_ghi_da_gui || []).length) + ' lệnh ghi đã gửi (bảng ngay dưới). Phần chạy tiếp lần này chỉ đọc.</p>' : ''}
+${kq.ghi_tich || kq.ghi_truoc_do ? `<h2 style="font-size:16px;margin-top:28px">Lệnh ghi đã gửi (${(kq.lenh_ghi_da_gui || []).length})</h2><table><tr><th>Lúc</th><th>Màn</th><th>Ai gửi</th><th>Lệnh</th><th>Action</th><th>Mã</th><th>Máy chủ trả</th></tr>${(kq.lenh_ghi_da_gui || []).map(x => '<tr><td>' + esc(x.luc) + '</td><td>' + esc(x.man) + '</td><td>' + esc(x.nut) + '</td><td>' + esc(x.lenh) + '</td><td>' + esc(x.action || '') + '</td><td>' + esc(String(x.ma)) + '</td><td>' + esc(x.phan_hoi || '') + '</td></tr>').join('') || '<tr><td colspan=7>không có lệnh ghi nào</td></tr>'}</table>` : ''}
 ${kq.giao_dien_thuan ? '<p style="color:#8a4b00"><b>Chế độ kiểm giao diện thuần</b> (hồ sơ tạm, chưa có hồ sơ dự án): mọi lệnh POST bị chặn; không bấm nút nghiệp vụ (chỉ mở form thêm / sửa / xem); phần quy trình / UC / TC không có căn cứ nên ghi «Chưa kiểm».</p>' : ''}
 ${htmlHocTomTat(kq)}<p><b>Tài khoản:</b> ${esc(kq.tai_khoan || '')}${kq.quyen_may_chu ? ' · <b>Máy chủ:</b> <span title="' + esc(((kq.quyen_may_chu.nhom || []).flatMap(n => n.quyen)).join(', ')) + '">' + esc(moTaQuyen(kq.quyen_may_chu)) + '</span>' : ''}${kq.dung_giua_chung ? ' · <b style="color:#c62828">LẦN CHẠY BỊ DỪNG GIỮA CHỪNG — kết quả chưa đủ</b>' : ''}</p>${(kq.muc_mat_ket_qua || []).length ? '<p style="color:#c62828"><b>MẤT KẾT QUẢ KHI TRANG TẢI LẠI — ' + kq.muc_mat_ket_qua.length + ' mục menu đã chạy nhưng không đọc lại được kết quả, màn và TC của các mục này không có trong báo cáo:</b> ' + kq.muc_mat_ket_qua.map(esc).join(' · ') + '</p>' : ''}${kq.dung_giua_chung ? `<p style="color:#c62828"><b>Lý do dừng:</b> ${esc(kq.ly_do_dung || '')}${(kq.menu_chua_chay || []).length ? '<br><b>Mục menu chưa chạy (' + kq.menu_chua_chay.length + '):</b> ' + kq.menu_chua_chay.map(esc).join(' · ') : ''}</p>` : ''}
 ${(kq.menu_khong_mo_duoc || []).length * 2 > (kq.so_muc_menu || 0) && (kq.so_muc_menu || 0) >= 3 ? '<p style="color:#c62828"><b>CHỈ KIỂM ĐƯỢC ' + Math.max(0, kq.so_muc_menu - kq.menu_khong_mo_duoc.length) + '/' + kq.so_muc_menu + ' MỤC MENU — ' + kq.menu_khong_mo_duoc.length + ' mục không mở được (lý do ở mục «Mục menu chưa kiểm được» bên dưới). Kết quả chưa đủ để kết luận về cả app.</b></p>' : ''}
@@ -5973,7 +5979,8 @@ async function chayTiepSauTaiLai(choRaTruoc) {
   // 3.5: chỉ TỰ chạy tiếp khi lá chắn có từ đầu trang; dán Console thì hiện nút để người bấm
   if (!(LC && LC.som)) { nhaLaChan(); CO.tienDo = 'Có lượt chạy dở của "' + TK + '" — bấm Chạy để chạy tiếp.'; capNhatBang(); console.info('[ita] ' + CO.tienDo); return; }
   console.info('[ita] Trang vừa tải lại giữa lúc chạy — tự chạy tiếp cho tài khoản "' + TK + '" (lần ' + (CO.lanTiep || 1) + ').');
-  await ita.chay(run.over);
+  GHI_TU_TIEP = true;   // [1.10.1] chỉ đường tự chạy tiếp này được dùng lại xác nhận ghi của lượt đang dở
+  try { await ita.chay(run.over); } finally { GHI_TU_TIEP = false; }
 }
 window.__itaChoDangNhap = chayTiepSauTaiLai;
 // [3.26.1] đọc lại dữ liệu đã nạp (IndexedDB) trước, để lượt chạy tiếp sau tải lại có đủ bảng đặc tả

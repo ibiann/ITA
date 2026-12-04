@@ -173,6 +173,7 @@ let TK = '';
  *  4. bấm OK ở hộp hỏi lại đầu lần chạy.
  * Ô không lưu: tải lại trang là tắt. Chạy tiếp sau tải lại thì theo lần đã xác nhận (điểm dừng ghi ghiTich). */
 let GHI_BAM = 0;   // lúc bấm Chạy (có tích ô) — chỉ đặt từ trình xử lý cú bấm của bảng; lõi dùng một lần trong 15 giây
+let GHI_TU_TIEP = false;   // [1.10.1] chỉ bật khi công cụ TỰ chạy tiếp sau tải lại (90-khoi-dong). Điểm dừng nhớ «đang ghi» không đủ để ghi lại: người bấm Chạy phải tích ô và xác nhận lại.
 function dieuKienGhi(tk) {
   const g = DU_AN && DU_AN.ghi;
   if (!g || typeof g !== 'object') return { co: false, ok: false, ly_do: 'hồ sơ dự án không khai «ghi»' };
