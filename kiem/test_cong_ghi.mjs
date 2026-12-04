@@ -141,8 +141,7 @@ await ca('bat', { tich: true }, k => {
   assert.deepEqual([...new Set(k.kq.o_nhap)], ['LUU_TAT_KHI_GHI_THAT'], 'phép Lưu thử / công tắc vẫn chạy khi ghi thật: ' + k.kq.o_nhap);
   assert.ok(k.kq.html.includes('không chạy: đang «Ghi thật»'), 'báo cáo không nói vì sao không bấm Lưu thử');
   assert.ok(k.kq.html.includes('CHẾ ĐỘ GHI THẬT') && k.kq.html.includes('user.set_present'), 'báo cáo không liệt kê lệnh đã gửi');
-  // bảng của 1.8.1 liệt kê cả POST chỉ đọc đã khai (post_cho_qua): bỏ các dòng đó rồi so với máy chủ
-  assert.equal(k.kq.lenh.filter(x => !PMS.post_cho_qua.some(p => x.lenh.replace(/\/+$/, '').endsWith(p))).length, k.ghi.length, 'số lệnh ghi trong báo cáo khác số máy chủ nhận: ' + JSON.stringify(k.kq.lenh.map(x => x.lenh)));
+  assert.equal(k.kq.lenh.length, k.ghi.length, 'số lệnh ghi trong báo cáo khác số máy chủ nhận (POST chỉ đọc đã khai không được tính): ' + JSON.stringify(k.kq.lenh.map(x => x.lenh)));
   assert.equal(k.tichSau, false, 'ô còn tích sau khi chạy');
 });
 await ca('huy', { tich: true, traLoi: false }, k => { chiDoc(k); assert.equal(k.kq.xac.length, 1); });

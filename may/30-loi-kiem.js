@@ -50,7 +50,7 @@ async function itaAudit(over, trangThaiTiep) {
     return [...new Set(a.map(x => x && typeof x.action === 'string' ? x.action : '').filter(Boolean))].join(', '); } catch (e) { return ''; } };
   const tomTatPhanHoi = j => { if (j == null) return ''; if (j && typeof j === 'object' && 'success' in j) return j.success ? 'thành công' + (j.message ? ': ' + String(j.message).slice(0, 160) : '') : 'LỖI: ' + String(j.message || '').slice(0, 200);
     try { return JSON.stringify(j).slice(0, 200); } catch (e) { return ''; } };
-  const ghiLenhGhi = (m, url, body) => { if (chanGhi || !laGhi(m)) return null;
+  const ghiLenhGhi = (m, url, body) => { if (chanGhi || !laGhi(m) || postDuocDi(m, url)) return null;   // [1.10.1] POST chỉ đọc đã khai (post_cho_qua) không phải lệnh ghi
     const duong = String(url).replace(location.origin, '').split('?')[0];
     const rec = { luc: new Date().toLocaleTimeString('vi-VN'), man: HIENTAI || CO.tienDo || location.pathname, nut: NUT_BAM ? 'công cụ bấm «' + NUT_BAM + '»' : 'app tự gửi',
       lenh: String(m).toUpperCase() + ' ' + duong.slice(0, 120), action: tenAction(body) || (duong.match(/\/([a-z][\w-]*)\/?$/i) || [])[1] || '', ma: '', phan_hoi: '' };   // action: thân kiểu OpenSlides, không có thì đoạn cuối đường dẫn (…/sign)
@@ -1470,7 +1470,7 @@ async function itaAudit(over, trangThaiTiep) {
       const sau = trangThaiCT(e1), baoLoi = [...loi].slice(0, 3).map(t => t.slice(0, 120)).join(' / ');
       if (!chan.length) ghi('CHƯA KIỂM', nhan, 'đổi công tắc nhưng không có lệnh ghi nào (có thể là bộ lọc / hiển thị), trạng thái ' + truoc + ' → ' + sau);
       else if (sau !== truoc) ghi('SAI', nhan, 'lệnh lưu «' + chan[0] + '» không thành (bị chặn) nhưng công tắc vẫn hiện giá trị mới sau 2 giây (' + truoc + ' → ' + sau + ') — giao diện lệch với máy chủ' + (baoLoi ? '; màn báo: ' + baoLoi : '; màn không báo lỗi'));
-      else if (!baoLoi) ghi('GHI NHẬN', nhan, 'công tắc đã trả về giá trị cũ (' + truoc + ') nhưng màn không báo lỗi nào');
+      else if (!baoLoi) ghi('GHI NHẬN', nhan, 'công tắc đã trả về giá trị cũ (' + truoc + ') nhưng ' + (loiTruoc.size ? 'không thấy thông báo mới; trên màn đã có sẵn «' + [...loiTruoc].filter(Boolean).slice(0, 2).join(' / ').slice(0, 120) + '» từ trước khi đổi, công cụ không biết lần đổi này có báo lại hay không' : 'màn không báo lỗi nào'));   // [1.10.1] không nói «không báo» khi thông báo cũ còn đó
       else ghi('ĐẠT', nhan, 'lệnh lưu «' + chan[0] + '» không thành; công tắc trả về giá trị cũ (' + truoc + '), màn báo: ' + baoLoi);
       // trả công tắc về như ban đầu (lệnh ghi nếu có vẫn bị chặn)
       if (e1.isConnected && trangThaiCT(e1) !== truoc) { const c1 = BLOCK.length; DANG_MO_NUT = true; try { e1.click(); await settle(300); } finally { DANG_MO_NUT = false; } BLOCK.splice(c1); }
