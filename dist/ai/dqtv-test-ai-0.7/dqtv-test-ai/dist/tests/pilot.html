@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local DQTV script fixture — no real AI</title>
+<style>body{font:14px system-ui}header span{position:absolute;right:10px;top:8px;width:220px}#chat{margin:70px auto;width:550px;border:1px solid #aaa;padding:16px}textarea{width:90%}.ai-turn{border-top:1px solid #ddd;margin:10px 0;padding:8px}</style>
+<header><span>Cán bộ xã — tài khoản thử</span></header>
+<div id="chat" role="dialog"><h2>Hỏi đáp</h2><button id="new">Cuộc hỏi đáp mới</button><div id="turns"></div><form><textarea></textarea><button type="submit">Gửi</button></form></div>
+<script>
+  const attach = Element.prototype.attachShadow;
+  Element.prototype.attachShadow = function(options) { const root = attach.call(this, options); if (this.id === 'aithu-host') window.testRoot = root; return root; };
+  window.downloads = []; window.sent = []; window.held = null; window.holdQuestion = '';
+  const click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function() { if (this.download) { fetch(this.href).then(r => r.text()).then(text => downloads.push({ name: this.download, text })); } else click.call(this); };
+  const fetchReal = window.fetch;
+  let number = 0;
+  window.fetch = async function(url, options) {
+    if (url === '/api/ai/ask') {
+      const { q } = JSON.parse(options.body); sent.push(q);
+      if (q === window.holdQuestion) { window.holdQuestion = ''; await new Promise(resolve => window.held = resolve); }
+      const answer = 'Câu trả lời mô phỏng số ' + (++number) + ': khoản 1 Điều 23 Luật số 06/2022/QH15. Chỉ dùng kiểm luồng script.';
+      return new Response('event: done\ndata: ' + JSON.stringify({ refused: false, path: 'answer', citations: [{ label: 'Khoản 1 Điều 23 Luật số 06/2022/QH15' }], answer }) + '\n\n', { headers: { 'content-type': 'text/event-stream' } });
+    }
+    return fetchReal.apply(this, arguments);
+  };
+  document.querySelector('#new').onclick = () => document.querySelector('#turns').replaceChildren();
+  document.querySelector('form').onsubmit = async event => {
+    event.preventDefault();
+    const input = document.querySelector('textarea'), q = input.value;
+    if (!q.trim()) return;
+    const turn = document.createElement('div'); turn.className = 'ai-turn';
+    const user = document.createElement('div'); user.className = 'ai-bubble-me'; user.textContent = q; turn.append(user);
+    document.querySelector('#turns').append(turn); input.value = '';
+    const response = await fetch('/api/ai/ask', { method: 'POST', body: JSON.stringify({ q }) });
+    const done = JSON.parse((await response.text()).split('data: ')[1]);
+    const bot = document.createElement('div'); bot.textContent = done.answer;
+    const label = document.createElement('small'); label.textContent = 'Nội dung do AI tạo';
+    turn.append(bot, label);
+  };
+</script>
+<script src="/dqtv-ai-thu.js"></script>

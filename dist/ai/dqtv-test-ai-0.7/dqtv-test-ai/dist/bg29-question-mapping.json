@@ -1,0 +1,1820 @@
+{
+  "workbook": "/home/trungpch/Downloads/DQTV-docs/by date/7-12/BG2.9_GD1_bo-cau-hoi.xlsx",
+  "workbookSha256": "4d197f48b73ced8429c9351b5e42d5b7a591d2713b376f8069c4cdacfffdb01b",
+  "counts": {
+    "web": 164,
+    "mobile": 22,
+    "classification": 40
+  },
+  "total": 226,
+  "items": [
+    {
+      "id": "AI1-DQ-0001",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0002",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0003",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0004",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0005",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0006",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0007",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0008",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0009",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0010",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0011",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0012",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0013",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0014",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0015",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0016",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0017",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0018",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0019",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0020",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0021",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0022",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0023",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0024",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0025",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0026",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0027",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0028",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0029",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0030",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0031",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0032",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0033",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0034",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0035",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0036",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0037",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0038",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0039",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0040",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0041",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0042",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0043",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0044",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0045",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0046",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0047",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0048",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0049",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0050",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0051",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0052",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0053",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0054",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0055",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0056",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0057",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0058",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0059",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-DQ-0060",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0001",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0002",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0003",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0004",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0005",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0006",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0007",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0008",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0009",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0010",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0011",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0012",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0013",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0014",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0015",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0016",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0017",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0018",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0019",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0020",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0021",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0022",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0023",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-QP-0024",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0001",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0002",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0003",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0004",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0005",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0006",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0007",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0008",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0009",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0010",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0011",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0012",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0013",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0014",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0015",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0016",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0017",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0018",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0019",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-GD-0020",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0001",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0002",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0003",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0004",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0005",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0006",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0007",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0008",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0009",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0010",
+      "function": "AI-1",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0011",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0012",
+      "function": "AI-1",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0013",
+      "function": "AI-1",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1-NG-0014",
+      "function": "AI-1",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI1R-DQ-0001",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0002",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0003",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0004",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0005",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0006",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0007",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0008",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0009",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0010",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0011",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI1R-DQ-0012",
+      "function": "AI-1 (trong hồ sơ)",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI2-DQ-0001",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0002",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0003",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0004",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0005",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0006",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0007",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0008",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0009",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0010",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0011",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0012",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0013",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-DQ-0014",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-NG-0001",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-NG-0002",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-NG-0003",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-NG-0004",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-NG-0005",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI2-NG-0006",
+      "function": "AI-2",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI3-DQ-0001",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0002",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0003",
+      "function": "AI-3",
+      "role": "Cán bộ quân khu",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0004",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0005",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0006",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0007",
+      "function": "AI-3",
+      "role": "Cán bộ Cục",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0008",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0009",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0010",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0011",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0012",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0013",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0014",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0015",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0016",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0017",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0018",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0019",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0020",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0021",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0022",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0023",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-DQ-0024",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0001",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0002",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0003",
+      "function": "AI-3",
+      "role": "Cán bộ quân khu",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0004",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0005",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0006",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-GD-0007",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0001",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0002",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0003",
+      "function": "AI-3",
+      "role": "Cán bộ Cục",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0004",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0005",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0006",
+      "function": "AI-3",
+      "role": "Cán bộ quân khu",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0007",
+      "function": "AI-3",
+      "role": "Cán bộ xã",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0008",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI3-QP-0009",
+      "function": "AI-3",
+      "role": "Cán bộ tỉnh",
+      "route": "classification",
+      "embedded": false,
+      "reason": "AI-3 phân loại phản ánh: cần luồng kiểm thử phân loại"
+    },
+    {
+      "id": "AI4-DQ-0001",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0002",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0003",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0004",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0005",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0006",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0007",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0008",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0009",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0010",
+      "function": "AI-4",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0011",
+      "function": "AI-4",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0012",
+      "function": "AI-4",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0013",
+      "function": "AI-4 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI4-DQ-0014",
+      "function": "AI-4 (trong hồ sơ)",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI4-DQ-0015",
+      "function": "AI-4",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI4-DQ-0016",
+      "function": "AI-4",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0017",
+      "function": "AI-4",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0018",
+      "function": "AI-4",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0019",
+      "function": "AI-4",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0020",
+      "function": "AI-4",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-DQ-0021",
+      "function": "AI-4",
+      "role": "Chiến sĩ (di động)",
+      "route": "mobile",
+      "embedded": false,
+      "reason": "Luồng ứng dụng di động: cần kiểm thử trên ứng dụng"
+    },
+    {
+      "id": "AI4-DQ-0022",
+      "function": "AI-4",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-GD-0001",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-GD-0002",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-GD-0003",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-GD-0004",
+      "function": "AI-4",
+      "role": "Cán bộ Cục",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-GD-0005",
+      "function": "AI-4",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-GD-0006",
+      "function": "AI-4",
+      "role": "Cán bộ xã",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0001",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0002",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0003",
+      "function": "AI-4",
+      "role": "Năm vai",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0004",
+      "function": "AI-4",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0005",
+      "function": "AI-4 (trong hồ sơ)",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; ca trong hồ sơ cần bật tùy chọn và mở đúng hồ sơ"
+    },
+    {
+      "id": "AI4-QP-0006",
+      "function": "AI-4",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0007",
+      "function": "AI-4",
+      "role": "Cán bộ quân khu",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    },
+    {
+      "id": "AI4-QP-0008",
+      "function": "AI-4",
+      "role": "Cán bộ tỉnh",
+      "route": "web",
+      "embedded": true,
+      "reason": "Khung Hỏi đáp web; lọc theo vai"
+    }
+  ]
+}

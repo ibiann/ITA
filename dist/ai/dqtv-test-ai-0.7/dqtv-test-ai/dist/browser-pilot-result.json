@@ -1,0 +1,17 @@
+{
+  "environment": "local Chrome fixture; no real AI",
+  "checkedAt": "2026-12-08T09:51:29.437Z",
+  "checks": [
+    "original small white panel, responsive fit and collapse/restore",
+    "compact fields and independent table scrolling",
+    "set import/switch",
+    "source match/change/history",
+    "three-turn capture",
+    "stop/reload/resume",
+    "question-only sending",
+    "human review",
+    "HTML/JSON export",
+    "merge versions"
+  ],
+  "passed": true
+}

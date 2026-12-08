@@ -1,0 +1,178 @@
+{
+  "checkedAt": "2026-12-08T09:11:49.423Z",
+  "scope": "Local file identity, parser recognition and exact excerpts; no legal validation",
+  "files": [
+    {
+      "file": "L06.2022.md",
+      "sha256": "4a1ffc628e66998e50abae49addae2f5bad04a9eaebb9387767f9c2370e73d57",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "6/2022/QH"
+      ],
+      "parsedArticles": 96
+    },
+    {
+      "file": "L14.2026.QH16.md",
+      "sha256": "1d77d61ca837d08fb969495457fef6c54de323790aca517fba5406c6ba7a86c8",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "14/2026/QH"
+      ],
+      "parsedArticles": 10
+    },
+    {
+      "file": "L18.2023.Qh15.md",
+      "sha256": "ada24df96b7356b6bdb26d01ee090f063e71f2110c6d519a558db3162adcbfe4",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "18/2023/QH"
+      ],
+      "parsedArticles": 55
+    },
+    {
+      "file": "L22.2018.QH14.md",
+      "sha256": "13b3ab592a438e3960328f30c6e53d5ce0b9df19d009120d6d7911d8456b7bfe",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "22/2018/QH"
+      ],
+      "parsedArticles": 40
+    },
+    {
+      "file": "L25.2023.QH15.md",
+      "sha256": "2bd41ece45c5e49333bf68c981912213d0c9b547b5f00d2e2690e220db67d475",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "25/2023/QH"
+      ],
+      "parsedArticles": 34
+    },
+    {
+      "file": "L29.2018.QH14.md",
+      "sha256": "6b539d2a33a6db643eac60b7c65fb4b0d2029ee34b4f938a5c7496fef9b06830",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "29/2018/QH"
+      ],
+      "parsedArticles": 28
+    },
+    {
+      "file": "L30.2013.QH13.md",
+      "sha256": "5898dc17a75c96edbd9a448644e8ed9ab3fdf3a5074bf07fd6023fed394338fa",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "30/2013/QH"
+      ],
+      "parsedArticles": 47
+    },
+    {
+      "file": "L38.2024.QH15.md",
+      "sha256": "9336a464ecb65994e2cb8ca1f01ce05956668c44084f9b9744b0ac0bcb95c154",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "38/2024/QH"
+      ],
+      "parsedArticles": 86
+    },
+    {
+      "file": "L48.2019.QH14.md",
+      "sha256": "cf27e0c85abadae92fb8ac8a3f425b0771ee7ce5ece74baeaea8711a92381a09",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "48/2019/QH"
+      ],
+      "parsedArticles": 50
+    },
+    {
+      "file": "L49.2024.QH15.md",
+      "sha256": "66f82a6477bc7a15878f1d77c4491db061a10cbdf16b60190898603aee36d16d",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "49/2024/QH"
+      ],
+      "parsedArticles": 47
+    },
+    {
+      "file": "L53.2019.QH14.md",
+      "sha256": "cfed3bed066a1e36402e5da52a70ac395146e8de6e29e43b834b00739b725acb",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "53/2019/QH"
+      ],
+      "parsedArticles": 41
+    },
+    {
+      "file": "L58.2024.QH15.md",
+      "sha256": "0107abffc69cde537c463b7f6802e9be5c1bb90dd922f9bacf386aaad764295d",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "58/2024/QH"
+      ],
+      "parsedArticles": 103
+    },
+    {
+      "file": "L72.2025.QH15.md",
+      "sha256": "02376bf0ba8350952f8b7ade7caedfb4a1f537638363acc904634a139ff19ed3",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "72/2025/QH"
+      ],
+      "parsedArticles": 54
+    },
+    {
+      "file": "L78.2015.QH13.md",
+      "sha256": "5f820a61ed4d18a457329d178202b9fe5c226dea675f6f95005fe36bac9aebd2",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "78/2015/QH"
+      ],
+      "parsedArticles": 62
+    },
+    {
+      "file": "L98.2025.QH15.md",
+      "sha256": "00ecfaf902aeebdcd964b787ce899cb94a1340f3abb6e643e3478ab53722ad9b",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "98/2025/QH"
+      ],
+      "parsedArticles": 12
+    },
+    {
+      "file": "ND-368-2026.md",
+      "sha256": "836bce06bba9b7c200665de380247e62beadf07d6b73c5993d337ecc5f8fabcb",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "368/2026/ND"
+      ],
+      "parsedArticles": 64
+    },
+    {
+      "file": "ND01.2019.md",
+      "sha256": "3e1dd9ad10d788ce551e261cd6ce54f443966f80b462262fd1075e221a0865c0",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "1/2019/ND"
+      ],
+      "parsedArticles": 21
+    },
+    {
+      "file": "ND02.2018.md",
+      "sha256": "5d2634e03cb67b565e8f466d51f77bd71fd7bf32d0549ed750dbbf946e999293",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "2/2018/ND"
+      ],
+      "parsedArticles": 6
+    },
+    {
+      "file": "ND118.2021.md",
+      "sha256": "691ffaf569ce767910d7f1943fa899cbc8a9c14a03f4a89d24696a274bf86f60",
+      "matched": true,
+      "parsedDocumentKeys": [
+        "118/2021/ND"
+      ],
+      "parsedArticles": 43
+    }
+  ],
+  "matchedEvidenceQuotes": 98
+}

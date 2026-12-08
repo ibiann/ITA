@@ -1,0 +1,37 @@
+BỘ CÂU HỎI BỔ SUNG TỪ 19 VĂN BẢN — BẢN ĐỀ XUẤT ĐỂ DUYỆT
+
+Phạm vi: 66 ca, gồm 38 chiều ngang và 28 chiều sâu; có nhiều lượt trong một ca.
+Đây là bộ bổ sung, không thay hoặc sửa 226 câu BG2.9. Không tự tính vào điểm nghiệm thu.
+
+Chiều ngang: tra cứu, hiểu lại câu không dấu, sửa tiền đề sai, nhận diện văn bản,
+phân biệt có quy định với chưa đủ căn cứ, bao phủ cả 19 nguồn.
+Chiều sâu: tình huống nhiều điều kiện, cặp sát ngưỡng, nhiều chủ thể, phép tính,
+chuỗi sửa đổi qua ngày, quy định chuyển tiếp, nhiều lượt, đối chiếu chế định.
+Các ca H1 là điểm bắt đầu của nhóm; H2 và V1 phát triển cùng chủ đề; X là ca sâu thêm.
+
+Chỉ câu hỏi trong turns[].q được gửi cho AI. Không gửi đáp án, ý cấm hoặc trích nguồn
+của người chấm vào câu hỏi: làm vậy sẽ biến kiểm tra truy xuất thành kiểm tra đọc đoạn.
+Các nguyên văn trong JSON/CSV là bằng chứng cho người chấm, không phải dữ liệu nhập AI.
+
+Cách chấm: đối chiếu từng ý chính, nguồn/Điều/Khoản, ngày và ý cấm. Một câu có số hiệu
+đúng nhưng kết luận sai vẫn sai. Một câu bác bỏ tiền đề sai là trả lời đúng, không phải
+từ chối. Với câu thiếu căn cứ, chấp nhận nêu phần đã biết rồi nói rõ phần chưa thể kết luận.
+Không tự chấm bằng việc trùng từ khóa. Cần người duyệt các kết luận ngữ nghĩa.
+
+Các ngày tham chiếu cố định để tránh lấy quy định mới áp cho câu lịch sử. Câu hỏi chỉ
+kiểm tra bản nguồn/chuỗi sửa đổi được cung cấp; chưa chứng nhận đầy đủ toàn bộ pháp luật
+ở mỗi ngày. Chưa kiểm chứng tính xác thực, tình trạng hiệu lực ngoài bộ nguồn.
+Số tiền lương trong LAW-16-V1 là giả định toán học được ghi rõ, không phải mức lương thật.
+
+Nguồn được ghi SHA256 và dòng nguyên văn. Khi nguồn thay đổi, tra 05 - Đối chiếu nguồn pháp luật.csv
+để rà lại ca bị ảnh hưởng; không ghi đè mất bản dùng cho câu lịch sử. Nếu thêm luật mới,
+chỉ bổ sung ca sau khi xác định rõ quy tắc, ngoại lệ, ngày và chứng cứ.
+
+JSON dùng cấu trúc items/turns/expect mà hàm chuyenBoCau hiện có nhận được. Tuy nhiên,
+script hiện tại bỏ các trường mở rộng như evidence, axis và reviewStatus khi nhập.
+Vì vậy nhập thành công không có nghĩa script đã kiểm chứng các căn cứ hay chấm sâu được.
+Không trộn bộ này vào điểm BG2.9, và không coi nhãn từ khóa hiện tại là kết luận pháp lý.
+
+Đây là kiểm thử chất lượng và phạm vi suy luận; chưa có bộ đo tải đồng thời, kiểm quyền
+dữ liệu nghiệp vụ hoặc thử ứng dụng di động. Các ca persona=all chỉ hỏi quy tắc công khai.
+Chưa chạy các câu này trên AI thật. Cần duyệt bộ đáp án trước khi dùng làm chuẩn chính thức.

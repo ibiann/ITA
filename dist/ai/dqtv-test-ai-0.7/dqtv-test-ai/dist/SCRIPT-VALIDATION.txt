@@ -1,0 +1,97 @@
+DQTV script improvement — 0.7.8-draft
+
+Use dqtv-ai-thu.js for the pilot. The changes are now applied to that file.
+
+IMPLEMENTED
+
+Panel layout
+   Original compact 400px white panel restored. Width and maximum height
+   shrink to fit smaller screens. Inside, labels sit above dropdowns,
+   checkboxes align with their text, and wide tables scroll independently.
+   Spacing stays compact; the original white styling is retained.
+
+5. Question sets
+   Configuration now has “Bộ câu đang chọn”. It switches between embedded BG2.9
+   and imported versions saved in the browser. The title, status and SHA-256
+   identify the active set. Import and switching are blocked during a run.
+   Saved progress is separate by account and question-set fingerprint.
+
+6. Reasoning report
+   Cases are grouped by their existing axis, caseType, difficulty and documents.
+   No AI generates scores or assigns reasoning skills. Machine suggestions and
+   human judgments remain separate. Open a supplementary result, enter result,
+   reviewer name and a reason/citation, then save. Export JSON after review.
+   Human answer review does not approve the legal validity of the question set.
+
+7. Source changes
+   The loader recognizes the supplied “Luật số:” headers and Vietnamese Unicode.
+   It retains file versions and compares the latest loaded version with the
+   source hash recorded in the question set. Changed/missing sources list the
+   affected case IDs. New files with no mapped questions are shown separately.
+   A run records its source comparison in metadata and flags affected cases.
+   Resuming with a different source comparison is blocked to avoid mixing runs.
+   Expected answers are never rewritten automatically.
+
+8. Workbook coverage
+   All 226 IDs were checked against the embedded script:
+     164 web questions: all expected IDs embedded.
+      22 mobile questions: AI-2 (20) and mobile AI-4 (2).
+      40 AI-3 classification questions: require a classification test flow.
+   See bg29-question-mapping.csv/json for each ID and its route.
+   This verifies routing and IDs, not the legal correctness of expected answers.
+
+9. Local browser pilot — PASSED
+   Ran the actual script in headless Chrome against a local simulated chat UI.
+   Checked: set import/switch, source match/change/history, three-turn capture,
+   stopping, page reload, resuming, sending only question text, human review,
+   HTML/JSON export, and preservation of different versions when merging.
+   The fixture returns fixed synthetic answers; it does not measure the real AI.
+   See browser-pilot-result.json and browser-pilot.png.
+
+   All 19 local source hashes and 98 exact evidence excerpts matched the supplied
+   corpus. See law-source-validation.json. This is file verification, not legal
+   authentication, effective-date validation or proof of the AI's knowledge base.
+
+LIVE PILOT STILL REQUIRED
+
+1. Open the authenticated DQTV test application over HTTPS/localhost; SHA-256 uses
+   the browser's Web Crypto API. Paste dqtv-ai-thu.js in Console.
+2. In Cấu hình, choose the correct role. For this content pilot enable the case
+   questions; disable interface checks, generated variants, repetitions and data
+   leakage samples so the run remains limited to the selected pilot questions.
+3. Import law-test-cases/08 - Bộ 5 ca chạy thử.json as the supplementary set.
+   These are unchanged cases selected from the 66-case proposal:
+     LAW-01-H1  lookup
+     LAW-09-V1  boundary
+     LAW-14-X1  amendment_timeline
+     LAW-01-H2  missing_evidence
+     LAW-04-X1  multi_turn_timeline
+   The five cases contain seven question turns. They remain provisional.
+4. Load the source files listed by that set. Resolve missing/changed-source flags
+   or explicitly record the limits of the exploratory run before interpreting it.
+5. Run, stop after a completed case, reload, and resume. Confirm the multi-turn
+   case retains its turns and answers. An interrupted case is asked again.
+6. Export HTML and JSON. Confirm account, set fingerprint, sources, every answer
+   and reviewer notes appear. Test reopening the JSON through Gộp JSON.
+7. Record failures in answer capture or unexpected chat behavior before running
+   all 66 cases. The script shares chat history under the existing three-new-chat
+   limit: prior answers can influence later answers. It does not prove independence.
+
+10. Legal review and full run — PENDING HUMAN REVIEW
+   PM must settle scope and use of the supplementary results. A qualified owner
+   must review the expected conclusions, exceptions, dates and sources. Do not
+   treat “matched hash”, a proposed answer, or a reviewer name as legal approval.
+   After review and the live pilot, load the reviewed full JSON and run it.
+   Keep BG2.9 acceptance results separate unless combining them is approved.
+   The screenshots include 104/2025/QH15; that source is absent from the supplied
+   19-file corpus and has not been silently added to scope.
+
+REPEATABLE CHECKS (from this directory)
+
+node --check dqtv-ai-thu.js
+node dqtv-ai-thu.test.js
+python3 verify-bg29.py '/path/to/BG2.9_GD1_bo-cau-hoi.xlsx' dqtv-ai-thu.js bg29-question-mapping
+node tests/browser-pilot.mjs '/path/to/laws'
+
+The browser pilot requires local Chrome, Node with built-in WebSocket, and
+permission to bind a localhost server. No package installation is needed.
