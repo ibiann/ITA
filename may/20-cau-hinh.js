@@ -159,7 +159,7 @@ const ngoaiQuyCach = (bang, cho) => Object.keys(bang).filter(v => v.split(/\s+/)
 // nút chuyển trang trơn («← Trước», «Tiếp theo →», «Next»): khoá ở trang đầu / cuối là bình thường. Nhãn có thêm chữ khác («Tiếp theo: Trình ký») thì không phải
 const laNutChuyenTrang = ten => /^\s*[←‹«<]?\s*(trang\s+)?(trước|sau|tiếp|tiếp theo|previous|prev|next)\s*[→›»>]?\s*$/i.test(String(ten || ''));
 
-const PHIEN_BAN = '1.10.1';
+const PHIEN_BAN = '1.10.4';
 const KEY_CFG = 'ita.cfg.v1', KEY_CKPT = 'ita.ckpt.v1', KEY_LAST = 'ita.last.v1', KEY_TAY = 'ita.truongtay.v1', KEY_SAP = 'ita.sap.v1';
 
 /* --- Nhận ra tài khoản đang đăng nhập, để điểm dừng và kết quả TÁCH RIÊNG theo tài khoản ---
@@ -169,6 +169,7 @@ let TK = '';
 /* [1.8.1] CỔNG GHI THẬT — một tệp cho mọi dự án, mặc định chỉ đọc. Ghi chỉ bật khi đủ CẢ bốn điều:
  *  1. hồ sơ dự án khai "ghi": { "ten_mien": [...], "tai_khoan": [...] };
  *  2. đúng tên miền trong ghi.ten_mien (so chính xác) và đúng tài khoản đang đăng nhập trong ghi.tai_khoan (so cả chuỗi, không phân biệt hoa thường);
+ *     [1.10.2] ghi.tai_khoan = ["*"]: mọi tài khoản trên tên miền đó (chỉ khai khi mọi tài khoản ở đó là tài khoản thử, có căn cứ trong _nguon.ghi);
  *  3. người chạy tích ô «✍ Ghi thật» trên bảng rồi BẤM THẬT nút Chạy (sự kiện isTrusted; lệnh Console / ita.dat không bật được);
  *  4. bấm OK ở hộp hỏi lại đầu lần chạy.
  * Ô không lưu: tải lại trang là tắt. Chạy tiếp sau tải lại thì theo lần đã xác nhận (điểm dừng ghi ghiTich). */
@@ -182,7 +183,7 @@ function dieuKienGhi(tk) {
   const ds = (Array.isArray(g.tai_khoan) ? g.tai_khoan : []).map(x => String(x).trim().toLowerCase()).filter(Boolean);
   if (!ds.length) return { co: true, ok: false, ly_do: 'hồ sơ chưa khai ghi.tai_khoan (tài khoản kiểm thử được phép ghi)' };
   const t = String(tk || '').trim().toLowerCase();
-  if (!t || !ds.includes(t)) return { co: true, ok: false, ly_do: 'tài khoản «' + (tk || '(không nhận ra)') + '» không nằm trong ghi.tai_khoan của hồ sơ' };
+  if (!ds.includes('*') && !ds.includes(t)) return { co: true, ok: false, ly_do: 'tài khoản «' + (tk || '(không nhận ra)') + '» không nằm trong ghi.tai_khoan của hồ sơ' };
   return { co: true, ok: true, ly_do: '' };
 }
 function taiKhoan() {

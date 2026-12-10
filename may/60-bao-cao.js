@@ -83,6 +83,16 @@ const TEN_LOI = { api_loi: 'Máy chủ trả lỗi', js_loi: 'Trang báo lỗi J
   dinh_dang_ngay_tron: 'Nhiều kiểu ngày', dinh_dang_so_tron: 'Nhiều kiểu số', tieu_de_lech_menu: 'Tiêu đề lệch tên menu', nut_chinh_nhieu: 'Nhiều nút chính trên một màn',
   chan_ghi: 'Màn tự gửi lệnh ghi', nghi_ngo_so_lech: 'Số trên màn lệch dữ liệu', o_nhap: 'Ô tìm kiếm / lọc', api_cham: 'API chậm' };
 const tenLoi = k => TEN_LOI[k] || k;
+// [1.10.4] khung tiêu chí nghiệm thu đầu báo cáo (tinhNghiemThu, 50-doi-chieu-dac-ta.js). Không có khối «nghiem_thu» trong hồ sơ thì không hiện.
+function htmlNghiemThu(kq) {
+  const o = kq.nghiem_thu; if (!o || !(o.ds || []).length) return '';
+  const mau = { 'Đạt': '#1a7f37', 'Không đạt': '#b3261e', 'Chưa đủ căn cứ': '#8a4b00' };
+  return '<h2 style="font-size:17px;margin-top:20px">Tiêu chí nghiệm thu' + (o.moc ? ' — ' + esc(o.moc) : '') + '</h2>'
+    + (o.ghi_chu ? '<p class=m>' + esc(o.ghi_chu) + '</p>' : '')
+    + '<table><thead><tr><th>Tiêu chí</th><th>Ngưỡng</th><th>ITA đo</th><th>Kết luận</th><th>Lý do</th><th>Căn cứ</th></tr></thead><tbody>'
+    + o.ds.map(x => '<tr class="' + (x.kl === 'Không đạt' ? 'cao' : '') + '"><td>' + esc(x.tieu_chi) + '</td><td>' + esc(x.nguong) + '</td><td>' + esc(x.do_duoc) + '</td><td><b style="color:' + (mau[x.kl] || '#555') + '">' + esc(x.kl) + '</b></td><td>' + esc(x.ly_do) + '</td><td class=m>' + esc(x.can_cu) + '</td></tr>').join('')
+    + '</tbody></table>';
+}
 // [1.9] khối đầu báo cáo: tối đa 10 việc, mỗi việc là một mẫu lỗi (một lỗi thành phần ở nhiều màn = một việc), xếp theo mức rồi số màn
 function htmlViecCanSua(kq) {
   const mau = kq.mau_loi || [], that = mau.filter(laLoiThat), phu = mau.length - that.length, top = that.slice(0, 10);
@@ -143,6 +153,7 @@ ${kq.ghi_tich || kq.ghi_truoc_do ? `<h2 style="font-size:16px;margin-top:28px">L
 ${kq.giao_dien_thuan ? '<p style="color:#8a4b00"><b>Chế độ kiểm giao diện thuần</b> (hồ sơ tạm, chưa có hồ sơ dự án): mọi lệnh POST bị chặn; không bấm nút nghiệp vụ (chỉ mở form thêm / sửa / xem); phần quy trình / UC / TC không có căn cứ nên ghi «Chưa kiểm».</p>' : ''}
 ${htmlHocTomTat(kq)}<p><b>Tài khoản:</b> ${esc(kq.tai_khoan || '')}${kq.quyen_may_chu ? ' · <b>Máy chủ:</b> <span title="' + esc(((kq.quyen_may_chu.nhom || []).flatMap(n => n.quyen)).join(', ')) + '">' + esc(moTaQuyen(kq.quyen_may_chu)) + '</span>' : ''}${kq.dung_giua_chung ? ' · <b style="color:#c62828">LẦN CHẠY BỊ DỪNG GIỮA CHỪNG — kết quả chưa đủ</b>' : ''}</p>${(kq.muc_mat_ket_qua || []).length ? '<p style="color:#c62828"><b>MẤT KẾT QUẢ KHI TRANG TẢI LẠI — ' + kq.muc_mat_ket_qua.length + ' mục menu đã chạy nhưng không đọc lại được kết quả, màn và TC của các mục này không có trong báo cáo:</b> ' + kq.muc_mat_ket_qua.map(esc).join(' · ') + '</p>' : ''}${kq.dung_giua_chung ? `<p style="color:#c62828"><b>Lý do dừng:</b> ${esc(kq.ly_do_dung || '')}${(kq.menu_chua_chay || []).length ? '<br><b>Mục menu chưa chạy (' + kq.menu_chua_chay.length + '):</b> ' + kq.menu_chua_chay.map(esc).join(' · ') : ''}</p>` : ''}
 ${(kq.menu_khong_mo_duoc || []).length * 2 > (kq.so_muc_menu || 0) && (kq.so_muc_menu || 0) >= 3 ? '<p style="color:#c62828"><b>CHỈ KIỂM ĐƯỢC ' + Math.max(0, kq.so_muc_menu - kq.menu_khong_mo_duoc.length) + '/' + kq.so_muc_menu + ' MỤC MENU — ' + kq.menu_khong_mo_duoc.length + ' mục không mở được (lý do ở mục «Mục menu chưa kiểm được» bên dưới). Kết quả chưa đủ để kết luận về cả app.</b></p>' : ''}
+${htmlNghiemThu(kq)}
 ${htmlViecCanSua(kq)}
 ${kq.cau_hinh ? '<p class=m><b>Cấu hình:</b> bộ «' + esc(kq.cau_hinh.bo) + '»' + (kq.cau_hinh.khac_mac_dinh.length ? '; khác mặc định: ' + kq.cau_hinh.khac_mac_dinh.map(x => esc(x.khoa) + ' = ' + esc(x.gia_tri) + ' (' + esc(x.nguon) + ')').join('; ') : '; còn lại theo mặc định') + (kq.cau_hinh.da_luu.length ? '. <b>Có cấu hình đã lưu từ trước</b> (ita.dat): ' + kq.cau_hinh.da_luu.map(esc).join(', ') + ' — xoá bằng ita.datLai()' : '') + '</p>' : ''}
 <p class=m>Công cụ bản ${esc(kq.phien_ban || '≤3.10')} · nạp bằng ${esc(kq.cach_nap || '?')} · cửa sổ ${esc(kq.cua_so || '?')}${kq.ngung_bam_do_di_vong ? ' · <b style="color:#c62828">có phần chạy ở chế độ ngừng bấm nút nghiệp vụ (bản dán Console gặp yêu cầu mạng đi vòng bộ chặn) — form chưa kiểm đủ (xem mục «Yêu cầu mạng không đi qua bộ chặn» bên dưới)</b>' : ''}</p>

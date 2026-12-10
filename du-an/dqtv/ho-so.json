@@ -16,6 +16,14 @@
     "/api/search"
   ],
   "kiem_luu": true,
+  "ghi": {
+    "ten_mien": [
+      "dqtv.linksafe.vn"
+    ],
+    "tai_khoan": [
+      "*"
+    ]
+  },
   "_nguon": {
     "kiem_luu": "26/11 (P004): bật các phép kiểm form sửa / lưu, và ghi nội dung (đã che) của lệnh ghi bị chặn. Hồ sơ không có khoá này thì tool chạy như cũ. Căn cứ: nhận định PM 26/11 đã lọc theo mã dqtv-app 6479efe9",
     "ten_mien": "3.26, cấu hình tenMienDuocChay",
@@ -25,7 +33,8 @@
     "ma_yeu_cau": "YeuCauSua_BenB_DQTV_29102026.md",
     "post_cho_qua": "mã app: POST /api/session = đăng nhập (libs/http/serve.mjs:451); POST /api/search = tìm, app đánh dấu readOnly (core/platform/server/mount.mjs:78, clients/staff-web/src/api.js:190). Các đường /api/auth/* đều là GET. App không có lệnh POST giữ phiên.",
     "kieu_app": "bước 13c: app DQTV trả danh sách bước {action, label, allowed} trong phản hồi GET (bước 10c); máy kiểm chỉ đọc danh sách này khi kieu_app = rest-buoc",
-    "mau_man_loi": "chữ màn báo lỗi của app DQTV khi một màn sập; trước bản 1.2 nằm cứng trong lõi (20-cau-hinh.js mauManLoi)"
+    "mau_man_loi": "chữ màn báo lỗi của app DQTV khi một màn sập; trước bản 1.2 nằm cứng trong lõi (20-cau-hinh.js mauManLoi)",
+    "ghi": "Trung 10/12/2026: cho ITA tự điền form và bấm gửi trên dqtv.linksafe.vn (bản thử, Bên B cho phép ghi và tự làm mới dữ liệu — 03/12/2026, xem ghi_that._nguon). tai_khoan = [\"*\"]: mọi tài khoản ở đây là tài khoản dựng sẵn — dqtv-app/seed/keycloak-realm.json (realm dqtv, 151 người dùng: 150 tài khoản seed + service-account-dqtv-api), khớp seed/users.yaml (tools/check-realm-users.mjs), mật khẩu chung «demo» (DQTV-docs/by date/6-11/DanhSach_38Vai_TaiKhoan_DQTV_06112026.md). Đầu trang DQTV hiện tên vai + đơn vị, không hiện tên đăng nhập, nên không so được theo danh sách tên. Vẫn phải tích «✍ Ghi thật» và bấm OK mỗi lần chạy."
   },
   "mau_man_loi": "gặp lỗi và đã dừng lại|đã dừng lại để không hiện số liệu sai",
   "ghi_that": {
@@ -59,5 +68,47 @@
       "AC-TTGD": "Trung tâm giáo dục quốc phòng và an ninh"
     },
     "_nguon_vai": "mã vai máy chủ trả (roles) → tên vai ở cột «Tên trong app» của tài liệu qt-NN; nối qua khối roles: của dqtv-app/core/processes/*/workflow/*.yaml (03/12/2026)"
+  },
+  "nghiem_thu": {
+    "moc": "DQTV-BBBG-H1 (HĐ 01/2026/HĐKT/LANCS-DQA, Phụ lục 01 mục XI.1)",
+    "ghi_chu": "Số đối chứng của Bên A (Bên A được tự kiểm thử lại; lỗi Bên A phát hiện được phân loại và xử lý như lỗi do Bên B phát hiện — mục XI). Không thay bộ ca BG1.14 / báo cáo BG1.16 của Bên B. Văn bản Phụ lục 01 gốc chưa có trên máy: ngưỡng lấy từ các tài liệu Bên A trích lại, ghi ở cột Căn cứ.",
+    "staging": [],
+    "ca_uu_tien_cao": [],
+    "bo_ca": [],
+    "nguong": {
+      "uu_tien_cao_dat": 100,
+      "tong_dat": 95,
+      "nghiem_trong": 0,
+      "cao": 2,
+      "trung_binh": 10
+    },
+    "quy_doi_muc": {},
+    "ngoai_tam": [
+      {
+        "khoa": "bao_mat",
+        "tieu_chi": "Lỗ hổng bảo mật mức Nghiêm trọng, Cao",
+        "nguong": "0",
+        "ly_do": "mức lỗ hổng theo CVSS (≥ 7.0 là Nghiêm trọng, XI.3) và kiểm theo ASVS 5.0.0 Mức 2: cần quét bảo mật (VSP) và rà mã, giao diện không đo được"
+      }
+    ],
+    "khong_ap_dung": [
+      {
+        "khoa": "ai",
+        "tieu_chi": "Ngưỡng đánh giá AI (độ chính xác, P90, tải)",
+        "nguong": "—",
+        "ly_do": "XI.1: ngưỡng đánh giá AI không là tiêu chí nghiệm thu của mốc H1; chuyển sang mốc AI1"
+      }
+    ],
+    "_nguon": {
+      "staging": "DanhSach_BatBuoc_Thang11_Thang12_DQTV_09122026.md (Bên A, 09/12) dòng 32: «Tất cả phải chạy trên staging, đạt kiểm thử (V dòng 4–5; mốc 30/11)». Tên máy staging chưa có trong tài liệu nào trên máy (BC 251 gọi là máy .88) — chờ người dùng khai.",
+      "uu_tien_cao": "PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 20 (mục XI PL): «100% ca kiểm thử mức ưu tiên cao đạt». Danh sách ca ưu tiên cao là của BG1.14, Bên B nộp, Bên A phê duyệt: DanhSach_BatBuoc_Thang11_Thang12_DQTV_09122026.md (Bên A, 09/12) dòng 239; PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 176, 205. Cột «Ưu tiên» trong bộ TC của Bên A (v7, 05/11) là đề xuất của Bên A, KHÔNG phải danh sách này.",
+      "tong_ca": "PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 20: «tối thiểu 95% tổng số ca kiểm thử đạt»; dòng 17: ca «Khuyến nghị» không tính vào tỷ lệ đạt. Mẫu số = bộ ca BG1.14 (phần Bắt buộc).",
+      "nghiem_trong": "PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 21: «Không còn lỗi mức Nghiêm trọng»; DanhSach_BatBuoc_Thang11_Thang12_DQTV_09122026.md (Bên A, 09/12) mục A4. Định nghĩa mức lỗi ở XI.3: chưa có văn bản trên máy.",
+      "cao": "PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 22: «Lỗi mức Cao còn tồn không quá 02 lỗi, có cách xử lý tạm và được khắc phục trong 10 ngày làm việc».",
+      "trung_binh": "PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 23: «Lỗi mức Trung bình còn tồn không quá 10 lỗi và có kế hoạch xử lý».",
+      "bao_mat": "PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md (Bên A, 09/11) dòng 24; DanhSach_BatBuoc_Thang11_Thang12_DQTV_09122026.md (Bên A, 09/12) dòng 190: «Theo XI.3, CVSS ≥ 7.0 là mức Nghiêm trọng. Kiểm theo ASVS 5.0.0 Mức 2 và MASVS MAS-L2».",
+      "ai": "ChotKetLuan_KhongKy_Thang11_H1_DQTV_09122026_v2.md (Bên A, 09/12) dòng 26 và DanhSach_BatBuoc_Thang11_Thang12_DQTV_09122026.md (Bên A, 09/12) dòng 259: «ngưỡng đánh giá AI không là tiêu chí nghiệm thu của DQTV-BBBG-H1».",
+      "quy_doi_muc": "Để trống có chủ ý: mức của ITA (cao / trung bình / thấp, theo căn cứ của từng phép) không phải thang XI.3. Chỉ điền khi có văn bản XI.3, mỗi dòng ghi điều khoản."
+    }
   }
 }

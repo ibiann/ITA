@@ -10,11 +10,20 @@
 //  - sai_mien:  tên máy ngoài ghi.ten_mien    → ô bị khoá, 0 lệnh ghi
 //  - dung_chay: đang ghi thì Dừng, rồi bấm Chạy thật KHÔNG tích (chạy tiếp từ điểm dừng) → không hỏi, 0 lệnh ghi mới, báo cáo vẫn liệt kê lệnh đã ghi trước đó
 //  - tai_lai:   công cụ nạp từ đầu trang, trang tải lại giữa lúc ghi → tự chạy tiếp vẫn ghi (giữ như 1.8.1)
+//  [1.10.2] form «Chuyển đơn vị» dáng DQTV (video 10/12): nhãn không có *, app không khai required, nút gửi khoá tới khi có «Lý do chuyển»,
+//           máy chủ trả 422 kèm lý do hiện trong form.
+//  - tat: công cụ nhận ra «Lý do chuyển» bắt buộc mà nhãn thiếu * (theo nút gửi khoá), không gửi
+//  - bat: ca xấu trước (để trống: nút khoá → ĐẠT), rồi điền dữ liệu như thật và gửi đúng 1 lệnh → 422 có chữ báo → GHI NHẬN; lý do gửi đi không lộ tên công cụ
+//  [1.10.3] phép A (nút sáng nhưng hồ sơ không làm được) + phép B (câu báo tới được mắt người bấm không):
+//  - bat:       app không trả danh sách bước → A «GHI NHẬN»; câu báo trong màn → ĐẠT; câu báo không role=alert / aria-live → SAI
+//  - tat (1.10.4): hồ sơ có khối nghiem_thu của DQTV → đầu báo cáo có khung «Tiêu chí nghiệm thu», thiếu đầu vào thì «Chưa đủ căn cứ»
+//  - tat (phép C): nút khoá, chữ dưới nút chỉ «Chưa làm được lúc này», không nêu «Lý do chuyển» → «Cần xem»
+//  - rest_buoc: app trả {action, label «Chuyển đơn vị», allowed: true} khi mở hồ sơ → A «SAI»; câu báo có role=alert → ĐẠT; chữ dưới nút «Còn thiếu: Lý do chuyển» → phép C ĐẠT
 // Chạy: node kiem/test_cong_ghi.mjs                 (cần google-chrome, python3; CHI=<tên ca,…> chạy riêng vài ca)
 //       node kiem/test_cong_ghi.mjs <tệp ITA.js>    kiểm một bản đóng gói khác (dùng để cho thấy bài thử báo lỗi trên bản bị làm hỏng)
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +41,7 @@ let TOOL = readFileSync(tep, 'utf8').trimEnd();
 assert.ok(TOOL.endsWith('})();'));
 TOOL = TOOL.slice(0, -5) + 'window.__itaThu = { html: sangHTML };\n})();\n';   // như test_bao_cao_ro.py
 const PMS = JSON.parse(readFileSync(join(GOC, 'du-an/pms/ho-so.json'), 'utf8'));
+const NT_DQTV = JSON.parse(readFileSync(join(GOC, 'du-an/dqtv/ho-so.json'), 'utf8')).nghiem_thu;   // [1.10.4]
 
 const TRANG = (hoSo, tk) => `<!doctype html><meta charset="utf-8"><body>
 <os-account-button style="position:fixed;left:500px;top:8px"><span title="x">${tk}</span></os-account-button>
@@ -45,7 +55,7 @@ const TRANG = (hoSo, tk) => `<!doctype html><meta charset="utf-8"><body>
     let p = location.pathname; if (p === '/87/settings') { history.replaceState(null, '', p = '/87/settings/general'); }
     fetch('/__ghe?p=' + encodeURIComponent(p)).catch(() => {});
     if (p.startsWith('/87/settings')) main.innerHTML = '<h1>Cài đặt</h1><nav><a href="/87/settings/general">Chung</a> <a href="/87/settings/agenda">Chương trình</a> <a href="/87/settings/export">Xuất</a></nav><p>Trang ' + p + '</p>';
-    else main.innerHTML = '<h1>Trang chủ</h1><button id="sua">Chỉnh sửa</button> <button id="comat">Có mặt</button><div><label>Nhận thông báo <button role="switch" aria-checked="false" id="ct">○</button></label></div><div id="hop"></div>';
+    else main.innerHTML = '<h1>Trang chủ</h1><button id="sua">Chỉnh sửa</button> <button id="comat">Có mặt</button> <button id="chuyen">Chuyển đơn vị</button><div><label>Nhận thông báo <button role="switch" aria-checked="false" id="ct">○</button></label></div><div id="hop"></div>';
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); ve(); return; }
@@ -54,6 +64,12 @@ const TRANG = (hoSo, tk) => `<!doctype html><meta charset="utf-8"><body>
       + '<label>Tên * <input name="ten" required value="Họp A"></label><br><label>Ghi chú <input name="ghi_chu" value="cũ"></label><br><button id="luu">Lưu</button> <button id="huy">Hủy</button></div>';
     if (b.id === 'luu') gui('meeting.update');
     if (b.id === 'huy') document.getElementById('hop').innerHTML = '';
+    if (b.id === 'chuyen') fetch('/api/members/1').then(r => r.json()).catch(() => {}).then(() => { document.getElementById('hop').innerHTML = '<div role="dialog" style="position:fixed;top:120px;left:220px;width:420px;background:#fff;border:1px solid #000;padding:20px"><h2>Chuyển sang đơn vị khác</h2><div id="bao"' + (window.__itaHoSo.__thu_alert ? ' role="alert"' : '') + '></div>'
+      + '<div><label for="dv">Chuyển sang đơn vị</label><select id="dv"><option value="td2">Tiểu đội 2</option></select></div><div><label for="ngay">Ngày chuyển</label><input id="ngay" type="date" value="2026-12-10"></div>'
+      + '<div><label for="lydo">Lý do chuyển</label><textarea id="lydo"></textarea></div><div class="chan"><button id="huy">Hủy</button> <button id="guichuyen" disabled>Chuyển đơn vị</button><div>' + (window.__itaHoSo.__thu_alert ? 'Còn thiếu: Lý do chuyển' : 'Chưa làm được lúc này') + '</div></div></div>';
+      document.getElementById('lydo').addEventListener('input', e => { document.getElementById('guichuyen').disabled = !e.target.value.trim(); }); });
+    if (b.id === 'guichuyen') fetch('/api/members/1/transfer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ unit: 'td2', reason: document.getElementById('lydo').value }) })
+      .then(r => r.json()).then(j => { document.getElementById('bao').textContent = j.message; }).catch(() => {});
     if (b.id === 'comat') gui('user.set_present');
     if (b.id === 'ct') { b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); gui('meeting.toggle'); }
   });
@@ -65,15 +81,16 @@ const TRANG = (hoSo, tk) => `<!doctype html><meta charset="utf-8"><body>
 
 const nghi = ms => new Promise(r => setTimeout(r, ms));
 
-async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich = false, bam = 'that', traLoi = true, giua = '' } = {}) {
+async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich = false, bam = 'that', traLoi = true, giua = '', kieu = '', nt = null } = {}) {
   const ghi = [], ghe = [];
-  const hoSo = { ...PMS, ten_mien: '127.0.0.1', ghi: { ...PMS.ghi, ten_mien: tenMienGhi } };
+  const hoSo = { ...PMS, ten_mien: '127.0.0.1', ghi: { ...PMS.ghi, ten_mien: tenMienGhi }, ...(kieu ? { kieu_app: kieu, __thu_alert: true } : {}), ...(nt ? { nghiem_thu: nt } : {}) };
   const sv = createServer((q, r) => {
     const u = new URL(q.url, 'http://x');
     let than = ''; q.on('data', d => than += d); q.on('end', () => {
       const gui = (code, ct, b) => { r.writeHead(code, { 'content-type': ct }); r.end(b); };
-      if (q.method !== 'GET') { if (!(q.method === 'POST' && PMS.post_cho_qua.includes(u.pathname.replace(/\/+$/, '')))) ghi.push(q.method + ' ' + u.pathname + ' ' + than); return gui(200, 'application/json', '{"success":true}'); }
+      if (q.method !== 'GET') { if (!(q.method === 'POST' && PMS.post_cho_qua.includes(u.pathname.replace(/\/+$/, '')))) ghi.push(q.method + ' ' + u.pathname + ' ' + than); return u.pathname.endsWith('/transfer') ? gui(422, 'application/json', '{"message":"Hồ sơ này chưa xác định đơn vị làm chủ"}') : gui(200, 'application/json', '{"success":true}'); }
       if (u.pathname === '/tool.js') return gui(200, 'text/javascript; charset=utf-8', TOOL);
+      if (u.pathname === '/api/members/1') return gui(200, 'application/json', JSON.stringify({ id: 1, nextActions: [{ action: 'transferUnit', label: 'Chuyển đơn vị', allowed: true }] }));
       if (u.pathname === '/__ghe') { ghe.push(u.searchParams.get('p')); return gui(200, 'application/json', '{}'); }
       if (u.pathname.startsWith('/system/') || u.pathname === '/favicon.ico') return gui(404, 'application/json', '{}');
       return gui(200, 'text/html; charset=utf-8', TRANG(hoSo, tk));
@@ -128,7 +145,8 @@ async function chay(ca, { tk = 'ITA Thư ký', tenMienGhi = ['127.0.0.1'], tich 
       } else { await goi('Page.reload'); await nghi(1000); truoc = ghi.length; ghi.length = 0; }
     }
     await choXong();
-    const kq = await tinh(`(() => { const k = window.__ITA_AUDIT.ketQua; return { ghi_tich: k.ghi_tich, lenh: k.lenh_ghi_da_gui || [], o_nhap: JSON.stringify(k).match(/LUU_[A-Z_]+|CONG_TAC_TRA_LAI/g) || [], html: window.__itaThu.html(k), xac: window.__XAC, bq: (k.bo_qua_khong_bam || []).map(x => x.chu + ': ' + x.ly_do), khoa: Object.keys(k).join(' ') }; })()`);
+    const kq = await tinh(`(() => { const k = window.__ITA_AUDIT.ketQua; return { ghi_tich: k.ghi_tich, lenh: k.lenh_ghi_da_gui || [], o_nhap: JSON.stringify(k).match(/LUU_[A-Z_]+|CONG_TAC_TRA_LAI/g) || [], html: window.__itaThu.html(k), xac: window.__XAC, bq: (k.bo_qua_khong_bam || []).map(x => x.chu + ': ' + x.ly_do), khoa: Object.keys(k).join(' '),
+      sao: (k.danh_muc_truong || []).filter(f => /không có dấu \\*/.test(f.ghi_chu)).map(f => f.nhan), gui: ((k.kiem_o || {}).dong || []).filter(d => /^(GUI_|NUT_SANG|BAO_LOI|NUT_GUI|NUT_KHOA)/.test(d.ca)).map(d => d.ca + ':' + d.kq + ':' + d.quan_sat) }; })()`);
     await nghi(500);
     o.tichSau = await goiHam('r-ghi', 'function(){ return this.checked; }');
     so.close();
@@ -147,11 +165,17 @@ async function ca(ten, tuy, kiem) {
 }
 const chiDoc = k => { assert.deepEqual(k.ghi, [], 'có lệnh ghi tới máy chủ'); assert.equal(k.kq.ghi_tich, false); assert.ok(!k.kq.html.includes('CHẾ ĐỘ GHI THẬT')); };
 
-await ca('tat', {}, k => {
+await ca('tat', { nt: NT_DQTV }, k => {
+  assert.ok(k.kq.html.includes('Tiêu chí nghiệm thu — DQTV-BBBG-H1') && k.kq.html.includes('Chưa đủ căn cứ') && k.kq.html.includes('Ngoài tầm ITA'), 'báo cáo thiếu khung tiêu chí nghiệm thu');
+  if (process.env.LUU_HTML) writeFileSync(process.env.LUU_HTML, k.kq.html);
   chiDoc(k); assert.equal(k.hien, true); assert.equal(k.khoa, false);
   assert.ok(k.kq.o_nhap.includes('LUU_MANG_DU') && k.kq.o_nhap.includes('LUU_TRONG_BAT_BUOC') && k.kq.o_nhap.includes('CONG_TAC_TRA_LAI'), 'chế độ chỉ đọc phải chạy phép Lưu thử và có trong kết quả: ' + k.kq.o_nhap);
   assert.ok(k.kq.html.includes('LUU_MANG_DU'), 'báo cáo không hiện kết quả Lưu thử');
   assert.ok(k.ghe.includes('/87/settings/agenda'), 'không mở menu con trong «Cài đặt»: ' + [...new Set(k.ghe)]);
+  assert.deepEqual(k.kq.sao, ['Lý do chuyển'], 'không nhận ra ô bắt buộc thiếu dấu * (nút gửi khoá khi ô trống): ' + JSON.stringify(k.kq.sao));
+  assert.deepEqual(k.kq.gui.filter(x => /^GUI_/.test(x)), [], 'chỉ đọc mà có phép gửi form');
+  const c = k.kq.gui.filter(x => x.startsWith('NUT_KHOA_KHONG_NOI_THIEU:'));
+  assert.ok(c.length === 1 && c[0].startsWith('NUT_KHOA_KHONG_NOI_THIEU:GHI NHẬN') && c[0].includes('Chưa làm được lúc này') && c[0].includes('Lý do chuyển'), 'phép C: ' + JSON.stringify(k.kq.gui));
 });
 await ca('bat', { tich: true }, k => {
   assert.equal(k.kq.ghi_tich, true); assert.equal(k.kq.xac.length, 1); assert.ok(k.kq.xac[0].includes('GHI THẬT'));
@@ -163,6 +187,22 @@ await ca('bat', { tich: true }, k => {
   assert.ok(k.kq.html.includes('CHẾ ĐỘ GHI THẬT') && k.kq.html.includes('user.set_present'), 'báo cáo không liệt kê lệnh đã gửi');
   assert.equal(k.kq.lenh.length, k.ghi.length, 'số lệnh ghi trong báo cáo khác số máy chủ nhận (POST chỉ đọc đã khai không được tính): ' + JSON.stringify(k.kq.lenh.map(x => x.lenh)));
   assert.equal(k.tichSau, false, 'ô còn tích sau khi chạy');
+  assert.equal(dem(k, '/transfer'), 1, 'form «Chuyển đơn vị» phải được gửi đúng một lần (lần để trống bị nút khoá chặn)');
+  assert.ok(!/ita|kiem.?tra|test/i.test(k.ghi.find(x => x.includes('/transfer'))), 'dữ liệu gửi lộ tên công cụ: ' + k.ghi.find(x => x.includes('/transfer')));
+  const ca = c => k.kq.gui.filter(x => x.startsWith(c + ':'));
+  assert.equal(ca('GUI_TRONG_BAT_BUOC').length, 1); assert.ok(ca('GUI_TRONG_BAT_BUOC')[0].startsWith('GUI_TRONG_BAT_BUOC:ĐẠT'), ca('GUI_TRONG_BAT_BUOC')[0]);
+  assert.equal(ca('GUI_DU').length, 1); assert.ok(ca('GUI_DU')[0].startsWith('GUI_DU:GHI NHẬN') && ca('GUI_DU')[0].includes('422') && ca('GUI_DU')[0].includes('chưa xác định đơn vị làm chủ'), ca('GUI_DU')[0]);
+  assert.ok((ca('NUT_SANG_HO_SO_CHAN')[0] || '').startsWith('NUT_SANG_HO_SO_CHAN:GHI NHẬN'), 'phép A (không có danh sách bước): ' + JSON.stringify(k.kq.gui));
+  assert.ok((ca('BAO_LOI_TAM_NHIN')[0] || '').startsWith('BAO_LOI_TAM_NHIN:ĐẠT'), 'phép B tầm nhìn: ' + JSON.stringify(k.kq.gui));
+  assert.ok((ca('BAO_LOI_DOC_TO')[0] || '').startsWith('BAO_LOI_DOC_TO:SAI'), 'phép B đọc to (không role=alert phải SAI): ' + JSON.stringify(k.kq.gui));
+  assert.equal(ca('NUT_GUI_XE_DICH').length, 1, 'phép B chưa đo nút dịch chỗ');
+});
+await ca('rest_buoc', { tich: true, kieu: 'rest-buoc' }, k => {
+  assert.equal(k.kq.ghi_tich, true); assert.equal(dem(k, '/transfer'), 1);
+  const ca = c => k.kq.gui.filter(x => x.startsWith(c + ':'));
+  assert.ok((ca('NUT_SANG_HO_SO_CHAN')[0] || '').startsWith('NUT_SANG_HO_SO_CHAN:SAI') && ca('NUT_SANG_HO_SO_CHAN')[0].includes('ĐƯỢC LÀM') && ca('NUT_SANG_HO_SO_CHAN')[0].includes('chưa xác định đơn vị làm chủ'), 'phép A (máy chủ nói được làm) phải SAI: ' + JSON.stringify(k.kq.gui));
+  assert.ok((ca('BAO_LOI_DOC_TO')[0] || '').startsWith('BAO_LOI_DOC_TO:ĐẠT'), 'phép B đọc to (có role=alert phải ĐẠT): ' + JSON.stringify(k.kq.gui));
+  assert.ok((ca('NUT_KHOA_KHONG_NOI_THIEU')[0] || '').startsWith('NUT_KHOA_KHONG_NOI_THIEU:ĐẠT'), 'phép C (chữ nêu ô thiếu phải ĐẠT): ' + JSON.stringify(k.kq.gui));
 });
 await ca('huy', { tich: true, traLoi: false }, k => { chiDoc(k); assert.equal(k.kq.xac.length, 1); });
 await ca('bam_may', { tich: true, bam: 'may' }, k => { chiDoc(k); assert.equal(k.kq.xac.length, 0); });

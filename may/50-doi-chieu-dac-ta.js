@@ -555,4 +555,53 @@ function sangCSVDacTa(kq) {
     + d.ket_qua.map(k => [k.loai_bang, k.quy_trinh, k.ma, k.muc, k.vai, chuHien(k.kq), k.can_cu, k.dg, k.nhom, k.nguyen_nhan, k.viec_tiep, k.co_tc_pm, k.nguon, kq.tai_khoan, kq.luc, k.mat_xich != null ? k.mat_xich + ' ' + (TEN_MX[k.mat_xich] || '') : ''].map(q).join(',')).join('\n');
 }
 
+/* [1.10.4] TIÊU CHÍ NGHIỆM THU THEO HỢP ĐỒNG — bộ máy chung, luật nằm hết trong hồ sơ dự án (khối «nghiem_thu»), mã không giữ ngưỡng nào.
+ * Mỗi dòng: tiêu chí · ngưỡng (hồ sơ) · số ITA đo · kết luận · lý do · căn cứ (chữ «_nguon» của hồ sơ).
+ * Kết luận chỉ có năm chữ:
+ *  - «Đạt» / «Không đạt»: khi đủ đầu vào để so;
+ *  - «Chưa đủ căn cứ»: thiếu đầu vào hợp đồng đòi (danh sách ca được duyệt, định nghĩa mức lỗi…), kèm lý do cụ thể;
+ *  - «Ngoài tầm ITA»: tiêu chí không đo được bằng giao diện (vd CVSS của lỗ hổng);
+ *  - «Không áp dụng ở mốc này».
+ * Lỗi còn tồn: ITA chỉ thấy phần lỗi nó chạm tới, nên chỉ chứng minh được «Không đạt» (vượt ngưỡng), không bao giờ «Đạt».
+ * Tỷ lệ ca: mẫu số là bộ ca hợp đồng gọi tên (hồ sơ khai mã ca); ca chưa chạy tính là chưa đạt. */
+function tinhNghiemThu(kq, nt) {
+  if (!nt || typeof nt !== 'object') return null;
+  const ng = nt.nguong || {}, src = nt._nguon || {}, ds = [];
+  const dong = (khoa, tieu_chi, nguong, do_duoc, kl, ly_do) => ds.push({ khoa, tieu_chi, nguong, do_duoc, kl, ly_do, can_cu: src[khoa] || '' });
+  // nơi chạy: bằng chứng chỉ có giá trị khi chạy trên môi trường hợp đồng gọi tên
+  const may = (nt.staging || []).map(x => String(x).trim().toLowerCase()).filter(Boolean), tm = String(kq.ten_mien || '').toLowerCase();
+  if (!may.length) dong('staging', 'Chạy trên môi trường nghiệm thu (staging)', 'tên máy staging', tm, 'Chưa đủ căn cứ', 'hồ sơ chưa khai nghiem_thu.staging (tên máy staging)');
+  else dong('staging', 'Chạy trên môi trường nghiệm thu (staging)', may.join(', '), tm, may.includes(tm) ? 'Đạt' : 'Không đạt',
+    may.includes(tm) ? 'báo cáo chạy trên staging' : 'báo cáo chạy trên «' + tm + '», không phải staging — số liệu dưới đây không dùng làm bằng chứng nghiệm thu được');
+  // tỷ lệ ca đạt: theo mã ca hồ sơ khai, so với kết quả đối chiếu đặc tả của lần chạy này
+  const kqMa = new Map(((kq.doi_chieu_dac_ta || {}).ket_qua || []).map(r => [r.ma, r.kq]));
+  const dem = ma => { let dat = 0, sai = 0, chua = 0; for (const m of ma) { const k = kqMa.get(m); if (k === 'ĐẠT') dat++; else if (k === 'LỆCH') sai++; else chua++; } return { dat, sai, chua, n: ma.length }; };
+  const tyLe = (khoa, ten, ma, nguong, thieu) => {
+    if (nguong == null) return dong(khoa, ten, '', '', 'Chưa đủ căn cứ', 'hồ sơ chưa khai ngưỡng');
+    if (!ma.length) return dong(khoa, ten, '≥ ' + nguong + '%', '', 'Chưa đủ căn cứ', thieu);
+    const d = dem(ma), pct = Math.floor(d.dat * 1000 / d.n) / 10, toiDa = (d.n - d.sai) * 100 / d.n;
+    const kl = d.dat * 100 >= nguong * d.n ? 'Đạt' : toiDa < nguong ? 'Không đạt' : 'Chưa đủ căn cứ';
+    dong(khoa, ten, '≥ ' + nguong + '%', d.dat + '/' + d.n + ' đạt (' + pct + '%) · ' + d.sai + ' không đạt · ' + d.chua + ' chưa chạy', kl,
+      kl === 'Chưa đủ căn cứ' ? d.chua + ' ca chưa chạy; chạy đủ mới kết luận được' : kl === 'Không đạt' && d.chua ? 'kể cả mọi ca chưa chạy đều đạt cũng không tới ngưỡng' : '');
+  };
+  tyLe('uu_tien_cao', 'Ca kiểm thử mức ưu tiên cao đạt', nt.ca_uu_tien_cao || [], ng.uu_tien_cao_dat, 'hồ sơ chưa có danh sách ca ưu tiên cao đã được duyệt (nghiem_thu.ca_uu_tien_cao)');
+  tyLe('tong_ca', 'Tổng số ca kiểm thử đạt', nt.bo_ca || [], ng.tong_dat, 'hồ sơ chưa có bộ ca nghiệm thu (nghiem_thu.bo_ca)');
+  // lỗi còn tồn: mẫu lỗi «Sai» (một lỗi thành phần ở nhiều màn = một lỗi) + dòng đặc tả «LỆCH», quy đổi mức ITA → mức hợp đồng theo hồ sơ
+  const theoMuc = {}; for (const m of (kq.mau_loi || [])) if (m.ket_luan === 'Sai') theoMuc[m.muc_do || '?'] = (theoMuc[m.muc_do || '?'] || 0) + 1;
+  for (const r of ((kq.doi_chieu_dac_ta || {}).ket_qua || [])) if (r.kq === 'LỆCH') theoMuc['đặc tả'] = (theoMuc['đặc tả'] || 0) + 1;
+  const itaDo = Object.entries(theoMuc).map(([k, n]) => n + ' ' + k).join(' · ') || 'không có lỗi «Sai»';
+  const qd = nt.quy_doi_muc || {}, coQd = Object.keys(qd).filter(k => !k.startsWith('_')).length > 0;
+  for (const [khoa, ten] of [['nghiem_trong', 'Nghiêm trọng'], ['cao', 'Cao'], ['trung_binh', 'Trung bình']]) {
+    const nguong = ng[khoa], tieu = 'Lỗi mức ' + ten + ' còn tồn', ngHien = nguong === 0 ? '0' : '≤ ' + nguong;
+    if (nguong == null) { dong(khoa, tieu, '', '', 'Chưa đủ căn cứ', 'hồ sơ chưa khai ngưỡng'); continue; }
+    if (!coQd) { dong(khoa, tieu, ngHien, 'mức của ITA: ' + itaDo, 'Chưa đủ căn cứ', 'chưa có định nghĩa mức lỗi của hợp đồng để quy đổi (nghiem_thu.quy_doi_muc)'); continue; }
+    const n = Object.entries(theoMuc).filter(([k]) => qd[k] === ten).reduce((s, [, v]) => s + v, 0);
+    dong(khoa, tieu, ngHien, n + ' (quy đổi từ: ' + itaDo + ')', n > nguong ? 'Không đạt' : 'Chưa đủ căn cứ',
+      n > nguong ? 'ITA đã thấy ' + n + ' lỗi, vượt ngưỡng' : 'ITA chỉ thấy lỗi ở phần nó chạm tới: chứng minh được «Không đạt», không chứng minh được «Đạt»');
+  }
+  for (const x of (nt.ngoai_tam || [])) dong(x.khoa || '', x.tieu_chi || '', x.nguong || '', '', 'Ngoài tầm ITA', x.ly_do || '');
+  for (const x of (nt.khong_ap_dung || [])) dong(x.khoa || '', x.tieu_chi || '', x.nguong || '', '', 'Không áp dụng ở mốc này', x.ly_do || '');
+  return { moc: nt.moc || '', ghi_chu: nt.ghi_chu || '', ds };
+}
+
 /* <<DACTA-HET>> */

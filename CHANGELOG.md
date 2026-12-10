@@ -5,11 +5,99 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`, `may/20-cau-hinh.js`), số trong CHANGELOG và số trên gói phát hành phải là **một**.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.4] — 10/12/2026 · Khung «Tiêu chí nghiệm thu» đầu báo cáo — luật lấy từ hợp đồng, không từ lời PM
+
+Nguồn: kế hoạch P006 (`docs/plans/P006-bang-chung-nghiem-thu-h1/plan.md`), người dùng duyệt 10/12. Người dùng chốt cách làm: **đọc hợp đồng cần gì rồi mới nắn script**, không sửa theo lời PM. Vượt quy tắc 4 của roadmap như 1.10.2 / 1.10.3.
+
+**Hợp đồng đòi gì (đọc trước khi viết mã).** Văn bản Phụ lục 01 (HĐ 01/2026/HĐKT/LANCS-DQA) **không có trên máy**: đã tìm toàn ổ, `dqtv-docs/docs/cuc/phuluc.pdf` là bảng số liệu DQTV, không phải phụ lục hợp đồng. Mọi luật dưới đây lấy từ câu Bên A trích lại kèm số mục, ghi số dòng ở `_nguon` của hồ sơ:
+- XI.1 (mốc H1): 100% ca ưu tiên cao đạt · ≥ 95% tổng ca đạt · 0 lỗi Nghiêm trọng · ≤ 02 lỗi Cao · ≤ 10 lỗi Trung bình · 0 lỗ hổng bảo mật Nghiêm trọng / Cao (`PhamVi_KiemThu_Mobile_ThietBi_DQTV_09112026.md` dòng 19–24; `DanhSach_BatBuoc…09122026.md` mục A4).
+- «Ca ưu tiên cao» là **danh sách BG1.14 do Bên B nộp, Bên A phê duyệt** (DanhSach dòng 239; PhamVi dòng 176, 205). Đến 09/12 chưa có. → Cột «Ưu tiên» trong bộ TC Bên A (v7 02/11: 19.651 ca «Cao»; 05/11: 497 ca «Cao») **không được dùng** làm mẫu số. Đây là điểm khác so với kế hoạch P006 ban đầu (định đếm theo cột này).
+- Ca «Khuyến nghị» không tính vào tỷ lệ đạt (PhamVi dòng 17). Mẫu số = bộ ca BG1.14 phần Bắt buộc.
+- Thang mức lỗi XI.3: chỉ biết «CVSS ≥ 7.0 là Nghiêm trọng» cho lỗ hổng và hạn sửa 03 / 05 / 10 ngày làm việc (DanhSach dòng 190, 308). **Định nghĩa mức lỗi chức năng chưa có văn bản.** → Không quy đổi «cao / trung bình» của ITA sang thang hợp đồng. Đề xuất quy đổi trong P006 (5xx, màn sập = Nghiêm trọng…) **bị bỏ**: không có căn cứ.
+- Phải «chạy trên staging» (DanhSach dòng 32, PL mục V dòng 4–5). Tên máy staging không có trong tài liệu nào trên máy.
+- Ngưỡng đánh giá AI không áp dụng ở mốc H1 (ChotKetLuan dòng 26; DanhSach dòng 259).
+- Bên A được tự kiểm thử lại; lỗi Bên A phát hiện được phân loại và xử lý như lỗi Bên B phát hiện (PhamVi dòng 208, mục XI) → báo cáo ITA là **số đối chứng của Bên A**, không thay BG1.14 / BG1.16.
+
+**Script nắn theo đó:**
+- Bộ máy chung: hàm `tinhNghiemThu` (`may/50-doi-chieu-dac-ta.js`) không giữ ngưỡng hay luật nào. Mọi thứ đọc từ khối `nghiem_thu` của hồ sơ dự án: `staging`, `ca_uu_tien_cao`, `bo_ca`, `nguong`, `quy_doi_muc`, `ngoai_tam`, `khong_ap_dung`, `_nguon`. Hồ sơ không có khối này thì báo cáo không hiện khung.
+- Năm chữ kết luận: **Đạt / Không đạt** chỉ khi đủ đầu vào · **Chưa đủ căn cứ** kèm lý do (thiếu danh sách được duyệt, thiếu định nghĩa mức, thiếu tên máy staging) · **Ngoài tầm ITA** (CVSS, ASVS: cần quét bảo mật và rà mã) · **Không áp dụng ở mốc này**.
+- Tỷ lệ ca: so mã ca hồ sơ khai với kết quả đối chiếu đặc tả của lần chạy. Ca chưa chạy tính là chưa đạt. Kết luận «Không đạt» sớm khi kể cả mọi ca chưa chạy đều đạt cũng không tới ngưỡng.
+- Lỗi còn tồn: ITA chỉ thấy lỗi ở phần nó chạm tới, nên **chỉ chứng minh được «Không đạt»** (đếm vượt ngưỡng), không bao giờ ra «Đạt». Đơn vị lỗi: một mẫu lỗi «Sai» (một lỗi thành phần ở nhiều màn = một lỗi) + một dòng đặc tả «LỆCH». «Cần xem» không tính.
+- Nơi chạy: tên máy khác staging thì dòng đầu ghi «Không đạt — số liệu không dùng làm bằng chứng nghiệm thu được».
+- Báo cáo: khung «Tiêu chí nghiệm thu — DQTV-BBBG-H1» ngay trên «Việc cần sửa», mỗi dòng có cột Căn cứ.
+- Hồ sơ DQTV: khai đủ năm ngưỡng XI.1 kèm căn cứ từng dòng. Để trống có chủ ý `staging`, `ca_uu_tien_cao`, `bo_ca`, `quy_doi_muc` — hôm nay khung ra 6 dòng «Chưa đủ căn cứ», 1 «Ngoài tầm ITA», 1 «Không áp dụng».
+- Kiểm: `kiem/test_nghiem_thu.mjs` (mới) — sát ngưỡng hai phía: 95/100 đạt → Đạt, 94 + 6 lệch → Không đạt, 94 + 1 lệch + 5 chưa chạy → Chưa đủ căn cứ, 50 + 6 lệch + 44 chưa chạy → Không đạt; ưu tiên cao một ca lệch → Không đạt; 2 / 3 lỗi Cao, 10 / 11 Trung bình; lỗi còn tồn không bao giờ «Đạt»; «Cần xem» không tính; hồ sơ DQTV có căn cứ từng luật. `kiem/test_cong_ghi.mjs` ca `tat`: báo cáo thật (bản đóng gói chạy trong Chrome) có khung.
+- Đóng gói lại `dist/rieng/ita-dqtv.js`. Sau đó (10/12, người dùng: «quay về việc chính») đóng gói lại cả `dist/chung/ita.js` từ `may/` — bản chung nay có đủ 1.10.1 → 1.10.4 (trước: 1.10, ngày 03/12). Không thêm mã cho bản chung. Còn 4 chỗ chữ «DQTV» trong bản chung, đều là chú thích ghi căn cứ, không đổi cách chạy. `dist/rieng/ita-pms.js` chưa dựng lại (vẫn 1.10.1).
+
+**Bài học cho bộ máy chung — lần chạy thật đầu tiên có ghi thật (10/12, bản 1.10.4)**
+
+Nguồn: báo cáo `ita-tq-tro-ly-quan-luc-…-2026-12-10-04-38.html` (người dùng chạy trên dqtv.linksafe.vn, 1 tài khoản, 37 lệnh ghi đã gửi, 1.029 giây). DQTV chỉ là nơi thử, việc dưới đây là của bộ máy chung. **Chưa sửa gì**: ghi lại để xếp vào GĐ 9 «kiểm chứng ITA trên app thật» (quy tắc 4 của roadmap).
+
+1. **Điền đủ rồi gửi: chỉ 7 / 47 lần máy chủ nhận.** 40 lần còn lại chia theo lý do (đếm theo câu máy chủ trả về):
+   - **19 lần — hồ sơ chưa đủ điều kiện** (16 lần «Hồ sơ này chưa xác định đơn vị làm chủ», 3 lần sai chặng). ITA luôn lấy **hồ sơ đầu** danh sách. Hồ sơ đầu hỏng thì mọi nút của hồ sơ đó đều bị từ chối, và cùng một lỗi được đếm nhiều lần. Hướng sửa: khi máy chủ từ chối vì điều kiện của hồ sơ, thử hồ sơ kế tiếp (có giới hạn số lần) trước khi kết luận về form. Đếm lỗi «nút sáng» theo **hồ sơ**, không theo nút.
+   - **10 lần — công cụ không điền được**: 6 form nút gửi vẫn khoá sau khi điền; ô chọn tự vẽ / danh sách tích chọn («Tick ít nhất một mặt hàng», «Việc gốc», «Danh mục vũ khí»); ô ngày ký không nhận. Đây là giới hạn của ITA, đúng là «Chưa thử được», không phải lỗi app.
+   - **6 lần — máy chủ đòi thứ form không đánh dấu bắt buộc** (`PARAM_MISSING`: «Số lệnh gọi», `planTargetIds`, `memberId`; «Chọn loại tổ chức»; «chọn những quân nhân»). ITA chỉ điền ô có dấu bắt buộc. Hướng sửa: câu máy chủ trả về nêu đúng nhãn một ô đang hiện, mà ô đó không có dấu `*` / `required` → đó là **lỗi thiếu dấu bắt buộc có bằng chứng từ máy chủ**. Đưa vào phép dấu sao (`DAU_SAO_BAT_BUOC`) mức «Sai», vì nhanh và chắc hơn cách dò theo nút. Câu nêu tên tham số kỹ thuật (`memberId`) → «Cần xem»: lộ tên kỹ thuật cho người dùng.
+   - **5 lần — dữ liệu giả đúng định dạng nhưng không có trong dữ liệu của app**: số căn cước mẫu `001234567890` không có trong kho dân cư; «Không tìm thấy hồ sơ người này»; ô chọn lấy lựa chọn đầu tiên ra sai loại («… không phải nhà trường đào tạo …»); «năm của kỳ không hợp lệ». Hướng sửa: ô cần mã đối tượng (căn cước, mã hồ sơ, năm của kỳ…) lấy giá trị từ **chính dữ liệu app đã trả về** trong lần chạy (danh sách, hồ sơ đã mở), không sinh ngẫu nhiên. Ô chọn: thử lựa chọn kế tiếp khi máy chủ chê lựa chọn đã chọn.
+2. **Phép B «câu báo có tới mắt người bấm»** chạy đúng ý trên app thật. 37 form: câu báo đọc to Sai 37/37 (không `role=alert` / `aria-live`); ngoài tầm nhìn Sai 1; nút gửi xê dịch quá 24 px ở 32 form — vẫn là «Cần xem», vì ngưỡng 24 px do ITA tự đặt.
+3. **Phép A «nút sáng nhưng hồ sơ không làm được»**: Sai 8 · Đạt 7 · Cần xem 15. Phần lớn số Sai và Cần xem chung một gốc với mục 1 (hồ sơ đầu thiếu đơn vị làm chủ). Sửa mục 1 thì số này mới đáng tin.
+4. **Báo cáo nặng 2,7 MB**, không có ảnh: đối chiếu đặc tả in đủ 2.220 dòng (1,19 MB; 864 dòng «ngoài đặc tả»; một câu lý do lặp 699 lần), phụ lục 0,5 MB. Hướng sửa: trong báo cáo chỉ in bảng đếm theo nguyên nhân + dòng có kết luận; dòng chi tiết đã có sẵn ở CSV `ita.xuat('dacta')`.
+5. **Tự học hồ sơ (1.10) — 6 lần chạy**: khớp 3 (`ten_mien`, `goc_duong_dan`, `kieu_app`); mã vai 2/18. Hai chỗ «khác»:
+   - `ghi_that.phien.ten`: ITA học `username`, hồ sơ viết tay `fullName`. Đều có thật trong `/api/session`. Chưa có căn cứ chọn bên nào → ghi cả hai, để người duyệt chọn.
+   - `post_cho_qua`: ITA **cố ý** để trống, nhưng bảng so lại đếm là «khác». Số «khác» bị phồng. Hướng sửa: tách cột «cố ý không đề xuất» khỏi «khác».
+   - Tự học chưa biết các khối mới 1.10.2 → 1.10.4 (`ghi`, `nghiem_thu`, `kiem_luu`). Đúng: các khối đó cần văn bản cho phép / hợp đồng, máy không được tự đề xuất. Ghi vào danh sách «ITA chưa tự học được» để người duyệt biết.
+6. **Số điện thoại giả** (`09` + 8 số ngẫu nhiên) có thể trùng số người thật. App có gửi tin nhắn thì tin tới người lạ. Hướng sửa: dải số dành riêng cho thử nghiệm (cần nguồn xác nhận dải không cấp cho ai), như thư điện tử đã dùng tên miền `.internal`.
+7. **Không vét cạn được trong một lần chạy**: một tài khoản mỗi lần; màn chỉ vào bằng đường dẫn thẳng bị sót; nút phá (xoá, huỷ…) và Lưu form Sửa không bao giờ bấm (chủ ý). Hướng sửa đã đề xuất: mở màn còn sót theo đường dẫn trong đặc tả; mở thẳng hồ sơ đơn vị khác để kiểm phạm vi dữ liệu; gộp báo cáo nhiều vai.
+
+**Chưa có để kết luận (cần người dùng / PM đưa vào hồ sơ):**
+- Tên máy staging (`nghiem_thu.staging`; và `ten_mien` để ITA chạy được ở đó).
+- Danh sách ca ưu tiên cao BG1.14 đã duyệt và bộ ca BG1.14 phần Bắt buộc — kèm việc khớp mã ca: ITA so theo mã ca của bộ TC Bên A; nếu BG1.14 dùng mã khác thì cần bảng nối mã.
+- Văn bản XI.3 (định nghĩa mức lỗi chức năng) để điền `quy_doi_muc`.
+- Văn bản Phụ lục 01 gốc để thay các câu trích.
+
+## [1.10.3] — 10/12/2026 · DQTV: «nút sáng nhưng hồ sơ không làm được» · «câu báo có tới được mắt người bấm»
+
+Nguồn: PM xác nhận 10/12 tài liệu `DQTV-docs/by date/10-12/ChuyenDonVi_NutSangMaKhongLamDuoc_10122026.html` (form «Chuyển đơn vị»: nút sáng, điền xong mới bị 422 «Hồ sơ này chưa xác định đơn vị làm chủ»; câu báo hiện ở đầu form, xa nút). Người dùng: làm cả hai phép, chỉ cho DQTV. Cùng nhánh vượt quy tắc 4 như 1.10.2.
+
+- Phép A `NUT_SANG_HO_SO_CHAN` (`guiFormThat`, `may/30-loi-kiem.js`): điền đủ ô bằng dữ liệu như thật mà máy chủ vẫn từ chối (4xx, trừ 401/403), câu báo (trên màn + phản hồi máy chủ) không nêu nhãn ô nào của form → lỗi ở hồ sơ. Lúc mở trang máy chủ đã trả danh sách bước có nút cùng chữ (`BUOC_MAY`, kiểu app `rest-buoc`) → **Sai**, ghi rõ máy chủ báo «được làm» / «không được làm». Không có danh sách → «Cần xem». Câu báo nêu tên ô → Đạt (máy chủ chê dữ liệu nhập). Không chạy khi công cụ chưa điền được hết ô bắt buộc.
+- Phép B (lần bị từ chối đầu tiên của mỗi form): `BAO_LOI_TAM_NHIN` câu báo nằm trong phần màn đang thấy (kể cả vùng cuộn của form) — ngoài → Sai; `BAO_LOI_DOC_TO` câu báo có `role=alert` / `role=status` / `aria-live` (WCAG 2.2 — 4.1.3) — không → Sai; `NUT_GUI_XE_DICH` nút gửi dịch quá 24 px sau khi câu báo hiện → Cần xem (ngưỡng công cụ tự đặt).
+- Phép C `NUT_KHOA_KHONG_NOI_THIEU` (`kiemSaoTheoNut`, chạy cả khi chỉ đọc; người dùng chọn 10/12): nút gửi khoá vì ô bắt buộc còn trống (biết chắc ô nào nhờ dò theo nút gửi) mà chữ cạnh nút (title, aria-describedby, chữ ở chân form) không nêu tên ô thiếu → «Cần xem». DQTV: chỉ ghi «Chưa làm được lúc này» khi «Lý do chuyển» trống. Chữ nêu tên ô → Đạt.
+- Lỗi của chính công cụ khi gửi form không còn bị nuốt im lặng: ghi một dòng «Chưa thử được» `GUI_LOI_CONG_CU` kèm lỗi.
+- Đóng gói lại chỉ `dist/rieng/ita-dqtv.js`.
+- Kiểm: `kiem/test_cong_ghi.mjs` — ca `bat` (không có danh sách bước): A «Cần xem», B tầm nhìn Đạt, B đọc to Sai (câu báo không `role=alert`), có số đo nút dịch. Ca mới `rest_buoc` (máy chủ trả `{action: transferUnit, label: «Chuyển đơn vị», allowed: true}` khi mở hồ sơ, câu báo có `role=alert`): A **Sai** kèm «ĐƯỢC LÀM» và câu báo 422; B đọc to Đạt; C Đạt (chữ dưới nút «Còn thiếu: Lý do chuyển»). Ca `tat` (chỉ đọc): C «Cần xem» với chữ «Chưa làm được lúc này».
+- Chưa quyết: PM đề nghị biến ITA thành «thư viện, như thư viện Node». Đi ngược chốt của roadmap («Không làm: bản Playwright/Node cho web», «giữ cách chạy dán Console»). Người dùng sẽ hỏi lại PM; chưa làm.
+
+**Chưa kiểm / giới hạn**
+- Chưa chạy trên dqtv.linksafe.vn: chưa biết danh sách bước của DQTV có ghi nút «Chuyển đơn vị» đúng chữ hay không (phép A so theo chữ nút). Khác chữ → ra «Cần xem» thay vì «Sai».
+- Đoán «câu báo không nêu ô nào» bằng cách tìm nhãn ô trong câu: app báo lỗi dữ liệu mà không nêu tên ô thì có thể bị tính nhầm là lỗi hồ sơ.
+- Phép B chỉ kiểm câu báo đầu tiên; thông báo nổi tự tắt nhanh hơn ~1 giây có thể không bắt được.
+
+## [1.10.2] — 10/12/2026 · DQTV: gửi form thật (ca xấu trước) · ô bắt buộc thiếu dấu * theo nút gửi
+
+Nguồn: người dùng 10/12, kèm video form «Chuyển đơn vị» trên dqtv.linksafe.vn: (1) công cụ vẫn không gửi gì lên web, muốn gửi bằng dữ liệu như thật, kể cả ca xấu nhất; (2) công cụ không bắt được ô bắt buộc mà nhãn thiếu dấu *. **Vượt quy tắc 4 của roadmap** (gửi form thuộc GĐ 12) theo lựa chọn của người dùng («Tự điền form và bấm gửi»).
+
+- Ô bắt buộc theo hành vi (`kiemSaoTheoNut`, `may/30-loi-kiem.js`): app không khai `required` / `aria-required` mà khoá nút gửi tới khi ô có chữ (DQTV «Lý do chuyển»), nên phép «bắt buộc nhưng nhãn không có dấu *» trước đây không thấy. Nay: nút gửi đang khoá → công cụ điền thử các ô chữ trống, xoá từng ô một; nút khoá lại → ô đó bắt buộc. Nhãn không có * thì ghi «bắt buộc nhưng nhãn không có dấu *» (vào mục đối chiếu `DAU_SAO_BAT_BUOC`). Trả mọi ô về trống, không bấm gửi. Chạy cả khi chỉ đọc.
+- Gửi form thật (`guiFormThat`): chỉ khi đã tích «✍ Ghi thật» và bấm OK. Ca xấu trước: còn ô bắt buộc trống mà nút gửi bấm được thì bấm (máy chủ nhận → SAI). Sau đó điền ô bắt buộc bằng dữ liệu như người dùng nhập (`giaTriThat`, không lộ tên công cụ) rồi gửi: 2xx ĐẠT · 4xx có chữ báo trên màn → GHI NHẬN kèm chữ · 4xx mà màn im lặng → SAI · 5xx → SAI. Kết quả ở mục «Kiểm ô», mã `GUI_TRONG_BAT_BUOC` / `GUI_DU`. Mỗi form một lần mỗi màn.
+- Không gửi: form mở từ nút phá (xoá, huỷ, rút, giải thể…), form Sửa (giữ chốt 1.10.1: ghi thật không bấm Lưu form Sửa).
+- Hồ sơ DQTV: thêm khối `ghi` — `ten_mien: dqtv.linksafe.vn`, `tai_khoan: ["*"]`. Căn cứ: `dqtv-app/seed/keycloak-realm.json` (151 người dùng, đều là tài khoản dựng sẵn, mật khẩu chung `demo`), Bên B cho ghi trên bản thử (03/12). Đầu trang DQTV hiện tên vai + đơn vị, không hiện tên đăng nhập, nên không so theo danh sách tên được.
+- Lõi: `ghi.tai_khoan` nhận `"*"` = mọi tài khoản trên tên miền đã khai. Ba điều còn lại của cổng giữ nguyên (đúng tên miền, tích ô bằng cú bấm thật, bấm OK).
+- Hộp hỏi «CHẾ ĐỘ GHI THẬT» nói rõ: form nghiệp vụ sẽ được gửi thật.
+- Kiểm: `kiem/test_cong_ghi.mjs` thêm form «Chuyển đơn vị» dáng DQTV (nhãn không *, nút khoá tới khi có lý do, máy chủ trả 422 kèm lý do). Ca `tat`: nhận ra «Lý do chuyển» thiếu *, không gửi. Ca `bat`: để trống → nút khoá (ĐẠT); điền rồi gửi đúng 1 lệnh → 422 có chữ báo (GHI NHẬN); dữ liệu gửi không lộ tên công cụ.
+
+- Đóng gói lại chỉ `dist/rieng/ita-dqtv.js` (người dùng 10/12: «chỉ DQTV lúc này»). `dist/rieng/ita-pms.js` và `dist/chung/ita.js` vẫn 1.10.1.
+- Đã chạy `node kiem/test_cong_ghi.mjs <bản chung đóng gói ra thư mục tạm>`: cả 9 ca đạt (ca `bat`: 2 lệnh ghi = «Có mặt» + 1 lần gửi «Chuyển đơn vị»). Chạy không tham số sẽ hỏng ở bước so `ita-pms.js` vì tệp đó chưa dựng lại.
+
+**Chưa kiểm / giới hạn**
+- Chưa chạy trên dqtv.linksafe.vn.
+- Ô chọn tự vẽ (không phải `<select>`) không điền được → ghi «ô bắt buộc công cụ chưa điền được», có thể nút gửi vẫn khoá (CHƯA KIỂM).
+- Ô bắt buộc theo hành vi chỉ dò ô chữ / số / ngày; ô chọn để trống không dò được.
+- Ca xấu chỉ thử «để trống». Ca dữ liệu sai dạng / quá dài khi gửi thật chưa có.
+
 ## [1.10.1] — 04/12/2026 · bản PMS bắt kịp mã chung
 
 Nguồn: người dùng yêu cầu 04/12: `dist/rieng/ita-pms.js` (1.8.1) quá cũ so với bản DQTV và bản chung; cải thiện có căn cứ.
 
 - `dist/rieng/ita-pms.js` đóng gói lại từ `may/` (có 1.9 và 1.10: tự học hồ sơ dự án, bảng thu gọn «▁», viền trắng). `dist/chung/ita.js` và `dist/rieng/ita-dqtv.js` không dựng lại.
+- 10/12: `dist/rieng/ita-dqtv.js` đóng gói lại từ `may/` (1.9 → 1.10.1). Hồ sơ DQTV không khai khối `ghi`, nên trên DQTV cổng «✍ Ghi thật» không mở: công cụ vẫn chỉ đọc.
 - Đưa vào mã gốc hai phần trước chỉ có trong tệp PMS 1.8.1, ghép ba chiều từ chính tệp đó (nền `a7cf3e9`): cổng «✍ Ghi thật» (hồ sơ khối `ghi`, bốn điều như 1.8.1, bảng «Lệnh ghi đã gửi») và phần kiểm menu con trong nội dung (PMS «Cài đặt»).
 - Đổi tên khi ghép, vì 1.9 đã dùng tên cũ: biến đúng/sai `GHI_THAT` → `GHI_TICH`; trường kết quả `ghi_that` → `ghi_tich`; khoá điểm dừng `ghiThat` → `ghiTich`.
 - Khác 1.8.1: ô «✍ Ghi thật» không mở chồng lên bộ «Ghi thật — theo vai» (bộ đó có cửa ghi riêng, hẹp hơn).
