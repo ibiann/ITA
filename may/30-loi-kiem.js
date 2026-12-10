@@ -39,7 +39,7 @@ async function itaAudit(over, trangThaiTiep) {
   const choGhiMoiTruong = GHI_TICH;
   const chanGhi = !GHI_TICH;
   if (GHI_TICH) console.warn('%c[ita] CHẾ ĐỘ GHI THẬT: lệnh ghi không bị chặn trong lần chạy này (' + location.hostname + ', ' + TK + ').', 'color:#fff;background:#b71c1c;font-weight:bold;padding:4px 8px');
-  if (C.chanGhi === false || C.mucQuyTrinh > 1 || (C.moiTruongKiemThu || []).length) console.warn('[ita] Bản ' + PHIEN_BAN + ' luôn chỉ đọc: bỏ qua chanGhi, mucQuyTrinh, moiTruongKiemThu.');
+  if (C.chanGhi === false || C.mucQuyTrinh > 1 || (C.moiTruongKiemThu || []).length) console.warn('[ita] Bản ' + PHIEN_BAN + ' bỏ qua cấu hình cũ chanGhi, mucQuyTrinh, moiTruongKiemThu; ghi thật dùng cổng xác nhận riêng.');
 
   /* ---------- theo dõi mạng + lỗi ---------- */
   const LOG = [], ERR = [], BLOCK = [], NOI_DUNG = new Map(), NOI_DUNG_THO = new Map();   // [P004] NOI_DUNG: chuỗi lệnh bị chặn → nội dung đã che (đưa vào báo cáo); NOI_DUNG_THO: nội dung gốc, chỉ trong bộ nhớ để so với form, KHÔNG vào báo cáo / điểm lưu (chỉ khi hồ sơ có kiem_luu)
@@ -1655,7 +1655,12 @@ async function itaAudit(over, trangThaiTiep) {
       if (neuO.length) ghi('ĐẠT', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'máy chủ chê dữ liệu nhập (câu báo nêu ô «' + neuO.slice(0, 2).join('», «') + '»), không phải điều kiện của hồ sơ');
       else {
         const b = BUOC_MAY.find(x => x.tuyen === tuyen && canon(x.label) === canon(tenBam)), ccA = 'danh sách bước máy chủ trả khi mở hồ sơ + lệnh ghi bị từ chối; câu báo không nêu ô nào của form';
+        // [1.10.5] câu báo nói về chính hồ sơ (không nêu ô, không nhắc giá trị đã điền, không đòi nhập / chọn thêm) → SAI cả khi không có danh sách bước:
+        //   người dùng điền xong cả form mới biết hồ sơ không làm được bước này. Câu đòi nhập thêm / chê giá trị → vẫn GHI NHẬN (có thể do dữ liệu công cụ điền).
+        const daDien = deepAll(cont, FIELD_SEL).map(e => String((innerInput(e) || e).value || '').trim()).filter(v => v.length >= 4);
+        const doiNhap = /thiếu|bắt buộc|chọn|nhập|không hợp lệ|không tìm thấy|kiểm lại|sai định dạng/i.test(lyDo) || /\b[a-z]+[A-Z]\w*\b/.test(lyDo) || daDien.some(v => lyDo.includes(v));
         if (b) ghi('SAI', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'lúc mở trang máy chủ báo bước «' + b.action + '» ' + (b.allowed && b.ready ? 'ĐƯỢC LÀM' : b.allowed ? 'được làm nhưng chưa sẵn sàng' : 'KHÔNG được làm') + ', nút vẫn bấm được; điền đủ rồi gửi thì bị từ chối vì điều kiện của hồ sơ: ' + s + ' «' + lyDo + '»', ccA);
+        else if (lyDo && !doiNhap) ghi('SAI', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'nút «' + tenBam + '» bấm được, điền đủ form rồi gửi thì máy chủ từ chối vì điều kiện của chính hồ sơ: ' + s + ' «' + lyDo + '» — màn phải báo trước, không để điền xong mới từ chối', 'lệnh ghi bị từ chối; câu báo không nêu ô nào của form, không nhắc giá trị đã điền, không đòi nhập / chọn thêm');
         else ghi('GHI NHẬN', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'máy chủ từ chối, câu báo không nêu ô nào của form — có thể do điều kiện của hồ sơ: ' + s + ' «' + lyDo + '» (không thấy danh sách bước của máy chủ cho nút này)', ccA);
       }
     }
@@ -1809,7 +1814,7 @@ async function itaAudit(over, trangThaiTiep) {
 
   // mid = null khi đang ở trang hồ sơ chi tiết (quay lại bằng lùi trang)
   async function moCacForm(mid, path, man) {
-    if (!(C.kiemKeTruong && C.moFormDeKiemKe && (chanGhi || GHI_TICH))) return;   // [1.8.1] hoặc đã xác nhận ghi thật    // chỉ mở form khi đang chặn ghi
+    if (!(C.kiemKeTruong && C.moFormDeKiemKe && (chanGhi || GHI_TICH))) return;   // [1.8.1] chặn ghi hoặc đã xác nhận ghi thật
     await moBoLoc(man);
     const goc = GOC || man.split(' › ')[0];
     const trangGoc = location.href;

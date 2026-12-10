@@ -15,7 +15,7 @@
 //  - tat: công cụ nhận ra «Lý do chuyển» bắt buộc mà nhãn thiếu * (theo nút gửi khoá), không gửi
 //  - bat: ca xấu trước (để trống: nút khoá → ĐẠT), rồi điền dữ liệu như thật và gửi đúng 1 lệnh → 422 có chữ báo → GHI NHẬN; lý do gửi đi không lộ tên công cụ
 //  [1.10.3] phép A (nút sáng nhưng hồ sơ không làm được) + phép B (câu báo tới được mắt người bấm không):
-//  - bat:       app không trả danh sách bước → A «GHI NHẬN»; câu báo trong màn → ĐẠT; câu báo không role=alert / aria-live → SAI
+//  - bat:       app không trả danh sách bước, câu báo nói về chính hồ sơ → A «SAI» (1.10.5; trước: «GHI NHẬN»); câu báo trong màn → ĐẠT; câu báo không role=alert / aria-live → SAI
 //  - tat (1.10.4): hồ sơ có khối nghiem_thu của DQTV → đầu báo cáo có khung «Tiêu chí nghiệm thu», thiếu đầu vào thì «Chưa đủ căn cứ»
 //  - tat (phép C): nút khoá, chữ dưới nút chỉ «Chưa làm được lúc này», không nêu «Lý do chuyển» → «Cần xem»
 //  - rest_buoc: app trả {action, label «Chuyển đơn vị», allowed: true} khi mở hồ sơ → A «SAI»; câu báo có role=alert → ĐẠT; chữ dưới nút «Còn thiếu: Lý do chuyển» → phép C ĐẠT
@@ -192,7 +192,7 @@ await ca('bat', { tich: true }, k => {
   const ca = c => k.kq.gui.filter(x => x.startsWith(c + ':'));
   assert.equal(ca('GUI_TRONG_BAT_BUOC').length, 1); assert.ok(ca('GUI_TRONG_BAT_BUOC')[0].startsWith('GUI_TRONG_BAT_BUOC:ĐẠT'), ca('GUI_TRONG_BAT_BUOC')[0]);
   assert.equal(ca('GUI_DU').length, 1); assert.ok(ca('GUI_DU')[0].startsWith('GUI_DU:GHI NHẬN') && ca('GUI_DU')[0].includes('422') && ca('GUI_DU')[0].includes('chưa xác định đơn vị làm chủ'), ca('GUI_DU')[0]);
-  assert.ok((ca('NUT_SANG_HO_SO_CHAN')[0] || '').startsWith('NUT_SANG_HO_SO_CHAN:GHI NHẬN'), 'phép A (không có danh sách bước): ' + JSON.stringify(k.kq.gui));
+  assert.ok((ca('NUT_SANG_HO_SO_CHAN')[0] || '').startsWith('NUT_SANG_HO_SO_CHAN:SAI') && ca('NUT_SANG_HO_SO_CHAN')[0].includes('chưa xác định đơn vị làm chủ'), 'phép A (không có danh sách bước, câu báo nói về hồ sơ) phải SAI: ' + JSON.stringify(k.kq.gui));
   assert.ok((ca('BAO_LOI_TAM_NHIN')[0] || '').startsWith('BAO_LOI_TAM_NHIN:ĐẠT'), 'phép B tầm nhìn: ' + JSON.stringify(k.kq.gui));
   assert.ok((ca('BAO_LOI_DOC_TO')[0] || '').startsWith('BAO_LOI_DOC_TO:SAI'), 'phép B đọc to (không role=alert phải SAI): ' + JSON.stringify(k.kq.gui));
   assert.equal(ca('NUT_GUI_XE_DICH').length, 1, 'phép B chưa đo nút dịch chỗ');

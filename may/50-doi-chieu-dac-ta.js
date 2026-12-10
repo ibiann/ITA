@@ -181,7 +181,7 @@ function doiChieuDacTa(kq, dsDT) {
         for (const x of khac) {
           const o = nutThay(b.duong_dan_man, m => m.ten.includes('«' + x.nhan + '»'));
           if (!o.khop.length) continue;
-          daXem.push(x.nhan); if (o.r.has(nut) && ![...o.r.get(nut)].some(c => /khoá/.test(c))) thay.push(x.nhan); else if (!o.r.has(nut)) for (const g of nutGan(o.r, nut, tenBuoc)) ganTT.push('«' + x.nhan + '»:  + g + ');
+          daXem.push(x.nhan); if (o.r.has(nut) && ![...o.r.get(nut)].some(c => /khoá/.test(c))) thay.push(x.nhan); else if (!o.r.has(nut)) for (const g of nutGan(o.r, nut, tenBuoc)) ganTT.push('«' + x.nhan + '»: ' + g);
         }
         if (!thay.length && ganTT.length) ghi(ten, mb + '.SAI_TRANG_THAI', 'CHƯA KIỂM', 'không thấy nút đúng chữ "' + nut + '" ở hồ sơ sai chặng; có nút gần chữ ' + ganTT.slice(0, 3).join(', ') + ' — chưa biết là nút của bước này', ng, PL_MX.gan);
         else if (thay.length) ghi(ten, mb + '.SAI_TRANG_THAI', lech(ng), 'nút "' + nut + '" hiện ở hồ sơ chặng ' + thay.map(x => '«' + x + '»').join(', ') + ' (chỉ được làm ở ' + [...duocTT].map(m => '«' + ((tt[m] || {}).nhan || m) + '»').join(', ') + ')', ng);

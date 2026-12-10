@@ -121,7 +121,7 @@
       }
       if (!khop && loai === 'DUNG') for (const v of o.vai) if (!b.vai.includes(v)) b.vai.push(v);   // không có tài liệu: vai làm bước theo TC DUNG
       if (loai === 'XAC_NHAN') {
-        // «…, chưa ghi gì»: câu của bộ đề xuất 05/11, cùng nghĩa với mẫu v7 (tool không bao giờ ghi)
+        // «…, chưa ghi gì»: câu của bộ đề xuất 05/11, cùng nghĩa với mẫu v7.
         if (/^mở form(, chưa ghi gì)?$/.test(kqmd)) b.xac_nhan = 'form'; else if (/^mở hộp xác nhận(, chưa ghi gì)?$/.test(kqmd)) b.xac_nhan = 'hop_thoai';
         else { o.khong_chay = 'kết quả mong đợi không theo mẫu «mở form» / «mở hộp xác nhận»'; continue; }
       } else if (loai === 'SAI_TRANG_THAI' && !b.duong_dan_man) o.ly_do = 'TC và tài liệu không ghi đường dẫn màn hồ sơ; công cụ chỉ kiểm sai chặng khi biết màn hồ sơ';

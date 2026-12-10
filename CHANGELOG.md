@@ -5,6 +5,17 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`, `may/20-cau-hinh.js`), số trong CHANGELOG và số trên gói phát hành phải là **một**.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.5] — 10/12/2026 · Phép A: nút sáng mà hồ sơ không làm được → «Sai» cả khi máy chủ không trả danh sách bước
+
+Nguồn: người dùng xem lại video «Chuyển đơn vị» (10/12): báo cáo 1.10.4 xếp ca này «Cần xem», người dùng yêu cầu tính là lỗi.
+
+- Trước: Phép A chỉ «Sai» khi máy chủ có trả danh sách bước cho nút (BUOC_MAY). Không có danh sách → «Cần xem». 13/15 ca «Cần xem» của lần chạy 10/12 rơi vào đây, trong đó có «Chuyển đơn vị» → 422 «Hồ sơ này chưa xác định đơn vị làm chủ».
+- Nay (`may/30-loi-kiem.js`, `guiFormThat`): điền đủ form, gửi, máy chủ từ chối 4xx (trừ 401/403), câu báo **nói về chính hồ sơ** → «Sai». Câu báo nói về chính hồ sơ khi: không nêu nhãn ô nào của form, không nhắc giá trị công cụ đã điền, không đòi nhập / chọn thêm (thiếu, bắt buộc, chọn, nhập, không hợp lệ, không tìm thấy, kiểm lại, sai định dạng), không có tên tham số kỹ thuật kiểu `memberId`.
+- Còn «Cần xem» (có thể do dữ liệu công cụ điền, không phải lỗi app): «Số căn cước 001234567890 …», «Không tìm thấy hồ sơ người này … kiểm lại số căn cước», «Thiếu tham số bắt buộc "planTargetIds"», «chọn những quân nhân …», «Thiếu thông tin bắt buộc: memberId». Đã thử luật trên đúng 7 câu máy chủ trả trong báo cáo 10/12.
+- Chưa làm (vẫn theo CHANGELOG 1.10.4 mục 1): thử hồ sơ kế tiếp; đếm lỗi theo hồ sơ thay vì theo nút — một hồ sơ hỏng vẫn ra nhiều dòng «Sai».
+- Kiểm: `kiem/test_cong_ghi.mjs` ca `bat` đổi kỳ vọng «GHI NHẬN» → «SAI» (app không trả danh sách bước, câu báo «chưa xác định đơn vị làm chủ»). Toàn bộ ca `test_cong_ghi` và `test_nghiem_thu` đạt.
+- **Đưa sửa giao diện bảng ITA (Codex, 10/12 chiều) vào nguồn `may/`.** Trước đó các sửa này chỉ nằm trong `dist/rieng/ita-dqtv.js`, nên mỗi lần đóng gói lại từ `may/` thì mất. Gồm: bảng rộng 400 px và chia nhóm «Điều khiển / Tài liệu và nhật ký / Tuỳ chọn chạy / Ảnh lỗi / Trạng thái»; thẻ Cấu hình và Kết quả chia khối; bỏ `KHOA_CONG`, `HO_SO` không dùng; sửa chuỗi gần trạng thái bị hỏng ở `50-doi-chieu-dac-ta.js`; sửa chú thích «luôn chỉ đọc» cho đúng với cổng ghi thật. Đóng gói lại từ nguồn thì khớp từng byte với bản đang dùng (chỉ khác dòng giờ đóng gói).
+
 ## [1.10.4] — 10/12/2026 · Khung «Tiêu chí nghiệm thu» đầu báo cáo — luật lấy từ hợp đồng, không từ lời PM
 
 Nguồn: kế hoạch P006 (`docs/plans/P006-bang-chung-nghiem-thu-h1/plan.md`), người dùng duyệt 10/12. Người dùng chốt cách làm: **đọc hợp đồng cần gì rồi mới nắn script**, không sửa theo lời PM. Vượt quy tắc 4 của roadmap như 1.10.2 / 1.10.3.

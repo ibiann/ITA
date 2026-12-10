@@ -61,7 +61,7 @@ const MAC_DINH = {
   chuanDS: { coChuToiDa: 6, mauChuToiDa: 8, mauNenToiDa: 10, boGocToiDa: 4, doBongToiDa: 3, luoi: 4, nutChinhToiDa: 1, mauMoiMan: 900 },
 
   /* --- LỚP KIỂM QUY TRÌNH --- */
-  // [1.2] bỏ mucQuyTrinh, moiTruongKiemThu, tienToKiemThu, chanGhi: công cụ luôn chỉ đọc, đặt các khoá này bị từ chối (KHOA_KHOA)
+  // [1.2] Các khoá mucQuyTrinh, moiTruongKiemThu, tienToKiemThu, chanGhi không đặt được (KHOA_KHOA); ghi thật dùng cổng xác nhận riêng.
 
   // Đặc tả để đối chiếu. Để null thì bỏ qua kiểm quy trình, chỉ kiểm mã.
   // Khai theo hệ thống thật rồi dán vào (ita.dat({ dacTa: {...} })).
@@ -159,7 +159,7 @@ const ngoaiQuyCach = (bang, cho) => Object.keys(bang).filter(v => v.split(/\s+/)
 // nút chuyển trang trơn («← Trước», «Tiếp theo →», «Next»): khoá ở trang đầu / cuối là bình thường. Nhãn có thêm chữ khác («Tiếp theo: Trình ký») thì không phải
 const laNutChuyenTrang = ten => /^\s*[←‹«<]?\s*(trang\s+)?(trước|sau|tiếp|tiếp theo|previous|prev|next)\s*[→›»>]?\s*$/i.test(String(ten || ''));
 
-const PHIEN_BAN = '1.10.4';
+const PHIEN_BAN = '1.10.5';
 const KEY_CFG = 'ita.cfg.v1', KEY_CKPT = 'ita.ckpt.v1', KEY_LAST = 'ita.last.v1', KEY_TAY = 'ita.truongtay.v1', KEY_SAP = 'ita.sap.v1';
 
 /* --- Nhận ra tài khoản đang đăng nhập, để điểm dừng và kết quả TÁCH RIÊNG theo tài khoản ---
@@ -272,10 +272,9 @@ const KIEU = {
 const KHOA_KHOA = {
   tenMienDuocChay: 'khoá tên miền chỉ lấy từ ho-so.json của dự án (ten_mien), hoặc từ xác nhận «kiểm giao diện thuần»',
   cheNhayCam: 'báo cáo luôn che dữ liệu nhạy cảm',
-  chanGhi: 'công cụ luôn chỉ đọc', mucQuyTrinh: 'công cụ luôn chỉ đọc', moiTruongKiemThu: 'công cụ luôn chỉ đọc', tienToKiemThu: 'công cụ luôn chỉ đọc',
+  chanGhi: 'ghi thật dùng cổng xác nhận riêng', mucQuyTrinh: 'khoá cấu hình cũ không còn dùng', moiTruongKiemThu: 'khoá cấu hình cũ không còn dùng', tienToKiemThu: 'khoá cấu hình cũ không còn dùng',
 };
-// [1.2] khoá chỉ CỘNG THÊM: giá trị người đặt được gộp «hoặc» với mặc định (và với hồ sơ dự án), không thay
-const KHOA_CONG = { boQuaNut: 1, mauManLoi: 1 };
+
 // [1.2] khoảng hợp lệ của khoá số
 const KHOANG = { doSauTab: [1, 5], maxTabMoiMan: [0, 200], thuOChon: [0, 50], maxFormMoiMan: [0, 200], maxTrangThai: [0, 50], maxMoChon: [0, 200], maxLuaChon: [1, 1000], waitMax: [1000, 60000], idle: [0, 5000], slowMs: [100, 60000], nguongMoMan: [100, 60000], nguongBuoc: [100, 60000], soHoSoMoiQT: [1, 5] };
 function kiemKieu(k, v) {
@@ -310,7 +309,7 @@ const BO_CAU_HINH = {
   'ghi-that': Object.assign({}, BO_CHUAN),
 };
 const BO_TEN = { 'nhanh': 'nhanh', 'chuan': 'chuan', 'day-du': 'chuan', 'sau': 'sau', 'kiem-ke-truong': 'kiem-ke-truong', 'bao-mat': 'bao-mat', 'ghi-that': 'ghi-that' };   // day-du: tên cũ
-const HO_SO = BO_CAU_HINH;   // tên cũ (không phải hồ sơ dự án)
+
 
 // [1.2] gộp các RegExp bằng «hoặc» (khoá chỉ cộng thêm). Gộp không được (cờ khác nhau làm mẫu không hợp lệ) thì giữ mặc định, cảnh báo.
 function gopRe(...ds) {

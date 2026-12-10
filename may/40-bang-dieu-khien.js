@@ -12,7 +12,7 @@ function moBang() {
   root.innerHTML = `
   <style>
     :host{all:initial}
-    .w{font:13px/1.4 system-ui,Segoe UI,Arial;width:360px;max-height:80vh;display:flex;flex-direction:column;
+    .w{font:13px/1.4 system-ui,Segoe UI,Arial;width:400px;max-width:calc(100vw - 24px);box-sizing:border-box;max-height:min(80vh,calc(100dvh - 24px));display:flex;flex-direction:column;
         background:#fff;color:#1a1a1a;border:1px solid #fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);overflow:hidden}
     .w.gon .tabs,.w.gon .body{display:none}
     .h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;color:#1a1a1a;border-bottom:1px solid #e3e3e3;cursor:move}
@@ -21,21 +21,26 @@ function moBang() {
     .tabs{display:flex;border-bottom:1px solid #ddd}
     .tabs button{flex:1;padding:7px;border:0;background:#f4f4f4;cursor:pointer;font:inherit}
     .tabs button.on{background:#fff;font-weight:600;box-shadow:inset 0 -2px 0 #0b3d66}
-    .body{padding:10px;overflow:auto}
+    .body{padding:12px;min-height:0;overflow:auto;overflow-wrap:anywhere}
+    .section{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #ececec}.section:first-child{margin-top:0;padding-top:0;border-top:0}.section-title{font-weight:600}.section .r{margin:2px 0}
+    .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.actions #r-chay{grid-column:1/-1}.actions button{min-width:0}.body>div{min-width:0}
     .r{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
     button.b{padding:6px 10px;border:1px solid #0b3d66;background:#0b3d66;color:#fff;border-radius:5px;cursor:pointer;font:inherit}
     button.g{padding:6px 10px;border:1px solid #bbb;background:#fff;color:#1a1a1a;border-radius:5px;cursor:pointer;font:inherit}
     button:disabled{opacity:.45;cursor:default}
     textarea{width:100%;height:150px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid #ccc;border-radius:5px;padding:6px;box-sizing:border-box}
     .prog{font-size:12px;color:#444;margin:6px 0;min-height:18px}
-    table{width:100%;border-collapse:collapse;font-size:12px}
+    table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-wrap:normal;box-sizing:border-box;border-collapse:collapse;font-size:12px}th{white-space:nowrap}
     th,td{border:1px solid #e3e3e3;padding:4px 5px;text-align:left;vertical-align:top}
     tr.cao td{background:#fdecea}tr.tb td{background:#fff6e5}tr.row{cursor:pointer}tr.row:hover td{background:#eef5ff}
     .muted{color:#777;font-size:12px}
     .pill{display:inline-block;padding:1px 6px;border-radius:9px;font-size:11px}
     .pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.pills .pill{cursor:pointer;font-size:12px;padding:2px 8px}
     .pill.cao{background:#c62828;color:#fff}.pill.tb{background:#e08600;color:#fff}.pill.thap{background:#777;color:#fff}
-    select,input{font:inherit;padding:4px;border:1px solid #ccc;border-radius:4px}
+    select,input{font:inherit;padding:4px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;max-width:100%}
+    label:has(>select){display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100%}label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:6px}input[type=checkbox]{flex-shrink:0;margin:2px 0 0}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #0b3d66;outline-offset:2px}
+    .organize h2{font-size:16px;margin:0 0 4px}.organize h3{font-size:12px;color:#4d6271;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}.organize .block{padding:12px 0;border-bottom:1px solid #e5ebef}.organize .block:first-child{padding-top:0}.organize .block:last-child{border:0}.organize textarea{height:260px;margin-top:8px}.organize .r{gap:8px}.organize .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.organize .stat{background:#f2f6f8;border-radius:6px;padding:8px}.organize .stat strong{display:block;font-size:18px;color:#153e59}.organize .stat span{font-size:11px;color:#536977}.organize details summary{cursor:pointer;font-weight:600;color:#0b3d66}.organize #c-msg:not(:empty){margin-top:8px;padding:8px;background:#f2f6f8;border-radius:5px}.organize #res-tbl{margin-top:12px}
+    @media(max-width:380px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <div class="w">
     <div class="h" id="h"><b>ITA · kiểm giao diện</b><button id="min" title="Thu gọn — bấm lại để mở (Alt+Shift+D: ẩn / hiện cả bảng)" aria-expanded="true">▁</button></div>
@@ -68,25 +73,35 @@ function veThe(t) {
   const body = root.getElementById('body'); body.innerHTML = '';
   if (t === 'run') {
     body.appendChild(el(`<div>
-      <div class="r">
+      <div class="section"><span class="section-title">Điều khiển</span>
+      <div class="actions">
         <button class="b" id="r-chay">▶ Chạy</button><button class="g" id="r-tham">🔍 Thăm dò</button>
         <button class="g" id="r-tam">⏸ Tạm dừng</button>
         <button class="g" id="r-dung">■ Dừng</button>
         <button class="g" id="r-loi">↻ Chạy lại mục lỗi</button>
         <button class="g" id="r-tay" title="Tự mở form / hồ sơ / hộp thoại rồi bấm để quét trường của nó">⌖ Quét màn này</button>
         <button class="g" id="r-dau" title="Bỏ điểm dừng của tài khoản này, chạy lại toàn bộ">⟲ Chạy lại từ đầu</button>
+      </div></div>
+      <div class="section"><span class="section-title">Tài liệu và nhật ký</span><div class="r">
         <button class="g" id="r-nk" title="Tải nhật ký các thao tác gần nhất (giữ qua tải lại trang)">☰ Nhật ký</button>
         <button class="g" id="r-nap" title="Chọn tệp quy trình / UC / TC để đối chiếu. Tệp công cụ không nhận ra sẽ được báo, không dùng">⇪ Nạp tệp</button>
         <button class="g" id="r-napthu" title="Chọn cả một thư mục; công cụ đọc từng tệp bên trong">⇪ Nạp thư mục</button>
       </div>
+      </div>
+      <div class="section"><span class="section-title">Tuỳ chọn chạy</span>
       <div class="r"><label>Bộ cấu hình:
         <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>${(window.__itaHoSo || {}).ghi_that ? '<div class="muted" style="width:100%">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>' : ''}
       </div>
       <div class="r" id="r-ghi-dong" style="display:none"><label title="Cổng ghi của hồ sơ dự án: chỉ bật khi đúng tên miền và tài khoản trong mục «ghi» của hồ sơ, rồi bấm Chạy và xác nhận. Không lưu: tải lại trang là tắt." style="color:#b71c1c;font-weight:600"><input type="checkbox" id="r-ghi"> ✍ Ghi thật (lệnh ghi không bị chặn)</label> <span class="muted" id="r-ghi-ly"></span></div>
       <div class="r"><label title="Chụp ngay lúc kiểm, chỉ màn lỗi mức cao / trung bình, có khung đánh dấu chỗ lỗi. Trình duyệt sẽ hỏi chia sẻ tab: chọn tab hiện tại. Không tắt chia sẻ cho tới hết lần chạy."><input type="checkbox" id="r-chup"> 📷 Chụp ảnh màn lỗi (cao / trung bình)</label></div>
+      </div>
+      <div class="section"><span class="section-title">Ảnh lỗi</span>
       <div class="r"><button class="g" id="r-anh" disabled title="Tải một tệp ảnh có khung đánh dấu chỗ lỗi (riêng, không nằm trong báo cáo chính). Ảnh được lưu trong trình duyệt, giữ qua tải lại trang.">📷 Tải ảnh lỗi (0)</button><button class="g" id="r-xanh" disabled title="Xoá ảnh lỗi đã lưu của tài khoản này">🗑 Xoá ảnh</button></div>
+      </div>
+      <div class="section"><span class="section-title">Trạng thái</span>
       <div class="prog" id="r-prog">Chưa chạy.</div>
       <div class="muted" id="r-note"></div>
+      </div>
     </div>`));
     // [1.8] ô «📷»: xin quyền chia sẻ tab NGAY trong cú bấm (đồng bộ, trước mọi await), xong mới chạy; không được quyền thì vẫn chạy, không ảnh
     const batChupNeuChon = () => root.getElementById('r-chup').checked ? ita.batChup() : Promise.resolve(true);
@@ -95,7 +110,7 @@ function veThe(t) {
     root.getElementById('r-chay').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; batChupNeuChon().then(() => ita.chay(h ? { __bo: h } : undefined)); };   // [1.2] bộ áp cho lần chạy, không lưu
     root.getElementById('r-tham').onclick = async () => {   // 3.6
       const rows = await ita.thamDo(); if (!rows) return;
-      let box = root.getElementById('r-thamdo'); if (!box) { box = document.createElement('div'); box.id = 'r-thamdo'; root.getElementById('r-tham').closest('div').parentElement.appendChild(box); }
+      let box = root.getElementById('r-thamdo'); if (!box) { box = document.createElement('div'); box.id = 'r-thamdo'; root.getElementById('r-note').parentElement.appendChild(box); }
       box.innerHTML = '<table><thead><tr><th></th><th>Mục</th><th>Công cụ nhận ra</th></tr></thead><tbody>' + rows.map(r => '<tr><td>' + esc(r['']) + '</td><td>' + esc(r.muc) + '</td><td>' + esc(r.ket_qua) + (r.goi_y ? '<div class="muted">' + esc(r.goi_y) + '</div>' : '') + '</td></tr>').join('') + '</tbody></table>';
     };
     root.getElementById('r-tam').onclick = () => { if (CO.tamDung) { ita.tiep(); root.getElementById('r-tam').textContent = '⏸ Tạm dừng'; } else { ita.tamDung(); root.getElementById('r-tam').textContent = '▶ Tiếp'; } };
@@ -118,16 +133,17 @@ function veThe(t) {
   if (t === 'cfg') {
     const cur = cfgHienTai();
     const show = Object.fromEntries(Object.keys(KIEU).map(k => [k, cur[k]]));
-    body.appendChild(el(`<div>
-      <div class="muted">Sửa trực tiếp (cú pháp JS, dùng được /regex/). Bấm Áp dụng để lưu.</div>
-      <textarea id="c-txt"></textarea>
+    body.appendChild(el(`<div class="organize">
+      <div class="block"><h2>Cấu hình</h2><div class="muted">Sửa cú pháp JavaScript; có thể dùng /regex/. Bấm Áp dụng để lưu.</div>
+      <label for="c-txt" class="muted">Giá trị cấu hình</label><textarea id="c-txt" spellcheck="false"></textarea>
       <div class="r">
         <button class="b" id="c-ap">Áp dụng &amp; lưu</button>
         <button class="g" id="c-lai">Về mặc định</button>
+      </div><div class="muted" id="c-msg" role="status"></div></div>
+      <div class="block"><h3>Chuyển cấu hình</h3><div class="muted">Xuất vào ô phía trên để sao chép, hoặc dán cấu hình vào ô để nhập.</div><div class="r">
         <button class="g" id="c-xuat">Xuất</button>
         <button class="g" id="c-nhap">Nhập</button>
-      </div>
-      <div class="muted" id="c-msg"></div>
+      </div></div>
     </div>`));
     root.getElementById('c-txt').value = jsLiteral(show);
     root.getElementById('c-ap').onclick = () => {
@@ -141,17 +157,17 @@ function veThe(t) {
     let kq; try { kq = doChuoi(localStorage.getItem(KEY_LAST) || 'null'); } catch (e) {}
     kq = (window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua) || kq;
     if (!kq) { body.appendChild(el('<div class="muted">Chưa có kết quả.</div>')); return; }
-    const head = el(`<div>
-      <div class="r muted">${esc(kq.luc)} · ${kq.so_man_da_kiem} màn · ${kq.man_co_van_de} có vấn đề · ô lỗi ${kq.o_nhap_co_loi}</div>
-      <div class="r muted">Kiểm kê: ${kq.so_truong || 0} trường · ${kq.truong_co_loi || 0} trường có lỗi · ${kq.so_form_da_mo || 0} form đã mở${(kq.thieu_truong_so_voi_mong_doi || []).length ? ' · <b style="color:#c62828">thiếu ' + kq.thieu_truong_so_voi_mong_doi.length + ' trường</b>' : ''}</div>
-      <div class="r">
+    const head = el(`<div class="organize">
+      <div class="block"><h2>Kết quả kiểm tra</h2><div class="muted">${esc(kq.luc)}</div>
+      <div class="summary"><div class="stat"><strong>${esc(kq.so_man_da_kiem)}</strong><span>Màn đã kiểm</span></div><div class="stat"><strong>${esc(kq.man_co_van_de)}</strong><span>Màn có vấn đề</span></div><div class="stat"><strong>${esc(kq.o_nhap_co_loi)}</strong><span>Ô nhập có lỗi</span></div></div>
+      <div class="muted">Kiểm kê: ${kq.so_truong || 0} trường · ${kq.truong_co_loi || 0} trường có lỗi · ${kq.so_form_da_mo || 0} form đã mở${(kq.thieu_truong_so_voi_mong_doi || []).length ? ' · <b style="color:#c62828">thiếu ' + kq.thieu_truong_so_voi_mong_doi.length + ' trường</b>' : ''}</div></div>
+      <div class="block"><h3>Danh sách kết quả</h3><div class="r">
         <label>Lọc: <select id="f-muc"><option value="">tất cả</option><option>Sai</option><option>Lệch chuẩn</option><option>Không thống nhất</option><option>Cần xem</option><option value="__truong">trường có lỗi</option><option value="__thieu">thiếu trường</option><option value="__mau">theo mẫu lỗi</option><option value="__ds">thiết kế &amp; ngôn từ</option></select></label>
-      </div>
-      <div class="r">
+      </div><div class="r"><button class="g" id="x-gon" title="Đổi giữa bảng đầy đủ và chỉ dải trạng thái (rê chuột lên nhãn để thấy tên màn, bấm để mở màn)"></button></div></div>
+      <details class="block"><summary>Xuất kết quả</summary><div class="r">
         <button class="g" id="x-json">JSON</button><button class="g" id="x-csv">CSV</button><button class="g" id="x-html">HTML</button><button class="g" id="x-mau">Mẫu lỗi (CSV)</button><button class="b" id="x-truong">Danh mục trường (CSV)</button>${kq.ho_so_hoc ? '<button class="g" id="x-hoso" title="Bản nháp ho-so.json ITA tự soạn từ những gì thấy khi chạy, mỗi mục kèm căn cứ. Chỉ là đề xuất: duyệt rồi mới lưu vào du-an/&lt;tên dự án&gt;/">⤓ Hồ sơ tự học (' + kq.ho_so_hoc.dong.length + ' mục)</button>' : ''}
-      </div>
-      <div class="r"><button class="g" id="x-gon" title="Đổi giữa bảng đầy đủ và chỉ dải trạng thái (rê chuột lên nhãn để thấy tên màn, bấm để mở màn)"></button></div></div>`);
-    let gon = true;   // [1.7.2] true (mặc định) = chỉ dải trạng thái; bấm nút để mở rộng thành bảng
+      </div></details></div>`);
+    let gon = false;   // mở bảng chi tiết trước; có thể chuyển sang dải trạng thái
     body.appendChild(head);
     const wrap = el('<div id="res-tbl"></div>'); body.appendChild(wrap);
     const render = () => {
