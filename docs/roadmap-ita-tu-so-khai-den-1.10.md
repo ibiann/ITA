@@ -59,7 +59,7 @@ Các tệp script trước khi có ITA nằm ở `base-script-scrap/`. Thư mụ
 
 ## M0 — Script DQTV «bản 3» của PM
 
-**Tệp:** `base-script-scrap/dqtv-kiem-tra-v3 (1).js`, 1.823 dòng.
+**Tệp:** `base-script-scrap/dqtv-kiem-tra-v3.js`, 1.823 dòng.
 
 **Có trong tệp [tệp]:**
 - Chú thích đầu tệp: «DQTV — bộ kiểm giao diện tự động, bản 3». Mục đích là để «Bên A tự kiểm giao diện… trước khi chuyển yêu cầu sửa cho Bên B».
