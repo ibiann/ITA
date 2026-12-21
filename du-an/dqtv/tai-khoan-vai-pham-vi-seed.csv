@@ -1,0 +1,153 @@
+tai_khoan,vai,ten_vai,scopeLevel,provinceCode,communeCode,regionCode,unitCode,facilityUnitCode,orgSealNumber,actor,position
+tlql.ductinh,AC-TLQL,Trợ lý Quân lực,commune,42,18277,,,,,AC-TLQL:tran-van-b,Trợ lý Quân lực
+tlql.ducdong,AC-TLQL,Trợ lý Quân lực,commune,42,18304,,,,,AC-TLQL:phan-van-k,Trợ lý Quân lực
+cht.ducdong,AC-CHT,Chỉ huy trưởng Ban CHQS xã,commune,42,18304,,,,,AC-CHT:vo-van-m,Chỉ huy trưởng Ban CHQS cấp xã
+tlth.ducdong,AC-TLTH,Trợ lý Tác huấn,commune,42,18304,,,,,AC-TLTH:dang-thi-n,Trợ lý Tác huấn
+nvvt.ducdong,AC-NVVT,Nhân viên văn thư,commune,42,18304,,,,,AC-NVVT:ho-thi-p,"Nhân viên Văn thư, công nghệ thông tin"
+nvqk.ducdong,AC-NVQK,Nhân viên quân khí kiêm thủ kho,commune,42,18304,,,,,AC-NVQK:bui-van-q,"Nhân viên Quân lực, quân khí kiêm thủ kho"
+nvtc.ducdong,AC-NVTC,Nhân viên tài chính kiêm hậu cần,commune,42,18304,,,,,AC-NVTC:luu-thi-q,"Nhân viên Tài chính kiêm hậu cần, nấu ăn"
+ctv.ducdong,AC-CTV,Chính trị viên,commune,42,18304,,,,,AC-CTV:dinh-van-r,Chính trị viên
+tlth.ductinh,AC-TLTH,Trợ lý Tác huấn,commune,42,18277,,,,,AC-TLTH:le-thi-c,Trợ lý Tác huấn
+cht.ductinh,AC-CHT,Chỉ huy trưởng Ban CHQS xã,commune,42,18277,,,,,AC-CHT:nguyen-van-d,Chỉ huy trưởng Ban CHQS cấp xã
+bchqs.hatinh,AC-BCHt,Bộ CHQS cấp tỉnh,province,42,,,,,,AC-BCHt:bo-chqs-ha-tinh,Cơ quan quân sự cấp tỉnh
+bchqs.nghean,AC-BCHt,Bộ CHQS cấp tỉnh,province,40,,,,,,AC-BCHt:bo-chqs-nghe-an,Cơ quan quân sự cấp tỉnh
+nvtc.ductinh,AC-NVTC,Nhân viên tài chính kiêm hậu cần,commune,42,18277,,,,,AC-NVTC:do-thi-f,"Nhân viên Tài chính kiêm hậu cần, nấu ăn"
+nvtc2.ductinh,AC-NVTC,Nhân viên tài chính kiêm hậu cần,commune,42,18277,,,,,AC-NVTC:dinh-thi-k,Nhân viên Tài chính (người thứ hai)
+tct.hatinh,AC-TCt,Cán bộ tài chính Bộ CHQS tỉnh,province,42,,,,,,AC-TCt:can-bo-tai-chinh-tinh,Cán bộ tài chính Bộ CHQS cấp tỉnh
+nvqk.hatinh,AC-NVQKt,Nhân viên kho Phòng Hậu cần – Kỹ thuật Bộ CHQS tỉnh,province,42,,,,,,AC-NVQKt:nhan-vien-kho-tinh,"Nhân viên quản lý kho, Phòng Hậu cần – Kỹ thuật"
+tct.nghean,AC-TCt,Cán bộ tài chính Bộ CHQS tỉnh,province,40,,,,,,AC-TCt:can-bo-tai-chinh-tinh-nghe-an,Cán bộ tài chính Bộ CHQS cấp tỉnh
+tct.thamdinh.hatinh,AC-TCT,Cơ quan tài chính cấp trên,province,42,,,,,,AC-TCT:co-quan-tai-chinh-cap-tren,Cơ quan tài chính cấp trên — Bộ CHQS tỉnh
+ctt.hatinh,AC-CTT,Chủ tịch UBND cấp tỉnh,province,42,,,,,,AC-CTT:chu-tich-ha-tinh,Chủ tịch Ủy ban nhân dân cấp tỉnh
+cuc.dqtv,AC-CUC,Cục Dân quân tự vệ,central,,,,,,,AC-CUC:cuc-dqtv,Cơ quan quản lý ngành
+nvqk.ductinh,AC-NVQK,Nhân viên quân khí kiêm thủ kho,commune,42,18277,,,,,AC-NVQK:pham-van-e,"Nhân viên Quân lực, quân khí kiêm thủ kho"
+ctv.ductinh,AC-CTV,Chính trị viên,commune,42,18277,,,,,AC-CTV:hoang-thi-g,Chính trị viên
+nvvt.ductinh,AC-NVVT,Nhân viên văn thư,commune,42,18277,,,,,AC-NVVT:vu-thi-g,"Nhân viên Văn thư, công nghệ thông tin"
+bqp.tudinh,AC-BQP,Bộ Quốc phòng/Nhà nước,central,,,,,,,AC-BQP:bo-quoc-phong,Cấp thẩm quyền Bộ Quốc phòng/Nhà nước
+tlql2.ductinh,AC-TLQL,Trợ lý Quân lực,commune,42,18277,,,,,AC-TLQL:nguyen-van-q,Trợ lý Quân lực (người thứ hai)
+tlth2.ductinh,AC-TLTH,Trợ lý Tác huấn,commune,42,18277,,,,,AC-TLTH:pham-thi-h,Trợ lý Tác huấn (người thứ hai)
+bdq.hatinh,AC-BDQt,"Ban Dân quân tự vệ, Bộ CHQS cấp tỉnh",province,42,,,,,,AC-BDQt:ban-dqtv-ha-tinh,Cơ quan Dân quân tự vệ cấp tỉnh
+bdq.nghean,AC-BDQt,"Ban Dân quân tự vệ, Bộ CHQS cấp tỉnh",province,40,,,,,,AC-BDQt:ban-dqtv-nghe-an,Cơ quan Dân quân tự vệ cấp tỉnh
+pdq.qk4,AC-PDQqk,"Phòng Dân quân tự vệ, quân khu",region,,,QK4,,,,AC-PDQqk:phong-dqtv-qk4,Cơ quan Dân quân tự vệ quân khu
+pdq.qk1,AC-PDQqk,"Phòng Dân quân tự vệ, quân khu",region,,,QK1,,,,AC-PDQqk:phong-dqtv-qk1,Cơ quan Dân quân tự vệ quân khu
+tuleng.qk4,AC-TLqk,Tư lệnh quân khu,region,,,QK4,,,,AC-TLqk:tu-lenh-qk4,Tư lệnh quân khu
+tuleng.qk1,AC-TLqk,Tư lệnh quân khu,region,,,QK1,,,,AC-TLqk:tu-lenh-qk1,Tư lệnh quân khu
+bchptkv.hatinh,AC-CHKV,Ban Chỉ huy Phòng thủ khu vực,province,42,,,,,,AC-CHKV:ban-ch-phong-thu-khu-vuc-1-ha-tinh,Thủ trưởng Ban Chỉ huy Phòng thủ khu vực
+pkh.cuc,AC-PKH,"Phòng Kế hoạch tổng hợp, Cục Dân quân tự vệ",central,,,,,,,AC-PKH:phong-ke-hoach-tong-hop,Cơ quan tham mưu tổng hợp cấp Cục
+pct.hatinh,AC-PCTt,"Phòng Chính trị, Bộ CHQS cấp tỉnh",province,42,,,,,,AC-PCTt:phong-chinh-tri-ha-tinh,"Cơ quan thi đua, khen thưởng cấp tỉnh"
+pct.nghean,AC-PCTt,"Phòng Chính trị, Bộ CHQS cấp tỉnh",province,40,,,,,,AC-PCTt:phong-chinh-tri-nghe-an,"Cơ quan thi đua, khen thưởng cấp tỉnh"
+csdv.hatinh,AC-CSDV,Người của cơ sở động viên công nghiệp,facility,42,,,,3001234567,,AC-CSDV:co-khi-ha-tinh,Người của cơ sở động viên công nghiệp
+csdv.mayhatinh,AC-CSDV,Người của cơ sở động viên công nghiệp,facility,42,,,,3007777777,,AC-CSDV:may-ha-tinh,Người của cơ sở động viên công nghiệp
+nv.cokhi.hatinh,AC-NVCS,Nhân viên cơ sở động viên công nghiệp (chỉ xem),facility,42,,,,3001234567,,AC-NVCS:co-khi-ha-tinh,"Nhân viên cơ sở, chưa được giao việc động viên công nghiệp"
+tt01.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-01,,AC-TTGD:tt-01,Cán bộ Trung tâm GDQP&AN
+vt01.gdqp,AC-NVVTgd,Văn thư Trung tâm GDQP&AN,centre,,,,,TT-01,,AC-NVVTgd:vt-01,Nhân viên văn thư–hành chính Trung tâm GDQP&AN
+tt02.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-02,,AC-TTGD:tt-02,Cán bộ Trung tâm GDQP&AN
+tt03.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-03,,AC-TTGD:tt-03,Cán bộ Trung tâm GDQP&AN
+tt04.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-04,,AC-TTGD:tt-04,Cán bộ Trung tâm GDQP&AN
+tt05.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-05,,AC-TTGD:tt-05,Cán bộ Trung tâm GDQP&AN
+tt06.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-06,,AC-TTGD:tt-06,Cán bộ Trung tâm GDQP&AN
+tt07.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-07,,AC-TTGD:tt-07,Cán bộ Trung tâm GDQP&AN
+tt08.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-08,,AC-TTGD:tt-08,Cán bộ Trung tâm GDQP&AN
+tt09.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-09,,AC-TTGD:tt-09,Cán bộ Trung tâm GDQP&AN
+tt10.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-10,,AC-TTGD:tt-10,Cán bộ Trung tâm GDQP&AN
+tt11.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-11,,AC-TTGD:tt-11,Cán bộ Trung tâm GDQP&AN
+tt12.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-12,,AC-TTGD:tt-12,Cán bộ Trung tâm GDQP&AN
+tt13.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-13,,AC-TTGD:tt-13,Cán bộ Trung tâm GDQP&AN
+tt14.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-14,,AC-TTGD:tt-14,Cán bộ Trung tâm GDQP&AN
+tt15.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-15,,AC-TTGD:tt-15,Cán bộ Trung tâm GDQP&AN
+tt16.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-16,,AC-TTGD:tt-16,Cán bộ Trung tâm GDQP&AN
+tt17.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-17,,AC-TTGD:tt-17,Cán bộ Trung tâm GDQP&AN
+tt18.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-18,,AC-TTGD:tt-18,Cán bộ Trung tâm GDQP&AN
+tt19.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-19,,AC-TTGD:tt-19,Cán bộ Trung tâm GDQP&AN
+tt20.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-20,,AC-TTGD:tt-20,Cán bộ Trung tâm GDQP&AN
+tt21.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-21,,AC-TTGD:tt-21,Cán bộ Trung tâm GDQP&AN
+tt22.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-22,,AC-TTGD:tt-22,Cán bộ Trung tâm GDQP&AN
+tt23.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-23,,AC-TTGD:tt-23,Cán bộ Trung tâm GDQP&AN
+tt24.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-24,,AC-TTGD:tt-24,Cán bộ Trung tâm GDQP&AN
+tt25.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-25,,AC-TTGD:tt-25,Cán bộ Trung tâm GDQP&AN
+tt26.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-26,,AC-TTGD:tt-26,Cán bộ Trung tâm GDQP&AN
+tt27.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-27,,AC-TTGD:tt-27,Cán bộ Trung tâm GDQP&AN
+tt28.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-28,,AC-TTGD:tt-28,Cán bộ Trung tâm GDQP&AN
+tt29.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-29,,AC-TTGD:tt-29,Cán bộ Trung tâm GDQP&AN
+tt30.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-30,,AC-TTGD:tt-30,Cán bộ Trung tâm GDQP&AN
+tt31.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-31,,AC-TTGD:tt-31,Cán bộ Trung tâm GDQP&AN
+tt32.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-32,,AC-TTGD:tt-32,Cán bộ Trung tâm GDQP&AN
+tt33.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-33,,AC-TTGD:tt-33,Cán bộ Trung tâm GDQP&AN
+tt34.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-34,,AC-TTGD:tt-34,Cán bộ Trung tâm GDQP&AN
+tt35.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-35,,AC-TTGD:tt-35,Cán bộ Trung tâm GDQP&AN
+tt36.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-36,,AC-TTGD:tt-36,Cán bộ Trung tâm GDQP&AN
+tt37.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-37,,AC-TTGD:tt-37,Cán bộ Trung tâm GDQP&AN
+tt38.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-38,,AC-TTGD:tt-38,Cán bộ Trung tâm GDQP&AN
+tt39.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-39,,AC-TTGD:tt-39,Cán bộ Trung tâm GDQP&AN
+tt40.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-40,,AC-TTGD:tt-40,Cán bộ Trung tâm GDQP&AN
+tt41.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-41,,AC-TTGD:tt-41,Cán bộ Trung tâm GDQP&AN
+tt42.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-42,,AC-TTGD:tt-42,Cán bộ Trung tâm GDQP&AN
+tt43.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-43,,AC-TTGD:tt-43,Cán bộ Trung tâm GDQP&AN
+tt44.gdqp,AC-TTGD,Trung tâm giáo dục quốc phòng và an ninh,centre,,,,,TT-44,,AC-TTGD:tt-44,Cán bộ Trung tâm GDQP&AN
+cct.qk4,AC-CCTqk,"Cục Chính trị, quân khu",region,,,QK4,,,,AC-CCTqk:cuc-chinh-tri-qk4,Cơ quan chính trị quân khu
+cct.qk1,AC-CCTqk,"Cục Chính trị, quân khu",region,,,QK1,,,,AC-CCTqk:cuc-chinh-tri-qk1,Cơ quan chính trị quân khu
+bct.cuc,AC-BCTc,"Ban Chính trị, Cục Dân quân tự vệ",central,,,,,,,AC-BCTc:ban-chinh-tri-cuc,Cơ quan chính trị cấp Cục
+cht.chehatinh,AC-CHTcq,"Chỉ huy trưởng Ban CHQS cơ quan, tổ chức",organization,,,,,,HT-TV-037,AC-CHTcq:chi-huy-truong-che-ha-tinh,"Ban chỉ huy quân sự cơ quan, tổ chức (dùng chung: chỉ huy trưởng, chính trị viên, phó chỉ huy trưởng)"
+cht.chehatinh,AC-CTVcq,"Chính trị viên Ban CHQS cơ quan, tổ chức",organization,,,,,,HT-TV-037,AC-CHTcq:chi-huy-truong-che-ha-tinh,"Ban chỉ huy quân sự cơ quan, tổ chức (dùng chung: chỉ huy trưởng, chính trị viên, phó chỉ huy trưởng)"
+cht.chehatinh,AC-PCHTcq,"Phó chỉ huy trưởng Ban CHQS cơ quan, tổ chức",organization,,,,,,HT-TV-037,AC-CHTcq:chi-huy-truong-che-ha-tinh,"Ban chỉ huy quân sự cơ quan, tổ chức (dùng chung: chỉ huy trưởng, chính trị viên, phó chỉ huy trưởng)"
+pcht.bct,AC-PCHTbn,"Phó chỉ huy trưởng Ban CHQS bộ, ngành trung ương",ministry,,,,BCT,,,AC-PCHTbn:pho-chi-huy-truong-bo-cong-thuong,"Phó chỉ huy trưởng Ban chỉ huy quân sự bộ, ngành trung ương"
+cht.bct,AC-CHTbn,"Chỉ huy trưởng Ban CHQS bộ, ngành trung ương",ministry,,,,BCT,,,AC-CHTbn:chi-huy-truong-bo-cong-thuong,"Chỉ huy trưởng Ban chỉ huy quân sự bộ, ngành trung ương"
+ctv.bct,AC-CTVbn,"Chính trị viên Ban CHQS bộ, ngành trung ương",ministry,,,,BCT,,,AC-CTVbn:chinh-tri-vien-bo-cong-thuong,"Chính trị viên Ban chỉ huy quân sự bộ, ngành trung ương"
+pcht.bxd,AC-PCHTbn,"Phó chỉ huy trưởng Ban CHQS bộ, ngành trung ương",ministry,,,,BXD,,,AC-PCHTbn:pho-chi-huy-truong-bo-xay-dung,"Phó chỉ huy trưởng Ban chỉ huy quân sự bộ, ngành trung ương"
+cht.bxd,AC-CHTbn,"Chỉ huy trưởng Ban CHQS bộ, ngành trung ương",ministry,,,,BXD,,,AC-CHTbn:chi-huy-truong-bo-xay-dung,"Chỉ huy trưởng Ban chỉ huy quân sự bộ, ngành trung ương"
+pdq.tdhn,AC-PDQqk,"Phòng Dân quân tự vệ, quân khu",region,,,TDHN,,,,AC-PDQqk:phong-dqtv-tdhn,Cơ quan Dân quân tự vệ Bộ Tư lệnh Thủ đô
+tuleng.tdhn,AC-TLqk,Tư lệnh quân khu,region,,,TDHN,,,,AC-TLqk:tu-lenh-tdhn,Tư lệnh Bộ Tư lệnh Thủ đô
+bdq.hcm,AC-BDQt,"Ban Dân quân tự vệ, Bộ CHQS cấp tỉnh",province,79,,,,,,AC-BDQt:ban-dqtv-hcm,Cơ quan Dân quân tự vệ Bộ Tư lệnh TP Hồ Chí Minh
+bchqs.hcm,AC-BCHt,Bộ CHQS cấp tỉnh,province,79,,,,,,AC-BCHt:btl-hcm,Bộ Tư lệnh thành phố Hồ Chí Minh
+bdq.hanoi,AC-BDQt,"Ban Dân quân tự vệ, Bộ CHQS cấp tỉnh",province,01,,,,,,AC-BDQt:ban-dqtv-ha-noi,Cơ quan Dân quân tự vệ cấp tỉnh
+bchqs.hanoi,AC-BCHt,Bộ CHQS cấp tỉnh,province,01,,,,,,AC-BCHt:btl-thu-do-ha-noi,Cơ quan quân sự cấp tỉnh
+nvvt.hanoi,AC-NVVTt,Văn thư Bộ CHQS cấp tỉnh,province,01,,,,,,AC-NVVTt:van-thu-ha-noi,Văn thư cấp tỉnh
+nvvt.hatinh,AC-NVVTt,Văn thư Bộ CHQS cấp tỉnh,province,42,,,,,,AC-NVVTt:van-thu-ha-tinh,Văn thư cấp tỉnh
+chinhuy.hatinh,AC-CUYt,Chính uỷ Bộ CHQS cấp tỉnh,province,42,,,,,,AC-CUYt:chinh-uy-ha-tinh,Chính uỷ cấp tỉnh
+nvvt.nghean,AC-NVVTt,Văn thư Bộ CHQS cấp tỉnh,province,40,,,,,,AC-NVVTt:van-thu-nghe-an,Văn thư cấp tỉnh
+chinhuy.nghean,AC-CUYt,Chính uỷ Bộ CHQS cấp tỉnh,province,40,,,,,,AC-CUYt:chinh-uy-nghe-an,Chính uỷ cấp tỉnh
+nvvt.hcm,AC-NVVTt,Văn thư Bộ CHQS cấp tỉnh,province,79,,,,,,AC-NVVTt:van-thu-hcm,Văn thư cấp tỉnh
+chinhuy.hcm,AC-CUYt,Chính uỷ Bộ CHQS cấp tỉnh,province,79,,,,,,AC-CUYt:chinh-uy-hcm,Chính uỷ cấp tỉnh
+nvvt.qk4,AC-NVVTqk,Văn thư quân khu,region,,,QK4,,,,AC-NVVTqk:van-thu-qk4,Văn thư quân khu
+chinhuy.qk4,AC-CUYqk,Chính uỷ quân khu,region,,,QK4,,,,AC-CUYqk:chinh-uy-qk4,Chính uỷ quân khu
+nvvt.qk1,AC-NVVTqk,Văn thư quân khu,region,,,QK1,,,,AC-NVVTqk:van-thu-qk1,Văn thư quân khu
+chinhuy.qk1,AC-CUYqk,Chính uỷ quân khu,region,,,QK1,,,,AC-CUYqk:chinh-uy-qk1,Chính uỷ quân khu
+nvvt.tdhn,AC-NVVTqk,Văn thư quân khu,region,,,TDHN,,,,AC-NVVTqk:van-thu-tdhn,Văn thư quân khu
+chinhuy.tdhn,AC-CUYqk,Chính uỷ quân khu,region,,,TDHN,,,,AC-CUYqk:chinh-uy-tdhn,Chính uỷ quân khu
+chinhuy.cuc,AC-CUYc,Chính uỷ Cục Dân quân tự vệ,central,,,,,,,AC-CUYc:chinh-uy-cuc,Chính uỷ cấp Cục
+nvvt.cuc,AC-NVVTc,Văn thư Cục Dân quân tự vệ,central,,,,,,,AC-NVVTc:van-thu-cuc,Văn thư Cục
+qtkt.cuc,AC-QTKT,Quản trị kho tri thức AI,central,,,,,,,AC-QTKT:quan-tri-kho-tri-thuc-ai,Quản trị kho tri thức AI
+qtht.he,AC-QTHT,Quản trị hệ thống,central,,,,,,,AC-QTHT:quan-tri-he-thong,Quản trị hệ thống
+qtai.cuc,AC-QTAI,Quản trị AI,central,,,,,,,AC-QTAI:quan-tri-ai,Quản trị AI
+tlql.quephong,AC-TLQL,Trợ lý Quân lực,commune,40,16738,,,,,AC-TLQL:tlql-quephong,Trợ lý Quân lực
+tlth.quephong,AC-TLTH,Trợ lý Tác huấn,commune,40,16738,,,,,AC-TLTH:tlth-quephong,Trợ lý Tác huấn
+cht.quephong,AC-CHT,Chỉ huy trưởng Ban CHQS xã,commune,40,16738,,,,,AC-CHT:cht-quephong,Chỉ huy trưởng Ban CHQS cấp xã
+ctv.quephong,AC-CTV,Chính trị viên,commune,40,16738,,,,,AC-CTV:ctv-quephong,Chính trị viên
+nvqk.quephong,AC-NVQK,Nhân viên quân khí kiêm thủ kho,commune,40,16738,,,,,AC-NVQK:nvqk-quephong,"Nhân viên Quân lực, quân khí kiêm thủ kho"
+nvvt.quephong,AC-NVVT,Nhân viên văn thư,commune,40,16738,,,,,AC-NVVT:nvvt-quephong,"Nhân viên Văn thư, công nghệ thông tin"
+nvtc.quephong,AC-NVTC,Nhân viên tài chính kiêm hậu cần,commune,40,16738,,,,,AC-NVTC:nvtc-quephong,"Nhân viên Tài chính kiêm hậu cần, nấu ăn"
+bchptkv.nghean,AC-CHKV,Ban Chỉ huy Phòng thủ khu vực,province,40,,,,,,AC-CHKV:bchptkv-nghean,Thủ trưởng Ban Chỉ huy Phòng thủ khu vực
+ctt.nghean,AC-CTT,Chủ tịch UBND cấp tỉnh,province,40,,,,,,AC-CTT:ctt-nghean,Chủ tịch Ủy ban nhân dân cấp tỉnh
+nvqk.nghean,AC-NVQKt,Nhân viên kho Phòng Hậu cần – Kỹ thuật Bộ CHQS tỉnh,province,40,,,,,,AC-NVQKt:nvqk-nghean,"Nhân viên quản lý kho, Phòng Hậu cần – Kỹ thuật"
+tct.thamdinh.nghean,AC-TCT,Cơ quan tài chính cấp trên,province,40,,,,,,AC-TCT:tct-thamdinh-nghean,Cơ quan tài chính cấp trên — Bộ CHQS tỉnh
+bchptkv.hcm,AC-CHKV,Ban Chỉ huy Phòng thủ khu vực,province,79,,,,,,AC-CHKV:bchptkv-hcm,Thủ trưởng Ban Chỉ huy Phòng thủ khu vực
+ctt.hcm,AC-CTT,Chủ tịch UBND cấp tỉnh,province,79,,,,,,AC-CTT:ctt-hcm,Chủ tịch Ủy ban nhân dân cấp tỉnh
+tct.hcm,AC-TCt,Cán bộ tài chính Bộ CHQS tỉnh,province,79,,,,,,AC-TCt:tct-hcm,Cán bộ tài chính Bộ CHQS cấp tỉnh
+nvqk.hcm,AC-NVQKt,Nhân viên kho Phòng Hậu cần – Kỹ thuật Bộ CHQS tỉnh,province,79,,,,,,AC-NVQKt:nvqk-hcm,"Nhân viên quản lý kho, Phòng Hậu cần – Kỹ thuật"
+tct.thamdinh.hcm,AC-TCT,Cơ quan tài chính cấp trên,province,79,,,,,,AC-TCT:tct-thamdinh-hcm,Cơ quan tài chính cấp trên — Bộ CHQS tỉnh
+pct.hcm,AC-PCTt,"Phòng Chính trị, Bộ CHQS cấp tỉnh",province,79,,,,,,AC-PCTt:pct-hcm,"Cơ quan thi đua, khen thưởng cấp tỉnh"
+cct.tdhn,AC-CCTqk,"Cục Chính trị, quân khu",region,,,TDHN,,,,AC-CCTqk:cct-tdhn,Cơ quan chính trị quân khu
+ctv.bxd,AC-CTVbn,"Chính trị viên Ban CHQS bộ, ngành trung ương",ministry,,,,BXD,,,AC-CTVbn:ctv-bxd,"Chính trị viên Ban chỉ huy quân sự bộ, ngành trung ương"
+tlql.thongthu,AC-TLQL,Trợ lý Quân lực,commune,40,16744,,,,,AC-TLQL:tlql-thongthu,Trợ lý Quân lực
+tlth.thongthu,AC-TLTH,Trợ lý Tác huấn,commune,40,16744,,,,,AC-TLTH:tlth-thongthu,Trợ lý Tác huấn
+cht.thongthu,AC-CHT,Chỉ huy trưởng Ban CHQS xã,commune,40,16744,,,,,AC-CHT:cht-thongthu,Chỉ huy trưởng Ban CHQS cấp xã
+ctv.thongthu,AC-CTV,Chính trị viên,commune,40,16744,,,,,AC-CTV:ctv-thongthu,Chính trị viên
+nvqk.thongthu,AC-NVQK,Nhân viên quân khí kiêm thủ kho,commune,40,16744,,,,,AC-NVQK:nvqk-thongthu,"Nhân viên Quân lực, quân khí kiêm thủ kho"
+nvvt.thongthu,AC-NVVT,Nhân viên văn thư,commune,40,16744,,,,,AC-NVVT:nvvt-thongthu,"Nhân viên Văn thư, công nghệ thông tin"
+nvtc.thongthu,AC-NVTC,Nhân viên tài chính kiêm hậu cần,commune,40,16744,,,,,AC-NVTC:nvtc-thongthu,"Nhân viên Tài chính kiêm hậu cần, nấu ăn"
+tlql.tienphong,AC-TLQL,Trợ lý Quân lực,commune,40,16750,,,,,AC-TLQL:tlql-tienphong,Trợ lý Quân lực
+tlth.tienphong,AC-TLTH,Trợ lý Tác huấn,commune,40,16750,,,,,AC-TLTH:tlth-tienphong,Trợ lý Tác huấn
+cht.tienphong,AC-CHT,Chỉ huy trưởng Ban CHQS xã,commune,40,16750,,,,,AC-CHT:cht-tienphong,Chỉ huy trưởng Ban CHQS cấp xã
+ctv.tienphong,AC-CTV,Chính trị viên,commune,40,16750,,,,,AC-CTV:ctv-tienphong,Chính trị viên
+nvqk.tienphong,AC-NVQK,Nhân viên quân khí kiêm thủ kho,commune,40,16750,,,,,AC-NVQK:nvqk-tienphong,"Nhân viên Quân lực, quân khí kiêm thủ kho"
+nvvt.tienphong,AC-NVVT,Nhân viên văn thư,commune,40,16750,,,,,AC-NVVT:nvvt-tienphong,"Nhân viên Văn thư, công nghệ thông tin"
+nvtc.tienphong,AC-NVTC,Nhân viên tài chính kiêm hậu cần,commune,40,16750,,,,,AC-NVTC:nvtc-tienphong,"Nhân viên Tài chính kiêm hậu cần, nấu ăn"

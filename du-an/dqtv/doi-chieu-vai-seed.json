@@ -1,0 +1,14 @@
+{
+  "nguon_realm": "dqtv-app/seed/keycloak-realm.json",
+  "sha256_realm": "21195df067e9f8af37536de450ab390e4b937e4a528a89f6a9d9c9d158b19c84",
+  "nguon_ten": "dqtv-docs/docs/huong-dan-h1/DQTV-MAN-H1-chuc-nang-theo-vai-v1.0.csv",
+  "sha256_ten": "bff94aaebf92284488d82591037794b2e7d8d9fb2b8e71552e815800f139ab39",
+  "ngay_doi_chieu": "2026-12-21",
+  "ghi_chu": "Ánh xạ theo realm và tài liệu H1; chưa xác minh cấu hình trên web. Tên vai không tự chứng minh quyền thao tác.",
+  "so_ma_vai_khac_nhau": 41,
+  "so_vai_co_anh_xa": 41,
+  "vai_chua_anh_xa": [],
+  "vai_anh_xa_khong_co_trong_realm": [],
+  "nguon_bo_sung": "dqtv-docs/docs/huong-dan-h1/DQTV-ADM-H1-v1.1-PL-A-danh-muc-buoc.md",
+  "sha256_nguon_bo_sung": "791252b6d71ea73a71eebbae68a596711ee17256e707e6c6b2b8305a9040decf"
+}

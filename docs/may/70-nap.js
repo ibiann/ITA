@@ -220,9 +220,10 @@ async function napTep(files) {
 }
 
 // Mở hộp chọn tệp của trình duyệt (phải gọi từ một cú bấm)
-function chonTep(thuMuc) {
+function chonTep(thuMuc, kieu) {
   const i = document.createElement('input');
   i.type = 'file'; i.multiple = true;
+  if (kieu) i.accept = kieu;
   if (thuMuc) i.webkitdirectory = true;
   i.onchange = () => { if (i.files.length) napTep([...i.files]); };
   i.click();
@@ -231,6 +232,7 @@ function chonTep(thuMuc) {
 Object.assign(window.ita, {
   nap() { chonTep(false); return this; },
   napThuMuc() { chonTep(true); return this; },
+  napTC() { chonTep(false, '.csv,.zip'); return this; },
   napTep(files) { return napTep([...files]); },
   // [1.3] dữ liệu dự án đang dùng: có / không, nguồn, dùng cho việc gì
   duLieu() { const ds = tomTatDuLieu(); console.table(ds.map(x => ({ 'mục': x.muc, 'có': x.co ? '✔' : '✘', 'chi tiết': x.chi_tiet, 'nguồn': x.nguon, 'dùng cho': x.dung_cho }))); const k = khongNhanGanNhat(); if (k.length) { console.warn('[ita] Tệp không nạp được ở lần nạp gần nhất:'); console.table(k); } return ds; },

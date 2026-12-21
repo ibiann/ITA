@@ -86,6 +86,7 @@ function veThe(t) {
         <button class="g" id="r-nk" title="Tải nhật ký các thao tác gần nhất (giữ qua tải lại trang)">☰ Nhật ký</button>
         <button class="g" id="r-nap" title="Chọn tệp quy trình / UC / TC để đối chiếu. Tệp công cụ không nhận ra sẽ được báo, không dùng">⇪ Nạp tệp</button>
         <button class="g" id="r-napthu" title="Chọn cả một thư mục; công cụ đọc từng tệp bên trong">⇪ Nạp thư mục</button>
+        <button class="g" id="r-naptc" title="Chọn CSV hoặc ZIP chứa CSV test case được hỗ trợ">⇪ Nạp test case</button>
       </div>
       </div>
       <div class="section"><span class="section-title">Tuỳ chọn chạy</span>
@@ -119,6 +120,7 @@ function veThe(t) {
     root.getElementById('r-nk').onclick = () => { const ds = docNK(); taiTep('ita-nhat-ky-' + slugTK() + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv', '\ufeffgiờ,tài khoản,loại,nội dung,url\n' + ds.map(x => [x.t, x.tk, x.loai, x.nd, x.url].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); ita.nhatKy(); };
     root.getElementById('r-nap').onclick = () => ita.nap();
     root.getElementById('r-napthu').onclick = () => ita.napThuMuc();
+    root.getElementById('r-naptc').onclick = () => ita.napTC();
     root.getElementById('r-dau').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
     root.getElementById('r-anh').onclick = () => ita.taiAnhLoi();
     root.getElementById('r-xanh').onclick = () => { const d = demAnh(); if (window.confirm('Xoá ' + d.n + ' ảnh lỗi đã lưu của tài khoản này?')) ita.xoaAnhLoi(); };

@@ -2,8 +2,37 @@
 
 Một tệp duy nhất ghi mọi bản của ITA. Số bản theo quy tắc trong `docs/Roadmap…md` («Cách làm xuyên suốt», mục 3):
 số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dùng cho mọi dự án); số phụ cho từng bước.
-Số bản trong mã (`PHIEN_BAN`, `may/20-cau-hinh.js`), số trong CHANGELOG và số trên gói phát hành phải là **một**.
+Số bản trong mã (`PHIEN_BAN`), mục CHANGELOG và gói phát hành tương ứng phải khớp; các bản riêng có thể khác bản chung.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
+
+## [1.10.8-pms] — 21/12/2026 · Bản riêng PMS
+
+- Dựng lại `dist/rieng/ita-pms.js` từ nguồn riêng chụp tại 1.10.8, thay bản 1.10.1. Nguồn ở `du-an/pms/ma-nguon/`; dựng lại bằng `python3 -I du-an/pms/dong_goi.py`. Lần cập nhật PMS không sửa bản chung hay bản DQTV.
+- Đóng gói `quy-cach.json` để bản PMS tự dùng quy cách giao diện; quy cách người dùng tự nạp vẫn được ưu tiên. Theo `openslides-client/CLAUDE.md` mục 3 của kho PMS, bổ sung bo góc 12 px cho thẻ, hộp thoại, ngăn kéo và menu thả. Máy kiểm mới so giá trị, chưa phân biệt loại phần tử áp dụng từng mức.
+- Kế thừa các cải tiến lõi tới 1.10.8, gồm kiểm form và nút «Nạp test case» CSV/ZIP được hỗ trợ. Luồng tiếp tục qua chặng dựa vào kiểu app và dữ liệu bước tương ứng; chưa xác nhận áp dụng được cho luồng PMS OpenSlides.
+- Đã xem `DOCS/features/README.md`, `DOCS/lpm-flow/MASTER.md`, tài liệu quyền và quy cách PMS. Các đặc tả tính năng có bản dự thảo và trùng mã thư mục; chưa chuyển thành bộ ca nghiệp vụ ITA. Báo cáo quyền chỉ phản ánh nhóm và quyền đọc được, chưa suy đủ quyền hiệu lực của quản lý đơn vị, trạng thái khóa hoặc Task/Drive.
+- Kiểm cú pháp và Chrome trên app giả: tự nạp quy cách, đọc nhóm quyền, sáu tình huống cổng ghi (không tích, xác nhận, hủy, bấm bằng mã, sai tài khoản, sai tên miền) đều đạt. Chưa kiểm trên PMS thật.
+
+## [1.10.8] — 21/12/2026 · Đưa cải tiến DQTV vào bản chung
+
+- Sau khi ghi thành công và xác nhận đúng chặng, xét tiếp các bước mới theo tài liệu và vai, trong giới hạn lượt chạy. Bước sai vai được báo và không bấm.
+- Thêm nút «Nạp test case» cho CSV hoặc ZIP chứa CSV theo khuôn được hỗ trợ. Bộ đọc XLSX H1 vẫn thuộc bản DQTV; bản chung không nhận XLSX H1.
+- Dựng lại bản chung từ `docs/may` và `docs/bo-doc`, không đóng gói hồ sơ hay dữ liệu dự án.
+- Kiểm cú pháp, ba ca chuyển chặng trên app giả (đúng vai, sai vai, quay vòng) và bộ kiểm cổng ghi Chrome đều đạt. Chưa kiểm trên ứng dụng thật.
+
+## [1.10.7] — 21/12/2026 · DQTV: nạp XLSX test case H1
+
+- Nút «Nạp test case» nhận XLSX H1 bên cạnh CSV/ZIP. Đọc sáu trang ca theo phân hệ và trang ưu tiên đề xuất nếu có; giữ cột, tên trang và số dòng. Dữ liệu lưu trong trình duyệt, có thể tra tổng và mã ca qua `ita.tcH1()`.
+- Kết quả lịch sử và danh sách ưu tiên đề xuất được giữ làm dữ liệu tham khảo. Nạp H1 không tự chạy, không chấm và không coi danh sách đề xuất là đã duyệt. Bộ H1 mới hợp lệ thay bộ cũ; tệp lỗi không xoá bộ đang có.
+- Kiểm bằng Chrome và XLSX H1 có sẵn: 34.532 ca, 395 dòng đề xuất, tra mã, từ chối tệp lỗi và đọc lại sau tải trang. Chưa chạy H1 trên DQTV thật.
+
+## [1.10.6] — 21/12/2026 · DQTV: tiếp tục qua chặng mới trên cùng hồ sơ
+
+- Tách mã DQTV vào `du-an/dqtv/ma-nguon`; dựng bằng `python3 du-an/dqtv/dong_goi.py`. Nguồn và bản đóng gói chung, PMS không thay đổi.
+- Sau bước ghi thành công và xác nhận hồ sơ đến đúng chặng, bổ sung vào lượt chạy các bước mới máy chủ cho làm, có trong tài liệu và đúng vai. Giữ giới hạn số bước, dấu đã thử và cổng ghi; báo sai vai và không bấm.
+- Thêm nút «Nạp test case» chọn CSV hoặc ZIP chứa CSV; bộ đọc hiện có chưa hỗ trợ XLSX H1.
+- Hồ sơ DQTV được đóng gói với bảng 41 vai đối chiếu từ seed và hướng dẫn. Bộ v7 tháng 11 không tự đóng gói; tài liệu quy trình đóng gói vẫn là bộ 05/11 và cần tiếp tục đối chiếu. Bộ XLSX H1 chưa được ITA đọc tự động.
+- Kiểm trên app giả: hai chặng cùng vai, bước mới sai vai, vòng chặng và 11 ca ghi theo vai. Chưa chạy trên web DQTV; dữ liệu, quyền, trạng thái và điều kiện thực tế có thể khác nguồn cũ.
 
 ## [1.10.5] — 10/12/2026 · Phép A: nút sáng mà hồ sơ không làm được → «Sai» cả khi máy chủ không trả danh sách bước
 

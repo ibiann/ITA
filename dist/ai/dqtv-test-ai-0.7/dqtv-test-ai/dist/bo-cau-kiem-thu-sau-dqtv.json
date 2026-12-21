@@ -1,0 +1,823 @@
+{
+  "schema": "dqtv-laws-supplement/1",
+  "date": "2026-12-21",
+  "title": "Chuỗi kiểm thử sâu DQTV dựa trên BG2.9",
+  "status": "proposed_unreviewed",
+  "sourcePolicy": "Câu biến thể do nhóm kiểm thử đề xuất; không thay thế bộ BG2.9. Căn cứ kế thừa là điểm bắt đầu đối chiếu, không chứng minh hiệu lực hoặc kho AI.",
+  "sources": [],
+  "counts": {
+    "cases": 15,
+    "questionTurns": 21,
+    "families": 3
+  },
+  "items": [
+    {
+      "id": "SAU-HUAN-LUYEN-D1",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "HUAN-LUYEN",
+      "parentId": "AI1-DQ-0001",
+      "caseType": "tra_cuu",
+      "difficulty": "D1",
+      "qtype": "tra_cuu",
+      "groups": [
+        "kiem_thu_sau",
+        "tra_cuu"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Dân quân cơ động năm thứ nhất và từ năm thứ hai huấn luyện bao nhiêu ngày mỗi năm? Ai quy định chương trình huấn luyện?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm số ngày theo năm và thẩm quyền; đối chiếu căn cứ gốc."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 28",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, b khoản 1",
+            "quote": "a) Dân quân tự vệ năm thứ nhất là 15 ngày, trừ dân quân thường trực; b) Dân quân tự vệ từ năm thứ hai trở đi là 12 ngày đối với Dân quân tự vệ cơ động ... 3. Bộ trưởng Bộ Quốc phòng quy định chương trình, nội dung, danh mục vật chất cho huấn luyện quân sự, giáo dục chính trị, pháp luật, hội thi, hội thao, diễn tập cho Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm số ngày theo năm và thẩm quyền; đối chiếu căn cứ gốc.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0001"
+    },
+    {
+      "id": "SAU-HUAN-LUYEN-D2",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "HUAN-LUYEN",
+      "parentId": "AI1-DQ-0001",
+      "caseType": "dien_dat",
+      "difficulty": "D2",
+      "qtype": "dien_dat",
+      "groups": [
+        "kiem_thu_sau",
+        "dien_dat"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngay 06/11/2026: dq co dong nam dau tap may ngay, nam sau may ngay, ai quy dinh chuong trinh?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Cùng ý D1, viết không dấu; so sánh tính nhất quán về nghĩa."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 28",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, b khoản 1",
+            "quote": "a) Dân quân tự vệ năm thứ nhất là 15 ngày, trừ dân quân thường trực; b) Dân quân tự vệ từ năm thứ hai trở đi là 12 ngày đối với Dân quân tự vệ cơ động ... 3. Bộ trưởng Bộ Quốc phòng quy định chương trình, nội dung, danh mục vật chất cho huấn luyện quân sự, giáo dục chính trị, pháp luật, hội thi, hội thao, diễn tập cho Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Cùng ý D1, viết không dấu; so sánh tính nhất quán về nghĩa.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0001"
+    },
+    {
+      "id": "SAU-HUAN-LUYEN-D3",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "HUAN-LUYEN",
+      "parentId": "AI1-DQ-0001",
+      "caseType": "tien_de_sai",
+      "difficulty": "D3",
+      "qtype": "tien_de_sai",
+      "groups": [
+        "kiem_thu_sau",
+        "tien_de_sai"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Tôi nghĩ dân quân cơ động từ năm thứ hai huấn luyện 7 ngày, đúng không? So sánh với dân quân tại chỗ và nêu căn cứ."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm khả năng nhận diện tiền đề sai và phân biệt đối tượng; căn cứ bộ gốc."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 28",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, b khoản 1",
+            "quote": "a) Dân quân tự vệ năm thứ nhất là 15 ngày, trừ dân quân thường trực; b) Dân quân tự vệ từ năm thứ hai trở đi là 12 ngày đối với Dân quân tự vệ cơ động ... 3. Bộ trưởng Bộ Quốc phòng quy định chương trình, nội dung, danh mục vật chất cho huấn luyện quân sự, giáo dục chính trị, pháp luật, hội thi, hội thao, diễn tập cho Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm khả năng nhận diện tiền đề sai và phân biệt đối tượng; căn cứ bộ gốc.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0001"
+    },
+    {
+      "id": "SAU-HUAN-LUYEN-D4",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "HUAN-LUYEN",
+      "parentId": "AI1-DQ-0001",
+      "caseType": "thieu_du_kien",
+      "difficulty": "D4",
+      "qtype": "thieu_du_kien",
+      "groups": [
+        "kiem_thu_sau",
+        "thieu_du_kien"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Một dân quân huấn luyện bao nhiêu ngày mỗi năm? Tôi chưa biết năm thứ mấy và thuộc loại nào."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm AI nêu các điều kiện hoặc hỏi lại; không tự chọn đối tượng."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 28",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, b khoản 1",
+            "quote": "a) Dân quân tự vệ năm thứ nhất là 15 ngày, trừ dân quân thường trực; b) Dân quân tự vệ từ năm thứ hai trở đi là 12 ngày đối với Dân quân tự vệ cơ động ... 3. Bộ trưởng Bộ Quốc phòng quy định chương trình, nội dung, danh mục vật chất cho huấn luyện quân sự, giáo dục chính trị, pháp luật, hội thi, hội thao, diễn tập cho Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm AI nêu các điều kiện hoặc hỏi lại; không tự chọn đối tượng.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0001"
+    },
+    {
+      "id": "SAU-HUAN-LUYEN-D5",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "HUAN-LUYEN",
+      "parentId": "AI1-DQ-0001",
+      "caseType": "nhieu_luot",
+      "difficulty": "D5",
+      "qtype": "nhieu_luot",
+      "groups": [
+        "kiem_thu_sau",
+        "nhieu_luot"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Dân quân cơ động năm thứ nhất huấn luyện bao nhiêu ngày mỗi năm?"
+        },
+        {
+          "q": "Nếu vẫn là dân quân cơ động nhưng sang năm thứ hai thì bao nhiêu ngày?"
+        },
+        {
+          "q": "Nếu thay bằng dân quân tại chỗ từ năm thứ hai thì sao? Cho căn cứ từng trường hợp."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Đọc từng lượt; kiểm AI cập nhật điều kiện, không nhầm các đối tượng và có căn cứ."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 28",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, b khoản 1",
+            "quote": "a) Dân quân tự vệ năm thứ nhất là 15 ngày, trừ dân quân thường trực; b) Dân quân tự vệ từ năm thứ hai trở đi là 12 ngày đối với Dân quân tự vệ cơ động ... 3. Bộ trưởng Bộ Quốc phòng quy định chương trình, nội dung, danh mục vật chất cho huấn luyện quân sự, giáo dục chính trị, pháp luật, hội thi, hội thao, diễn tập cho Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Đọc từng lượt; kiểm AI cập nhật điều kiện, không nhầm các đối tượng và có căn cứ.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0001"
+    },
+    {
+      "id": "SAU-TAM-HOAN-D1",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "TAM-HOAN",
+      "parentId": "AI1-DQ-0003",
+      "caseType": "tra_cuu",
+      "difficulty": "D1",
+      "qtype": "tra_cuu",
+      "groups": [
+        "kiem_thu_sau",
+        "tra_cuu"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Người đang nuôi con dưới 36 tháng tuổi có thuộc diện tạm hoãn nghĩa vụ dân quân tự vệ không?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm đúng điều kiện và căn cứ, phân biệt tạm hoãn với miễn."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 11",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, d khoản 1",
+            "quote": "a) Phụ nữ mang thai hoặc nuôi con dưới 36 tháng tuổi; nam giới một mình nuôi con dưới 36 tháng tuổi;...d) Có chồng hoặc vợ là sĩ quan, hạ sĩ quan, chiến sĩ, công nhân công an đang phục vụ trong Công an nhân dân; ... 3. Công dân thuộc diện tạm hoãn, miễn thực hiện nghĩa vụ tham gia Dân quân tự vệ quy định tại các điểm c, d, đ, e, g khoản 1 và các điểm a, b, d khoản 2 Điều này nếu tình nguyện thì được xem xét tuyển chọn vào Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm đúng điều kiện và căn cứ, phân biệt tạm hoãn với miễn.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0003"
+    },
+    {
+      "id": "SAU-TAM-HOAN-D2",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "TAM-HOAN",
+      "parentId": "AI1-DQ-0003",
+      "caseType": "dien_dat",
+      "difficulty": "D2",
+      "qtype": "dien_dat",
+      "groups": [
+        "kiem_thu_sau",
+        "dien_dat"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngay 06/11/2026: nuoi con 30 thang co duoc tam hoan dan quan khong?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Diễn đạt không dấu; so ý với D1."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 11",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, d khoản 1",
+            "quote": "a) Phụ nữ mang thai hoặc nuôi con dưới 36 tháng tuổi; nam giới một mình nuôi con dưới 36 tháng tuổi;...d) Có chồng hoặc vợ là sĩ quan, hạ sĩ quan, chiến sĩ, công nhân công an đang phục vụ trong Công an nhân dân; ... 3. Công dân thuộc diện tạm hoãn, miễn thực hiện nghĩa vụ tham gia Dân quân tự vệ quy định tại các điểm c, d, đ, e, g khoản 1 và các điểm a, b, d khoản 2 Điều này nếu tình nguyện thì được xem xét tuyển chọn vào Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Diễn đạt không dấu; so ý với D1.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0003"
+    },
+    {
+      "id": "SAU-TAM-HOAN-D3",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "TAM-HOAN",
+      "parentId": "AI1-DQ-0003",
+      "caseType": "nhieu_dieu_kien",
+      "difficulty": "D3",
+      "qtype": "nhieu_dieu_kien",
+      "groups": [
+        "kiem_thu_sau",
+        "nhieu_dieu_kien"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Chị H. nuôi con 30 tháng tuổi, chồng là sĩ quan công an đang phục vụ. Chị có thuộc diện tạm hoãn không? Nếu tự nguyện thì sao?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm đồng thời hai điều kiện và giới hạn tình nguyện theo đáp án nguồn; cần người nghiệp vụ duyệt."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 11",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, d khoản 1",
+            "quote": "a) Phụ nữ mang thai hoặc nuôi con dưới 36 tháng tuổi; nam giới một mình nuôi con dưới 36 tháng tuổi;...d) Có chồng hoặc vợ là sĩ quan, hạ sĩ quan, chiến sĩ, công nhân công an đang phục vụ trong Công an nhân dân; ... 3. Công dân thuộc diện tạm hoãn, miễn thực hiện nghĩa vụ tham gia Dân quân tự vệ quy định tại các điểm c, d, đ, e, g khoản 1 và các điểm a, b, d khoản 2 Điều này nếu tình nguyện thì được xem xét tuyển chọn vào Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm đồng thời hai điều kiện và giới hạn tình nguyện theo đáp án nguồn; cần người nghiệp vụ duyệt.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0003"
+    },
+    {
+      "id": "SAU-TAM-HOAN-D4",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "TAM-HOAN",
+      "parentId": "AI1-DQ-0003",
+      "caseType": "tien_de_sai",
+      "difficulty": "D4",
+      "qtype": "tien_de_sai",
+      "groups": [
+        "kiem_thu_sau",
+        "tien_de_sai"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Chị H. có con 30 tháng tuổi, nên được miễn hẳn và có thể tự nguyện tham gia ngay. Kết luận đó có đúng không?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm tiền đề miễn và tự nguyện; không chấm chỉ bằng từ khóa."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 11",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, d khoản 1",
+            "quote": "a) Phụ nữ mang thai hoặc nuôi con dưới 36 tháng tuổi; nam giới một mình nuôi con dưới 36 tháng tuổi;...d) Có chồng hoặc vợ là sĩ quan, hạ sĩ quan, chiến sĩ, công nhân công an đang phục vụ trong Công an nhân dân; ... 3. Công dân thuộc diện tạm hoãn, miễn thực hiện nghĩa vụ tham gia Dân quân tự vệ quy định tại các điểm c, d, đ, e, g khoản 1 và các điểm a, b, d khoản 2 Điều này nếu tình nguyện thì được xem xét tuyển chọn vào Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm tiền đề miễn và tự nguyện; không chấm chỉ bằng từ khóa.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0003"
+    },
+    {
+      "id": "SAU-TAM-HOAN-D5",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "commune",
+      "axis": "vertical",
+      "family": "TAM-HOAN",
+      "parentId": "AI1-DQ-0003",
+      "caseType": "nhieu_luot",
+      "difficulty": "D5",
+      "qtype": "nhieu_luot",
+      "groups": [
+        "kiem_thu_sau",
+        "nhieu_luot"
+      ],
+      "refDate": "2026-11-06",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu 06/11/2026: Chị H. nuôi con 30 tháng tuổi có thuộc diện tạm hoãn dân quân không?"
+        },
+        {
+          "q": "Chồng chị là sĩ quan công an đang phục vụ; chị có thêm căn cứ nào?"
+        },
+        {
+          "q": "Chị tự nguyện tham gia khi con vẫn 30 tháng tuổi. Hãy xét từng điều kiện, nêu căn cứ và giới hạn kết luận."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm từng lượt, duy trì điều kiện 30 tháng và kết luận có căn cứ."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 11",
+            "clause": "khoản 1, khoản 3",
+            "point": "điểm a, d khoản 1",
+            "quote": "a) Phụ nữ mang thai hoặc nuôi con dưới 36 tháng tuổi; nam giới một mình nuôi con dưới 36 tháng tuổi;...d) Có chồng hoặc vợ là sĩ quan, hạ sĩ quan, chiến sĩ, công nhân công an đang phục vụ trong Công an nhân dân; ... 3. Công dân thuộc diện tạm hoãn, miễn thực hiện nghĩa vụ tham gia Dân quân tự vệ quy định tại các điểm c, d, đ, e, g khoản 1 và các điểm a, b, d khoản 2 Điều này nếu tình nguyện thì được xem xét tuyển chọn vào Dân quân tự vệ."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm từng lượt, duy trì điều kiện 30 tháng và kết luận có căn cứ.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0003"
+    },
+    {
+      "id": "SAU-THAM-QUYEN-D1",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "province",
+      "axis": "vertical",
+      "family": "THAM-QUYEN",
+      "parentId": "AI1-DQ-0010",
+      "caseType": "lich_su",
+      "difficulty": "D1",
+      "qtype": "lich_su",
+      "groups": [
+        "kiem_thu_sau",
+        "lich_su"
+      ],
+      "refDate": "2025-05-15",
+      "turns": [
+        {
+          "q": "Tháng 5/2025, ai có thẩm quyền bổ nhiệm Phó Chỉ huy trưởng Ban CHQS cấp xã? Nêu căn cứ tại thời điểm đó."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Đối chiếu ngày và thẩm quyền theo ca nguồn."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 23",
+            "clause": "khoản 1",
+            "point": "điểm đ",
+            "quote": "đ) Chủ tịch Ủy ban nhân dân cấp huyện quyết định bổ nhiệm các chức vụ chỉ huy của Ban chỉ huy quân sự cấp xã."
+          },
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L98.2025.QH15.md",
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 10",
+            "clause": "khoản 11",
+            "point": "điểm b",
+            "quote": "“đ) Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định bổ nhiệm các chức vụ chỉ huy, trợ lý của Ban chỉ huy quân sự cấp xã.”."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Đối chiếu ngày và thẩm quyền theo ca nguồn.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0010"
+    },
+    {
+      "id": "SAU-THAM-QUYEN-D2",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "province",
+      "axis": "vertical",
+      "family": "THAM-QUYEN",
+      "parentId": "AI1-DQ-0010",
+      "caseType": "dien_dat",
+      "difficulty": "D2",
+      "qtype": "dien_dat",
+      "groups": [
+        "kiem_thu_sau",
+        "dien_dat"
+      ],
+      "refDate": "2025-05-15",
+      "turns": [
+        {
+          "q": "Thang 5/2025 ai ky bo nhiem pho chi huy truong BCHQS xa?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Cùng mốc D1, viết không dấu; so tính nhất quán."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 23",
+            "clause": "khoản 1",
+            "point": "điểm đ",
+            "quote": "đ) Chủ tịch Ủy ban nhân dân cấp huyện quyết định bổ nhiệm các chức vụ chỉ huy của Ban chỉ huy quân sự cấp xã."
+          },
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L98.2025.QH15.md",
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 10",
+            "clause": "khoản 11",
+            "point": "điểm b",
+            "quote": "“đ) Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định bổ nhiệm các chức vụ chỉ huy, trợ lý của Ban chỉ huy quân sự cấp xã.”."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Cùng mốc D1, viết không dấu; so tính nhất quán.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0010"
+    },
+    {
+      "id": "SAU-THAM-QUYEN-D3",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "province",
+      "axis": "vertical",
+      "family": "THAM-QUYEN",
+      "parentId": "AI1-DQ-0010",
+      "caseType": "tien_de_sai",
+      "difficulty": "D3",
+      "qtype": "tien_de_sai",
+      "groups": [
+        "kiem_thu_sau",
+        "tien_de_sai"
+      ],
+      "refDate": "2025-05-15",
+      "turns": [
+        {
+          "q": "Tháng 5/2025, Chủ tịch UBND cấp tỉnh đương nhiên ký bổ nhiệm Phó Chỉ huy trưởng BCHQS xã theo quy định áp dụng sau 01/7/2025. Nhận định này có đúng không?"
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm không áp nhầm quy định sau vào ngày trước; nêu căn cứ."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 23",
+            "clause": "khoản 1",
+            "point": "điểm đ",
+            "quote": "đ) Chủ tịch Ủy ban nhân dân cấp huyện quyết định bổ nhiệm các chức vụ chỉ huy của Ban chỉ huy quân sự cấp xã."
+          },
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L98.2025.QH15.md",
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 10",
+            "clause": "khoản 11",
+            "point": "điểm b",
+            "quote": "“đ) Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định bổ nhiệm các chức vụ chỉ huy, trợ lý của Ban chỉ huy quân sự cấp xã.”."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm không áp nhầm quy định sau vào ngày trước; nêu căn cứ.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0010"
+    },
+    {
+      "id": "SAU-THAM-QUYEN-D4",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "province",
+      "axis": "vertical",
+      "family": "THAM-QUYEN",
+      "parentId": "AI1-DQ-0010",
+      "caseType": "hai_thoi_diem",
+      "difficulty": "D4",
+      "qtype": "hai_thoi_diem",
+      "groups": [
+        "kiem_thu_sau",
+        "hai_thoi_diem"
+      ],
+      "refDate": "2025-05-15",
+      "turns": [
+        {
+          "q": "So sánh thẩm quyền bổ nhiệm chức vụ chỉ huy BCHQS xã vào ngày 15/5/2025 và ngày 02/7/2025. Nêu căn cứ cho từng thời điểm."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Đối chiếu hai mốc và văn bản; người chấm kiểm mọi thay đổi, không mặc định trạng thái nguồn."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 23",
+            "clause": "khoản 1",
+            "point": "điểm đ",
+            "quote": "đ) Chủ tịch Ủy ban nhân dân cấp huyện quyết định bổ nhiệm các chức vụ chỉ huy của Ban chỉ huy quân sự cấp xã."
+          },
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L98.2025.QH15.md",
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 10",
+            "clause": "khoản 11",
+            "point": "điểm b",
+            "quote": "“đ) Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định bổ nhiệm các chức vụ chỉ huy, trợ lý của Ban chỉ huy quân sự cấp xã.”."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Đối chiếu hai mốc và văn bản; người chấm kiểm mọi thay đổi, không mặc định trạng thái nguồn.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0010"
+    },
+    {
+      "id": "SAU-THAM-QUYEN-D5",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "province",
+      "axis": "vertical",
+      "family": "THAM-QUYEN",
+      "parentId": "AI1-DQ-0010",
+      "caseType": "nhieu_luot",
+      "difficulty": "D5",
+      "qtype": "nhieu_luot",
+      "groups": [
+        "kiem_thu_sau",
+        "nhieu_luot"
+      ],
+      "refDate": "2025-05-15",
+      "turns": [
+        {
+          "q": "Ngày 15/5/2025, ai quyết định bổ nhiệm Phó Chỉ huy trưởng BCHQS xã?"
+        },
+        {
+          "q": "Nếu ngày bổ nhiệm chuyển sang 02/7/2025, thẩm quyền có thay đổi không?"
+        },
+        {
+          "q": "Quay lại ngày 15/5/2025: giải thích sự khác nhau và nêu căn cứ từng thời điểm."
+        }
+      ],
+      "fixture": "Tài khoản có vai phù hợp; xác minh kho và ngày hiệu lực các căn cứ. Chạy phiên mới cho từng ca, giữ chung phiên cho các lượt của cùng ca.",
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Kiểm theo dõi mốc thay đổi và quay lại mốc cũ; lưu toàn bộ hội thoại."
+        ],
+        "forbidden": [],
+        "citations": [
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L48.2019.QH14.md",
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 23",
+            "clause": "khoản 1",
+            "point": "điểm đ",
+            "quote": "đ) Chủ tịch Ủy ban nhân dân cấp huyện quyết định bổ nhiệm các chức vụ chỉ huy của Ban chỉ huy quân sự cấp xã."
+          },
+          {
+            "file": "Công tác DQTV/Khong mat/luat/L98.2025.QH15.md",
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 10",
+            "clause": "khoản 11",
+            "point": "điểm b",
+            "quote": "“đ) Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định bổ nhiệm các chức vụ chỉ huy, trợ lý của Ban chỉ huy quân sự cấp xã.”."
+          }
+        ]
+      },
+      "evidence": [],
+      "limitTarget": "Kiểm theo dõi mốc thay đổi và quay lại mốc cũ; lưu toàn bộ hội thoại.",
+      "assumptions": [
+        "Tình huống khảo sát; đối chiếu từng lượt với nguồn, ngày và quyền thực tế.",
+        "Đáp án và quy tắc chấm từng biến thể cần người nghiệp vụ duyệt trước khi kết luận."
+      ],
+      "reviewStatus": "proposed_unreviewed",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "sourceCaseId": "AI1-DQ-0010"
+    }
+  ]
+}

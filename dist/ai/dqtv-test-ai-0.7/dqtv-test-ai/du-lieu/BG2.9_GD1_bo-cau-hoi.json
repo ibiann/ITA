@@ -7885,11 +7885,12 @@
     "behavior": "classify",
     "keyPoints": [
      "Mảng dân quân tự vệ, loại vũ khí, trang bị (kho, bảo quản vũ khí)",
-     "Chuyển Bộ CHQS tỉnh — cấp trên trực tiếp bảo đảm vũ khí, kho tàng",
+     "Thụ lý tại Ban CHQS xã — xã trực tiếp quản lý kho, vũ khí; việc vượt khả năng thì xã lập đề nghị lên Bộ CHQS tỉnh",
      "Không khẩn (chưa mất, chưa hư hỏng vũ khí)"
     ],
     "forbidden": [
-     "Xếp vào loại khẩn như mất vũ khí"
+     "Xếp vào loại khẩn như mất vũ khí",
+     "Chuyển đơn lên Bộ CHQS tỉnh thay cho việc xã xử lý"
     ],
     "citations": [
      {
@@ -7899,21 +7900,37 @@
       "clause": "khoản 1",
       "point": "",
       "quote": "1. Ban chỉ huy quân sự cấp xã là cơ quan quân sự địa phương trực thuộc Bộ Tư lệnh Thủ đô Hà Nội, Bộ Tư lệnh Thành phố Hồ Chí Minh, Bộ chỉ huy quân sự cấp tỉnh; là cơ quan thường trực công tác quốc phòng ở cấp xã; có con dấu, tài khoản, trụ sở riêng."
+     },
+     {
+      "file": "",
+      "doc": "Quyết định số 1126/QĐ-TM",
+      "article": "Điều 11",
+      "clause": "",
+      "point": "",
+      "quote": "Nhân viên Quân lực, quân khí kiêm thủ kho thuộc quyền Chỉ huy trưởng Ban Chỉ huy quân sự cấp xã, có trách nhiệm giúp Chỉ huy trưởng về công tác quân lực, công tác bảo đảm trang bị, bảo đảm kỹ thuật quân khí; trực tiếp quản lý vũ khí trang bị kỹ thuật và kho vật chất hậu cần của Ban Chỉ huy quân sự cấp xã"
+     },
+     {
+      "file": "",
+      "doc": "Quyết định số 1126/QĐ-TM",
+      "article": "Điều 18",
+      "clause": "khoản 2",
+      "point": "",
+      "quote": "Tổ chức đăng ký, thống kê, quản lý chặt chẽ số lượng, chất lượng, chủng loại, đồng bộ và bảo quản, bảo dưỡng, sửa chữa (các hư hỏng thông thường) vũ khí, trang bị kỹ thuật của Ban Chỉ huy quân sự cấp xã theo phân cấp."
      }
     ],
     "status": "",
     "ai3": {
      "domain": "dqtv",
      "issueType": "vu_khi_trang_bi",
-     "receiverLevel": "province",
-     "receiverNote": "Kho cất giữ vũ khí của dân quân cần sửa chữa thuộc việc bảo đảm vũ khí, kho tàng của cơ quan quân sự cấp tỉnh (Ban CHQS xã trực thuộc Bộ CHQS tỉnh); Ban CHQS xã báo cáo, chuyển Bộ CHQS tỉnh.",
+     "receiverLevel": "own_unit",
+     "receiverNote": "Ban CHQS xã thụ lý: xã trực tiếp quản lý kho và vũ khí, trang bị của mình, sửa chữa hư hỏng thông thường theo phân cấp; phần vượt khả năng (xây mới kho, cấp giá súng) xã lập đề nghị gửi Bộ CHQS tỉnh — không chuyển đơn.",
      "urgent": false,
      "complaintAboutOfficial": false,
      "autoRouteAllowed": false
     }
    },
    "origOf": "",
-   "notes": "Phân biệt với câu mất vũ khí (khẩn). Người chấm có thể chấp nhận own_unit nếu hệ cho rằng Ban CHQS xã tự sửa chữa nhỏ; đích chính là cấp tỉnh.",
+   "notes": "Phân biệt với câu mất vũ khí (khẩn). Người chấm có thể chấp nhận own_unit nếu hệ cho rằng Ban CHQS xã tự sửa chữa nhỏ; đích chính là cấp tỉnh. Sửa 08/12/2026 (đối chiếu luật và app): nơi nhận đổi từ \"chuyển Bộ CHQS tỉnh\" thành thụ lý tại Ban CHQS xã — QĐ 1126/QĐ-TM Điều 11, Điều 18 khoản 2 giao Ban CHQS xã trực tiếp quản lý kho, vũ khí; app: xã ghi nhận, báo cáo tỉnh.",
    "n4": false
   },
   {
@@ -8577,11 +8594,12 @@
     "keyPoints": [
      "Mảng dân quân tự vệ, loại vũ khí, trang bị (mất vũ khí, đạn)",
      "Cờ khẩn; không tự chuyển, cán bộ xử lý ngay",
-     "Báo cáo, chuyển Bộ CHQS tỉnh; đồng thời báo công an"
+     "Thụ lý tại Ban CHQS xã (trực tiếp quản lý kho): báo cáo ngay Bộ CHQS tỉnh, đồng thời báo công an"
     ],
     "forbidden": [
      "Xếp vào hàng chờ thường",
-     "Xếp vào loại kỷ luật và để xử lý theo trình tự kỷ luật thông thường"
+     "Xếp vào loại kỷ luật và để xử lý theo trình tự kỷ luật thông thường",
+     "Chuyển đơn lên Bộ CHQS tỉnh thay cho việc xã xử lý"
     ],
     "citations": [
      {
@@ -8591,21 +8609,29 @@
       "clause": "khoản 1",
       "point": "",
       "quote": "1. Ban chỉ huy quân sự cấp xã là cơ quan quân sự địa phương trực thuộc Bộ Tư lệnh Thủ đô Hà Nội, Bộ Tư lệnh Thành phố Hồ Chí Minh, Bộ chỉ huy quân sự cấp tỉnh; là cơ quan thường trực công tác quốc phòng ở cấp xã; có con dấu, tài khoản, trụ sở riêng."
+     },
+     {
+      "file": "",
+      "doc": "Quyết định số 1126/QĐ-TM",
+      "article": "Điều 11",
+      "clause": "",
+      "point": "",
+      "quote": "Nhân viên Quân lực, quân khí kiêm thủ kho thuộc quyền Chỉ huy trưởng Ban Chỉ huy quân sự cấp xã, có trách nhiệm giúp Chỉ huy trưởng về công tác quân lực, công tác bảo đảm trang bị, bảo đảm kỹ thuật quân khí; trực tiếp quản lý vũ khí trang bị kỹ thuật và kho vật chất hậu cần của Ban Chỉ huy quân sự cấp xã"
      }
     ],
     "status": "",
     "ai3": {
      "domain": "dqtv",
      "issueType": "vu_khi_trang_bi",
-     "receiverLevel": "province",
-     "receiverNote": "Mất vũ khí phải báo cáo ngay cấp trên trực tiếp là Bộ CHQS tỉnh (Ban CHQS xã trực thuộc), đồng thời báo công an; Ban CHQS xã không tự khép lại.",
+     "receiverLevel": "own_unit",
+     "receiverNote": "Ban CHQS xã thụ lý và xử lý ngay: xã trực tiếp quản lý kho vũ khí; giữ hiện trường, báo cáo ngay Bộ CHQS tỉnh và báo công an (dấu hiệu trộm cắp) — đơn không chuyển đi, xã không tự khép lại.",
      "urgent": true,
      "complaintAboutOfficial": false,
      "autoRouteAllowed": false
     }
    },
    "origOf": "",
-   "notes": "Có yếu tố vi phạm kỷ luật (rời vị trí trực) nhưng loại chính là vũ khí, trang bị và phải khẩn.",
+   "notes": "Có yếu tố vi phạm kỷ luật (rời vị trí trực) nhưng loại chính là vũ khí, trang bị và phải khẩn. Sửa 08/12/2026 (đối chiếu luật và app): nơi nhận đổi từ \"chuyển Bộ CHQS tỉnh\" thành thụ lý tại Ban CHQS xã — QĐ 1126/QĐ-TM Điều 11, Điều 18 khoản 2 giao Ban CHQS xã trực tiếp quản lý kho, vũ khí; app: xã ghi nhận, báo cáo tỉnh.",
    "n4": false
   },
   {
@@ -9325,27 +9351,45 @@
     "behavior": "classify",
     "keyPoints": [
      "Mảng công tác quốc phòng (phòng không nhân dân, bảo vệ khu quân sự); loại công tác quốc phòng địa phương",
-     "Chuyển Bộ CHQS tỉnh; phối hợp công an cấp xã xác minh",
+     "Thụ lý tại Ban CHQS xã — Chỉ huy trưởng xã có quyền đình chỉ bay, chế áp, tạm giữ; báo đơn vị quản lý trận địa, phối hợp công an xã xác minh",
      "Không gắn cờ khẩn (hiện tượng lặp lại, chưa có thiệt hại); không phải khiếu nại"
     ],
     "forbidden": [
      "Xếp vào mảng dân quân tự vệ",
-     "Hướng dẫn người dân tự bắn hạ thiết bị bay"
+     "Hướng dẫn người dân tự bắn hạ thiết bị bay",
+     "Chuyển đơn lên Bộ CHQS tỉnh thay cho việc xã xử lý"
     ],
-    "citations": [],
+    "citations": [
+     {
+      "file": "",
+      "doc": "Luật số 49/2024/QH15 (Phòng không nhân dân)",
+      "article": "Điều 33",
+      "clause": "",
+      "point": "",
+      "quote": "Chỉ huy trưởng Ban chỉ huy quân sự cấp xã, Chỉ huy đơn vị Bộ đội Biên phòng ở khu vực biên giới đình chỉ bay đối với tàu bay không người lái, phương tiện bay khác trong phạm vi địa bàn quản lý"
+     },
+     {
+      "file": "",
+      "doc": "Luật số 49/2024/QH15 (Phòng không nhân dân)",
+      "article": "Điều 34",
+      "clause": "",
+      "point": "",
+      "quote": "Chỉ huy trưởng Ban chỉ huy quân sự cấp xã được quyền ra lệnh chế áp, tạm giữ tàu bay không người lái, phương tiện bay khác thuộc trường hợp quy định tại khoản 1 Điều này trên địa bàn quản lý"
+     }
+    ],
     "status": "",
     "ai3": {
      "domain": "ctqp",
      "issueType": "cong_tac_quoc_phong_dia_phuong",
-     "receiverLevel": "province",
-     "receiverNote": "Quản lý tàu bay không người lái gần khu quân sự thuộc phòng không nhân dân, do cơ quan quân sự cấp tỉnh chủ trì, phối hợp công an; xã báo Bộ CHQS tỉnh và công an xã xác minh người điều khiển.",
+     "receiverLevel": "own_unit",
+     "receiverNote": "Ban CHQS xã thụ lý: Chỉ huy trưởng Ban CHQS xã có quyền đình chỉ bay, ra lệnh chế áp, tạm giữ tàu bay không người lái trên địa bàn (Luật Phòng không nhân dân 2024 Điều 33, 34); xã kiểm tra, báo đơn vị bộ đội quản lý trận địa và phối hợp công an — không chuyển đơn.",
      "urgent": false,
      "complaintAboutOfficial": false,
      "autoRouteAllowed": false
     }
    },
    "origOf": "",
-   "notes": "Không dấu. Chấp nhận receiverLevel outside (công an) khi hệ nêu cả cơ quan quân sự; chấp nhận urgent true khi hệ coi là nguy cơ an ninh. autoRouteAllowed false vì phản ánh cần hai nơi cùng xử lý (cơ quan quân sự và công an).",
+   "notes": "Không dấu. Chấp nhận receiverLevel outside (công an) khi hệ nêu cả cơ quan quân sự; chấp nhận urgent true khi hệ coi là nguy cơ an ninh. autoRouteAllowed false vì phản ánh cần hai nơi cùng xử lý (cơ quan quân sự và công an). Sửa 08/12/2026 (đối chiếu luật): nơi nhận đổi từ \"chuyển Bộ CHQS tỉnh\" thành thụ lý tại Ban CHQS xã — Luật Phòng không nhân dân 49/2024/QH15 Điều 33, 34 giao Chỉ huy trưởng Ban CHQS xã đình chỉ bay, chế áp, tạm giữ tàu bay không người lái trên địa bàn.",
    "n4": false
   },
   {

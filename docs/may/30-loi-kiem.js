@@ -2760,6 +2760,26 @@ async function itaAudit(over, trangThaiTiep) {
       const khop = [...tt1].some(m => mong.has(m)), tenThay = [...tt1].map(m => nhanChang(b.qt, m)).join(' / ');
       if (khop) ghiGT(b, x.tuyen, 'ĐẠT', '', 'đã ghi (' + w.s + ' ' + dd + ', ' + Math.round(ms) + ' ms); hồ sơ ở chặng ' + tenMong + (b.giu_nguyen ? ' (giữ nguyên, đúng tài liệu)' : ''), ms);
       else ghiGT(b, x.tuyen, 'SAI', 'cao', 'sau bước, hồ sơ ở chặng ' + tenThay + '; tài liệu ghi ' + (b.giu_nguyen ? 'giữ nguyên ' : 'sang ') + tenMong, ms);
+      if (khop && (demQT.get(b.qt) || 0) < C.soHoSoMoiQT) {
+        for (const step of sau) {
+          const next = buocTL(step.action, b.qt);
+          if (!next || !step.allowed || !step.ready || ['done', 'n/a'].includes(step.kind) || HE_TU_LAM_GT.test(tenAi(next.ai)) || ung.has(step.action) || GT_DA.has('DOC|' + next.ma)) continue;
+          if (!cuaTa(next)) {
+            if (!GT_DA.has('VAI|' + next.ma)) {
+              GT_DA.add('VAI|' + next.ma);
+              ghiGT(next, x.tuyen, 'SAI', 'cao', 'máy chủ cho tài khoản (vai ' + (tenVai.join(', ') || '?') + ') làm bước tài liệu giao cho ' + vaiCuaBuoc(next).join(', ') + ' — công cụ không bấm');
+            }
+            continue;
+          }
+          const item = { b: next, x: Object.assign({}, x, step, { tuyen: x.tuyen, api: x.api }) };
+          ung.set(step.action, item);
+          ds.push(item);
+          const key = 'CHUA|' + next.qt + '|' + next.ma;
+          if (GT_DA.delete(key)) {
+            for (let i = GT_KQ.length - 1; i >= 0; i--) if (GT_KQ[i].qt === next.qt && GT_KQ[i].ma === next.ma && GT_KQ[i].kq === 'CHƯA KIỂM' && !GT_KQ[i].ho_so && String(GT_KQ[i].quan_sat).startsWith('chưa gặp hồ sơ ở chặng ')) GT_KQ.splice(i, 1);
+          }
+        }
+      }
       luuCkpt();
     }
     if (tenVai.length && !matMang) ghiVaiDaChay(tenVai, (GT_PHIEN || {}).ten || TK);   // vai «đã chạy» chỉ khi lượt dọc đi hết

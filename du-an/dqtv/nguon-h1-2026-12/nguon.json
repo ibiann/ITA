@@ -1,0 +1,68 @@
+{
+  "nguon": "/home/trungpch/dqtv/dqtv-docs/docs",
+  "commit_docs": "6b76830",
+  "commit_app_tham_chieu": "b4e443260",
+  "ghi_chu": "Bản sao nguồn H1; mã commit không xác nhận tình trạng phê duyệt hay phiên bản triển khai.",
+  "tep": [
+    {
+      "tep": "huong-dan-h1/DQTV-MAN-H1-dau-vao-hdsd-v1.0.md",
+      "sha256": "e7e684b3c37193e8458e2d7d86149d31d5cb67a08f323c1c37eebe36567cdd8e",
+      "kich_thuoc": 305485
+    },
+    {
+      "tep": "huong-dan-h1/DQTV-MAN-H1-chuc-nang-theo-vai-v1.0.csv",
+      "sha256": "bff94aaebf92284488d82591037794b2e7d8d9fb2b8e71552e815800f139ab39",
+      "kich_thuoc": 257071
+    },
+    {
+      "tep": "huong-dan-h1/DQTV-ADM-H1-v1.1.md",
+      "sha256": "8513861ff7da0770c0aeebd0fef236e4dd6ca03450ddad62d78ecdc108eef146",
+      "kich_thuoc": 87203
+    },
+    {
+      "tep": "test-cases-h1/DQTV-TC-H1-to-trinh-uu-tien-cao-v1.0.md",
+      "sha256": "d144af956dec5d89921af285519c2042ba97c32b397ed2a32a27ead8dc9c6981",
+      "kich_thuoc": 17007
+    },
+    {
+      "tep": "test-cases-h1/DQTV-TC-H1-v1.0.xlsx",
+      "sha256": "149a7f971e4c96303ad30662cb9902cb6e31651d2f4981bfde2fb8d707a2acb8",
+      "kich_thuoc": 5627564
+    },
+    {
+      "tep": "truy-vet-h1/DQTV-RTM-H1-v1.0.md",
+      "sha256": "f3e938aa14f03859e13173aa8f0b5249cbe27d4015a98e11de8c63029c1d958c",
+      "kich_thuoc": 44467
+    },
+    {
+      "tep": "truy-vet-h1/DQTV-RTM-H1-v1.0.xlsx",
+      "sha256": "0690c25bf3a218c6ad3b99d5c4b134c9a467fbcdf157423086e3a46acaad3252",
+      "kich_thuoc": 2510501
+    },
+    {
+      "tep": "dac-ta-yeu-cau/DQTV-SRS-DC-v1.0.md",
+      "sha256": "078e91d7ad6e7d7a794851f8f5de7fdcd48b1051c3411ce24c1d30e39dc2cfee",
+      "kich_thuoc": 114496
+    },
+    {
+      "tep": "dac-ta-yeu-cau/DQTV-SRS-MCT1-v1.0.md",
+      "sha256": "5da4fdbdf1f2f447a0bb08eeb3daccc5127cfab2555716b3f41b863789326c39",
+      "kich_thuoc": 606548
+    },
+    {
+      "tep": "dac-ta-yeu-cau/DQTV-SRS-MCT2-v1.0.md",
+      "sha256": "9cb4f5ea7b47444be70495326b6740f9387525f5c4e45b39437b1fb8e02bb1ce",
+      "kich_thuoc": 325328
+    },
+    {
+      "tep": "dac-ta-yeu-cau/DQTV-SRS-MCT3-v1.0.md",
+      "sha256": "b2beabc98552223b0906b26ea35c3e16d743759423f41f733902d2f645a38439",
+      "kich_thuoc": 116205
+    },
+    {
+      "tep": "dac-ta-yeu-cau/DQTV-SRS-MOB-v1.0.md",
+      "sha256": "7dee4d0e52b2a65d292bd783f9ec597b6edea4d58cc0fddf8fa690e92ff17271",
+      "kich_thuoc": 83171
+    }
+  ]
+}
