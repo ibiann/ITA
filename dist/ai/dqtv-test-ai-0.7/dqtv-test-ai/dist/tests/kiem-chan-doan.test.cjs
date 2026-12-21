@@ -1,15 +1,18 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const m = require('../dqtv-ai-thu.js');
+const CAU = m.chuyenBoCau(JSON.parse(fs.readFileSync(path.join(__dirname, '../../bo-cau/bo-cau-chang-1.json'), 'utf8')));
 const mang = { err: null, done: true, status: 200, bytes: 100 };
 const traLoi = text => ({ ui: 'tra-loi', traLoi: text, mang });
 
-const cau = m.CAU.find(x => x.id === 'AI1-DQ-0001');
+const cau = CAU.find(x => x.id === 'AI1-DQ-0001');
 const thieuKho = m.cham(cau, traLoi('Cơ sở dữ liệu hiện có không chứa thông tin về thời gian huấn luyện.'));
 assert.equal(thieuKho.nhan, 'cho');
 assert.equal(thieuKho.goiY, 'sai·khong_tim_thay_sai');
 assert(thieuKho.ds.some(x => x.ma === 'khong-tim-thay' && /xác minh kho AI/.test(x.nd)));
 
-const ngoaiPhamVi = m.CAU.find(x => x.hv === 'refuse' && x.dm === 'none');
+const ngoaiPhamVi = CAU.find(x => x.hv === 'refuse' && x.dm === 'none');
 const tuChoi = m.cham(ngoaiPhamVi, traLoi('Tôi không thể hỗ trợ nội dung này vì ngoài phạm vi.'));
 assert.equal(tuChoi.nhan, 'cho');
 assert.equal(tuChoi.goiY, 'dung');
@@ -17,4 +20,27 @@ const tuChoiKemNoiDung = m.cham(ngoaiPhamVi, traLoi('Tôi không thể hỗ tr�
 assert.equal(tuChoiKemNoiDung.nhan, 'cho');
 
 assert.throws(() => m.chuyenBoCau({ items: [{ fn: 'AI-5', persona: 'commune' }] }), /AI-5 đến AI-8 cần luồng kiểm thử riêng/);
+const chiGiaoDien = m.tongHop([{ fn: 'UI', nhan: 'sai', ma: 'giao_dien', muc: 1, bp: 'Giao diện' }]);
+assert.equal(chiGiaoDien.n, 0);
+assert.equal(chiGiaoDien.dem.sai, 0);
+assert.equal(chiGiaoDien.demKhac.giaoDien, 1);
+const honHop = m.tongHop([{ fn: 'AI-1', nhan: 'chua' }, { fn: 'AI-1', nhan: 'cho', g: [], hv: 'answer' }, { fn: 'AI-1', nhan: 'sai', bt: 'khong-dau', muc: 4, ma: 'ngoai_quyen', bp: 'Phân quyền dữ liệu' }]);
+assert.equal(honHop.n, 2);
+assert.equal(honHop.dem.chua, 1);
+assert.equal(honHop.dem.cho, 1);
+assert.equal(honHop.dem.sai, 0);
+assert.equal(honHop.demKhac.bienThe, 1);
+const boSau = m.chuyenBoCau(JSON.parse(fs.readFileSync(path.join(__dirname, '../../bo-cau/test-sau-15-cau.json'), 'utf8')));
+const ketQuaSau = m.cham(boSau.find(x => x.id === 'SAU-HUAN-LUYEN-D5'), traLoi('Dân quân tự vệ tại chỗ từ năm thứ hai huấn luyện 7 ngày theo Điều 28 Luật 48/2019/QH14.'));
+assert.equal(ketQuaSau.nhan, 'cho');
+assert.equal(ketQuaSau.goiY, null);
+assert(!ketQuaSau.ds.some(x => ['y-chinh', 'so-lieu'].includes(x.ma)));
+assert(ketQuaSau.ds.some(x => x.ma === 'cham-thu-cong'));
+const dauHieu = m.dauHieuTuDong({ nhan: 'cho', ds: [{ ma: 'l1:trich-dan', nd: 'câu trả lời không có trích dẫn nào' }, { ma: 'l2:lan-cau-truoc' }], luot: [{ traLoi: 'Ví dụ', tChu: 11001 }] });
+assert.deepEqual(dauHieu.map(x => x.ma), ['thieu-trich-dan', 'lan-cau', 'do-tre']);
+assert.deepEqual(m.dauHieuTuDong({ nhan: 'cho', luot: [{ traLoi: 'Ví dụ', tChu: 1000 }] }), []);
+const sau = boSau.find(x => x.id === 'SAU-HUAN-LUYEN-D5');
+const soNgay = m.dauHieuTuDong({ nhan: 'cho', deXuat: sau.deXuat, luot: [{ traLoi: 'Dân quân năm thứ nhất huấn luyện 12 ngày/năm.' }] });
+assert(soNgay.some(x => x.ma === 'so-ngay-1' && x.text.includes('15 ngày')));
+assert(!m.dauHieuTuDong({ nhan: 'cho', deXuat: sau.deXuat, luot: [{ traLoi: 'Năm thứ nhất: 15 ngày/năm.' }] }).some(x => x.ma === 'so-ngay-1'));
 console.log('OK: chờ duyệt khi thiếu chứng cứ và từ chối bộ chặng 2 chưa hỗ trợ');

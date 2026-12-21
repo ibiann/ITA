@@ -4,8 +4,8 @@ Bộ này phục vụ khảo sát khả năng hệ thống và tìm lỗi, khôn
 
 ## Bộ câu đã chuẩn bị
 
-1. `bo-cau-kiem-thu-sau-dqtv.json`: 15 ca, 21 lượt hỏi; ba chuỗi cùng nghiệp vụ: huấn luyện, tạm hoãn và thẩm quyền theo thời điểm. Mỗi chuỗi tăng từ tra cứu, đổi cách diễn đạt, tiền đề sai hoặc nhiều điều kiện đến nhiều lượt. Mã gốc BG2.9 nằm trong `sourceCaseId`; ngày và căn cứ cần xác minh lại.
-2. `law-test-cases/04 - Bộ 66 ca kiểm thử bổ sung.json`: 66 ca pháp luật có nguồn, trong đó 38 ca chiều ngang và 28 ca chiều sâu theo phân loại của bộ đó. Đây là ca đề xuất, không mặc định đáp án được duyệt hoặc tài liệu tồn tại trong kho AI.
+1. `../bo-cau/test-sau-15-cau.json`: 15 ca, 21 lượt hỏi; ba chuỗi cùng nghiệp vụ: huấn luyện, tạm hoãn và thẩm quyền theo thời điểm. Mỗi chuỗi tăng từ tra cứu, đổi cách diễn đạt, tiền đề sai hoặc nhiều điều kiện đến nhiều lượt. Mã gốc BG2.9 nằm trong `sourceCaseId`; ngày và căn cứ cần xác minh lại.
+2. `../bo-cau/test-phap-luat-66-cau.json`: 66 ca pháp luật có nguồn, trong đó 38 ca chiều ngang và 28 ca chiều sâu theo phân loại của bộ đó. Đây là ca đề xuất, không mặc định đáp án được duyệt hoặc tài liệu tồn tại trong kho AI.
 3. `bg29-gd2-kiem-ke.csv` và `PILOT-DANH-GIA-AI.md`: mã ca của hai chặng, bao gồm luồng số liệu, phản ánh, báo cáo và kiểm cơ chế. AI-5 đến AI-8 chưa chạy được bằng công cụ web hiện tại.
 
 ## Worst case cần chạy
