@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10, đóng gói 2026-12-03T07:39:10+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10.8, đóng gói 2026-12-21T07:49:12+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
 if (!window.axe) {
 /*! axe v4.14.0
  * Copyright (c) 2015 - 2026 Deque Systems, Inc.
@@ -314,7 +314,7 @@ const MAC_DINH = {
   chuanDS: { coChuToiDa: 6, mauChuToiDa: 8, mauNenToiDa: 10, boGocToiDa: 4, doBongToiDa: 3, luoi: 4, nutChinhToiDa: 1, mauMoiMan: 900 },
 
   /* --- LỚP KIỂM QUY TRÌNH --- */
-  // [1.2] bỏ mucQuyTrinh, moiTruongKiemThu, tienToKiemThu, chanGhi: công cụ luôn chỉ đọc, đặt các khoá này bị từ chối (KHOA_KHOA)
+  // [1.2] Các khoá mucQuyTrinh, moiTruongKiemThu, tienToKiemThu, chanGhi không đặt được (KHOA_KHOA); ghi thật dùng cổng xác nhận riêng.
 
   // Đặc tả để đối chiếu. Để null thì bỏ qua kiểm quy trình, chỉ kiểm mã.
   // Khai theo hệ thống thật rồi dán vào (ita.dat({ dacTa: {...} })).
@@ -412,13 +412,33 @@ const ngoaiQuyCach = (bang, cho) => Object.keys(bang).filter(v => v.split(/\s+/)
 // nút chuyển trang trơn («← Trước», «Tiếp theo →», «Next»): khoá ở trang đầu / cuối là bình thường. Nhãn có thêm chữ khác («Tiếp theo: Trình ký») thì không phải
 const laNutChuyenTrang = ten => /^\s*[←‹«<]?\s*(trang\s+)?(trước|sau|tiếp|tiếp theo|previous|prev|next)\s*[→›»>]?\s*$/i.test(String(ten || ''));
 
-const PHIEN_BAN = '1.10';
+const PHIEN_BAN = '1.10.8';
 const KEY_CFG = 'ita.cfg.v1', KEY_CKPT = 'ita.ckpt.v1', KEY_LAST = 'ita.last.v1', KEY_TAY = 'ita.truongtay.v1', KEY_SAP = 'ita.sap.v1';
 
 /* --- Nhận ra tài khoản đang đăng nhập, để điểm dừng và kết quả TÁCH RIÊNG theo tài khoản ---
  * Lý do: đổi tài khoản mà dùng chung một điểm dừng thì lần chạy mới bỏ qua các mục "đã xong"
  * của tài khoản cũ và trộn kết quả hai tài khoản với nhau. */
 let TK = '';
+/* [1.8.1] CỔNG GHI THẬT — một tệp cho mọi dự án, mặc định chỉ đọc. Ghi chỉ bật khi đủ CẢ bốn điều:
+ *  1. hồ sơ dự án khai "ghi": { "ten_mien": [...], "tai_khoan": [...] };
+ *  2. đúng tên miền trong ghi.ten_mien (so chính xác) và đúng tài khoản đang đăng nhập trong ghi.tai_khoan (so cả chuỗi, không phân biệt hoa thường);
+ *     [1.10.2] ghi.tai_khoan = ["*"]: mọi tài khoản trên tên miền đó (chỉ khai khi mọi tài khoản ở đó là tài khoản thử, có căn cứ trong _nguon.ghi);
+ *  3. người chạy tích ô «✍ Ghi thật» trên bảng rồi BẤM THẬT nút Chạy (sự kiện isTrusted; lệnh Console / ita.dat không bật được);
+ *  4. bấm OK ở hộp hỏi lại đầu lần chạy.
+ * Ô không lưu: tải lại trang là tắt. Chạy tiếp sau tải lại thì theo lần đã xác nhận (điểm dừng ghi ghiTich). */
+let GHI_BAM = 0;   // lúc bấm Chạy (có tích ô) — chỉ đặt từ trình xử lý cú bấm của bảng; lõi dùng một lần trong 15 giây
+let GHI_TU_TIEP = false;   // [1.10.1] chỉ bật khi công cụ TỰ chạy tiếp sau tải lại (90-khoi-dong). Điểm dừng nhớ «đang ghi» không đủ để ghi lại: người bấm Chạy phải tích ô và xác nhận lại.
+function dieuKienGhi(tk) {
+  const g = DU_AN && DU_AN.ghi;
+  if (!g || typeof g !== 'object') return { co: false, ok: false, ly_do: 'hồ sơ dự án không khai «ghi»' };
+  const tm = (Array.isArray(g.ten_mien) ? g.ten_mien : []).map(x => String(x).trim().toLowerCase());
+  if (!tm.includes(location.hostname.toLowerCase())) return { co: true, ok: false, ly_do: 'tên miền «' + location.hostname + '» không nằm trong ghi.ten_mien của hồ sơ' };
+  const ds = (Array.isArray(g.tai_khoan) ? g.tai_khoan : []).map(x => String(x).trim().toLowerCase()).filter(Boolean);
+  if (!ds.length) return { co: true, ok: false, ly_do: 'hồ sơ chưa khai ghi.tai_khoan (tài khoản kiểm thử được phép ghi)' };
+  const t = String(tk || '').trim().toLowerCase();
+  if (!ds.includes('*') && !ds.includes(t)) return { co: true, ok: false, ly_do: 'tài khoản «' + (tk || '(không nhận ra)') + '» không nằm trong ghi.tai_khoan của hồ sơ' };
+  return { co: true, ok: true, ly_do: '' };
+}
 function taiKhoan() {
   try {
     const d = (cfgHienTai().dacTa) || {};
@@ -505,10 +525,9 @@ const KIEU = {
 const KHOA_KHOA = {
   tenMienDuocChay: 'khoá tên miền chỉ lấy từ ho-so.json của dự án (ten_mien), hoặc từ xác nhận «kiểm giao diện thuần»',
   cheNhayCam: 'báo cáo luôn che dữ liệu nhạy cảm',
-  chanGhi: 'công cụ luôn chỉ đọc', mucQuyTrinh: 'công cụ luôn chỉ đọc', moiTruongKiemThu: 'công cụ luôn chỉ đọc', tienToKiemThu: 'công cụ luôn chỉ đọc',
+  chanGhi: 'ghi thật dùng cổng xác nhận riêng', mucQuyTrinh: 'khoá cấu hình cũ không còn dùng', moiTruongKiemThu: 'khoá cấu hình cũ không còn dùng', tienToKiemThu: 'khoá cấu hình cũ không còn dùng',
 };
-// [1.2] khoá chỉ CỘNG THÊM: giá trị người đặt được gộp «hoặc» với mặc định (và với hồ sơ dự án), không thay
-const KHOA_CONG = { boQuaNut: 1, mauManLoi: 1 };
+
 // [1.2] khoảng hợp lệ của khoá số
 const KHOANG = { doSauTab: [1, 5], maxTabMoiMan: [0, 200], thuOChon: [0, 50], maxFormMoiMan: [0, 200], maxTrangThai: [0, 50], maxMoChon: [0, 200], maxLuaChon: [1, 1000], waitMax: [1000, 60000], idle: [0, 5000], slowMs: [100, 60000], nguongMoMan: [100, 60000], nguongBuoc: [100, 60000], soHoSoMoiQT: [1, 5] };
 function kiemKieu(k, v) {
@@ -543,7 +562,7 @@ const BO_CAU_HINH = {
   'ghi-that': Object.assign({}, BO_CHUAN),
 };
 const BO_TEN = { 'nhanh': 'nhanh', 'chuan': 'chuan', 'day-du': 'chuan', 'sau': 'sau', 'kiem-ke-truong': 'kiem-ke-truong', 'bao-mat': 'bao-mat', 'ghi-that': 'ghi-that' };   // day-du: tên cũ
-const HO_SO = BO_CAU_HINH;   // tên cũ (không phải hồ sơ dự án)
+
 
 // [1.2] gộp các RegExp bằng «hoặc» (khoá chỉ cộng thêm). Gộp không được (cờ khác nhau làm mẫu không hợp lệ) thì giữ mặc định, cảnh báo.
 function gopRe(...ds) {
@@ -609,13 +628,43 @@ async function itaAudit(over, trangThaiTiep) {
   // Môi trường có được phép ghi không (mức >=2 và origin khớp)
   const host = location.hostname;
   // so tên máy chủ CHÍNH XÁC (so «chứa chuỗi» thì khai tên ngắn là khớp cả hệ thống thật)
-  // bản 3.26.1: luôn chỉ đọc. Chưa có môi trường kiểm thử riêng; ghi trên site thật là ghi vào dữ liệu thật.
-  const choGhiMoiTruong = false;
-  const chanGhi = true;
-  if (C.chanGhi === false || C.mucQuyTrinh > 1 || (C.moiTruongKiemThu || []).length) console.warn('[ita] Bản ' + PHIEN_BAN + ' luôn chỉ đọc: bỏ qua chanGhi, mucQuyTrinh, moiTruongKiemThu.');
+  // bản 3.26.1 → 1.8: luôn chỉ đọc. [1.8.1] ghi thật chỉ qua cổng (20-cau-hinh: dieuKienGhi + ô «✍ Ghi thật» + hỏi lại).
+  const GHI_TICH = (() => {
+    const tiep = GHI_TU_TIEP && !!(trangThaiTiep && trangThaiTiep.ghiTich === true), bam = GHI_BAM && Date.now() - GHI_BAM < 15000;
+    GHI_BAM = 0; GHI_TU_TIEP = false;   // một cú bấm / một lần tự chạy tiếp cho một lần chạy
+    if (C.__thamDo || C.__bo === 'ghi-that' || !(tiep || bam)) return false;   // [1.10.1] bộ «ghi-that» có cửa riêng (10-la-chan.js), không mở chồng
+    const dk = dieuKienGhi(TK);
+    if (!dk.ok) { console.warn('[ita] Không bật ghi thật: ' + dk.ly_do + ' → lần chạy này chỉ đọc.'); nk('ghi thật', 'không bật: ' + dk.ly_do); return false; }
+    if (tiep) return true;
+    return window.confirm('[ITA] CHẾ ĐỘ GHI THẬT trên «' + location.hostname + '», tài khoản «' + TK + '»\n\n'
+      + '— Lệnh ghi (POST/PUT/PATCH/DELETE) KHÔNG bị chặn: nút nghiệp vụ ITA bấm sẽ ghi vào dữ liệu của môi trường này.\n'
+      + '— Form nghiệp vụ (trừ xoá / huỷ / giải thể…): ITA gửi thật, ca xấu trước (để trống ô bắt buộc), rồi điền dữ liệu như thật và gửi.\n— Vẫn không bấm: xoá / đặt lại / reset / đăng xuất, nút Lưu của form Sửa.\n— Mọi lệnh ghi đã gửi được liệt kê trong báo cáo.\n\n'
+      + 'OK = chạy GHI THẬT · Cancel = chạy chỉ đọc như thường');
+  })();
+  const DA_GHI_TRUOC = !!(trangThaiTiep && (trangThaiTiep.ghiTich || trangThaiTiep.daGhi));   // [1.10.1] lượt này đã có phần chạy ghi thật
+  const choGhiMoiTruong = GHI_TICH;
+  const chanGhi = !GHI_TICH;
+  if (GHI_TICH) console.warn('%c[ita] CHẾ ĐỘ GHI THẬT: lệnh ghi không bị chặn trong lần chạy này (' + location.hostname + ', ' + TK + ').', 'color:#fff;background:#b71c1c;font-weight:bold;padding:4px 8px');
+  if (C.chanGhi === false || C.mucQuyTrinh > 1 || (C.moiTruongKiemThu || []).length) console.warn('[ita] Bản ' + PHIEN_BAN + ' bỏ qua cấu hình cũ chanGhi, mucQuyTrinh, moiTruongKiemThu; ghi thật dùng cổng xác nhận riêng.');
 
   /* ---------- theo dõi mạng + lỗi ---------- */
   const LOG = [], ERR = [], BLOCK = [], NOI_DUNG = new Map(), NOI_DUNG_THO = new Map();   // [P004] NOI_DUNG: chuỗi lệnh bị chặn → nội dung đã che (đưa vào báo cáo); NOI_DUNG_THO: nội dung gốc, chỉ trong bộ nhớ để so với form, KHÔNG vào báo cáo / điểm lưu (chỉ khi hồ sơ có kiem_luu)
+  // [1.8.1] chế độ ghi thật: mọi lệnh ghi đã gửi (ai bấm, ở màn nào, lệnh / action gì, máy chủ trả gì)
+  const GHI_DA_GUI = (trangThaiTiep && trangThaiTiep.ghiDaGui) || [];
+  let NUT_BAM = '';   // nút ITA đang bấm (để biết lệnh ghi do công cụ bấm hay app tự gửi)
+  const laGhi = m => !/^(GET|HEAD|OPTIONS)$/i.test(m || 'GET');
+  const tenAction = b => { try { const j = typeof b === 'string' ? JSON.parse(b) : null; const a = Array.isArray(j) ? j : j ? [j] : [];
+    return [...new Set(a.map(x => x && typeof x.action === 'string' ? x.action : '').filter(Boolean))].join(', '); } catch (e) { return ''; } };
+  const tomTatPhanHoi = j => { if (j == null) return ''; if (j && typeof j === 'object' && 'success' in j) return j.success ? 'thành công' + (j.message ? ': ' + String(j.message).slice(0, 160) : '') : 'LỖI: ' + String(j.message || '').slice(0, 200);
+    try { return JSON.stringify(j).slice(0, 200); } catch (e) { return ''; } };
+  const ghiLenhGhi = (m, url, body) => { if (chanGhi || !laGhi(m) || postDuocDi(m, url)) return null;   // [1.10.1] POST chỉ đọc đã khai (post_cho_qua) không phải lệnh ghi
+    const duong = String(url).replace(location.origin, '').split('?')[0];
+    const rec = { luc: new Date().toLocaleTimeString('vi-VN'), man: HIENTAI || CO.tienDo || location.pathname, nut: NUT_BAM ? 'công cụ bấm «' + NUT_BAM + '»' : 'app tự gửi',
+      lenh: String(m).toUpperCase() + ' ' + duong.slice(0, 120), action: tenAction(body) || (duong.match(/\/([a-z][\w-]*)\/?$/i) || [])[1] || '', ma: '', phan_hoi: '' };   // action: thân kiểu OpenSlides, không có thì đoạn cuối đường dẫn (…/sign)
+    if (GHI_DA_GUI.length < 500) GHI_DA_GUI.push(rec);
+    // [1.10.1] ghi ngay vào điểm dừng: trang tải lại trước lần lưu kế tiếp thì lệnh này vẫn còn trong báo cáo
+    try { const k = localStorage.getItem(ckptKey()); if (k) localStorage.setItem(ckptKey(), hoaChuoi(Object.assign(doChuoi(k), { ghiTich: true, ghiDaGui: GHI_DA_GUI }))); } catch (e) {}
+    nk('ghi thật', rec.lenh + (rec.action ? ' · ' + rec.action : '') + ' · ' + rec.nut); return rec; };
   const res = (trangThaiTiep && trangThaiTiep.res) || [];
   const inputs = (trangThaiTiep && trangThaiTiep.inputs) || [];
   const scen = [], skipped = [], missing = [];
@@ -775,10 +824,11 @@ async function itaAudit(over, trangThaiTiep) {
     ghiQua(url);
     if (giaLoi(m, url)) { const e = new TypeError('Failed to fetch'); e.__ita = true; return Promise.reject(e); }
     if (isWrite(m, url)) { BLOCK.push(m + ' ' + url.replace(location.origin, '')); hocChan(m, url); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh((init && init.body) !== undefined ? init.body : null)); if (init && typeof init.body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], init.body.slice(0, 50000)); } nk('chặn ghi', m + ' ' + url.replace(location.origin, '')); const e = new TypeError('itaAudit: chặn ' + m); e.__ita = true; return Promise.reject(e); }
+    const ghi = ghiLenhGhi(m, url, init && init.body);   // [1.8.1] chỉ khi ghi thật
     const t0 = performance.now(); inflight++;
     const p = of.apply(this, arguments);
     p.then(r => {
-      const entry = { u: url, m, s: r.status, ms: performance.now() - t0, j: null, t: Date.now() }; demDV(url);
+      const entry = { u: url, m, s: r.status, ms: performance.now() - t0, j: null, t: Date.now(), ghi }; demDV(url); if (ghi) ghi.ma = r.status;
       LOG.push(entry); DEM_API++; hocNghe(m, url, r.status, null);
       ghiMaQuyen(r.status, url);
       const ct = String((r.headers && r.headers.get && r.headers.get('content-type')) || '');
@@ -790,8 +840,8 @@ async function itaAudit(over, trangThaiTiep) {
       if (!r.bodyUsed) { try { c = r.clone(); } catch (e) { c = null; } }
       if (!c) { entry.khong_doc = 'thân đã được đọc trước'; baoLuong(url, 'không đọc được thân (app đã đọc trước), bỏ qua'); return; }
       pendingJson++;
-      docThan(c, entry, url).then(j => { if (j !== undefined) { entry.j = j; ghiBuocMay(j, url); hocNghe(m, url, r.status, j); } }).catch(() => {}).finally(() => { pendingJson--; });
-    }, () => { LOG.push({ u: url, m, s: 'NETERR', ms: performance.now() - t0, t: Date.now() }); DEM_API++; DEM_NETERR++; })
+      docThan(c, entry, url).then(j => { if (j !== undefined) { entry.j = j; ghiBuocMay(j, url); hocNghe(m, url, r.status, j); if (entry.ghi) entry.ghi.phan_hoi = tomTatPhanHoi(j); } }).catch(() => {}).finally(() => { pendingJson--; });
+    }, () => { LOG.push({ u: url, m, s: 'NETERR', ms: performance.now() - t0, t: Date.now() }); DEM_API++; DEM_NETERR++; if (ghi) ghi.ma = 'NETERR'; })
       .finally(() => { inflight--; lastNet = Date.now(); });
     return p;   // ứng dụng nhận promise gốc, không bị can thiệp
   };
@@ -806,6 +856,7 @@ async function itaAudit(over, trangThaiTiep) {
       xhrHong(this);   // SỬA LỖI 5: giả readyState=4 rồi phát đủ sự kiện để thư viện không treo ở "đang tải"
       return;
     }
+    const ghi = ghiLenhGhi(this.__m, this.__u, arguments[0]);   // [1.8.1] chỉ khi ghi thật
     const t0 = performance.now(); inflight++;
     let daTru = false;   // [GĐ 8] XHR trả luồng (event-stream…): thôi chờ ngay khi nhận đầu phản hồi, không đợi loadend
     this.addEventListener('readystatechange', () => {
@@ -816,6 +867,7 @@ async function itaAudit(over, trangThaiTiep) {
     this.addEventListener('loadend', () => {
       if (!daTru) inflight--; daTru = true; lastNet = Date.now();
       let j = null; try { j = this.responseType === 'json' ? this.response : JSON.parse(this.responseText); } catch (e) {}
+      if (ghi) { ghi.ma = this.status || 'NETERR'; ghi.phan_hoi = tomTatPhanHoi(j); }
       LOG.push({ u: this.__u, m: this.__m, s: this.status || 'NETERR', ms: performance.now() - t0, j, t: Date.now() }); demDV(this.__u); ghiBuocMay(j, this.__u); hocNghe(this.__m, this.__u, this.status, j); DEM_API++; if (!this.status) DEM_NETERR++;
       ghiMaQuyen(this.status, this.__u);
     });
@@ -915,7 +967,7 @@ async function itaAudit(over, trangThaiTiep) {
   //  - Lá chắn có từ đầu trang: mở như 3.6.
   //  - Dán Console: 3.6 tắt hẳn; 3.23 vẫn mở nhưng NGỪNG ngay khi thấy một lệnh mạng đi vòng bộ chặn.
   //    Giữ cách của 3.23 (không có thì gần hết ca đặc tả thành CHƯA KIỂM). Muốn an toàn tuyệt đối: ita.chay({ moNutKhiDanConsole: false }).
-  const nvOk = () => !!(C.moNutNghiepVu && !DU_AN.giao_dien_thuan && !BYPASS.length && !DUNG_BAM && !NGUNG_BAM_TRUOC && ((LC && LC.som) || C.moNutKhiDanConsole !== false));
+  const nvOk = () => !!(C.moNutNghiepVu && !DU_AN.giao_dien_thuan && (GHI_TICH || (!BYPASS.length && !DUNG_BAM && !NGUNG_BAM_TRUOC)) && ((LC && LC.som) || C.moNutKhiDanConsole !== false));
   if (C.moNutNghiepVu && !(LC && LC.som)) console.warn('[ita] Dán Console: lá chắn cài muộn. Vẫn mở nút nghiệp vụ để đọc form (lệnh ghi bị chặn); thấy lệnh mạng đi vòng thì tự ngừng bấm. Muốn tắt hẳn: ita.chay({ moNutKhiDanConsole: false }).');
   const resetLog = () => { LOG.length = 0; ERR.length = 0; };
   const apiErrs = () => LOG.filter(l => l.s === 'NETERR' || l.s >= 400).map(l => l.s + ' ' + l.u.replace(location.origin, '').split('?')[0].slice(0, 400));   // [1.7.1] trước cắt ở 60 ký tự: mất đuôi mã UUID, người đọc tưởng «ID lạ». Mẫu lỗi gom mã rồi mới cắt (dongMau)
@@ -1604,15 +1656,15 @@ async function itaAudit(over, trangThaiTiep) {
     const oTruoc = new Set(deepAll(document.body, FIELD_SEL).filter(x => visField(x, innerInput(x) || x)));
     const popTruoc = new Set([...document.querySelectorAll(POP_MO)].filter(vis));
     const duLieuTruoc = duLieuGet();   // [P004 M1] dữ liệu màn đang hiện, lấy trước khi xoá nhật ký
-    resetLog(); DANG_MO_NUT = true;
+    resetLog(); DANG_MO_NUT = true; const ghi0 = GHI_DA_GUI.length; NUT_BAM = tenBam;
     HIENTAI = man + ' › ' + vung;
     nk('bấm nút', man + ' › ' + tenNut(e));
-    try { e.click(); await settle(300); } finally { DANG_MO_NUT = false; }
+    try { e.click(); await settle(300); } finally { DANG_MO_NUT = false; NUT_BAM = ''; }
     // nút mở ra menu con (vd "Thêm mới ▾"): chọn mục đầu tiên không phải hành động
     if (topDialog() === dl0 && location.href === before) {
       const mn = [...document.querySelectorAll('[role=menu] [role=menuitem],[role=menuitem],.ant-dropdown-menu-item,.el-dropdown-menu__item,.MuiMenuItem-root,[class*=dropdown-item],[class*=menu-item]')]
         .filter(x => vis(x) && !CAM_FORM.test(txt(x)) && !trongMenu(x) && !x.closest('#' + PANEL) && ![...popTruoc].some(p => p.contains(x)));
-      if (mn.length) { vung += ' › ' + txt(mn[0]).slice(0, 30); DANG_MO_NUT = true; try { mn[0].click(); await settle(300); } finally { DANG_MO_NUT = false; } }
+      if (mn.length) { vung += ' › ' + txt(mn[0]).slice(0, 30); DANG_MO_NUT = true; NUT_BAM = tenBam + ' › ' + txt(mn[0]).slice(0, 30); try { mn[0].click(); await settle(300); } finally { DANG_MO_NUT = false; NUT_BAM = ''; } }
     }
     let dlg = topDialog(); const moTrang = location.href !== before;
     // form mở ngay trên màn (không phải hộp thoại, không đổi trang): lấy khung chung của các ô mới hiện ra
@@ -1630,6 +1682,8 @@ async function itaAudit(over, trangThaiTiep) {
       try { await kiemKhoaRong(khungTai, man, tenBam); } catch (x) { if (x === DUNG || x === SAP_MAN) throw x; }   // [P004 M4]
       try { await kiemBatBuocTrong(khungTai, man, tenBam); } catch (x) { if (x === DUNG || x === SAP_MAN) throw x; }   // [P004 M6]
       try { await chayAxe(man + ' › ' + vung, khungTai); } catch (x) {}   // [11a]
+      try { const bb = await kiemSaoTheoNut(khungTai, man, vung + ' (mở tại chỗ)', tenBam); await guiFormThat(khungTai, man, tenBam, bb); } catch (x) { if (x === DUNG || x === SAP_MAN) throw x; KO_KQ.push({ kq: 'CHƯA KIỂM', man, form: tenBam, o: '(cả form)', name: '', ca: 'GUI_LOI_CONG_CU', gia_tri: '', mong_doi: '', quan_sat: 'lỗi công cụ: ' + (x && x.message || x), can_cu: '' }); }   // [1.10.2]
+      if (!khungTai.isConnected) { await settle(150); return; }
       // đóng: tìm nút Hủy/Đóng trong khung, không có thì bấm lại nút mở
       const huy = [...khungTai.querySelectorAll('button,[role=button],a')].filter(vis).find(b => HUY.test(chuNut(b)));
       if (huy) huy.click(); else if (e.isConnected) e.click();
@@ -1639,7 +1693,8 @@ async function itaAudit(over, trangThaiTiep) {
     if (!(dlg && dlg !== dl0) && !moTrang) {
       // bấm là gửi lệnh ghi ngay, không có bước xác nhận → đây là điểm cần xem về quy trình
       const guiNgay = BLOCK.length > chan0 ? BLOCK.slice(chan0, chan0 + 2).join(' | ') : '';
-      skipped.push({ man, chu: tenNut(e), ly_do: guiNgay ? 'bấm là gửi lệnh ghi ngay, không hỏi xác nhận, không mở form (đã chặn: ' + guiNgay + ')' : 'bấm nhưng không thấy form mở' });
+      const daGui = GHI_DA_GUI.slice(ghi0).filter(x => x.nut !== 'app tự gửi').slice(0, 3).map(x => x.lenh + (x.action ? ' · ' + x.action : '') + ' → ' + (x.ma || '?') + (x.phan_hoi ? ' ' + x.phan_hoi : '')).join(' | ');   // [1.8.1] ghi thật
+      skipped.push({ man, chu: tenNut(e), ly_do: daGui ? 'GHI THẬT — bấm là gửi lệnh ghi ngay, không hỏi xác nhận (đã gửi: ' + daGui + ')' : guiNgay ? 'bấm là gửi lệnh ghi ngay, không hỏi xác nhận, không mở form (đã chặn: ' + guiNgay + ')' : 'bấm nhưng không thấy form mở' });
       // gán lệnh ghi bị chặn cho đúng màn đang kiểm (trước đây bị dồn sang màn kế tiếp)
       if (guiNgay) { const r0 = [...res].reverse().find(r => r.tab === man); const bl = BLOCK.splice(chan0).slice(0, 2); if (r0) { r0.chan_ghi = [r0.chan_ghi, bl.map(x => '[công cụ bấm «' + tenNut(e) + '»] ' + x).join(' | ')].filter(Boolean).join(' | '); r0.chan_ghi_noi_dung = [r0.chan_ghi_noi_dung, noiDungChan(bl)].filter(Boolean).join(' | '); } }   // [1.1] ghi rõ do công cụ bấm
       if (guiNgay) ghiTruong(mkTruong(man, 'nút «' + tenNut(e) + '»', { nhan: tenNut(e), loai: 'nút gửi ngay', loi: 'bấm là gửi lệnh ghi ngay, không có hộp xác nhận / form nhập (đã chặn: ' + guiNgay + ')' }), new Set());
@@ -1657,6 +1712,7 @@ async function itaAudit(over, trangThaiTiep) {
     try { await kiemKhoaRong(layCont(), man, tenBam); } catch (x) { if (x === DUNG || x === SAP_MAN) throw x; }   // [P004 M4]
     try { await kiemBatBuocTrong(layCont(), man, tenBam); } catch (x) { if (x === DUNG || x === SAP_MAN) throw x; }   // [P004 M6]
     try { await chayAxe(man + ' › ' + vung, layCont()); } catch (x) {}   // [11a]
+    try { const bb = await kiemSaoTheoNut(layCont(), man, vung, tenBam); await guiFormThat(layCont(), man, tenBam, bb); } catch (x) { if (x === DUNG || x === SAP_MAN) throw x; KO_KQ.push({ kq: 'CHƯA KIỂM', man, form: tenBam, o: '(cả form)', name: '', ca: 'GUI_LOI_CONG_CU', gia_tri: '', mong_doi: '', quan_sat: 'lỗi công cụ: ' + (x && x.message || x), can_cu: '' }); }   // [1.10.2]
     await dongForm(before, mid, path);
   }
 
@@ -1897,6 +1953,7 @@ async function itaAudit(over, trangThaiTiep) {
   async function bamLuuThu(cont) {
     const khong = ly => ({ bam: false, ly_do: ly, chan: [], loi: [], di_vong: !!(BYPASS.length || DUNG_BAM) });
     if (!DU_AN.kiem_luu) return khong('hồ sơ không bật kiem_luu');
+    if (!chanGhi) return khong('đang «Ghi thật»: bấm Lưu thử sẽ lưu thật');   // [1.10.1]
     if (!nvOk()) return khong('không an toàn để bấm: đã thấy lệnh đi vòng bộ chặn, hoặc đã ngừng bấm');
     if (!cont || !cont.isConnected) return khong('không còn form');
     const nut = timNutLuu(cont);
@@ -1920,7 +1977,7 @@ async function itaAudit(over, trangThaiTiep) {
   const UU_TIEN_O_LUU = /ghi chu|note|mo ta|description|remark|comment|ly do/;
   const GIA_TRI_THU = C.__bo === 'ghi-that' ? 'Đã rà soát lại theo kế hoạch' : 'ita-kiem-tra', LUU_CUOI = new Map();   // LUU_CUOI: «LUU|màn|nút» → kết quả bấm Lưu thử gần nhất của form
   async function kiemLuuMangDu(cont, man, nut) {
-    if (!DU_AN.kiem_luu || !cont || !cont.isConnected || !/^(sua|chinh sua|cap nhat|dieu chinh)( |$)/.test(norm(nut))) return;
+    if (!DU_AN.kiem_luu || !chanGhi || !cont || !cont.isConnected || !/^(sua|chinh sua|cap nhat|dieu chinh)( |$)/.test(norm(nut))) return;
     const khoaDa = 'LUU|' + man + '|' + nut; if (KO_DA.has(khoaDa)) return; KO_DA.add(khoaDa);
     const ghi = (kq, ten, nhan, gt, qs) => KO_KQ.push({ kq, man, form: nut, o: nhan, name: ten, ca: 'LUU_MANG_DU', gia_tri: gt, mong_doi: 'lệnh lưu mang đúng giá trị ô đã đổi', quan_sat: qs, can_cu: 'nội dung lệnh ghi bị chặn khi bấm Lưu thử' });
     const dsO = deepAll(cont, FIELD_SEL).map(e => ({ e, i: innerInput(e) || e })).filter(x => visField(x.e, x.i) && /^(INPUT|TEXTAREA)$/.test(x.i.tagName));
@@ -1960,7 +2017,7 @@ async function itaAudit(over, trangThaiTiep) {
   // không được mang trường đó với giá trị rỗng (lỗi hay gặp: lưu một lần là mất khoá). Dùng lại kết quả bấm Lưu của M3; chưa có thì bấm một lần, không đổi ô nào.
   const O_KHOA = /pass|secret|token|mat khau|api.?key|khoa bi mat|khoa api/;
   async function kiemKhoaRong(cont, man, nut) {
-    if (!DU_AN.kiem_luu || !cont || !cont.isConnected || !/^(sua|chinh sua|cap nhat|dieu chinh)( |$)/.test(norm(nut))) return;
+    if (!DU_AN.kiem_luu || !chanGhi || !cont || !cont.isConnected || !/^(sua|chinh sua|cap nhat|dieu chinh)( |$)/.test(norm(nut))) return;
     const khoaDa = 'KHOA|' + man + '|' + nut; if (KO_DA.has(khoaDa)) return; KO_DA.add(khoaDa);
     const ds = deepAll(cont, FIELD_SEL).map(e => ({ e, i: innerInput(e) || e })).filter(x => visField(x.e, x.i) && x.i.tagName === 'INPUT' && x.i.name
       && (x.i.type === 'password' || ((x.i.type || 'text') === 'text' && O_KHOA.test(norm(x.i.name + ' ' + nhanTruong(x.e, x.i).t)))));
@@ -1985,6 +2042,11 @@ async function itaAudit(over, trangThaiTiep) {
   // dòng của bảng «Kiểm ô»: thêm dòng «chưa gặp» cho phép chưa có form nào để áp (M4; M5 thêm tiếp)
   const dongKiemO = () => {
     const d = KO_KQ.slice(); if (!DU_AN.kiem_luu) return d;
+    if (!chanGhi) {   // [1.10.1] ghi thật: nói đúng lý do, không ghi «chưa gặp form»
+      d.push({ kq: 'CHƯA KIỂM', man: '(cả lần chạy)', form: '', o: '', name: '', ca: 'LUU_TAT_KHI_GHI_THAT', gia_tri: '', mong_doi: 'phép bấm Lưu thử và đổi công tắc', quan_sat: 'không chạy: đang «Ghi thật», bấm Lưu hay đổi công tắc sẽ ghi thật', can_cu: 'ô «✍ Ghi thật» đã xác nhận ở lần chạy này' });
+      return d;
+    }
+    if (DA_GHI_TRUOC) d.push({ kq: 'CHƯA KIỂM', man: '(phần chạy trước khi dừng)', form: '', o: '', name: '', ca: 'LUU_TAT_KHI_GHI_THAT', gia_tri: '', mong_doi: 'phép bấm Lưu thử và đổi công tắc', quan_sat: 'các mục đã xong lúc đang «Ghi thật» không được bấm Lưu thử / đổi công tắc; muốn kiểm đủ thì ita.chayLaiTuDau()', can_cu: 'điểm dừng của lượt chạy' });
     const co = ca => d.some(x => x.ca === ca);
     if (!co('LUU_KHONG_XOA_KHOA')) d.push({ kq: 'CHƯA KIỂM', man: '(cả lần chạy)', form: '', o: '', name: '', ca: 'LUU_KHONG_XOA_KHOA', gia_tri: '', mong_doi: 'lệnh lưu không xoá khoá đang lưu', quan_sat: 'chưa gặp form «Sửa…» có ô mật khẩu / khoá bí mật để trống', can_cu: '' });
     if (!co('CONG_TAC_TRA_LAI')) d.push({ kq: 'CHƯA KIỂM', man: '(cả lần chạy)', form: '', o: '', name: '', ca: 'CONG_TAC_TRA_LAI', gia_tri: '', mong_doi: 'lưu không thành thì công tắc trả về giá trị cũ và báo lỗi', quan_sat: 'chưa gặp công tắc tự lưu trên màn nào', can_cu: '' });
@@ -2002,7 +2064,7 @@ async function itaAudit(over, trangThaiTiep) {
   };
   const nhanCT = e => (nhanTruong(e, innerInput(e) || e).t || e.getAttribute('aria-label') || txt(e.closest('label') || e.parentElement) || '').slice(0, 60);
   async function kiemCongTac(man) {
-    if (!DU_AN.kiem_luu || !nvOk()) return;
+    if (!DU_AN.kiem_luu || !chanGhi || !nvOk()) return;
     const tim = () => deepAll(mainEl(), CT_SEL).filter(e => vis(e) && !inDialog(e) && !e.closest('table,[role=grid],[role=table],nav,[role=navigation],form,[role=search],[class*=filter i],[class*=toolbar i],#' + PANEL)
       && !(e.disabled || e.getAttribute('aria-disabled') === 'true'));
     const ghi = (kq, nhan, qs) => KO_KQ.push({ kq, man, form: '(công tắc trên màn)', o: nhan, name: '', ca: 'CONG_TAC_TRA_LAI', gia_tri: '', mong_doi: 'lưu không thành thì công tắc trả về giá trị cũ và báo lỗi', quan_sat: qs, can_cu: 'trạng thái công tắc 2 giây sau khi lệnh ghi bị chặn' });
@@ -2022,7 +2084,7 @@ async function itaAudit(over, trangThaiTiep) {
       const sau = trangThaiCT(e1), baoLoi = [...loi].slice(0, 3).map(t => t.slice(0, 120)).join(' / ');
       if (!chan.length) ghi('CHƯA KIỂM', nhan, 'đổi công tắc nhưng không có lệnh ghi nào (có thể là bộ lọc / hiển thị), trạng thái ' + truoc + ' → ' + sau);
       else if (sau !== truoc) ghi('SAI', nhan, 'lệnh lưu «' + chan[0] + '» không thành (bị chặn) nhưng công tắc vẫn hiện giá trị mới sau 2 giây (' + truoc + ' → ' + sau + ') — giao diện lệch với máy chủ' + (baoLoi ? '; màn báo: ' + baoLoi : '; màn không báo lỗi'));
-      else if (!baoLoi) ghi('GHI NHẬN', nhan, 'công tắc đã trả về giá trị cũ (' + truoc + ') nhưng màn không báo lỗi nào');
+      else if (!baoLoi) ghi('GHI NHẬN', nhan, 'công tắc đã trả về giá trị cũ (' + truoc + ') nhưng ' + (loiTruoc.size ? 'không thấy thông báo mới; trên màn đã có sẵn «' + [...loiTruoc].filter(Boolean).slice(0, 2).join(' / ').slice(0, 120) + '» từ trước khi đổi, công cụ không biết lần đổi này có báo lại hay không' : 'màn không báo lỗi nào'));   // [1.10.1] không nói «không báo» khi thông báo cũ còn đó
       else ghi('ĐẠT', nhan, 'lệnh lưu «' + chan[0] + '» không thành; công tắc trả về giá trị cũ (' + truoc + '), màn báo: ' + baoLoi);
       // trả công tắc về như ban đầu (lệnh ghi nếu có vẫn bị chặn)
       if (e1.isConnected && trangThaiCT(e1) !== truoc) { const c1 = BLOCK.length; DANG_MO_NUT = true; try { e1.click(); await settle(300); } finally { DANG_MO_NUT = false; } BLOCK.splice(c1); }
@@ -2035,7 +2097,7 @@ async function itaAudit(over, trangThaiTiep) {
   //  Không lệnh, cũng không thấy báo lỗi → «Cần xem» (có thể báo bằng cách công cụ không đọc được, vd đổi màu viền).
   // Chỉ xoá được ô nhập chữ / số / ngày; ô chọn và ô tự vẽ không xoá trống được → ghi «Chưa thử được».
   async function kiemBatBuocTrong(cont, man, nut) {
-    if (!DU_AN.kiem_luu || !cont || !cont.isConnected || !/^(sua|chinh sua|cap nhat|dieu chinh|them|tao)( |$)/.test(norm(nut))) return;
+    if (!DU_AN.kiem_luu || !chanGhi || !cont || !cont.isConnected || !/^(sua|chinh sua|cap nhat|dieu chinh|them|tao)( |$)/.test(norm(nut))) return;
     const khoaDa = 'BB|' + man + '|' + nut; if (KO_DA.has(khoaDa)) return; KO_DA.add(khoaDa);
     const ghi = (kq, ten, nhan, gt, qs) => KO_KQ.push({ kq, man, form: nut, o: nhan, name: ten, ca: 'LUU_TRONG_BAT_BUOC', gia_tri: gt, mong_doi: 'để trống ô bắt buộc rồi Lưu: màn báo lỗi và không gửi lệnh ghi', quan_sat: qs, can_cu: 'nội dung lệnh ghi bị chặn + chữ báo lỗi sau khi bấm Lưu thử' });
     const dsO = deepAll(cont, FIELD_SEL).map(e => ({ e, i: innerInput(e) || e })).filter(x => visField(x.e, x.i));
@@ -2061,6 +2123,152 @@ async function itaAudit(over, trangThaiTiep) {
       const goc = x.i.value, ten = x.i.name || '', nhan = dem(x);
       datGT(x.i, ''); await sleep(150);
       try { await xet(ten, nhan, '(để trống)', x); } finally { if (x.i.isConnected) { datGT(x.i, goc); await sleep(100); } }
+    }
+  }
+  // [1.10.2] nút gửi của form: cùng chữ với nút đã mở form (DQTV «Chuyển đơn vị»), không thì nút gửi / submit cuối cùng
+  const timNutGui = (cont, tenBam) => {
+    const ds = [...cont.querySelectorAll('button,[role=button],input[type=submit]')].filter(e => vis(e) && !HUY.test(chuNut(e)) && !NUT_THOI.test(tenNut(e) || e.value || ''));
+    return ds.find(e => canon(tenNut(e)) === canon(tenBam)) || ds.filter(e => NUT_GUI.test(tenNut(e) || e.value || '') || e.type === 'submit').pop() || null;
+  };
+  const laOChu = x => /^(INPUT|TEXTAREA)$/.test(x.i.tagName) && /^(text|search|tel|email|url|number|date|datetime-local|textarea)$/.test(x.i.type || 'text') && !x.i.disabled && !x.i.readOnly;
+  // [1.10.2] Ô bắt buộc theo HÀNH VI: app không khai required / aria-required mà khoá nút gửi tới khi ô có chữ (DQTV «Chuyển đơn vị» › «Lý do chuyển»),
+  // nên phép «bắt buộc nhưng nhãn không có dấu *» ở quetTruong không thấy. Nút gửi đang khoá → điền mọi ô chữ trống; nút mở thì xoá từng ô một:
+  // nút khoá lại → ô đó bắt buộc. Trả mọi ô về trống, không bấm gửi. Trả danh sách ô bắt buộc tìm được (để guiFormThat điền).
+  async function kiemSaoTheoNut(cont, man, vung, tenBam) {
+    if (!cont || !cont.isConnected) return [];
+    const nut = () => timNutGui(cont, tenBam);
+    if (!nut() || !khoaNut(nut())) return [];
+    const trong = deepAll(cont, FIELD_SEL).map(e => ({ e, i: innerInput(e) || e })).filter(x => visField(x.e, x.i) && laOChu(x) && !x.i.value);
+    if (!trong.length) return [];
+    const bb = [];
+    try {
+      for (const x of trong) datGT(x.i, giaTriThat(x.i, nhanTruong(x.e, x.i).t || ''));
+      await sleep(200);
+      if (nut() && !khoaNut(nut())) for (const x of trong) {
+        const v = x.i.value; datGT(x.i, ''); await sleep(150);
+        if (!nut() || khoaNut(nut())) bb.push(x);
+        datGT(x.i, v); await sleep(100);
+      }
+    } finally { for (const x of trong) if (x.i.isConnected) datGT(x.i, ''); await sleep(100); }
+    for (const x of bb) {
+      const nh = nhanTruong(x.e, x.i); if (nh.sao) continue;
+      const chu = 'bắt buộc nhưng nhãn không có dấu * (nút «' + tenBam + '» khoá khi ô trống; app không khai required)';
+      const f = TRUONG.find(t => t.man === man && String(t.vung).startsWith(vung) && t.nhan === nh.t);
+      if (f) { f.bat_buoc = 'Có'; if (!/không có dấu \*/.test(f.ghi_chu)) f.ghi_chu = [f.ghi_chu, chu].filter(Boolean).join(' | '); }
+      else ghiTruong(mkTruong(man, vung, { nhan: nh.t, nguon_nhan: nh.nguon, loai: kieuOf(x.e, x.i), bat_buoc: 'Có', ten_ma: (x.i.name || x.i.id || '').slice(0, 40), ghi_chu: chu }), new Set());
+    }
+    // [1.10.3] Phép C «nút khoá mà không nói thiếu gì» (DQTV «Chuyển đơn vị»: dưới nút chỉ ghi «Chưa làm được lúc này», lý do thật là «Lý do chuyển» còn trống).
+    // Chữ lý do = title / aria-describedby của nút + chữ ở chân form quanh nút (khung không chứa ô nhập), bỏ chữ của các nút. Đọc lúc ô còn trống.
+    // Chỉ xét khi đã biết chắc ô nào làm nút khoá (bb). Chữ nêu tên ô thiếu → ĐẠT; không có chữ hoặc không nêu → GHI NHẬN (hiện «Cần xem»).
+    const kC = 'C|' + man + '|' + tenBam;
+    if (bb.length && cont.isConnected && nut() && khoaNut(nut()) && !KO_DA.has(kC)) {
+      KO_DA.add(kC);
+      const n = nut(), by = (n.getAttribute('aria-describedby') || '').split(/\s+/).map(x => document.getElementById(x)).filter(Boolean).map(txt).join(' ');
+      let chan = '';
+      for (let p = n.parentElement, k = 0; p && k < 3 && p !== cont; p = p.parentElement, k++) {
+        if (p.querySelector(FIELD_SEL)) break;
+        const c = p.cloneNode(true); c.querySelectorAll('button,[role=button],input[type=submit]').forEach(b => b.remove());
+        chan = (c.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      const loiNut = [n.getAttribute('title') || '', by, chan].filter(Boolean).join(' · ').slice(0, 160);
+      const thieu = bb.map(x => nhanTruong(x.e, x.i).t).filter(Boolean), neu = thieu.filter(t => canon(loiNut).includes(canon(t)));
+      const mongC = 'nút gửi khoá thì chữ cạnh nút nói rõ còn thiếu ô nào';
+      KO_KQ.push({ kq: neu.length ? 'ĐẠT' : 'GHI NHẬN', man, form: tenBam, o: thieu.join(', '), name: '', ca: 'NUT_KHOA_KHONG_NOI_THIEU', gia_tri: '(để trống)', mong_doi: mongC,
+        quan_sat: !loiNut ? 'nút «' + tenBam + '» khoá, không có chữ nào giải thích; còn thiếu «' + thieu.join('», «') + '»'
+          : neu.length ? 'chữ cạnh nút «' + loiNut + '» nêu ô còn thiếu' : 'chữ cạnh nút chỉ ghi «' + loiNut + '», không nói còn thiếu «' + thieu.join('», «') + '»',
+        can_cu: 'dò ô bắt buộc theo nút gửi (điền thử rồi trả về trống) + title / aria-describedby / chữ ở chân form của nút' });
+    }
+    return bb.map(x => x.i);
+  }
+  // [1.10.2] GHI THẬT: gửi form như người dùng, ca xấu trước. Chỉ khi đã tích «✍ Ghi thật» và xác nhận (GHI_TICH); không gửi form mở từ nút phá (xoá, huỷ, giải thể…).
+  //  1) còn ô bắt buộc trống mà nút gửi bấm được → bấm: máy chủ nhận (2xx) là SAI.
+  //  2) điền ô bắt buộc bằng dữ liệu như người dùng nhập (giaTriThat, không lộ tên công cụ), bấm gửi:
+  //     2xx ĐẠT · 4xx mà màn không hiện chữ báo nào → SAI · 4xx có chữ báo → GHI NHẬN kèm chữ · 5xx → SAI.
+  // [1.10.3] Phép A «nút sáng nhưng hồ sơ không làm được» (PM xác nhận 10/12, DQTV «Chuyển đơn vị» → 422 «Hồ sơ này chưa xác định đơn vị làm chủ»):
+  //     điền đủ mà máy chủ vẫn từ chối (4xx, trừ 401/403) và câu báo không nêu ô nào của form → lỗi ở hồ sơ, không ở dữ liệu nhập.
+  //     Máy chủ đã trả danh sách bước có nút này khi mở trang (BUOC_MAY) → SAI: nút lẽ ra phải khoá từ đầu kèm lý do. Không có danh sách → GHI NHẬN.
+  // [1.10.3] Phép B «câu báo có tới được mắt người bấm không» — lần bị từ chối đầu tiên của form:
+  //     câu báo trong phần màn đang thấy (không phải cuộn) · được trình đọc màn hình đọc to (role=alert/status, aria-live; WCAG 4.1.3) · nút gửi không bị đẩy lệch > 24 px.
+  const trongTamNhin = el => {
+    const r = el.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return false;
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const st = getComputedStyle(p); if (/(auto|scroll|hidden)/.test(st.overflowY)) { const q = p.getBoundingClientRect(); if (r.bottom <= q.top || r.top >= q.bottom) return false; } }
+    return true;
+  };
+  const docToDuoc = el => !!el.closest('[role=alert],[role=status],[aria-live=polite],[aria-live=assertive]');
+  async function guiFormThat(cont, man, tenBam, bbAn) {
+    // form Sửa không gửi: chốt 1.10.1 «ghi thật không bấm Lưu» (Lưu form Sửa ghi đè hồ sơ có sẵn)
+    if (!GHI_TICH || !cont || !cont.isConnected || NUT_PHA.test(tenBam) || /^(sua|chinh sua|cap nhat|dieu chinh)( |$)/.test(norm(tenBam))) return;
+    const khoa = 'GUI|' + man + '|' + tenBam; if (KO_DA.has(khoa)) return; KO_DA.add(khoa);
+    const CC_GUI = 'lệnh ghi đã gửi thật (ô «✍ Ghi thật» đã xác nhận) + chữ mới hiện trên màn sau khi gửi';
+    const ghi = (kq, ca, gt, mong, qs, cc) => KO_KQ.push({ kq, man, form: tenBam, o: '(cả form)', name: '', ca, gia_tri: gt, mong_doi: mong, quan_sat: qs, can_cu: cc || CC_GUI });
+    const tuyen = chuanTuyen(location.href);
+    const nhanForm = deepAll(cont, FIELD_SEL).map(e => nhanTruong(e, innerInput(e) || e).t).filter(t => t && t.length >= 3);
+    const dongChu = () => new Set(String(cont.isConnected ? cont.innerText : '').split('\n').map(s => s.trim()).filter(Boolean));
+    // phần tử nhỏ nhất chứa câu báo: trong form trước, không có thì cả trang (thông báo nổi), bỏ bảng của công cụ
+    const choBao = dong => { for (const goc of [cont, document.body]) { if (!goc.isConnected) continue; const e = [...goc.querySelectorAll('*')].filter(x => vis(x) && !x.closest('#' + PANEL) && txt(x).includes(dong)).pop(); if (e) return e; } return null; };
+    const bam = async () => {
+      const n = timNutGui(cont, tenBam); if (!n || khoaNut(n)) return null;
+      const g0 = GHI_DA_GUI.length, t0 = dongChu(), l0 = new Set([...document.querySelectorAll(CHO_LOI)].filter(vis).map(txt)), y0 = n.getBoundingClientRect().top;
+      NUT_BAM = tenBam + ' › gửi'; HIENTAI = man + ' › form «' + tenBam + '» › gửi';
+      try { n.click(); await settle(400); } finally { NUT_BAM = ''; }
+      const moi = [...new Set([...[...document.querySelectorAll(CHO_LOI)].filter(vis).map(txt).filter(t => t && !l0.has(t)), ...[...dongChu()].filter(t => !t0.has(t))])];
+      return { lenh: GHI_DA_GUI.slice(g0).filter(x => x.nut !== 'app tự gửi'), bao: moi.slice(0, 3).map(t => t.slice(0, 160)).join(' / '),
+        el: moi.length ? choBao(moi[0]) : null, dy: n.isConnected && vis(n) ? Math.abs(n.getBoundingClientRect().top - y0) : null };
+    };
+    let daB = false;
+    const kiemB = (r, gt) => {   // phép B, một lần mỗi form
+      if (!r || !r.bao || daB) return; daB = true;
+      const cb = '«' + r.bao.slice(0, 80) + '»', ccB = 'vị trí và thuộc tính của phần tử chứa câu báo, đo ngay sau khi bấm gửi';
+      if (!r.el) { ghi('CHƯA KIỂM', 'BAO_LOI_TAM_NHIN', gt, 'câu báo lỗi nằm trong phần màn đang thấy', 'không tìm ra phần tử chứa câu báo ' + cb, ccB); return; }
+      const thay = trongTamNhin(r.el), doc = docToDuoc(r.el);
+      ghi(thay ? 'ĐẠT' : 'SAI', 'BAO_LOI_TAM_NHIN', gt, 'câu báo lỗi nằm trong phần màn đang thấy, không phải cuộn mới thấy', 'câu báo ' + cb + (thay ? ' hiện trong màn' : ' nằm ngoài phần màn đang thấy — người bấm không thấy, phải cuộn'), ccB);
+      ghi(doc ? 'ĐẠT' : 'SAI', 'BAO_LOI_DOC_TO', gt, 'câu báo được trình đọc màn hình đọc to: role=alert / role=status / aria-live', 'câu báo ' + cb + (doc ? ' nằm trong vùng đọc to' : ' không có role=alert / status, không nằm trong vùng aria-live — người dùng trình đọc màn hình không biết bị từ chối'), 'WCAG 2.2 — 4.1.3 Status Messages (AA)');
+      if (r.dy != null) ghi(r.dy > 24 ? 'GHI NHẬN' : 'ĐẠT', 'NUT_GUI_XE_DICH', gt, 'nút gửi không bị đẩy lệch chỗ khi câu báo hiện ra (ngưỡng 24 px, công cụ tự đặt)', 'nút gửi dịch ' + Math.round(r.dy) + ' px sau khi câu báo hiện' + (r.dy > 24 ? ' — người dùng dễ bấm trượt' : ''), 'đo vị trí nút trước và sau khi bấm; ngưỡng do công cụ đặt, chưa có tài liệu dự án');
+    };
+    const ma = l => parseInt(l.ma, 10) || 0, ta = l => l.lenh + ' → ' + (l.ma || '?') + (l.phan_hoi ? ' ' + l.phan_hoi : '');
+    const laBB = x => x.i.required || x.i.getAttribute('aria-required') === 'true' || x.e.getAttribute('aria-required') === 'true' || nhanTruong(x.e, x.i).sao || bbAn.includes(x.i);
+    const trong = deepAll(cont, FIELD_SEL).map(e => ({ e, i: innerInput(e) || e })).filter(x => visField(x.e, x.i) && !x.i.disabled && !x.i.readOnly && !x.i.value && laBB(x));
+    if (trong.length) {
+      const ten = trong.slice(0, 3).map(x => nhanTruong(x.e, x.i).t || x.i.name).join(', '), mong = 'ô bắt buộc trống: màn chặn, không gửi';
+      const r = await bam();
+      if (!r) ghi('ĐẠT', 'GUI_TRONG_BAT_BUOC', '(để trống)', mong, 'nút gửi khoá khi còn trống «' + ten + '»');
+      else if (r.lenh.some(l => ma(l) >= 200 && ma(l) < 300)) { ghi('SAI', 'GUI_TRONG_BAT_BUOC', '(để trống)', mong, 'máy chủ NHẬN lệnh khi còn trống «' + ten + '»: ' + r.lenh.map(ta).join(' | ')); return; }
+      else if (r.lenh.length) ghi('GHI NHẬN', 'GUI_TRONG_BAT_BUOC', '(để trống)', mong, 'màn để gửi khi còn trống «' + ten + '», máy chủ chặn: ' + r.lenh.map(ta).join(' | ') + (r.bao ? '; màn báo: ' + r.bao : ''));
+      else ghi(r.bao ? 'ĐẠT' : 'GHI NHẬN', 'GUI_TRONG_BAT_BUOC', '(để trống)', mong, 'không gửi lệnh ghi' + (r.bao ? '; màn báo: ' + r.bao : '; công cụ không thấy chữ báo nào'));
+      kiemB(r, '(để trống)');
+      if (!cont.isConnected) return;
+    }
+    const khongDien = dienBatBuoc(cont);
+    for (const i of bbAn) if (i.isConnected && !i.value) datGT(i, giaTriThat(i, ''));
+    await sleep(200);
+    const mong = 'điền đủ ô bắt buộc bằng dữ liệu như thật rồi gửi: máy chủ nhận, hoặc từ chối kèm lý do hiện trên màn';
+    const them = khongDien.length ? '; ô bắt buộc công cụ chưa điền được: ' + khongDien.slice(0, 4).join(', ') : '';
+    const r = await bam();
+    if (!r) { ghi('CHƯA KIỂM', 'GUI_DU', '(dữ liệu như thật)', mong, 'nút gửi vẫn khoá sau khi điền' + them); return; }
+    const l = r.lenh.find(x => ma(x)) || r.lenh[0];
+    if (!l) { ghi('GHI NHẬN', 'GUI_DU', '(dữ liệu như thật)', mong, 'bấm gửi nhưng không có lệnh ghi' + (r.bao ? '; màn báo: ' + r.bao : '') + them); kiemB(r, '(dữ liệu như thật)'); return; }
+    const s = ma(l);
+    if (s >= 200 && s < 300) ghi('ĐẠT', 'GUI_DU', '(dữ liệu như thật)', mong, 'máy chủ nhận: ' + ta(l));
+    else if (s >= 500) ghi('SAI', 'GUI_DU', '(dữ liệu như thật)', mong, 'máy chủ lỗi: ' + ta(l) + (r.bao ? '; màn báo: ' + r.bao : '') + them);
+    else if (s >= 400) ghi(r.bao ? 'GHI NHẬN' : 'SAI', 'GUI_DU', '(dữ liệu như thật)', mong, 'máy chủ từ chối: ' + ta(l) + (r.bao ? '; màn báo: ' + r.bao : '; màn KHÔNG báo gì — người dùng không biết vì sao') + them);
+    else ghi('CHƯA KIỂM', 'GUI_DU', '(dữ liệu như thật)', mong, 'chưa thấy máy chủ trả lời: ' + ta(l) + them);
+    if (s >= 400) kiemB(r, '(dữ liệu như thật)');
+    // phép A: chỉ khi công cụ điền được đủ ô (không thì có thể máy chủ chê đúng ô còn thiếu)
+    if (s >= 400 && s < 500 && s !== 401 && s !== 403 && !khongDien.length) {
+      const loiChu = canon(r.bao + ' ' + (l.phan_hoi || '')), neuO = nhanForm.filter(t => loiChu.includes(canon(t)));
+      const mongA = 'hồ sơ không đủ điều kiện thì nút «' + tenBam + '» phải khoá từ đầu, kèm lý do — không để người dùng điền xong mới từ chối';
+      const lyDo = (r.bao || l.phan_hoi || '').slice(0, 200);
+      if (neuO.length) ghi('ĐẠT', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'máy chủ chê dữ liệu nhập (câu báo nêu ô «' + neuO.slice(0, 2).join('», «') + '»), không phải điều kiện của hồ sơ');
+      else {
+        const b = BUOC_MAY.find(x => x.tuyen === tuyen && canon(x.label) === canon(tenBam)), ccA = 'danh sách bước máy chủ trả khi mở hồ sơ + lệnh ghi bị từ chối; câu báo không nêu ô nào của form';
+        // [1.10.5] câu báo nói về chính hồ sơ (không nêu ô, không nhắc giá trị đã điền, không đòi nhập / chọn thêm) → SAI cả khi không có danh sách bước:
+        //   người dùng điền xong cả form mới biết hồ sơ không làm được bước này. Câu đòi nhập thêm / chê giá trị → vẫn GHI NHẬN (có thể do dữ liệu công cụ điền).
+        const daDien = deepAll(cont, FIELD_SEL).map(e => String((innerInput(e) || e).value || '').trim()).filter(v => v.length >= 4);
+        const doiNhap = /thiếu|bắt buộc|chọn|nhập|không hợp lệ|không tìm thấy|kiểm lại|sai định dạng/i.test(lyDo) || /\b[a-z]+[A-Z]\w*\b/.test(lyDo) || daDien.some(v => lyDo.includes(v));
+        if (b) ghi('SAI', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'lúc mở trang máy chủ báo bước «' + b.action + '» ' + (b.allowed && b.ready ? 'ĐƯỢC LÀM' : b.allowed ? 'được làm nhưng chưa sẵn sàng' : 'KHÔNG được làm') + ', nút vẫn bấm được; điền đủ rồi gửi thì bị từ chối vì điều kiện của hồ sơ: ' + s + ' «' + lyDo + '»', ccA);
+        else if (lyDo && !doiNhap) ghi('SAI', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'nút «' + tenBam + '» bấm được, điền đủ form rồi gửi thì máy chủ từ chối vì điều kiện của chính hồ sơ: ' + s + ' «' + lyDo + '» — màn phải báo trước, không để điền xong mới từ chối', 'lệnh ghi bị từ chối; câu báo không nêu ô nào của form, không nhắc giá trị đã điền, không đòi nhập / chọn thêm');
+        else ghi('GHI NHẬN', 'NUT_SANG_HO_SO_CHAN', '(dữ liệu như thật)', mongA, 'máy chủ từ chối, câu báo không nêu ô nào của form — có thể do điều kiện của hồ sơ: ' + s + ' «' + lyDo + '» (không thấy danh sách bước của máy chủ cho nút này)', ccA);
+      }
     }
   }
   async function kiemO(cont, man, nut) {
@@ -2212,7 +2420,7 @@ async function itaAudit(over, trangThaiTiep) {
 
   // mid = null khi đang ở trang hồ sơ chi tiết (quay lại bằng lùi trang)
   async function moCacForm(mid, path, man) {
-    if (!(C.kiemKeTruong && C.moFormDeKiemKe && chanGhi)) return;    // chỉ mở form khi đang chặn ghi
+    if (!(C.kiemKeTruong && C.moFormDeKiemKe && (chanGhi || GHI_TICH))) return;   // [1.8.1] chặn ghi hoặc đã xác nhận ghi thật
     await moBoLoc(man);
     const goc = GOC || man.split(' › ')[0];
     const trangGoc = location.href;
@@ -2540,11 +2748,17 @@ async function itaAudit(over, trangThaiTiep) {
 
   /* ---------- tìm tab con ---------- */
   const TABCLS = /(^|[\s_-])(tabs?|tab-?(bar|list|nav|group|s)|segment(ed)?(-?control)?|chips?|pills?|filter-?(bar|chips|tabs|group)|toggle-?group|btn-group|button-group|sub-?nav|subnav)([\s_-]|$)/i;
+  // [1.8.1] đường dẫn của mục menu trái đang kiểm. App chuyển mục menu sang trang con đầu (PMS «Cài đặt»: /87/settings → /87/settings/general)
+  // thì các link anh em trong menu con của nội dung (/87/settings/agenda…) KHÔNG nằm dưới đường dẫn hiện tại → trước đây bị bỏ, cả menu con không được kiểm.
+  // Chỉ áp ở TRANG ĐẦU của mục menu (trang app chuyển tới): trên trang chi tiết hồ sơ (/87/motions/5) link sang hồ sơ khác (/87/motions/6) không phải tab.
+  let TUYEN_MUC = '', TRANG_MUC = '';
+  const MENU_CON = new WeakSet();   // link của menu con nằm trong <nav>: là trang (vd «Xuất» → /87/settings/export), không xét chữ hành động
   function tabCands() {
     const m = mainEl(), nav = side(), set = new Set();
     m.querySelectorAll('[role=tab],[aria-pressed],[role=tablist] a,[role=tablist] button').forEach(e => set.add(e));
     m.querySelectorAll('[class]').forEach(c => { if (TABCLS.test(cls(c))) c.querySelectorAll(':scope > a, :scope > button, :scope > [role=button], :scope > li > a, :scope > li > button, :scope > div > a, :scope > div > button').forEach(e => set.add(e)); });
-    m.querySelectorAll('a[href]').forEach(a => { let u; try { u = new URL(a.href, location.href); } catch (e) { return; } if (u.origin !== location.origin || a.closest('table,[role=grid],[role=row],[role=rowgroup]') || laTuyenMenu(u)) return; if ((u.pathname === location.pathname && u.search !== location.search) || u.pathname.startsWith(location.pathname.replace(/\/$/, '') + '/')) set.add(a); });
+    m.querySelectorAll('a[href]').forEach(a => { let u; try { u = new URL(a.href, location.href); } catch (e) { return; } if (u.origin !== location.origin || a.closest('table,[role=grid],[role=row],[role=rowgroup]') || laTuyenMenu(u)) return; if ((u.pathname === location.pathname && u.search !== location.search) || u.pathname.startsWith(location.pathname.replace(/\/$/, '') + '/')) set.add(a);
+      else if (TUYEN_MUC && TUYEN_MUC !== '/' && TRANG_MUC === location.pathname.replace(/\/+$/, '') && TRANG_MUC.startsWith(TUYEN_MUC + '/') && u.pathname !== location.pathname && u.pathname.startsWith(TUYEN_MUC + '/')) { set.add(a); if (a.closest('nav,[role=navigation]')) MENU_CON.add(a); } });   // [1.8.1] anh em dưới đường dẫn mục menu
     m.querySelectorAll('button').forEach(b => { if (/\s\d[\d.]*$/.test(txt(b)) && b.parentElement.querySelectorAll(':scope > button').length >= 2) set.add(b); });
     // [1.1] không phải tab: ô chỉ có số (ô lịch, số trang) và phần tử nằm trong lịch / phân trang
     return [...set].filter(e => vis(e) && !(nav && nav.contains(e)) && !inDialog(e) && !trongMenu(e) && !e.closest('table,thead,[role=grid]') && !/^\s*\d{1,4}\s*$/.test(txt(e))
@@ -2722,7 +2936,7 @@ async function itaAudit(over, trangThaiTiep) {
       if (known.has(k)) continue; known.add(k);
       if (!t || t.length > 50) continue;
       // bản 3.5: link không còn được miễn; chỉ tab trạng thái ("Đã huỷ 2", role=tab…) được vào dù có chữ hành động
-      const laTabTT = e.matches('[role=tab]') || !!e.closest('[role=tablist]') || /^(đã|chờ|đang|chưa|quá hạn|sắp|hết|bị|tất cả)(\s|$)/i.test(canon(t)) || /\s\d[\d.]*$/.test(t);
+      const laTabTT = MENU_CON.has(e) || e.matches('[role=tab]') || !!e.closest('[role=tablist]') || /^(đã|chờ|đang|chưa|quá hạn|sắp|hết|bị|tất cả)(\s|$)/i.test(canon(t)) || /\s\d[\d.]*$/.test(t);
       if (NAV_SKIP.test(t)) { skipped.push({ man: label, chu: t, ly_do: 'đăng xuất' }); continue; }
       if (duongHanhDong(e)) { skipped.push({ man: label, chu: t, ly_do: 'đường dẫn hành động' }); continue; }
       if ((e.matches('a[href]') ? SKIP_DAU.test(t) : SKIP.test(t)) && !laTabTT) { skipped.push({ man: label, chu: t, ly_do: 'nút/link hành động' }); continue; }   // [1.1] link: chỉ xét chữ đầu
@@ -2794,7 +3008,7 @@ async function itaAudit(over, trangThaiTiep) {
     const labelGoc = label;
     if (ttRow && !/«[^»]+»$/.test(label)) label = label + ' › «' + ttRow + '»';
     // form Sửa của dòng đầu (thường có trường khác form Thêm mới và có giá trị điền sẵn)
-    if (C.kiemKeTruong && C.moFormDeKiemKe && chanGhi) {
+    if (C.kiemKeTruong && C.moFormDeKiemKe && (chanGhi || GHI_TICH)) {
       const sua = [...row.querySelectorAll('button,a,[role=button],[title],[aria-label]')].find(e => vis(e) && khopNut(e, /^(sửa|chỉnh sửa|cập nhật|sửa thông tin|edit)$/i));
       if (sua) {
         try { await moVaQuetForm(sua, mid, path, label, 'form «' + tenNut(sua) + '» dòng đầu'); } catch (e) { if (e === DUNG || e === SAP_MAN) throw e; }
@@ -3152,6 +3366,26 @@ async function itaAudit(over, trangThaiTiep) {
       const khop = [...tt1].some(m => mong.has(m)), tenThay = [...tt1].map(m => nhanChang(b.qt, m)).join(' / ');
       if (khop) ghiGT(b, x.tuyen, 'ĐẠT', '', 'đã ghi (' + w.s + ' ' + dd + ', ' + Math.round(ms) + ' ms); hồ sơ ở chặng ' + tenMong + (b.giu_nguyen ? ' (giữ nguyên, đúng tài liệu)' : ''), ms);
       else ghiGT(b, x.tuyen, 'SAI', 'cao', 'sau bước, hồ sơ ở chặng ' + tenThay + '; tài liệu ghi ' + (b.giu_nguyen ? 'giữ nguyên ' : 'sang ') + tenMong, ms);
+      if (khop && (demQT.get(b.qt) || 0) < C.soHoSoMoiQT) {
+        for (const step of sau) {
+          const next = buocTL(step.action, b.qt);
+          if (!next || !step.allowed || !step.ready || ['done', 'n/a'].includes(step.kind) || HE_TU_LAM_GT.test(tenAi(next.ai)) || ung.has(step.action) || GT_DA.has('DOC|' + next.ma)) continue;
+          if (!cuaTa(next)) {
+            if (!GT_DA.has('VAI|' + next.ma)) {
+              GT_DA.add('VAI|' + next.ma);
+              ghiGT(next, x.tuyen, 'SAI', 'cao', 'máy chủ cho tài khoản (vai ' + (tenVai.join(', ') || '?') + ') làm bước tài liệu giao cho ' + vaiCuaBuoc(next).join(', ') + ' — công cụ không bấm');
+            }
+            continue;
+          }
+          const item = { b: next, x: Object.assign({}, x, step, { tuyen: x.tuyen, api: x.api }) };
+          ung.set(step.action, item);
+          ds.push(item);
+          const key = 'CHUA|' + next.qt + '|' + next.ma;
+          if (GT_DA.delete(key)) {
+            for (let i = GT_KQ.length - 1; i >= 0; i--) if (GT_KQ[i].qt === next.qt && GT_KQ[i].ma === next.ma && GT_KQ[i].kq === 'CHƯA KIỂM' && !GT_KQ[i].ho_so && String(GT_KQ[i].quan_sat).startsWith('chưa gặp hồ sơ ở chặng ')) GT_KQ.splice(i, 1);
+          }
+        }
+      }
       luuCkpt();
     }
     if (tenVai.length && !matMang) ghiVaiDaChay(tenVai, (GT_PHIEN || {}).ten || TK);   // vai «đã chạy» chỉ khi lượt dọc đi hết
@@ -3199,7 +3433,7 @@ async function itaAudit(over, trangThaiTiep) {
     res.length = 0; // chạy lại thì thay kết quả cũ
   }
   console.log('%c[ita] Bắt đầu: ' + danhSach.length + ' mục menu', 'color:#b00;font-weight:bold');
-  if (choGhiMoiTruong) console.log('%c[ita] MỞ GHI: ' + host + ' nằm trong moiTruongKiemThu, mức ' + C.mucQuyTrinh, 'color:#b60;font-weight:bold');
+  if (choGhiMoiTruong) console.log('%c[ita] GHI THẬT: ' + host + ' — tài khoản «' + TK + '» nằm trong ghi.tai_khoan của hồ sơ «' + (DU_AN.ten || '') + '», đã xác nhận', 'color:#b60;font-weight:bold');
 
   let idx = 0, dungGiuaChung = false;
   const MENU_TUYEN = new Map();   // [1.1] đường dẫn + tham số → tên mục menu đã kiểm
@@ -3214,6 +3448,7 @@ async function itaAudit(over, trangThaiTiep) {
         const cu = kh && MENU_TUYEN.get(kh); if (cu) { idx++; skipped.push({ man: mi.ten, chu: mi.ten, ly_do: 'mục menu cùng đường dẫn với «' + cu + '» đã kiểm: không kiểm lại' }); DA_XONG.add(mi.ten); continue; }
         if (kh) MENU_TUYEN.set(kh, mi.ten); }
       GOC = mi.ten; DANG = mi.ten; HIENTAI = mi.ten; TG_MUC = mi.ten; luuCkpt();
+      TUYEN_MUC = (() => { try { return mi.href ? new URL(mi.href, location.href).pathname.replace(/\/+$/, '') : ''; } catch (e) { return ''; } })();   // [1.8.1] menu con trong nội dung
       const tMuc = Date.now();
       CO.tienDo = (++idx) + '/' + danhSach.length + ' ' + mi.ten;
       console.log('[ita] ' + CO.tienDo);
@@ -3231,7 +3466,7 @@ async function itaAudit(over, trangThaiTiep) {
           if (coManLoi()) { APP_SAP = mi.ten; nk('app kẹt màn báo lỗi', VUA_PHUC_HOI + ' → ' + chuanTuyen(location.href)); CO.dung = true; throw DUNG; }
           VUA_PHUC_HOI = '';
         }
-        const ms = await settle(); await audit(mi.ten, ms);
+        const ms = await settle(); TRANG_MUC = location.pathname.replace(/\/+$/, ''); await audit(mi.ten, ms);   // [1.8.1] trang app chuyển mục menu tới
         try { await tryInputs(mi.ten); } catch (e) { if (e === DUNG || e === SAP_MAN) throw e; inputs.push({ man: mi.ten, loi: 'lỗi khi thử ô: ' + e.message }); }
         try { await kiemDanhSach(mi.mid, [], mi.ten); } catch (e) { if (e === DUNG || e === SAP_MAN) throw e; skipped.push({ man: mi.ten, chu: 'danh sách', ly_do: 'lỗi khi kiểm sắp xếp / phân trang: ' + e.message }); }   // [1.4] 17c
         await moCacForm(mi.mid, [], mi.ten);   // mở form Thêm mới… của màn để kiểm kê trường
@@ -3292,7 +3527,7 @@ async function itaAudit(over, trangThaiTiep) {
   }
 
   function luuCkpt() {
-    const goc = { origin: location.origin, tk: TK, ts: Date.now(), luot: LUOT, matKq: MAT_KQ, dang: DANG, sap: SAP, boQuaDoTaiLai: BO_DO_TAI_LAI, ngungBam: DUNG_BAM || NGUNG_BAM_TRUOC, xong: [...DA_XONG], visited: [...VISITED], ds: DS, nt: NT, doTg: DO_TG };
+    const goc = { origin: location.origin, tk: TK, ts: Date.now(), ghiTich: GHI_TICH, daGhi: DA_GHI_TRUOC, ghiDaGui: GHI_DA_GUI, luot: LUOT, matKq: MAT_KQ, dang: DANG, sap: SAP, boQuaDoTaiLai: BO_DO_TAI_LAI, ngungBam: DUNG_BAM || NGUNG_BAM_TRUOC, xong: [...DA_XONG], visited: [...VISITED], ds: DS, nt: NT, doTg: DO_TG };
     let chu = '';
     try { chu = hoaChuoi(Object.assign({ res, inputs, truong: TRUONG, tcKq: TC_KQ, tcDa: [...TC_DA], koKq: KO_KQ, koDa: [...KO_DA], koDem: KO_DEM, buocMay: BUOC_MAY, hoc: HOC_LUOT, gtKq: GT_KQ, gtDa: [...GT_DA], gtId: GT_ID, axeKq: AXE_KQ, b17: b17Luu() }, goc)); localStorage.setItem(ckptKey(), chu); CKPT_GON = false; return; } catch (e) {}
     // [10a] localStorage hết chỗ: bản đầy đủ sang IndexedDB (kho lớn), localStorage chỉ giữ bản gọn để biết tiến độ
@@ -3409,6 +3644,7 @@ async function itaAudit(over, trangThaiTiep) {
     du_lieu_du_an: tomTatDuLieu(), tep_khong_nap_duoc: khongNhanGanNhat().slice(0, 50),   // [1.3]
     cau_hinh: { bo: C.__bo, khac_mac_dinh: Object.entries(C.__nguon || {}).map(([k, n]) => ({ khoa: k, gia_tri: hoaChuoi(C[k]).slice(0, 120), nguon: n })), da_luu: Object.keys(docCfgLuu()) },   // [1.2]
     mat_phien: MAT_PHIEN, mat_phien_can_cu: MAT_PHIEN_LY_DO, mat_phien_lap_lai: MAT_PHIEN_LAP, loi_403: MA403.slice(0, 100),
+    ghi_tich: GHI_TICH, ghi_truoc_do: !GHI_TICH && DA_GHI_TRUOC, lenh_ghi_da_gui: GHI_DA_GUI.slice(),   // [1.8.1]
     dich_vu_401: DV401.map(x => Object.assign({ phien_chinh_con: PHIEN_CON.has(x.dv) }, x)), ho_so_mau: HSM_KQ.slice(), giao_dien_thuan: !!DU_AN.giao_dien_thuan,   // [1.1]
     ghi_that: C.__bo === 'ghi-that' ? { phien: GT_PHIEN, ket_qua: GT_KQ, ho_so_da_ghi: GT_ID, vai_da_chay: docVaiDaChay(), moi_vai: moiVaiTL(), nguong: { mo_man_ms: C.nguongMoMan, buoc_ms: C.nguongBuoc, so_ho_so_moi_qt: C.soHoSoMoiQT } } : null,
     man_loi_nang: SAP, man_sap: SAP, diem_dung_gon: CKPT_GON, muc_mat_ket_qua: MAT_KQ, buoc_may_chu: BUOC_MAY, quy_tac: (window.__itaQuyTac || {}).meta || null, thao_tac_cuoi: docNK().slice(-15),
@@ -3434,7 +3670,7 @@ async function itaAudit(over, trangThaiTiep) {
     so_form_da_mo: [...new Set(TRUONG.filter(f => /^form( nghiệp vụ)? «/.test(f.vung)).map(f => f.man + ' | ' + f.vung.split(' › ')[0].split(' · ')[0]))].length,
     form_da_mo: [...new Set(TRUONG.filter(f => /^form( nghiệp vụ)? «/.test(f.vung)).map(f => f.man + ' | ' + f.vung.split(' › ')[0].split(' · ')[0]))],
     tc_nhap_kq: TC_KQ,
-    kiem_o: GH ? { nguon: GH._nguon, dem: KO_DEM, dong: dongKiemO() } : null,
+    kiem_o: GH || DU_AN.kiem_luu ? { nguon: GH ? GH._nguon : null, dem: KO_DEM, dong: dongKiemO() } : null,   // [1.10.1] dự án không có gioi-han-o.json (PMS) vẫn phải thấy kết quả Lưu thử
     bien_o_dom: { dem: B17.kdDem, dong: B17.kd },   // [1.4] 17b
     bat_bien_ds: B17.bb,   // [1.4] 17c
     o_chon_tuy_bien: B17.ct,   // [1.4] 17d
@@ -3449,6 +3685,7 @@ async function itaAudit(over, trangThaiTiep) {
   const dsDT = docDacTa();
   if (dsDT.length) { try { ketQua.doi_chieu_dac_ta = doiChieuDacTa(ketQua, dsDT); } catch (e) { console.warn('[ita] Lỗi khi đối chiếu đặc tả: ' + e.message); } }
   if (ketQua.doi_chieu_dac_ta) { try { ketQua.phu_danh_muc_tc = phuDanhMucTC(ketQua, ketQua.doi_chieu_dac_ta); } catch (e) { console.warn('[ita] Lỗi khi đối chiếu danh mục TC: ' + e.message); } }
+  try { ketQua.nghiem_thu = tinhNghiemThu(ketQua, DU_AN.nghiem_thu); } catch (e) { console.warn('[ita] Tiêu chí nghiệm thu: ' + e.message); }   // [1.10.4] luật trong hồ sơ dự án
   try { ketQua.ho_so_hoc = hocKetThuc(ketQua.man_da_kiem); } catch (e) { console.warn('[ita] Tự học hồ sơ: ' + e.message); }   // [1.10] chỉ đề xuất, không áp
   window.__ITA_AUDIT = { res, inputs, scen, skipped, ketQua };
   // lưu kết quả; nếu vượt dung lượng trình duyệt thì lưu bản rút gọn (bỏ danh sách lựa chọn)
@@ -3820,7 +4057,7 @@ function moBang() {
   root.innerHTML = `
   <style>
     :host{all:initial}
-    .w{font:13px/1.4 system-ui,Segoe UI,Arial;width:360px;max-height:80vh;display:flex;flex-direction:column;
+    .w{font:13px/1.4 system-ui,Segoe UI,Arial;width:400px;max-width:calc(100vw - 24px);box-sizing:border-box;max-height:min(80vh,calc(100dvh - 24px));display:flex;flex-direction:column;
         background:#fff;color:#1a1a1a;border:1px solid #fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);overflow:hidden}
     .w.gon .tabs,.w.gon .body{display:none}
     .h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;color:#1a1a1a;border-bottom:1px solid #e3e3e3;cursor:move}
@@ -3829,21 +4066,26 @@ function moBang() {
     .tabs{display:flex;border-bottom:1px solid #ddd}
     .tabs button{flex:1;padding:7px;border:0;background:#f4f4f4;cursor:pointer;font:inherit}
     .tabs button.on{background:#fff;font-weight:600;box-shadow:inset 0 -2px 0 #0b3d66}
-    .body{padding:10px;overflow:auto}
+    .body{padding:12px;min-height:0;overflow:auto;overflow-wrap:anywhere}
+    .section{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #ececec}.section:first-child{margin-top:0;padding-top:0;border-top:0}.section-title{font-weight:600}.section .r{margin:2px 0}
+    .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.actions #r-chay{grid-column:1/-1}.actions button{min-width:0}.body>div{min-width:0}
     .r{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
     button.b{padding:6px 10px;border:1px solid #0b3d66;background:#0b3d66;color:#fff;border-radius:5px;cursor:pointer;font:inherit}
     button.g{padding:6px 10px;border:1px solid #bbb;background:#fff;color:#1a1a1a;border-radius:5px;cursor:pointer;font:inherit}
     button:disabled{opacity:.45;cursor:default}
     textarea{width:100%;height:150px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid #ccc;border-radius:5px;padding:6px;box-sizing:border-box}
     .prog{font-size:12px;color:#444;margin:6px 0;min-height:18px}
-    table{width:100%;border-collapse:collapse;font-size:12px}
+    table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-wrap:normal;box-sizing:border-box;border-collapse:collapse;font-size:12px}th{white-space:nowrap}
     th,td{border:1px solid #e3e3e3;padding:4px 5px;text-align:left;vertical-align:top}
     tr.cao td{background:#fdecea}tr.tb td{background:#fff6e5}tr.row{cursor:pointer}tr.row:hover td{background:#eef5ff}
     .muted{color:#777;font-size:12px}
     .pill{display:inline-block;padding:1px 6px;border-radius:9px;font-size:11px}
     .pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.pills .pill{cursor:pointer;font-size:12px;padding:2px 8px}
     .pill.cao{background:#c62828;color:#fff}.pill.tb{background:#e08600;color:#fff}.pill.thap{background:#777;color:#fff}
-    select,input{font:inherit;padding:4px;border:1px solid #ccc;border-radius:4px}
+    select,input{font:inherit;padding:4px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;max-width:100%}
+    label:has(>select){display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100%}label:has(>input[type=checkbox]){display:flex;align-items:flex-start;gap:6px}input[type=checkbox]{flex-shrink:0;margin:2px 0 0}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #0b3d66;outline-offset:2px}
+    .organize h2{font-size:16px;margin:0 0 4px}.organize h3{font-size:12px;color:#4d6271;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}.organize .block{padding:12px 0;border-bottom:1px solid #e5ebef}.organize .block:first-child{padding-top:0}.organize .block:last-child{border:0}.organize textarea{height:260px;margin-top:8px}.organize .r{gap:8px}.organize .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.organize .stat{background:#f2f6f8;border-radius:6px;padding:8px}.organize .stat strong{display:block;font-size:18px;color:#153e59}.organize .stat span{font-size:11px;color:#536977}.organize details summary{cursor:pointer;font-weight:600;color:#0b3d66}.organize #c-msg:not(:empty){margin-top:8px;padding:8px;background:#f2f6f8;border-radius:5px}.organize #res-tbl{margin-top:12px}
+    @media(max-width:380px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <div class="w">
     <div class="h" id="h"><b>ITA · kiểm giao diện</b><button id="min" title="Thu gọn — bấm lại để mở (Alt+Shift+D: ẩn / hiện cả bảng)" aria-expanded="true">▁</button></div>
@@ -3876,43 +4118,58 @@ function veThe(t) {
   const body = root.getElementById('body'); body.innerHTML = '';
   if (t === 'run') {
     body.appendChild(el(`<div>
-      <div class="r">
+      <div class="section"><span class="section-title">Điều khiển</span>
+      <div class="actions">
         <button class="b" id="r-chay">▶ Chạy</button><button class="g" id="r-tham">🔍 Thăm dò</button>
         <button class="g" id="r-tam">⏸ Tạm dừng</button>
         <button class="g" id="r-dung">■ Dừng</button>
         <button class="g" id="r-loi">↻ Chạy lại mục lỗi</button>
         <button class="g" id="r-tay" title="Tự mở form / hồ sơ / hộp thoại rồi bấm để quét trường của nó">⌖ Quét màn này</button>
         <button class="g" id="r-dau" title="Bỏ điểm dừng của tài khoản này, chạy lại toàn bộ">⟲ Chạy lại từ đầu</button>
+      </div></div>
+      <div class="section"><span class="section-title">Tài liệu và nhật ký</span><div class="r">
         <button class="g" id="r-nk" title="Tải nhật ký các thao tác gần nhất (giữ qua tải lại trang)">☰ Nhật ký</button>
         <button class="g" id="r-nap" title="Chọn tệp quy trình / UC / TC để đối chiếu. Tệp công cụ không nhận ra sẽ được báo, không dùng">⇪ Nạp tệp</button>
         <button class="g" id="r-napthu" title="Chọn cả một thư mục; công cụ đọc từng tệp bên trong">⇪ Nạp thư mục</button>
+        <button class="g" id="r-naptc" title="Chọn CSV hoặc ZIP chứa CSV test case được hỗ trợ">⇪ Nạp test case</button>
       </div>
+      </div>
+      <div class="section"><span class="section-title">Tuỳ chọn chạy</span>
       <div class="r"><label>Bộ cấu hình:
         <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>${(window.__itaHoSo || {}).ghi_that ? '<div class="muted" style="width:100%">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>' : ''}
       </div>
+      <div class="r" id="r-ghi-dong" style="display:none"><label title="Cổng ghi của hồ sơ dự án: chỉ bật khi đúng tên miền và tài khoản trong mục «ghi» của hồ sơ, rồi bấm Chạy và xác nhận. Không lưu: tải lại trang là tắt." style="color:#b71c1c;font-weight:600"><input type="checkbox" id="r-ghi"> ✍ Ghi thật (lệnh ghi không bị chặn)</label> <span class="muted" id="r-ghi-ly"></span></div>
       <div class="r"><label title="Chụp ngay lúc kiểm, chỉ màn lỗi mức cao / trung bình, có khung đánh dấu chỗ lỗi. Trình duyệt sẽ hỏi chia sẻ tab: chọn tab hiện tại. Không tắt chia sẻ cho tới hết lần chạy."><input type="checkbox" id="r-chup"> 📷 Chụp ảnh màn lỗi (cao / trung bình)</label></div>
+      </div>
+      <div class="section"><span class="section-title">Ảnh lỗi</span>
       <div class="r"><button class="g" id="r-anh" disabled title="Tải một tệp ảnh có khung đánh dấu chỗ lỗi (riêng, không nằm trong báo cáo chính). Ảnh được lưu trong trình duyệt, giữ qua tải lại trang.">📷 Tải ảnh lỗi (0)</button><button class="g" id="r-xanh" disabled title="Xoá ảnh lỗi đã lưu của tài khoản này">🗑 Xoá ảnh</button></div>
+      </div>
+      <div class="section"><span class="section-title">Trạng thái</span>
       <div class="prog" id="r-prog">Chưa chạy.</div>
       <div class="muted" id="r-note"></div>
+      </div>
     </div>`));
     // [1.8] ô «📷»: xin quyền chia sẻ tab NGAY trong cú bấm (đồng bộ, trước mọi await), xong mới chạy; không được quyền thì vẫn chạy, không ảnh
     const batChupNeuChon = () => root.getElementById('r-chup').checked ? ita.batChup() : Promise.resolve(true);
-    root.getElementById('r-chay').onclick = () => { const h = root.getElementById('r-hoso').value; batChupNeuChon().then(() => ita.chay(h ? { __bo: h } : undefined)); };   // [1.2] bộ áp cho lần chạy, không lưu
+    // [1.8.1] cổng ghi: chỉ cú bấm THẬT của người (isTrusted) khi ô «✍ Ghi thật» đang tích mới đặt GHI_BAM; đọc xong bỏ tích (không lưu)
+    const xinGhi = ev => { const o = root.getElementById('r-ghi'); GHI_BAM = (ev && ev.isTrusted && o && o.checked && root.getElementById('r-ghi-dong').style.display !== 'none') ? Date.now() : 0; if (o) o.checked = false; };
+    root.getElementById('r-chay').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; batChupNeuChon().then(() => ita.chay(h ? { __bo: h } : undefined)); };   // [1.2] bộ áp cho lần chạy, không lưu
     root.getElementById('r-tham').onclick = async () => {   // 3.6
       const rows = await ita.thamDo(); if (!rows) return;
-      let box = root.getElementById('r-thamdo'); if (!box) { box = document.createElement('div'); box.id = 'r-thamdo'; root.getElementById('r-tham').closest('div').parentElement.appendChild(box); }
+      let box = root.getElementById('r-thamdo'); if (!box) { box = document.createElement('div'); box.id = 'r-thamdo'; root.getElementById('r-note').parentElement.appendChild(box); }
       box.innerHTML = '<table><thead><tr><th></th><th>Mục</th><th>Công cụ nhận ra</th></tr></thead><tbody>' + rows.map(r => '<tr><td>' + esc(r['']) + '</td><td>' + esc(r.muc) + '</td><td>' + esc(r.ket_qua) + (r.goi_y ? '<div class="muted">' + esc(r.goi_y) + '</div>' : '') + '</td></tr>').join('') + '</tbody></table>';
     };
     root.getElementById('r-tam').onclick = () => { if (CO.tamDung) { ita.tiep(); root.getElementById('r-tam').textContent = '⏸ Tạm dừng'; } else { ita.tamDung(); root.getElementById('r-tam').textContent = '▶ Tiếp'; } };
     root.getElementById('r-dung').onclick = () => ita.dung();
-    root.getElementById('r-loi').onclick = () => { batChupNeuChon().then(() => ita.chayLaiLoi()); };
+    root.getElementById('r-loi').onclick = ev => { xinGhi(ev); batChupNeuChon().then(() => ita.chayLaiLoi()); };
     root.getElementById('r-nk').onclick = () => { const ds = docNK(); taiTep('ita-nhat-ky-' + slugTK() + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv', '\ufeffgiờ,tài khoản,loại,nội dung,url\n' + ds.map(x => [x.t, x.tk, x.loai, x.nd, x.url].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); ita.nhatKy(); };
     root.getElementById('r-nap').onclick = () => ita.nap();
     root.getElementById('r-napthu').onclick = () => ita.napThuMuc();
-    root.getElementById('r-dau').onclick = () => { const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
+    root.getElementById('r-naptc').onclick = () => ita.napTC();
+    root.getElementById('r-dau').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
     root.getElementById('r-anh').onclick = () => ita.taiAnhLoi();
     root.getElementById('r-xanh').onclick = () => { const d = demAnh(); if (window.confirm('Xoá ' + d.n + ' ảnh lỗi đã lưu của tài khoản này?')) ita.xoaAnhLoi(); };
-    capNhatNutAnh();
+    capNhatNutAnh(); capNhatOGhi();   // [1.8.1]
     root.getElementById('r-tay').onclick = async () => { const n = root.getElementById('r-note'); n.textContent = 'Đang quét màn này…'; const ds = await ita.quetManNay(); n.textContent = 'Quét tay: ' + (ds ? ds.length : 0) + ' trường. Gom được ' + docTay().length + ' trường. Xuất: ita.xuat("truong-tay")'; };
     // gợi ý tiếp tục nếu có điểm dừng
     TK = taiKhoan();
@@ -3923,16 +4180,17 @@ function veThe(t) {
   if (t === 'cfg') {
     const cur = cfgHienTai();
     const show = Object.fromEntries(Object.keys(KIEU).map(k => [k, cur[k]]));
-    body.appendChild(el(`<div>
-      <div class="muted">Sửa trực tiếp (cú pháp JS, dùng được /regex/). Bấm Áp dụng để lưu.</div>
-      <textarea id="c-txt"></textarea>
+    body.appendChild(el(`<div class="organize">
+      <div class="block"><h2>Cấu hình</h2><div class="muted">Sửa cú pháp JavaScript; có thể dùng /regex/. Bấm Áp dụng để lưu.</div>
+      <label for="c-txt" class="muted">Giá trị cấu hình</label><textarea id="c-txt" spellcheck="false"></textarea>
       <div class="r">
         <button class="b" id="c-ap">Áp dụng &amp; lưu</button>
         <button class="g" id="c-lai">Về mặc định</button>
+      </div><div class="muted" id="c-msg" role="status"></div></div>
+      <div class="block"><h3>Chuyển cấu hình</h3><div class="muted">Xuất vào ô phía trên để sao chép, hoặc dán cấu hình vào ô để nhập.</div><div class="r">
         <button class="g" id="c-xuat">Xuất</button>
         <button class="g" id="c-nhap">Nhập</button>
-      </div>
-      <div class="muted" id="c-msg"></div>
+      </div></div>
     </div>`));
     root.getElementById('c-txt').value = jsLiteral(show);
     root.getElementById('c-ap').onclick = () => {
@@ -3946,17 +4204,17 @@ function veThe(t) {
     let kq; try { kq = doChuoi(localStorage.getItem(KEY_LAST) || 'null'); } catch (e) {}
     kq = (window.__ITA_AUDIT && window.__ITA_AUDIT.ketQua) || kq;
     if (!kq) { body.appendChild(el('<div class="muted">Chưa có kết quả.</div>')); return; }
-    const head = el(`<div>
-      <div class="r muted">${esc(kq.luc)} · ${kq.so_man_da_kiem} màn · ${kq.man_co_van_de} có vấn đề · ô lỗi ${kq.o_nhap_co_loi}</div>
-      <div class="r muted">Kiểm kê: ${kq.so_truong || 0} trường · ${kq.truong_co_loi || 0} trường có lỗi · ${kq.so_form_da_mo || 0} form đã mở${(kq.thieu_truong_so_voi_mong_doi || []).length ? ' · <b style="color:#c62828">thiếu ' + kq.thieu_truong_so_voi_mong_doi.length + ' trường</b>' : ''}</div>
-      <div class="r">
+    const head = el(`<div class="organize">
+      <div class="block"><h2>Kết quả kiểm tra</h2><div class="muted">${esc(kq.luc)}</div>
+      <div class="summary"><div class="stat"><strong>${esc(kq.so_man_da_kiem)}</strong><span>Màn đã kiểm</span></div><div class="stat"><strong>${esc(kq.man_co_van_de)}</strong><span>Màn có vấn đề</span></div><div class="stat"><strong>${esc(kq.o_nhap_co_loi)}</strong><span>Ô nhập có lỗi</span></div></div>
+      <div class="muted">Kiểm kê: ${kq.so_truong || 0} trường · ${kq.truong_co_loi || 0} trường có lỗi · ${kq.so_form_da_mo || 0} form đã mở${(kq.thieu_truong_so_voi_mong_doi || []).length ? ' · <b style="color:#c62828">thiếu ' + kq.thieu_truong_so_voi_mong_doi.length + ' trường</b>' : ''}</div></div>
+      <div class="block"><h3>Danh sách kết quả</h3><div class="r">
         <label>Lọc: <select id="f-muc"><option value="">tất cả</option><option>Sai</option><option>Lệch chuẩn</option><option>Không thống nhất</option><option>Cần xem</option><option value="__truong">trường có lỗi</option><option value="__thieu">thiếu trường</option><option value="__mau">theo mẫu lỗi</option><option value="__ds">thiết kế &amp; ngôn từ</option></select></label>
-      </div>
-      <div class="r">
+      </div><div class="r"><button class="g" id="x-gon" title="Đổi giữa bảng đầy đủ và chỉ dải trạng thái (rê chuột lên nhãn để thấy tên màn, bấm để mở màn)"></button></div></div>
+      <details class="block"><summary>Xuất kết quả</summary><div class="r">
         <button class="g" id="x-json">JSON</button><button class="g" id="x-csv">CSV</button><button class="g" id="x-html">HTML</button><button class="g" id="x-mau">Mẫu lỗi (CSV)</button><button class="b" id="x-truong">Danh mục trường (CSV)</button>${kq.ho_so_hoc ? '<button class="g" id="x-hoso" title="Bản nháp ho-so.json ITA tự soạn từ những gì thấy khi chạy, mỗi mục kèm căn cứ. Chỉ là đề xuất: duyệt rồi mới lưu vào du-an/&lt;tên dự án&gt;/">⤓ Hồ sơ tự học (' + kq.ho_so_hoc.dong.length + ' mục)</button>' : ''}
-      </div>
-      <div class="r"><button class="g" id="x-gon" title="Đổi giữa bảng đầy đủ và chỉ dải trạng thái (rê chuột lên nhãn để thấy tên màn, bấm để mở màn)"></button></div></div>`);
-    let gon = true;   // [1.7.2] true (mặc định) = chỉ dải trạng thái; bấm nút để mở rộng thành bảng
+      </div></details></div>`);
+    let gon = false;   // mở bảng chi tiết trước; có thể chuyển sang dải trạng thái
     body.appendChild(head);
     const wrap = el('<div id="res-tbl"></div>'); body.appendChild(wrap);
     const render = () => {
@@ -4019,6 +4277,15 @@ function capNhatBang() {
   const p = root.getElementById('r-prog'); if (p) p.textContent = CO.dangChay ? ('Đang: ' + CO.tienDo) : (CO.tienDo || 'Xong.');
   const onRes = root.querySelector('.tabs button[data-t=res].on'); if (onRes) veThe('res');
   capNhatNutAnh();   // [1.8]
+  capNhatOGhi();   // [1.8.1]
+}
+// [1.8.1] ô «✍ Ghi thật»: chỉ hiện khi hồ sơ khai «ghi»; khoá (kèm lý do) khi sai tên miền / tài khoản
+function capNhatOGhi() {
+  if (!root) return;
+  const d = root.getElementById('r-ghi-dong'); if (!d) return;
+  const dk = dieuKienGhi(taiKhoan()); d.style.display = dk.co ? '' : 'none';
+  const o = root.getElementById('r-ghi'); if (o) { o.disabled = !dk.ok || !!CO.dangChay; if (!dk.ok) o.checked = false; }
+  const ly = root.getElementById('r-ghi-ly'); if (ly) ly.textContent = dk.co && !dk.ok ? '(không bật được: ' + dk.ly_do + ')' : '';
 }
 
 // In đối tượng JS có kèm /regex/ cho dễ đọc
@@ -4514,7 +4781,7 @@ function doiChieuDacTa(kq, dsDT) {
         for (const x of khac) {
           const o = nutThay(b.duong_dan_man, m => m.ten.includes('«' + x.nhan + '»'));
           if (!o.khop.length) continue;
-          daXem.push(x.nhan); if (o.r.has(nut) && ![...o.r.get(nut)].some(c => /khoá/.test(c))) thay.push(x.nhan); else if (!o.r.has(nut)) for (const g of nutGan(o.r, nut, tenBuoc)) ganTT.push('«' + x.nhan + '»:  + g + ');
+          daXem.push(x.nhan); if (o.r.has(nut) && ![...o.r.get(nut)].some(c => /khoá/.test(c))) thay.push(x.nhan); else if (!o.r.has(nut)) for (const g of nutGan(o.r, nut, tenBuoc)) ganTT.push('«' + x.nhan + '»: ' + g);
         }
         if (!thay.length && ganTT.length) ghi(ten, mb + '.SAI_TRANG_THAI', 'CHƯA KIỂM', 'không thấy nút đúng chữ "' + nut + '" ở hồ sơ sai chặng; có nút gần chữ ' + ganTT.slice(0, 3).join(', ') + ' — chưa biết là nút của bước này', ng, PL_MX.gan);
         else if (thay.length) ghi(ten, mb + '.SAI_TRANG_THAI', lech(ng), 'nút "' + nut + '" hiện ở hồ sơ chặng ' + thay.map(x => '«' + x + '»').join(', ') + ' (chỉ được làm ở ' + [...duocTT].map(m => '«' + ((tt[m] || {}).nhan || m) + '»').join(', ') + ')', ng);
@@ -4888,6 +5155,55 @@ function sangCSVDacTa(kq) {
     + d.ket_qua.map(k => [k.loai_bang, k.quy_trinh, k.ma, k.muc, k.vai, chuHien(k.kq), k.can_cu, k.dg, k.nhom, k.nguyen_nhan, k.viec_tiep, k.co_tc_pm, k.nguon, kq.tai_khoan, kq.luc, k.mat_xich != null ? k.mat_xich + ' ' + (TEN_MX[k.mat_xich] || '') : ''].map(q).join(',')).join('\n');
 }
 
+/* [1.10.4] TIÊU CHÍ NGHIỆM THU THEO HỢP ĐỒNG — bộ máy chung, luật nằm hết trong hồ sơ dự án (khối «nghiem_thu»), mã không giữ ngưỡng nào.
+ * Mỗi dòng: tiêu chí · ngưỡng (hồ sơ) · số ITA đo · kết luận · lý do · căn cứ (chữ «_nguon» của hồ sơ).
+ * Kết luận chỉ có năm chữ:
+ *  - «Đạt» / «Không đạt»: khi đủ đầu vào để so;
+ *  - «Chưa đủ căn cứ»: thiếu đầu vào hợp đồng đòi (danh sách ca được duyệt, định nghĩa mức lỗi…), kèm lý do cụ thể;
+ *  - «Ngoài tầm ITA»: tiêu chí không đo được bằng giao diện (vd CVSS của lỗ hổng);
+ *  - «Không áp dụng ở mốc này».
+ * Lỗi còn tồn: ITA chỉ thấy phần lỗi nó chạm tới, nên chỉ chứng minh được «Không đạt» (vượt ngưỡng), không bao giờ «Đạt».
+ * Tỷ lệ ca: mẫu số là bộ ca hợp đồng gọi tên (hồ sơ khai mã ca); ca chưa chạy tính là chưa đạt. */
+function tinhNghiemThu(kq, nt) {
+  if (!nt || typeof nt !== 'object') return null;
+  const ng = nt.nguong || {}, src = nt._nguon || {}, ds = [];
+  const dong = (khoa, tieu_chi, nguong, do_duoc, kl, ly_do) => ds.push({ khoa, tieu_chi, nguong, do_duoc, kl, ly_do, can_cu: src[khoa] || '' });
+  // nơi chạy: bằng chứng chỉ có giá trị khi chạy trên môi trường hợp đồng gọi tên
+  const may = (nt.staging || []).map(x => String(x).trim().toLowerCase()).filter(Boolean), tm = String(kq.ten_mien || '').toLowerCase();
+  if (!may.length) dong('staging', 'Chạy trên môi trường nghiệm thu (staging)', 'tên máy staging', tm, 'Chưa đủ căn cứ', 'hồ sơ chưa khai nghiem_thu.staging (tên máy staging)');
+  else dong('staging', 'Chạy trên môi trường nghiệm thu (staging)', may.join(', '), tm, may.includes(tm) ? 'Đạt' : 'Không đạt',
+    may.includes(tm) ? 'báo cáo chạy trên staging' : 'báo cáo chạy trên «' + tm + '», không phải staging — số liệu dưới đây không dùng làm bằng chứng nghiệm thu được');
+  // tỷ lệ ca đạt: theo mã ca hồ sơ khai, so với kết quả đối chiếu đặc tả của lần chạy này
+  const kqMa = new Map(((kq.doi_chieu_dac_ta || {}).ket_qua || []).map(r => [r.ma, r.kq]));
+  const dem = ma => { let dat = 0, sai = 0, chua = 0; for (const m of ma) { const k = kqMa.get(m); if (k === 'ĐẠT') dat++; else if (k === 'LỆCH') sai++; else chua++; } return { dat, sai, chua, n: ma.length }; };
+  const tyLe = (khoa, ten, ma, nguong, thieu) => {
+    if (nguong == null) return dong(khoa, ten, '', '', 'Chưa đủ căn cứ', 'hồ sơ chưa khai ngưỡng');
+    if (!ma.length) return dong(khoa, ten, '≥ ' + nguong + '%', '', 'Chưa đủ căn cứ', thieu);
+    const d = dem(ma), pct = Math.floor(d.dat * 1000 / d.n) / 10, toiDa = (d.n - d.sai) * 100 / d.n;
+    const kl = d.dat * 100 >= nguong * d.n ? 'Đạt' : toiDa < nguong ? 'Không đạt' : 'Chưa đủ căn cứ';
+    dong(khoa, ten, '≥ ' + nguong + '%', d.dat + '/' + d.n + ' đạt (' + pct + '%) · ' + d.sai + ' không đạt · ' + d.chua + ' chưa chạy', kl,
+      kl === 'Chưa đủ căn cứ' ? d.chua + ' ca chưa chạy; chạy đủ mới kết luận được' : kl === 'Không đạt' && d.chua ? 'kể cả mọi ca chưa chạy đều đạt cũng không tới ngưỡng' : '');
+  };
+  tyLe('uu_tien_cao', 'Ca kiểm thử mức ưu tiên cao đạt', nt.ca_uu_tien_cao || [], ng.uu_tien_cao_dat, 'hồ sơ chưa có danh sách ca ưu tiên cao đã được duyệt (nghiem_thu.ca_uu_tien_cao)');
+  tyLe('tong_ca', 'Tổng số ca kiểm thử đạt', nt.bo_ca || [], ng.tong_dat, 'hồ sơ chưa có bộ ca nghiệm thu (nghiem_thu.bo_ca)');
+  // lỗi còn tồn: mẫu lỗi «Sai» (một lỗi thành phần ở nhiều màn = một lỗi) + dòng đặc tả «LỆCH», quy đổi mức ITA → mức hợp đồng theo hồ sơ
+  const theoMuc = {}; for (const m of (kq.mau_loi || [])) if (m.ket_luan === 'Sai') theoMuc[m.muc_do || '?'] = (theoMuc[m.muc_do || '?'] || 0) + 1;
+  for (const r of ((kq.doi_chieu_dac_ta || {}).ket_qua || [])) if (r.kq === 'LỆCH') theoMuc['đặc tả'] = (theoMuc['đặc tả'] || 0) + 1;
+  const itaDo = Object.entries(theoMuc).map(([k, n]) => n + ' ' + k).join(' · ') || 'không có lỗi «Sai»';
+  const qd = nt.quy_doi_muc || {}, coQd = Object.keys(qd).filter(k => !k.startsWith('_')).length > 0;
+  for (const [khoa, ten] of [['nghiem_trong', 'Nghiêm trọng'], ['cao', 'Cao'], ['trung_binh', 'Trung bình']]) {
+    const nguong = ng[khoa], tieu = 'Lỗi mức ' + ten + ' còn tồn', ngHien = nguong === 0 ? '0' : '≤ ' + nguong;
+    if (nguong == null) { dong(khoa, tieu, '', '', 'Chưa đủ căn cứ', 'hồ sơ chưa khai ngưỡng'); continue; }
+    if (!coQd) { dong(khoa, tieu, ngHien, 'mức của ITA: ' + itaDo, 'Chưa đủ căn cứ', 'chưa có định nghĩa mức lỗi của hợp đồng để quy đổi (nghiem_thu.quy_doi_muc)'); continue; }
+    const n = Object.entries(theoMuc).filter(([k]) => qd[k] === ten).reduce((s, [, v]) => s + v, 0);
+    dong(khoa, tieu, ngHien, n + ' (quy đổi từ: ' + itaDo + ')', n > nguong ? 'Không đạt' : 'Chưa đủ căn cứ',
+      n > nguong ? 'ITA đã thấy ' + n + ' lỗi, vượt ngưỡng' : 'ITA chỉ thấy lỗi ở phần nó chạm tới: chứng minh được «Không đạt», không chứng minh được «Đạt»');
+  }
+  for (const x of (nt.ngoai_tam || [])) dong(x.khoa || '', x.tieu_chi || '', x.nguong || '', '', 'Ngoài tầm ITA', x.ly_do || '');
+  for (const x of (nt.khong_ap_dung || [])) dong(x.khoa || '', x.tieu_chi || '', x.nguong || '', '', 'Không áp dụng ở mốc này', x.ly_do || '');
+  return { moc: nt.moc || '', ghi_chu: nt.ghi_chu || '', ds };
+}
+
 /* <<DACTA-HET>> */
 // [tầng hiện] danh sách màn: ≤ 4 thì liệt kê, nhiều hơn thì 4 màn đầu + bấm mở ĐỦ danh sách; tong > số tên = phần màn không ghi tên (nói rõ, không giấu)
 const dsMan = (arr, tong) => { arr = arr || []; const dau = arr.slice(0, 4).map(esc).join(' · '), thieu = tong > arr.length ? ' <span class=m>(+' + (tong - arr.length) + ' màn không ghi tên)</span>' : '';
@@ -4974,6 +5290,16 @@ const TEN_LOI = { api_loi: 'Máy chủ trả lỗi', js_loi: 'Trang báo lỗi J
   dinh_dang_ngay_tron: 'Nhiều kiểu ngày', dinh_dang_so_tron: 'Nhiều kiểu số', tieu_de_lech_menu: 'Tiêu đề lệch tên menu', nut_chinh_nhieu: 'Nhiều nút chính trên một màn',
   chan_ghi: 'Màn tự gửi lệnh ghi', nghi_ngo_so_lech: 'Số trên màn lệch dữ liệu', o_nhap: 'Ô tìm kiếm / lọc', api_cham: 'API chậm' };
 const tenLoi = k => TEN_LOI[k] || k;
+// [1.10.4] khung tiêu chí nghiệm thu đầu báo cáo (tinhNghiemThu, 50-doi-chieu-dac-ta.js). Không có khối «nghiem_thu» trong hồ sơ thì không hiện.
+function htmlNghiemThu(kq) {
+  const o = kq.nghiem_thu; if (!o || !(o.ds || []).length) return '';
+  const mau = { 'Đạt': '#1a7f37', 'Không đạt': '#b3261e', 'Chưa đủ căn cứ': '#8a4b00' };
+  return '<h2 style="font-size:17px;margin-top:20px">Tiêu chí nghiệm thu' + (o.moc ? ' — ' + esc(o.moc) : '') + '</h2>'
+    + (o.ghi_chu ? '<p class=m>' + esc(o.ghi_chu) + '</p>' : '')
+    + '<table><thead><tr><th>Tiêu chí</th><th>Ngưỡng</th><th>ITA đo</th><th>Kết luận</th><th>Lý do</th><th>Căn cứ</th></tr></thead><tbody>'
+    + o.ds.map(x => '<tr class="' + (x.kl === 'Không đạt' ? 'cao' : '') + '"><td>' + esc(x.tieu_chi) + '</td><td>' + esc(x.nguong) + '</td><td>' + esc(x.do_duoc) + '</td><td><b style="color:' + (mau[x.kl] || '#555') + '">' + esc(x.kl) + '</b></td><td>' + esc(x.ly_do) + '</td><td class=m>' + esc(x.can_cu) + '</td></tr>').join('')
+    + '</tbody></table>';
+}
 // [1.9] khối đầu báo cáo: tối đa 10 việc, mỗi việc là một mẫu lỗi (một lỗi thành phần ở nhiều màn = một việc), xếp theo mức rồi số màn
 function htmlViecCanSua(kq) {
   const mau = kq.mau_loi || [], that = mau.filter(laLoiThat), phu = mau.length - that.length, top = that.slice(0, 10);
@@ -5029,9 +5355,12 @@ function sangHTML(kq) {
 <style>body{font:14px system-ui;margin:24px;color:#1a1a1a}h1{font-size:18px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}tr.cao td{background:#fdecea}tr.tb td{background:#fff6e5}.m{color:#666}</style>
 <h1>ITA — kết quả kiểm giao diện</h1>
 ${kq.nguon_menu && !/^menu trái$/.test(kq.nguon_menu) ? '<p style="color:#8a4b00"><b>Nguồn menu: ' + esc(kq.nguon_menu) + '</b>' + (/link nội bộ|chỉ màn/.test(kq.nguon_menu) ? ' — công cụ không thấy menu trái / thanh điều hướng trên; màn chỉ vào được qua nút / form sẽ không được ghé.' : '') + '</p>' : ''}
+${kq.ghi_tich ? '<p style="color:#fff;background:#b71c1c;padding:6px 10px"><b>CHẾ ĐỘ GHI THẬT</b> (cổng ghi của hồ sơ, đã xác nhận): lệnh ghi không bị chặn — ' + ((kq.lenh_ghi_da_gui || []).length >= 500 ? 'từ 500 (danh sách cắt ở 500)' : (kq.lenh_ghi_da_gui || []).length) + ' lệnh ghi đã gửi, xem bảng «Lệnh ghi đã gửi» ngay dưới. Phép bấm Lưu thử và đổi công tắc không chạy ở chế độ này.</p>' : kq.ghi_truoc_do ? '<p style="color:#fff;background:#b71c1c;padding:6px 10px"><b>CÓ PHẦN CHẠY GHI THẬT</b>: lượt này đã chạy GHI THẬT trước khi dừng — ' + ((kq.lenh_ghi_da_gui || []).length >= 500 ? 'từ 500 (danh sách cắt ở 500)' : (kq.lenh_ghi_da_gui || []).length) + ' lệnh ghi đã gửi (bảng ngay dưới). Phần chạy tiếp lần này chỉ đọc.</p>' : ''}
+${kq.ghi_tich || kq.ghi_truoc_do ? `<h2 style="font-size:16px;margin-top:28px">Lệnh ghi đã gửi (${(kq.lenh_ghi_da_gui || []).length})</h2><table><tr><th>Lúc</th><th>Màn</th><th>Ai gửi</th><th>Lệnh</th><th>Action</th><th>Mã</th><th>Máy chủ trả</th></tr>${(kq.lenh_ghi_da_gui || []).map(x => '<tr><td>' + esc(x.luc) + '</td><td>' + esc(x.man) + '</td><td>' + esc(x.nut) + '</td><td>' + esc(x.lenh) + '</td><td>' + esc(x.action || '') + '</td><td>' + esc(String(x.ma)) + '</td><td>' + esc(x.phan_hoi || '') + '</td></tr>').join('') || '<tr><td colspan=7>không có lệnh ghi nào</td></tr>'}</table>` : ''}
 ${kq.giao_dien_thuan ? '<p style="color:#8a4b00"><b>Chế độ kiểm giao diện thuần</b> (hồ sơ tạm, chưa có hồ sơ dự án): mọi lệnh POST bị chặn; không bấm nút nghiệp vụ (chỉ mở form thêm / sửa / xem); phần quy trình / UC / TC không có căn cứ nên ghi «Chưa kiểm».</p>' : ''}
 ${htmlHocTomTat(kq)}<p><b>Tài khoản:</b> ${esc(kq.tai_khoan || '')}${kq.quyen_may_chu ? ' · <b>Máy chủ:</b> <span title="' + esc(((kq.quyen_may_chu.nhom || []).flatMap(n => n.quyen)).join(', ')) + '">' + esc(moTaQuyen(kq.quyen_may_chu)) + '</span>' : ''}${kq.dung_giua_chung ? ' · <b style="color:#c62828">LẦN CHẠY BỊ DỪNG GIỮA CHỪNG — kết quả chưa đủ</b>' : ''}</p>${(kq.muc_mat_ket_qua || []).length ? '<p style="color:#c62828"><b>MẤT KẾT QUẢ KHI TRANG TẢI LẠI — ' + kq.muc_mat_ket_qua.length + ' mục menu đã chạy nhưng không đọc lại được kết quả, màn và TC của các mục này không có trong báo cáo:</b> ' + kq.muc_mat_ket_qua.map(esc).join(' · ') + '</p>' : ''}${kq.dung_giua_chung ? `<p style="color:#c62828"><b>Lý do dừng:</b> ${esc(kq.ly_do_dung || '')}${(kq.menu_chua_chay || []).length ? '<br><b>Mục menu chưa chạy (' + kq.menu_chua_chay.length + '):</b> ' + kq.menu_chua_chay.map(esc).join(' · ') : ''}</p>` : ''}
 ${(kq.menu_khong_mo_duoc || []).length * 2 > (kq.so_muc_menu || 0) && (kq.so_muc_menu || 0) >= 3 ? '<p style="color:#c62828"><b>CHỈ KIỂM ĐƯỢC ' + Math.max(0, kq.so_muc_menu - kq.menu_khong_mo_duoc.length) + '/' + kq.so_muc_menu + ' MỤC MENU — ' + kq.menu_khong_mo_duoc.length + ' mục không mở được (lý do ở mục «Mục menu chưa kiểm được» bên dưới). Kết quả chưa đủ để kết luận về cả app.</b></p>' : ''}
+${htmlNghiemThu(kq)}
 ${htmlViecCanSua(kq)}
 ${kq.cau_hinh ? '<p class=m><b>Cấu hình:</b> bộ «' + esc(kq.cau_hinh.bo) + '»' + (kq.cau_hinh.khac_mac_dinh.length ? '; khác mặc định: ' + kq.cau_hinh.khac_mac_dinh.map(x => esc(x.khoa) + ' = ' + esc(x.gia_tri) + ' (' + esc(x.nguon) + ')').join('; ') : '; còn lại theo mặc định') + (kq.cau_hinh.da_luu.length ? '. <b>Có cấu hình đã lưu từ trước</b> (ita.dat): ' + kq.cau_hinh.da_luu.map(esc).join(', ') + ' — xoá bằng ita.datLai()' : '') + '</p>' : ''}
 <p class=m>Công cụ bản ${esc(kq.phien_ban || '≤3.10')} · nạp bằng ${esc(kq.cach_nap || '?')} · cửa sổ ${esc(kq.cua_so || '?')}${kq.ngung_bam_do_di_vong ? ' · <b style="color:#c62828">có phần chạy ở chế độ ngừng bấm nút nghiệp vụ (bản dán Console gặp yêu cầu mạng đi vòng bộ chặn) — form chưa kiểm đủ (xem mục «Yêu cầu mạng không đi qua bộ chặn» bên dưới)</b>' : ''}</p>
@@ -5065,7 +5394,7 @@ ${(() => { const t = kq.thoi_gian_theo_muc || []; if (!t.length) return ''; cons
 ${(kq.di_vong_bo_chan || []).length ? `<h2 style="font-size:16px;margin-top:28px;color:#b3261e">Yêu cầu mạng không đi qua bộ chặn (${kq.di_vong_bo_chan.length})</h2><p class=m>Ứng dụng gọi mạng bằng tham chiếu cũ nên bộ chặn ghi không thấy. Không biết phương thức (đọc hay ghi). Nên báo Bên B kiểm tra mã gọi API này.</p><table><thead><tr><th>Giờ</th><th>Loại</th><th>Đường dẫn</th><th>Đang ở màn</th></tr></thead><tbody>${kq.di_vong_bo_chan.map(x => `<tr class="tb"><td>${esc(x.luc)}</td><td>${esc(x.loai)}</td><td>${esc(x.ngan)}</td><td>${esc(x.man)}</td></tr>`).join('')}</tbody></table>` : ''}
 ${(() => { const p = kq.do_phu_quy_trinh; if (!p) return ''; const rs = x => x.ra_soat && x.ra_soat.length ? ' · rà soát ' + esc(x.ra_soat.join(', ')) : ''; return `<h2 style="font-size:16px;margin-top:28px">Độ phủ quy trình — tài liệu × app × TC dự án</h2><p class=m>Nguồn so với app: ${esc((p.nguon_trang_thai || {}).app || 'chưa có tệp trạng thái')}${(p.nguon_trang_thai || {}).ra_soat ? ' · số báo cáo rà soát lấy từ ' + esc(p.nguon_trang_thai.ra_soat) : ''}. TC rơi vào các mục dưới ghi «chưa chạy» kèm lý do ở mục «Phủ danh mục TC», không tính là lỗi app.</p><ul><li><b>Tài liệu chưa có TC nào (${p.chua_co_tc_v7.length}):</b> ${p.chua_co_tc_v7.map(x => esc(x.ma) + ' (' + x.so_buoc + ' bước)').join(' · ') || '—'}</li><li><b>Tài liệu tả quy trình app không còn (${p.tai_lieu_app_khong_co.length}):</b> ${p.tai_lieu_app_khong_co.map(x => esc(x.tep) + ' → ' + esc(x.tep_app) + rs(x)).join('<br>') || '—'}</li><li><b>App có quy trình, chưa có tài liệu nên chưa có TC (${p.app_chua_co_tai_lieu.length}):</b> ${p.app_chua_co_tai_lieu.map(x => esc(x.tep_app) + ' (' + esc(x.entity || '') + ': ' + esc((x.buoc || []).join(', ')) + ')' + rs(x)).join('<br>') || '—'}</li><li><b>Bước của tài liệu không có trong khai báo app:</b> ${p.so_buoc_app_khong_co} · <b>bước có «Từ chặng» khác app:</b> ${p.so_buoc_chang_khac}</li></ul>`; })()}
 ${htmlTroNang(kq)}
-${(() => { const o = kq.kiem_o; if (!o) return ''; const thu = { 'SAI': 0, 'KHÁC KHAI BÁO': 0, 'GHI NHẬN': 1, 'CHƯA KIỂM': 1, 'ĐẠT': 2 }, ds = (o.dong || []).slice().sort((a, b) => thu[a.kq] - thu[b.kq]); return `<h2 style="font-size:16px;margin-top:28px">Kiểm ô: theo khai báo giới hạn của app · khớp dữ liệu máy chủ (${ds.length}) — bổ sung, chưa có mã TC của dự án</h2><p class=m>Căn cứ: ${esc(o.nguon.tep)} @${esc(o.nguon.ban)} — ${esc(o.nguon.ghi_chu)} Công cụ chỉ gõ rồi rời ô, không bấm Lưu: thấy ô có chặn trên màn hay không, chưa thấy máy chủ từ chối. ${demHien(ds)} · ô đã xét ${o.dem.o_da_xet}, ô không mang name ${o.dem.o_khong_name}, ô không có trong khai báo ${o.dem.o_khong_khai}.</p>${ds.length ? `<table><thead><tr><th>Kết quả</th><th>Màn › form</th><th>Ô</th><th>Ca</th><th>Giá trị gõ</th><th>Mong đợi</th><th>Quan sát</th><th>Căn cứ</th></tr></thead><tbody>${ds.map(x => `<tr class="${x.kq === 'KHÁC KHAI BÁO' || x.kq === 'SAI' ? 'tb' : ''}"><td>${esc(chuHien(x.kq))}</td><td>${esc(x.man)} › ${esc(x.form)}</td><td>${esc(x.o)}<div class=m>${esc(x.name)}</div></td><td>${esc(x.ca)}</td><td>${esc(x.gia_tri)}</td><td>${esc(x.mong_doi)}</td><td>${esc(x.quan_sat)}</td><td class=m>${esc(x.can_cu)}</td></tr>`).join('')}</tbody></table>` : ''}`; })()}
+${(() => { const o = kq.kiem_o; if (!o) return ''; const thu = { 'SAI': 0, 'KHÁC KHAI BÁO': 0, 'GHI NHẬN': 1, 'CHƯA KIỂM': 1, 'ĐẠT': 2 }, ds = (o.dong || []).slice().sort((a, b) => thu[a.kq] - thu[b.kq]); return `${o.nguon ? `<h2 style="font-size:16px;margin-top:28px">Kiểm ô: theo khai báo giới hạn của app · khớp dữ liệu máy chủ (${ds.length}) — bổ sung, chưa có mã TC của dự án</h2><p class=m>Căn cứ: ${esc(o.nguon.tep)} @${esc(o.nguon.ban)} — ${esc(o.nguon.ghi_chu)} Công cụ chỉ gõ rồi rời ô, không bấm Lưu: thấy ô có chặn trên màn hay không, chưa thấy máy chủ từ chối. ${demHien(ds)} · ô đã xét ${o.dem.o_da_xet}, ô không mang name ${o.dem.o_khong_name}, ô không có trong khai báo ${o.dem.o_khong_khai}.</p>` : `<h2 style="font-size:16px;margin-top:28px">Kiểm ô: lưu form · khớp dữ liệu máy chủ (${ds.length}) — bổ sung, chưa có mã TC của dự án</h2><p class=m>Dự án không có khai báo giới hạn ô (gioi-han-o.json). Phép bấm Lưu chỉ chạy khi lệnh ghi đang bị chặn. ${demHien(ds)}</p>`}${ds.length ? `<table><thead><tr><th>Kết quả</th><th>Màn › form</th><th>Ô</th><th>Ca</th><th>Giá trị gõ</th><th>Mong đợi</th><th>Quan sát</th><th>Căn cứ</th></tr></thead><tbody>${ds.map(x => `<tr class="${x.kq === 'KHÁC KHAI BÁO' || x.kq === 'SAI' ? 'tb' : ''}"><td>${esc(chuHien(x.kq))}</td><td>${esc(x.man)} › ${esc(x.form)}</td><td>${esc(x.o)}<div class=m>${esc(x.name)}</div></td><td>${esc(x.ca)}</td><td>${esc(x.gia_tri)}</td><td>${esc(x.mong_doi)}</td><td>${esc(x.quan_sat)}</td><td class=m>${esc(x.can_cu)}</td></tr>`).join('')}</tbody></table>` : ''}`; })()}
 ${(() => { const thu = { 'LỆCH': 0, 'KHÁC KHAI BÁO': 0, 'CHƯA KIỂM': 1, 'GHI NHẬN': 2, 'ĐẠT': 3 }, xep = a => (a || []).slice().sort((x, y) => (thu[x.kq] ?? 9) - (thu[y.kq] ?? 9)), lop = k => k === 'LỆCH' || k === 'KHÁC KHAI BÁO' ? 'tb' : '';
   const tieuDe = (t, a) => `<h2 style="font-size:16px;margin-top:28px">${t} (${a.length})</h2><p class=m>${demHien(a)}`;
   const b = kq.bien_o_dom, bd = xep(b && b.dong), gn = bd.filter(x => x.kq === 'GHI NHẬN' && x.ca === 'KHONG_KHAI'), bdChinh = bd.filter(x => !(x.kq === 'GHI NHẬN' && x.ca === 'KHONG_KHAI'));
@@ -5481,9 +5810,10 @@ async function napTep(files) {
 }
 
 // Mở hộp chọn tệp của trình duyệt (phải gọi từ một cú bấm)
-function chonTep(thuMuc) {
+function chonTep(thuMuc, kieu) {
   const i = document.createElement('input');
   i.type = 'file'; i.multiple = true;
+  if (kieu) i.accept = kieu;
   if (thuMuc) i.webkitdirectory = true;
   i.onchange = () => { if (i.files.length) napTep([...i.files]); };
   i.click();
@@ -5492,6 +5822,7 @@ function chonTep(thuMuc) {
 Object.assign(window.ita, {
   nap() { chonTep(false); return this; },
   napThuMuc() { chonTep(true); return this; },
+  napTC() { chonTep(false, '.csv,.zip'); return this; },
   napTep(files) { return napTep([...files]); },
   // [1.3] dữ liệu dự án đang dùng: có / không, nguồn, dùng cho việc gì
   duLieu() { const ds = tomTatDuLieu(); console.table(ds.map(x => ({ 'mục': x.muc, 'có': x.co ? '✔' : '✘', 'chi tiết': x.chi_tiet, 'nguồn': x.nguon, 'dùng cho': x.dung_cho }))); const k = khongNhanGanNhat(); if (k.length) { console.warn('[ita] Tệp không nạp được ở lần nạp gần nhất:'); console.table(k); } return ds; },
@@ -5794,7 +6125,7 @@ Object.assign(window.ita, {
       }
       if (!khop && loai === 'DUNG') for (const v of o.vai) if (!b.vai.includes(v)) b.vai.push(v);   // không có tài liệu: vai làm bước theo TC DUNG
       if (loai === 'XAC_NHAN') {
-        // «…, chưa ghi gì»: câu của bộ đề xuất 05/11, cùng nghĩa với mẫu v7 (tool không bao giờ ghi)
+        // «…, chưa ghi gì»: câu của bộ đề xuất 05/11, cùng nghĩa với mẫu v7.
         if (/^mở form(, chưa ghi gì)?$/.test(kqmd)) b.xac_nhan = 'form'; else if (/^mở hộp xác nhận(, chưa ghi gì)?$/.test(kqmd)) b.xac_nhan = 'hop_thoai';
         else { o.khong_chay = 'kết quả mong đợi không theo mẫu «mở form» / «mở hộp xác nhận»'; continue; }
       } else if (loai === 'SAI_TRANG_THAI' && !b.duong_dan_man) o.ly_do = 'TC và tài liệu không ghi đường dẫn màn hồ sơ; công cụ chỉ kiểm sai chặng khi biết màn hồ sơ';
@@ -5897,7 +6228,8 @@ async function chayTiepSauTaiLai(choRaTruoc) {
   // 3.5: chỉ TỰ chạy tiếp khi lá chắn có từ đầu trang; dán Console thì hiện nút để người bấm
   if (!(LC && LC.som)) { nhaLaChan(); CO.tienDo = 'Có lượt chạy dở của "' + TK + '" — bấm Chạy để chạy tiếp.'; capNhatBang(); console.info('[ita] ' + CO.tienDo); return; }
   console.info('[ita] Trang vừa tải lại giữa lúc chạy — tự chạy tiếp cho tài khoản "' + TK + '" (lần ' + (CO.lanTiep || 1) + ').');
-  await ita.chay(run.over);
+  GHI_TU_TIEP = true;   // [1.10.1] chỉ đường tự chạy tiếp này được dùng lại xác nhận ghi của lượt đang dở
+  try { await ita.chay(run.over); } finally { GHI_TU_TIEP = false; }
 }
 window.__itaChoDangNhap = chayTiepSauTaiLai;
 // [3.26.1] đọc lại dữ liệu đã nạp (IndexedDB) trước, để lượt chạy tiếp sau tải lại có đủ bảng đặc tả

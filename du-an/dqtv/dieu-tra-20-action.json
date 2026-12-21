@@ -1,0 +1,1752 @@
+{
+  "nguon_app_commit": "b4e44326098ad183ed14da553ca871ad01d5e9be",
+  "ghi_chu": "Trích workflow và vị trí tham chiếu trong mã; vị trí tham chiếu không tự chứng minh đường gọi hoặc điều kiện đầy đủ.",
+  "actions": [
+    {
+      "action": "deliverIncomingFromSystem",
+      "nguon_workflow": "core/processes/tasking/workflow/incoming-document.yaml:111",
+      "nhan": "Văn bản trong hệ tới sổ đến",
+      "tu_chang": [],
+      "sang_chang": "AWAITING_RECEIPT",
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-NVVT",
+      "vai_theo_cap": {
+        "province": "AC-NVVTt",
+        "region": "AC-NVVTqk",
+        "central": "AC-NVVTc"
+      },
+      "dieu_kien_khai_bao": {
+        "params": {
+          "target": "docId",
+          "required": [
+            "senderName",
+            "summary",
+            "documentType"
+          ],
+          "optional": [
+            "outgoingDocumentId",
+            "senderUnit",
+            "senderLevel",
+            "originDocumentNumber",
+            "originDocumentDate",
+            "scanPath",
+            "secrecyLevel",
+            "recallDueDate"
+          ]
+        },
+        "deadline": {
+          "workingDays": 1,
+          "note": "Văn thư tiếp nhận văn bản trong hệ tới trong 1 ngày làm việc (chốt 15/10/2026)"
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "deliverIncomingFromSystem",
+        "useCase": "sổ qt-1.incoming-document · chốt 15/10/2026",
+        "label": "Văn bản trong hệ tới sổ đến",
+        "queue": "onDemand",
+        "from": [],
+        "to": "AWAITING_RECEIPT",
+        "role": "operator",
+        "source_ref": "NĐ30/2020/NĐ-CP Đ.20 k1 (văn bản đến từ mọi nguồn đều do văn thư tiếp nhận), Đ.21",
+        "links": "deliveredFromOutgoingDocument",
+        "deadline": {
+          "workingDays": 1,
+          "note": "Văn thư tiếp nhận văn bản trong hệ tới trong 1 ngày làm việc (chốt 15/10/2026)"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "senderName",
+            "summary",
+            "documentType"
+          ],
+          "optional": [
+            "outgoingDocumentId",
+            "senderUnit",
+            "senderLevel",
+            "originDocumentNumber",
+            "originDocumentDate",
+            "scanPath",
+            "secrecyLevel",
+            "recallDueDate"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/incoming-document.ts:121"
+      ]
+    },
+    {
+      "action": "flagIncomingReceiptOverdue",
+      "nguon_workflow": "core/processes/tasking/workflow/incoming-document.yaml:267",
+      "nhan": "Đánh dấu văn bản trong hệ quá hạn tiếp nhận",
+      "tu_chang": [
+        "AWAITING_RECEIPT"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-NVVT",
+      "vai_theo_cap": {
+        "province": "AC-NVVTt",
+        "region": "AC-NVVTqk",
+        "central": "AC-NVVTc"
+      },
+      "dieu_kien_khai_bao": {
+        "requiresFact": {
+          "property": "dueDate",
+          "message": "văn bản không có hạn tiếp nhận nào đang chạy"
+        },
+        "forbidsFact": {
+          "property": "overdueAt",
+          "message": "văn bản đã được ghi quá hạn tiếp nhận"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "flagIncomingReceiptOverdue",
+        "useCase": "sổ qt-1.incoming-document · 28/10/2026",
+        "label": "Đánh dấu văn bản trong hệ quá hạn tiếp nhận",
+        "queue": "onDemand",
+        "from": [
+          "AWAITING_RECEIPT"
+        ],
+        "to": null,
+        "role": "operator",
+        "source_ref": "NĐ30/2020/NĐ-CP Đ.20 k1, Đ.21 (sổ qt-1 chốt 15/10/2026)",
+        "requiresFact": {
+          "property": "dueDate",
+          "message": "văn bản không có hạn tiếp nhận nào đang chạy"
+        },
+        "forbidsFact": {
+          "property": "overdueAt",
+          "message": "văn bản đã được ghi quá hạn tiếp nhận"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "sets": [
+          {
+            "entity": "IncomingDocument",
+            "property": "overdueAt"
+          }
+        ]
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/contributions.ts:71",
+        "core/processes/tasking/server/functions/incoming-document.ts:265",
+        "core/processes/tasking/server/read/incoming-document.ts:364"
+      ]
+    },
+    {
+      "action": "viewSecretContent",
+      "nguon_workflow": "core/processes/tasking/workflow/incoming-document.yaml:315",
+      "nhan": "Văn thư xem nội dung văn bản mật",
+      "tu_chang": [
+        "RECEIVED",
+        "DISTRIBUTED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-NVVT",
+      "vai_theo_cap": {
+        "province": "AC-NVVTt",
+        "region": "AC-NVVTqk",
+        "central": "AC-NVVTc"
+      },
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "viewSecretContent",
+        "useCase": "sổ qt-1.incoming-document · 28/10/2026",
+        "label": "Văn thư xem nội dung văn bản mật",
+        "queue": "onDemand",
+        "from": [
+          "RECEIVED",
+          "DISTRIBUTED"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "Luật Bảo vệ bí mật nhà nước 2025 (117/2025/QH15); sổ qt-1 chốt 15/10/2026",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/OutgoingDocument.tsx:402",
+        "core/processes/tasking/ui/pages/IncomingDocument.tsx:232",
+        "core/processes/tasking/ui/pages/IncomingDocument.tsx:233",
+        "core/processes/tasking/server/routes.ts:58",
+        "core/processes/tasking/server/routes.ts:59",
+        "core/processes/tasking/server/routes.ts:60",
+        "core/processes/tasking/server/routes.ts:78",
+        "core/processes/tasking/server/routes.ts:180",
+        "core/processes/tasking/server/routes.ts:248",
+        "core/processes/tasking/server/routes.ts:249",
+        "core/processes/tasking/server/routes.ts:250",
+        "core/processes/tasking/server/routes.ts:560",
+        "core/processes/tasking/server/functions/incoming-document.ts:302",
+        "core/processes/tasking/server/functions/incoming-document.ts:303",
+        "core/processes/tasking/server/functions/incoming-document.ts:307",
+        "core/processes/tasking/server/functions/outgoing-document.ts:387",
+        "core/processes/tasking/server/read/incoming-document.ts:311",
+        "core/processes/tasking/server/read/incoming-document.ts:312",
+        "core/processes/tasking/server/read/incoming-document.ts:313",
+        "core/processes/tasking/server/read/incoming-document.ts:315",
+        "core/processes/tasking/server/read/incoming-document.ts:316",
+        "core/processes/tasking/server/read/incoming-document.ts:317",
+        "core/processes/tasking/server/read/incoming-document.ts:327",
+        "core/processes/tasking/server/read/incoming-document.ts:328",
+        "core/processes/tasking/server/read/incoming-document.ts:333",
+        "core/processes/tasking/server/read/incoming-document.ts:336",
+        "core/processes/tasking/server/read/outgoing-document.ts:296",
+        "core/processes/tasking/server/read/outgoing-document.ts:918",
+        "core/processes/tasking/server/read/outgoing-document.ts:930",
+        "core/processes/tasking/server/read/outgoing-document.ts:931",
+        "core/processes/tasking/server/read/outgoing-document.ts:932"
+      ]
+    },
+    {
+      "action": "viewSecretContentAsSigner",
+      "nguon_workflow": "core/processes/tasking/workflow/incoming-document.yaml:328",
+      "nhan": "Chỉ huy xem nội dung văn bản mật",
+      "tu_chang": [
+        "RECEIVED",
+        "DISTRIBUTED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "approver",
+      "vai_tinh": "AC-CHT",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "viewSecretContentAsSigner",
+        "useCase": "sổ qt-1.incoming-document · 28/10/2026",
+        "label": "Chỉ huy xem nội dung văn bản mật",
+        "queue": "onDemand",
+        "from": [
+          "RECEIVED",
+          "DISTRIBUTED"
+        ],
+        "to": null,
+        "role": "approver",
+        "actorIn": "ownerUnit",
+        "source_ref": "Luật Bảo vệ bí mật nhà nước 2025 (117/2025/QH15); sổ qt-1 chốt 15/10/2026",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/IncomingDocument.tsx:233",
+        "core/processes/tasking/server/routes.ts:58",
+        "core/processes/tasking/server/routes.ts:78",
+        "core/processes/tasking/server/routes.ts:249",
+        "core/processes/tasking/server/functions/incoming-document.ts:303",
+        "core/processes/tasking/server/read/incoming-document.ts:315",
+        "core/processes/tasking/server/read/incoming-document.ts:316",
+        "core/processes/tasking/server/read/incoming-document.ts:317"
+      ]
+    },
+    {
+      "action": "viewSecretContentAsReader",
+      "nguon_workflow": "core/processes/tasking/workflow/incoming-document.yaml:341",
+      "nhan": "Người được nêu tên xem nội dung văn bản mật",
+      "tu_chang": [
+        "RECEIVED",
+        "DISTRIBUTED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "reader",
+      "vai_tinh": "AC-CHT/AC-CTV/AC-PCHT/AC-CTVP/AC-TLTH/AC-TLQL/AC-NVQK/AC-NVVT/AC-NVTC/AC-BDQt/AC-PDQqk/AC-PCHTcq/AC-PCHTbn/AC-PKH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "viewSecretContentAsReader",
+        "useCase": "sổ qt-1.incoming-document · 28/10/2026",
+        "label": "Người được nêu tên xem nội dung văn bản mật",
+        "queue": "onDemand",
+        "from": [
+          "RECEIVED",
+          "DISTRIBUTED"
+        ],
+        "to": null,
+        "role": "reader",
+        "source_ref": "Luật Bảo vệ bí mật nhà nước 2025 (117/2025/QH15); sổ qt-1 chốt 15/10/2026",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/IncomingDocument.tsx:233",
+        "core/processes/tasking/server/routes.ts:60",
+        "core/processes/tasking/server/routes.ts:78",
+        "core/processes/tasking/server/routes.ts:180",
+        "core/processes/tasking/server/routes.ts:250",
+        "core/processes/tasking/server/functions/incoming-document.ts:307",
+        "core/processes/tasking/server/read/incoming-document.ts:327",
+        "core/processes/tasking/server/read/incoming-document.ts:328",
+        "core/processes/tasking/server/read/incoming-document.ts:333",
+        "core/processes/tasking/server/read/incoming-document.ts:336"
+      ]
+    },
+    {
+      "action": "openObligationTasking",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:155",
+      "nhan": "Mở việc theo luật",
+      "tu_chang": [],
+      "sang_chang": "ASSIGNED",
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "servesObligation",
+            "taskingKind",
+            "title",
+            "level",
+            "handlerRole",
+            "workKind"
+          ],
+          "optional": [
+            "summary",
+            "period",
+            "secrecyLevel",
+            "incomingDocumentId",
+            "senderKey",
+            "documentType",
+            "originDocumentNumber",
+            "documentSummary",
+            "scanPath",
+            "adHocReport",
+            "reportDueDate"
+          ]
+        }
+      },
+      "khai_bao_day_du": {
+        "action": "openObligationTasking",
+        "useCase": "docs/104_ §mở việc theo luật",
+        "label": "Mở việc theo luật",
+        "from": [],
+        "to": "ASSIGNED",
+        "role": "operator",
+        "outcome": "approve",
+        "source_ref": "L48/2019/QH14 Đ.37 k2 — trách nhiệm của cơ quan quân sự các cấp trong xây dựng lực lượng Dân quân tự vệ",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "servesObligation",
+            "taskingKind",
+            "title",
+            "level",
+            "handlerRole",
+            "workKind"
+          ],
+          "optional": [
+            "summary",
+            "period",
+            "secrecyLevel",
+            "incomingDocumentId",
+            "senderKey",
+            "documentType",
+            "originDocumentNumber",
+            "documentSummary",
+            "scanPath",
+            "adHocReport",
+            "reportDueDate"
+          ]
+        },
+        "fields": {
+          "servesObligation": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Việc luật giao cho cấp mình"
+          },
+          "handlerRole": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Vai cầm việc này"
+          },
+          "senderKey": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Cơ quan giao việc"
+          },
+          "documentType": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Loại văn bản"
+          },
+          "originDocumentNumber": {
+            "type": "text",
+            "valueType": "docNumber",
+            "label": "Số, ký hiệu văn bản"
+          },
+          "documentSummary": {
+            "type": "text",
+            "valueType": "paragraph",
+            "label": "Trích yếu văn bản"
+          },
+          "scanPath": {
+            "type": "file",
+            "valueType": "signedScan",
+            "label": "Tệp văn bản giao việc"
+          }
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/step-roles.ts:28",
+        "core/processes/tasking/server/step-roles.ts:30",
+        "core/processes/tasking/server/step-roles.ts:31",
+        "core/processes/tasking/server/interface.ts:19",
+        "core/processes/tasking/server/routes.ts:402",
+        "core/processes/tasking/server/functions/mission-tasking.ts:135",
+        "core/processes/tasking/server/functions/mission-tasking.ts:249",
+        "core/processes/tasking/server/read/mission-tasking.ts:463",
+        "core/processes/tasking/server/read/mission-tasking.ts:480",
+        "core/processes/tasking/server/read/mission-tasking.ts:497",
+        "core/processes/tasking/server/read/mission-tasking.ts:498",
+        "core/processes/tasking/server/read/mission-tasking.ts:519",
+        "core/processes/tasking/server/read/mission-tasking.ts:545",
+        "core/processes/tasking/server/read/mission-tasking.ts:556",
+        "core/processes/tasking/server/read/mission-tasking.ts:577",
+        "core/processes/tasking/server/read/mission-tasking.ts:591",
+        "core/processes/tasking/server/read/incoming-document.ts:79"
+      ]
+    },
+    {
+      "action": "copyTaskingTargetFromAssignment",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:382",
+      "nhan": "Chép chỉ tiêu từ bản giao",
+      "tu_chang": [
+        "RECEIVED",
+        "ASSIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "name",
+            "measureKey",
+            "assignedQty",
+            "selfExecuted"
+          ],
+          "optional": [
+            "workKind",
+            "dueDate",
+            "periodKey",
+            "programmeKey",
+            "organizerLevel"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "copyTaskingTargetFromAssignment",
+        "useCase": "sổ qt-1 · giao từ trên xuống, 1/12/2026",
+        "label": "Chép chỉ tiêu từ bản giao",
+        "from": [
+          "RECEIVED",
+          "ASSIGNED"
+        ],
+        "to": null,
+        "role": "operator",
+        "source_ref": "NĐ168/2018/NĐ-CP Đ.3 k3 (giao chỉ tiêu cho địa phương)",
+        "creates": {
+          "entity": "PlanTarget",
+          "via": "hasTarget"
+        },
+        "links": [
+          "fulfils"
+        ],
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "name",
+            "measureKey",
+            "assignedQty",
+            "selfExecuted"
+          ],
+          "optional": [
+            "workKind",
+            "dueDate",
+            "periodKey",
+            "programmeKey",
+            "organizerLevel"
+          ]
+        },
+        "sets": [
+          {
+            "entity": "MissionTasking",
+            "property": "targetsEnteredAt"
+          }
+        ],
+        "queue": "onDemand"
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/interface.ts:19",
+        "core/processes/tasking/server/functions/mission-tasking.ts:801",
+        "core/processes/tasking/server/functions/mission-tasking.ts:805",
+        "core/processes/tasking/server/read/mission-tasking.ts:1222",
+        "core/processes/tasking/server/read/mission-tasking.ts:1242",
+        "core/processes/tasking/server/read/mission-tasking.ts:1258"
+      ]
+    },
+    {
+      "action": "placeTaskingOnFoundation",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:417",
+      "nhan": "Xếp việc vào một việc luật giao",
+      "tu_chang": [
+        "RECEIVED",
+        "ASSIGNED",
+        "BROKEN_DOWN"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId"
+          ],
+          "optional": [
+            "servesObligation",
+            "obligationGap",
+            "obligationGapReason"
+          ]
+        },
+        "repeatable": true,
+        "queue": {
+          "owedUntil": "classifiedAt"
+        }
+      },
+      "khai_bao_day_du": {
+        "action": "placeTaskingOnFoundation",
+        "useCase": "docs/103_ §M6″",
+        "label": "Xếp việc vào một việc luật giao",
+        "from": [
+          "RECEIVED",
+          "ASSIGNED",
+          "BROKEN_DOWN"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "TT77/VBHN-BQP Đ.7 k1 n · NQ66.12/2026 Đ.4 k10 · NĐ72/2020/NĐ-CP Đ.11",
+        "repeatable": true,
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId"
+          ],
+          "optional": [
+            "servesObligation",
+            "obligationGap",
+            "obligationGapReason"
+          ]
+        },
+        "fields": {
+          "servesObligation": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Việc này thuộc việc nào của cấp mình"
+          },
+          "obligationGap": {
+            "type": "enum",
+            "label": "Không xếp được vì",
+            "enumValues": [
+              "ngoai_nhiem_vu",
+              "thieu_dong"
+            ],
+            "values": [
+              {
+                "value": "ngoai_nhiem_vu",
+                "label": "Cấp trên giao việc ngoài nhiệm vụ của cấp mình"
+              },
+              {
+                "value": "thieu_dong",
+                "label": "Danh sách việc của cấp mình còn thiếu một dòng"
+              }
+            ]
+          },
+          "obligationGapReason": {
+            "type": "text",
+            "valueType": "paragraph",
+            "label": "Lý do nằm ngoài danh mục",
+            "typeClasses": {
+              "multiline": true
+            }
+          }
+        },
+        "sets": [
+          {
+            "entity": "MissionTasking",
+            "property": "servesObligation"
+          },
+          {
+            "entity": "MissionTasking",
+            "property": "servesObligationAt"
+          },
+          {
+            "entity": "MissionTasking",
+            "property": "obligationGap",
+            "values": [
+              "ngoai_nhiem_vu",
+              "thieu_dong"
+            ]
+          },
+          {
+            "entity": "MissionTasking",
+            "property": "obligationGapReason"
+          },
+          {
+            "entity": "MissionTasking",
+            "property": "classifiedAt"
+          }
+        ],
+        "queue": {
+          "owedUntil": "classifiedAt"
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/tasking-actions.tsx:159",
+        "core/processes/tasking/ui/tasking-actions.tsx:162",
+        "core/processes/tasking/ui/tasking-actions.tsx:208",
+        "core/processes/tasking/ui/pages/MissionTasking.tsx:76",
+        "core/processes/tasking/server/routes.ts:453",
+        "core/processes/tasking/server/functions/mission-tasking.ts:202",
+        "core/processes/tasking/server/functions/mission-tasking.ts:208",
+        "core/processes/tasking/server/functions/mission-tasking.ts:830",
+        "core/processes/tasking/server/read/mission-tasking.ts:1573",
+        "core/processes/tasking/server/read/mission-tasking.ts:1574",
+        "core/processes/tasking/server/read/mission-tasking.ts:1585",
+        "core/platform/ui/blocks/place-on-foundation.tsx:75",
+        "core/platform/ui/blocks/place-on-foundation.tsx:165"
+      ]
+    },
+    {
+      "action": "editTaskingTarget",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:479",
+      "nhan": "Sửa chỉ tiêu",
+      "tu_chang": [
+        "ASSIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "targetId"
+          ],
+          "optional": [
+            "name",
+            "assignedQty",
+            "dueDate",
+            "note",
+            "startDate",
+            "recurrenceEvery",
+            "recurrenceTimes",
+            "coordinatingRoles",
+            "directingRole",
+            "location",
+            "basisRefs",
+            "periodKey",
+            "periodKind",
+            "periodFrom",
+            "periodTo",
+            "ownerRole",
+            "organizerLevel"
+          ]
+        },
+        "repeatable": true,
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "editTaskingTarget",
+        "useCase": "docs/104_ §sửa trong lưới",
+        "label": "Sửa chỉ tiêu",
+        "from": [
+          "ASSIGNED"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "NĐ 30/2020/NĐ-CP Đ.19",
+        "repeatable": true,
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "targetId"
+          ],
+          "optional": [
+            "name",
+            "assignedQty",
+            "dueDate",
+            "note",
+            "startDate",
+            "recurrenceEvery",
+            "recurrenceTimes",
+            "coordinatingRoles",
+            "directingRole",
+            "location",
+            "basisRefs",
+            "periodKey",
+            "periodKind",
+            "periodFrom",
+            "periodTo",
+            "ownerRole",
+            "organizerLevel"
+          ]
+        },
+        "fields": {
+          "targetId": {
+            "type": "text",
+            "valueType": "recordRef",
+            "label": "Chỉ tiêu cần sửa",
+            "typeClasses": {
+              "pointerTo": "PlanTarget"
+            }
+          },
+          "name": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Tên chỉ tiêu"
+          },
+          "assignedQty": {
+            "type": "number",
+            "valueType": "count",
+            "label": "Số được giao"
+          },
+          "startDate": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Ngày bắt đầu"
+          },
+          "dueDate": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Hạn"
+          },
+          "note": {
+            "type": "text",
+            "valueType": "paragraph",
+            "label": "Ghi chú",
+            "typeClasses": {
+              "multiline": true
+            }
+          },
+          "recurrenceEvery": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Lặp mỗi"
+          },
+          "recurrenceTimes": {
+            "type": "number",
+            "valueType": "count",
+            "minimum": 1,
+            "label": "Số lần mỗi kỳ"
+          },
+          "coordinatingRoles": {
+            "type": "text[]",
+            "valueType": "shortList",
+            "label": "Vai phối hợp"
+          },
+          "directingRole": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Vai chỉ đạo, phụ trách"
+          },
+          "ownerRole": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Vai chủ trì"
+          },
+          "location": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Địa điểm"
+          },
+          "basisRefs": {
+            "type": "text[]",
+            "valueType": "shortList",
+            "label": "Văn bản căn cứ"
+          },
+          "periodKey": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Kỳ"
+          },
+          "periodKind": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Nấc kỳ"
+          },
+          "periodFrom": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Chốt số liệu từ"
+          },
+          "periodTo": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Chốt số liệu đến"
+          },
+          "organizerLevel": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Cấp tổ chức"
+          }
+        },
+        "queue": "onDemand"
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/mission-tasking.ts:1019",
+        "core/processes/tasking/server/read/mission-tasking.ts:1391",
+        "core/processes/tasking/server/read/mission-tasking.ts:1393",
+        "core/processes/tasking/server/read/mission-tasking.ts:1407",
+        "core/processes/tasking/server/read/mission-tasking.ts:1421"
+      ]
+    },
+    {
+      "action": "withdrawTaskingTarget",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:557",
+      "nhan": "Gỡ chỉ tiêu khỏi kế hoạch",
+      "tu_chang": [
+        "ASSIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "targetId",
+            "withdrawReason"
+          ]
+        },
+        "repeatable": true,
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "withdrawTaskingTarget",
+        "useCase": "docs/104_ §gỡ đầu việc",
+        "label": "Gỡ chỉ tiêu khỏi kế hoạch",
+        "from": [
+          "ASSIGNED"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "NĐ 30/2020/NĐ-CP Đ.19",
+        "outcome": "reject",
+        "repeatable": true,
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "targetId",
+            "withdrawReason"
+          ]
+        },
+        "fields": {
+          "targetId": {
+            "type": "text",
+            "valueType": "recordRef",
+            "label": "Chỉ tiêu cần gỡ",
+            "typeClasses": {
+              "pointerTo": "PlanTarget"
+            }
+          },
+          "withdrawReason": {
+            "type": "text",
+            "valueType": "paragraph",
+            "label": "Lý do gỡ",
+            "typeClasses": {
+              "multiline": true
+            }
+          }
+        },
+        "queue": "onDemand"
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/mission-tasking.ts:1079",
+        "core/processes/tasking/server/read/mission-tasking.ts:1472",
+        "core/processes/tasking/server/read/mission-tasking.ts:1474",
+        "core/processes/tasking/server/read/mission-tasking.ts:1501"
+      ]
+    },
+    {
+      "action": "withdrawTaskingTask",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:580",
+      "nhan": "Gỡ việc phải làm khỏi kế hoạch",
+      "tu_chang": [
+        "ASSIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "taskId",
+            "withdrawReason"
+          ]
+        },
+        "repeatable": true,
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "withdrawTaskingTask",
+        "useCase": "docs/104_ §gỡ đầu việc",
+        "label": "Gỡ việc phải làm khỏi kế hoạch",
+        "from": [
+          "ASSIGNED"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "NĐ 30/2020/NĐ-CP Đ.19",
+        "outcome": "reject",
+        "repeatable": true,
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "taskId",
+            "withdrawReason"
+          ]
+        },
+        "fields": {
+          "taskId": {
+            "type": "text",
+            "valueType": "recordRef",
+            "label": "Việc cần gỡ",
+            "typeClasses": {
+              "pointerTo": "PlanTask"
+            }
+          },
+          "withdrawReason": {
+            "type": "text",
+            "valueType": "paragraph",
+            "label": "Lý do gỡ",
+            "typeClasses": {
+              "multiline": true
+            }
+          }
+        },
+        "queue": "onDemand"
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/mission-tasking.ts:1080",
+        "core/processes/tasking/server/read/mission-tasking.ts:1471",
+        "core/processes/tasking/server/read/mission-tasking.ts:1474",
+        "core/processes/tasking/server/read/mission-tasking.ts:1501"
+      ]
+    },
+    {
+      "action": "editTaskingTask",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:603",
+      "nhan": "Sửa việc phải làm",
+      "tu_chang": [
+        "ASSIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "taskId"
+          ],
+          "optional": [
+            "task",
+            "dueDate",
+            "note",
+            "completionSource",
+            "startDate",
+            "recurrenceEvery",
+            "recurrenceTimes",
+            "coordinatingRoles",
+            "directingRole",
+            "location",
+            "basisRefs",
+            "periodKey",
+            "periodKind",
+            "periodFrom",
+            "periodTo",
+            "ownerRole"
+          ]
+        },
+        "repeatable": true,
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "editTaskingTask",
+        "useCase": "docs/104_ §sửa trong lưới",
+        "label": "Sửa việc phải làm",
+        "from": [
+          "ASSIGNED"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "NĐ 30/2020/NĐ-CP Đ.19",
+        "repeatable": true,
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "taskId"
+          ],
+          "optional": [
+            "task",
+            "dueDate",
+            "note",
+            "completionSource",
+            "startDate",
+            "recurrenceEvery",
+            "recurrenceTimes",
+            "coordinatingRoles",
+            "directingRole",
+            "location",
+            "basisRefs",
+            "periodKey",
+            "periodKind",
+            "periodFrom",
+            "periodTo",
+            "ownerRole"
+          ]
+        },
+        "fields": {
+          "taskId": {
+            "type": "text",
+            "valueType": "recordRef",
+            "label": "Việc cần sửa",
+            "typeClasses": {
+              "pointerTo": "PlanTask"
+            }
+          },
+          "task": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Việc phải làm"
+          },
+          "completionSource": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Cách xác nhận xong"
+          },
+          "startDate": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Ngày bắt đầu"
+          },
+          "dueDate": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Hạn"
+          },
+          "note": {
+            "type": "text",
+            "valueType": "paragraph",
+            "label": "Ghi chú",
+            "typeClasses": {
+              "multiline": true
+            }
+          },
+          "recurrenceEvery": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Lặp mỗi"
+          },
+          "recurrenceTimes": {
+            "type": "number",
+            "valueType": "count",
+            "minimum": 1,
+            "label": "Số lần mỗi kỳ"
+          },
+          "coordinatingRoles": {
+            "type": "text[]",
+            "valueType": "shortList",
+            "label": "Vai phối hợp"
+          },
+          "directingRole": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Vai chỉ đạo, phụ trách"
+          },
+          "ownerRole": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Vai chủ trì"
+          },
+          "location": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Địa điểm"
+          },
+          "basisRefs": {
+            "type": "text[]",
+            "valueType": "shortList",
+            "label": "Văn bản căn cứ"
+          },
+          "periodKey": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Kỳ"
+          },
+          "periodKind": {
+            "type": "text",
+            "valueType": "shortText",
+            "label": "Nấc kỳ"
+          },
+          "periodFrom": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Chốt số liệu từ"
+          },
+          "periodTo": {
+            "type": "date",
+            "valueType": "civilDate",
+            "label": "Chốt số liệu đến"
+          }
+        },
+        "queue": "onDemand"
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/mission-tasking.ts:1026",
+        "core/processes/tasking/server/read/mission-tasking.ts:1390",
+        "core/processes/tasking/server/read/mission-tasking.ts:1393",
+        "core/processes/tasking/server/read/mission-tasking.ts:1407"
+      ]
+    },
+    {
+      "action": "splitTargetByPeriod",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:671",
+      "nhan": "Bổ chỉ tiêu theo kỳ",
+      "tu_chang": [
+        "ASSIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "parentTargetId",
+            "periods"
+          ]
+        },
+        "repeatable": true,
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "splitTargetByPeriod",
+        "useCase": "docs/104_ §F.3 phép ②",
+        "label": "Bổ chỉ tiêu theo kỳ",
+        "from": [
+          "ASSIGNED"
+        ],
+        "to": null,
+        "role": "operator",
+        "actorIn": "ownerUnit",
+        "source_ref": "QC20/6/2025 Đ.20 k2 — hằng quý Cục xác định nội dung chương trình công tác quý sau, gửi Phòng DQTV các quân khu",
+        "creates": {
+          "entity": "PlanTarget",
+          "via": "hasTarget"
+        },
+        "links": [
+          "subTargetOf"
+        ],
+        "repeatable": true,
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId",
+            "parentTargetId",
+            "periods"
+          ]
+        },
+        "fields": {
+          "parentTargetId": {
+            "type": "text",
+            "valueType": "recordRef",
+            "label": "Chỉ tiêu đem bổ",
+            "typeClasses": {
+              "pointerTo": "PlanTarget"
+            }
+          },
+          "periods": {
+            "type": "json",
+            "label": "Số cho từng kỳ con"
+          }
+        },
+        "sets": [
+          {
+            "entity": "MissionTasking",
+            "property": "targetsEnteredAt"
+          }
+        ],
+        "queue": "onDemand"
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/MissionTasking.tsx:408",
+        "core/processes/tasking/ui/pages/MissionTasking.tsx:412",
+        "core/processes/tasking/server/routes.ts:420",
+        "core/processes/tasking/server/functions/mission-tasking.ts:730",
+        "core/processes/tasking/server/functions/mission-tasking.ts:776",
+        "core/processes/tasking/server/functions/mission-tasking.ts:1101",
+        "core/processes/tasking/server/read/mission-tasking.ts:1304",
+        "core/processes/tasking/server/read/mission-tasking.ts:1305",
+        "core/processes/tasking/server/read/mission-tasking.ts:1350",
+        "core/platform/ui/blocks/work-items.tsx:699"
+      ]
+    },
+    {
+      "action": "closeTaskingOnRevocation",
+      "nguon_workflow": "core/processes/tasking/workflow/mission-tasking.yaml:871",
+      "nhan": "Đóng việc — cấp trên đã thu hồi",
+      "tu_chang": [
+        "RECEIVED",
+        "ASSIGNED",
+        "BROKEN_DOWN"
+      ],
+      "sang_chang": "REVOKED",
+      "vai_bi_danh": "operator",
+      "vai_tinh": "AC-TLTH",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "closeTaskingOnRevocation",
+        "useCase": "sổ qt-3 câu 5 · lô 1c 4/10/2026",
+        "label": "Đóng việc — cấp trên đã thu hồi",
+        "from": [
+          "RECEIVED",
+          "ASSIGNED",
+          "BROKEN_DOWN"
+        ],
+        "to": "REVOKED",
+        "role": "operator",
+        "outcome": "approve",
+        "queue": "onDemand",
+        "source_ref": "NĐ30/2020/NĐ-CP Đ.18 k3, k4 (thu hồi văn bản đã phát hành)",
+        "params": {
+          "target": "taskingId",
+          "required": [
+            "taskingId"
+          ]
+        },
+        "sets": [
+          {
+            "entity": "MissionTasking",
+            "property": "status",
+            "value": "REVOKED"
+          },
+          {
+            "entity": "MissionTasking",
+            "property": "closedOnRevocationAt"
+          }
+        ]
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/mission-tasking.ts:489",
+        "core/processes/tasking/server/read/mission-tasking.ts:941",
+        "core/processes/tasking/server/read/mission-tasking.ts:944",
+        "core/processes/tasking/server/read/mission-tasking.ts:975"
+      ]
+    },
+    {
+      "action": "viewOutgoingSecretContent",
+      "nguon_workflow": "core/processes/tasking/workflow/outgoing-document.yaml:467",
+      "nhan": "Người tạo tờ trình xem nội dung văn bản mật",
+      "tu_chang": [
+        "DRAFT",
+        "PENDING_SIGNATURE",
+        "SIGNED",
+        "ISSUED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "drafter",
+      "vai_tinh": "AC-TLQL",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "viewOutgoingSecretContent",
+        "useCase": "sổ qt-1.outgoing-document · step:viewSecretContent · 28/10/2026",
+        "label": "Người tạo tờ trình xem nội dung văn bản mật",
+        "queue": "onDemand",
+        "from": [
+          "DRAFT",
+          "PENDING_SIGNATURE",
+          "SIGNED",
+          "ISSUED"
+        ],
+        "to": null,
+        "role": "drafter",
+        "actorIn": "ownerUnit",
+        "source_ref": "Luật Bảo vệ bí mật nhà nước 2025 (117/2025/QH15); sổ qt-1.outgoing-document chốt 15/10/2026",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/OutgoingDocument.tsx:401",
+        "core/processes/tasking/ui/pages/OutgoingDocument.tsx:402",
+        "core/processes/tasking/server/routes.ts:558",
+        "core/processes/tasking/server/routes.ts:559",
+        "core/processes/tasking/server/functions/outgoing-document.ts:385",
+        "core/processes/tasking/server/functions/outgoing-document.ts:386",
+        "core/processes/tasking/server/read/outgoing-document.ts:156",
+        "core/processes/tasking/server/read/outgoing-document.ts:296",
+        "core/processes/tasking/server/read/outgoing-document.ts:917",
+        "core/processes/tasking/server/read/outgoing-document.ts:919",
+        "core/processes/tasking/server/read/outgoing-document.ts:922",
+        "core/processes/tasking/server/read/outgoing-document.ts:924",
+        "core/processes/tasking/server/read/outgoing-document.ts:926",
+        "core/processes/tasking/server/read/outgoing-document.ts:927",
+        "core/processes/tasking/server/read/outgoing-document.ts:928"
+      ]
+    },
+    {
+      "action": "viewOutgoingSecretContentAsSigner",
+      "nguon_workflow": "core/processes/tasking/workflow/outgoing-document.yaml:480",
+      "nhan": "Người ký xem nội dung văn bản mật",
+      "tu_chang": [
+        "PENDING_SIGNATURE",
+        "SIGNED",
+        "ISSUED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "approver",
+      "vai_tinh": "AC-CHT",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "roleFromRecord": "signerRole",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "viewOutgoingSecretContentAsSigner",
+        "useCase": "sổ qt-1.outgoing-document · step:viewSecretContentAsSigner · 28/10/2026",
+        "label": "Người ký xem nội dung văn bản mật",
+        "queue": "onDemand",
+        "from": [
+          "PENDING_SIGNATURE",
+          "SIGNED",
+          "ISSUED"
+        ],
+        "to": null,
+        "role": "approver",
+        "roleFromRecord": "signerRole",
+        "actorIn": "ownerUnit",
+        "source_ref": "Luật Bảo vệ bí mật nhà nước 2025 (117/2025/QH15); sổ qt-1.outgoing-document chốt 15/10/2026",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/OutgoingDocument.tsx:402",
+        "core/processes/tasking/server/routes.ts:559",
+        "core/processes/tasking/server/functions/outgoing-document.ts:386",
+        "core/processes/tasking/server/read/outgoing-document.ts:296",
+        "core/processes/tasking/server/read/outgoing-document.ts:917",
+        "core/processes/tasking/server/read/outgoing-document.ts:926",
+        "core/processes/tasking/server/read/outgoing-document.ts:927",
+        "core/processes/tasking/server/read/outgoing-document.ts:928"
+      ]
+    },
+    {
+      "action": "viewSecretContentAsClerk",
+      "nguon_workflow": "core/processes/tasking/workflow/outgoing-document.yaml:494",
+      "nhan": "Văn thư xem nội dung văn bản mật",
+      "tu_chang": [
+        "PENDING_SIGNATURE",
+        "SIGNED",
+        "ISSUED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "clerk",
+      "vai_tinh": "AC-NVVT",
+      "vai_theo_cap": {
+        "province": "AC-NVVTt",
+        "region": "AC-NVVTqk",
+        "central": "AC-NVVTc"
+      },
+      "dieu_kien_khai_bao": {
+        "actorIn": "ownerUnit",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "viewSecretContentAsClerk",
+        "useCase": "sổ qt-1.outgoing-document · 28/10/2026",
+        "label": "Văn thư xem nội dung văn bản mật",
+        "queue": "onDemand",
+        "from": [
+          "PENDING_SIGNATURE",
+          "SIGNED",
+          "ISSUED"
+        ],
+        "to": null,
+        "role": "clerk",
+        "actorIn": "ownerUnit",
+        "source_ref": "Luật Bảo vệ bí mật nhà nước 2025 (117/2025/QH15); sổ qt-1.outgoing-document chốt 15/10/2026",
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/ui/pages/OutgoingDocument.tsx:402",
+        "core/processes/tasking/server/routes.ts:560",
+        "core/processes/tasking/server/functions/outgoing-document.ts:387",
+        "core/processes/tasking/server/read/outgoing-document.ts:296",
+        "core/processes/tasking/server/read/outgoing-document.ts:918",
+        "core/processes/tasking/server/read/outgoing-document.ts:930",
+        "core/processes/tasking/server/read/outgoing-document.ts:931",
+        "core/processes/tasking/server/read/outgoing-document.ts:932"
+      ]
+    },
+    {
+      "action": "openDelegationSubmission",
+      "nguon_workflow": "core/processes/tasking/workflow/outgoing-document.yaml:532",
+      "nhan": "Trình ký văn bản giao việc",
+      "tu_chang": [],
+      "sang_chang": "PENDING_SIGNATURE",
+      "vai_bi_danh": "drafter",
+      "vai_tinh": "AC-TLQL",
+      "vai_theo_cap": {},
+      "dieu_kien_khai_bao": {
+        "params": {
+          "target": "docId",
+          "required": [
+            "subject",
+            "draftedByRole"
+          ],
+          "optional": [
+            "content",
+            "documentType",
+            "taskingIds",
+            "recipients",
+            "internalRecipientUnits",
+            "draftFilePath",
+            "secrecyLevel",
+            "urgencyLevel"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "openDelegationSubmission",
+        "useCase": "sổ qt-1.outgoing-document · chốt 15/10/2026",
+        "label": "Trình ký văn bản giao việc",
+        "queue": "onDemand",
+        "from": [],
+        "to": "PENDING_SIGNATURE",
+        "role": "drafter",
+        "source_ref": "Nghị định 30/2020/NĐ-CP Điều 13 (trình ký), Điều 15",
+        "links": "outgoingDocumentAnswersTasking",
+        "params": {
+          "target": "docId",
+          "required": [
+            "subject",
+            "draftedByRole"
+          ],
+          "optional": [
+            "content",
+            "documentType",
+            "taskingIds",
+            "recipients",
+            "internalRecipientUnits",
+            "draftFilePath",
+            "secrecyLevel",
+            "urgencyLevel"
+          ]
+        }
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/interface.ts:11",
+        "core/processes/tasking/server/outgoing-document-blocks.ts:52",
+        "core/processes/tasking/server/outgoing-document-blocks.ts:53",
+        "core/processes/tasking/server/routes.ts:562",
+        "core/processes/tasking/server/functions/outgoing-document.ts:409",
+        "core/processes/tasking/server/functions/outgoing-document.ts:410",
+        "core/processes/tasking/server/read/outgoing-document.ts:1083",
+        "core/processes/tasking/server/read/outgoing-document.ts:1107"
+      ]
+    },
+    {
+      "action": "flagOutgoingDocumentOverdue",
+      "nguon_workflow": "core/processes/tasking/workflow/outgoing-document.yaml:658",
+      "nhan": "Đánh dấu văn bản đã ký quá hạn phát hành",
+      "tu_chang": [
+        "SIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "clerk",
+      "vai_tinh": "AC-NVVT",
+      "vai_theo_cap": {
+        "province": "AC-NVVTt",
+        "region": "AC-NVVTqk",
+        "central": "AC-NVVTc"
+      },
+      "dieu_kien_khai_bao": {
+        "requiresFact": {
+          "property": "dueDate",
+          "message": "văn bản không có hạn phát hành nào đang chạy"
+        },
+        "forbidsFact": {
+          "property": "overdueAt",
+          "message": "văn bản đã được ghi quá hạn phát hành"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "flagOutgoingDocumentOverdue",
+        "useCase": "sổ qt-1.outgoing-document · 13/10/2026",
+        "label": "Đánh dấu văn bản đã ký quá hạn phát hành",
+        "queue": "onDemand",
+        "from": [
+          "SIGNED"
+        ],
+        "to": null,
+        "role": "clerk",
+        "source_ref": "Nghị định 30/2020/NĐ-CP Điều 18 khoản 1",
+        "requiresFact": {
+          "property": "dueDate",
+          "message": "văn bản không có hạn phát hành nào đang chạy"
+        },
+        "forbidsFact": {
+          "property": "overdueAt",
+          "message": "văn bản đã được ghi quá hạn phát hành"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "sets": [
+          {
+            "entity": "OutgoingDocument",
+            "property": "overdueAt"
+          }
+        ]
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/functions/outgoing-document.ts:511",
+        "core/processes/tasking/server/read/outgoing-document.ts:289"
+      ]
+    },
+    {
+      "action": "flagUrgentAwaitingIssue",
+      "nguon_workflow": "core/processes/tasking/workflow/outgoing-document.yaml:695",
+      "nhan": "Báo văn thư văn bản khẩn đã ký chờ phát hành",
+      "tu_chang": [
+        "SIGNED"
+      ],
+      "sang_chang": null,
+      "vai_bi_danh": "clerk",
+      "vai_tinh": "AC-NVVT",
+      "vai_theo_cap": {
+        "province": "AC-NVVTt",
+        "region": "AC-NVVTqk",
+        "central": "AC-NVVTc"
+      },
+      "dieu_kien_khai_bao": {
+        "requiresFact": {
+          "property": "urgencyLevel",
+          "message": "văn bản không khẩn — không có gì báo trước"
+        },
+        "forbidsFact": {
+          "property": "urgentFlaggedAt",
+          "message": "văn bản khẩn này đã được báo cho văn thư"
+        },
+        "appliesTo": {
+          "property": "urgencyLevel",
+          "in": [
+            "khan",
+            "thuong_khan",
+            "hoa_toc"
+          ],
+          "message": "văn bản không khẩn — không có gì báo trước"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "queue": "onDemand"
+      },
+      "khai_bao_day_du": {
+        "action": "flagUrgentAwaitingIssue",
+        "useCase": "sổ qt-1.outgoing-document · 15/10/2026",
+        "label": "Báo văn thư văn bản khẩn đã ký chờ phát hành",
+        "queue": "onDemand",
+        "from": [
+          "SIGNED"
+        ],
+        "to": null,
+        "role": "clerk",
+        "source_ref": "Nghị định 30/2020/NĐ-CP Điều 18 khoản 1",
+        "requiresFact": {
+          "property": "urgencyLevel",
+          "message": "văn bản không khẩn — không có gì báo trước"
+        },
+        "appliesTo": {
+          "property": "urgencyLevel",
+          "in": [
+            "khan",
+            "thuong_khan",
+            "hoa_toc"
+          ],
+          "message": "văn bản không khẩn — không có gì báo trước"
+        },
+        "forbidsFact": {
+          "property": "urgentFlaggedAt",
+          "message": "văn bản khẩn này đã được báo cho văn thư"
+        },
+        "params": {
+          "target": "docId",
+          "required": [
+            "docId"
+          ]
+        },
+        "sets": [
+          {
+            "entity": "OutgoingDocument",
+            "property": "urgentFlaggedAt"
+          }
+        ]
+      },
+      "vi_tri_tham_chieu": [
+        "core/processes/tasking/server/outgoing-document-blocks.ts:48",
+        "core/processes/tasking/server/outgoing-document-blocks.ts:49",
+        "core/processes/tasking/server/functions/outgoing-document.ts:527",
+        "core/processes/tasking/server/functions/outgoing-document.ts:531",
+        "core/processes/tasking/server/functions/outgoing-document.ts:532",
+        "core/processes/tasking/server/read/outgoing-document.ts:291",
+        "core/processes/tasking/server/read/outgoing-document.ts:973"
+      ]
+    }
+  ]
+}

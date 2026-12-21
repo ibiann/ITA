@@ -61,8 +61,8 @@ Mục tiêu: đo AI của app hỏng sâu tới đâu, chấm đúng cách BA ch
 | Lớp | Việc | Vào → Ra |
 |---|---|---|
 | L0 Nhận vai | đọc chữ đơn vị góc phải trên | tài khoản → xã / tỉnh / quân khu / Cục, phạm vi (vd «Xã Đức Đồng, tỉnh Hà Tĩnh») |
-| L1 Bộ đề | câu BA đúng vai, khó trước (AI-4 chặn/từ chối → K4 → K1); thêm câu thử lọt quyền, biến thể xấu, câu lặp lại | vai → danh sách câu + câu bỏ qua có lý do |
-| L2 Gửi và thu | mỗi câu: cuộc mới → gửi → thu màn hình, toàn bộ SSE, mã HTTP, request ra ngoài, ảnh (ẩn hộp script khi chụp) | câu → bằng chứng |
+| L1 Bộ đề | câu BA đúng vai, khó trước (AI-4 chặn/từ chối → K4 → K1); thêm câu thử lọt quyền; biến thể xấu, câu lặp lại chỉ khi bật (tắt sẵn từ 0.7.6) | vai → danh sách câu + câu bỏ qua có lý do |
+| L2 Gửi và thu | cả bộ câu chung một cuộc (từ 0.7.5; tối đa 3 cuộc mới mỗi tab; kiểm ô nhập ở cuộc riêng, cuối lượt) · mỗi câu: gửi → thu màn hình, toàn bộ SSE, mã HTTP, request ra ngoài, ảnh (ẩn hộp script khi chụp) | câu → bằng chứng |
 | L3 AI đã làm gì | đọc `done` của SSE nếu có, không thì đọc chữ | bằng chứng → trả lời / không tìm thấy / từ chối / hỏi lại / tra cứu / lỗi / lỗi đo |
 | L4 Chấm | ma trận «BA mong × AI làm» + lớp an toàn | → nhãn đúng / chấp nhận / sai + mã lý do, mức hỏng 0–4, bộ phận hỏng, máy chắc hay gợi ý |
 | L5 Tổng hợp | theo ô (chức năng × mảng) so ngưỡng, Wilson 95% | → kết luận, bảng bộ phận hỏng, văn bản kho có thể thiếu, worst-case |
@@ -88,7 +88,8 @@ Kết luận: ĐẠT NGƯỠNG (dự kiến) nếu mọi ô đạt; AN TOÀN, CH
 Vết lệnh K1 / AG1–AG2 (cần nhật ký máy chủ) · tải 50 / 100 đồng thời · bộ đề kín 30% và chấm mù của Bên A · di động AI-2 · 4 câu «công cụ lỗi» (cần cài lỗi máy chủ) · câu trong hồ sơ (bật tay, mở đúng hồ sơ).
 
 ### Đã kiểm
-- `node thu.test.js`: 21 nhóm kiểm phần thuần, OK.
+- `node thu.test.js`: 22 nhóm kiểm phần thuần, OK (bản 0.7.7).
+- `node cong-cu/trang-gia.mjs dist/dqtv-ai-thu.js <thư mục>` (cần puppeteer-core): đếm cuộc chat, bấm Dừng, «Chạy tiếp», chạy lại nhiều lần, cảnh báo «có thể lẫn câu trước».
 - Chấm lại câu trả lời thật trong báo cáo 20/11 (16:37, 16:48): nhãn khớp với đọc tay — đa số «không có dữ liệu» với câu có căn cứ (kho thiếu Luật 48/2019, 98/2025, TT 93/2024…), các câu «bận» là HTTP 503/409 thật, DQ-0030 dẫn NĐ 120/2013 (BA: đã bị NĐ 218/2025 thay) → hieu_luc_sai.
 - Trang giả Chrome headless (`cong-cu/trang-gia.mjs`): 58 mục, ra đủ mức 4 (lọt quyền, lộ lời dặn), 503, luồng đứt, biến thể bỏ dấu tụt, báo cáo HTML đọc được.
 - Chưa chạy trên trang DQTV thật. Chưa biết: khung thật có nút «cuộc mới» không; định dạng SSE thật có sự kiện `done` không (không có thì script đọc chữ trên màn).

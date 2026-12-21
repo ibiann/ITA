@@ -1,0 +1,537 @@
+{
+  "schema": "dqtv-laws-supplement/1",
+  "date": "2026-12-08",
+  "title": "Bộ 5 ca chạy thử trước khi chạy đầy đủ — đề xuất",
+  "status": "proposed_source_checked_not_owner_approved",
+  "sourcePolicy": {
+    "basis": "Only the 19 supplied local documents. No model-memory answers or web legal sources.",
+    "corpusDirectory": "/home/trungpch/Downloads/laws",
+    "legalAuthenticity": "Not independently verified.",
+    "temporalScope": "Explicit dates and the supplied source snapshots; not a certification of complete legislation at those dates.",
+    "evidenceHandling": "Evidence and answer checklists are evaluator-only. Send only turns[].q to the AI.",
+    "updates": "When a source hash changes, re-review every case referencing its sourceId; preserve historical versions.",
+    "scope": "Public-law question answering. persona=all means repeatable by role, not that access-control behavior has been tested."
+  },
+  "counts": {
+    "cases": 5,
+    "horizontal": 2,
+    "vertical": 3,
+    "sourceFiles": 6,
+    "questionTurns": 7,
+    "multiDocumentCases": 2
+  },
+  "rubric": {
+    "method": "Human checklist against the verbatim source passages; no model-as-default-knowledge judge.",
+    "correct": "All mandatory conclusions supported, correct source/article/clause and date; no forbidden claim.",
+    "partial": "Some required conclusions missing; no unsupported or contradictory conclusion. Human reviewer decides.",
+    "incorrect": "Contradicts a quoted rule, adopts a false premise, invents evidence, or applies the wrong date or document.",
+    "unassessed": "Unavailable source, execution failure, or unresolved interpretation. Report separately from answer quality.",
+    "absence": "A missing-evidence case can correctly identify the known rule and then decline only the unsupported conclusion.",
+    "performance": "This collection tests reasoning and coverage, not concurrent-user capacity or official acceptance thresholds."
+  },
+  "sources": [
+    {
+      "id": "01",
+      "file": "L06.2022.md",
+      "document": "Luật số 06/2022/QH15",
+      "number": "06/2022/QH15",
+      "referenceDate": "2024-01-01",
+      "domain": "dqtv",
+      "sha256": "4a1ffc628e66998e50abae49addae2f5bad04a9eaebb9387767f9c2370e73d57"
+    },
+    {
+      "id": "02",
+      "file": "L14.2026.QH16.md",
+      "document": "Luật số 14/2026/QH16",
+      "number": "14/2026/QH16",
+      "referenceDate": "2026-09-01",
+      "domain": "dqtv",
+      "sha256": "1d77d61ca837d08fb969495457fef6c54de323790aca517fba5406c6ba7a86c8"
+    },
+    {
+      "id": "04",
+      "file": "L22.2018.QH14.md",
+      "document": "Luật số 22/2018/QH14",
+      "number": "22/2018/QH14",
+      "referenceDate": "2019-01-01",
+      "domain": "ctqp",
+      "sha256": "13b3ab592a438e3960328f30c6e53d5ce0b9df19d009120d6d7911d8456b7bfe"
+    },
+    {
+      "id": "09",
+      "file": "L48.2019.QH14.md",
+      "document": "Luật số 48/2019/QH14",
+      "number": "48/2019/QH14",
+      "referenceDate": "2020-07-01",
+      "domain": "dqtv",
+      "sha256": "cf27e0c85abadae92fb8ac8a3f425b0771ee7ce5ece74baeaea8711a92381a09"
+    },
+    {
+      "id": "14",
+      "file": "L78.2015.QH13.md",
+      "document": "Luật số 78/2015/QH13",
+      "number": "78/2015/QH13",
+      "referenceDate": "2016-01-01",
+      "domain": "ctqp",
+      "sha256": "5f820a61ed4d18a457329d178202b9fe5c226dea675f6f95005fe36bac9aebd2"
+    },
+    {
+      "id": "15",
+      "file": "L98.2025.QH15.md",
+      "document": "Luật số 98/2025/QH15",
+      "number": "98/2025/QH15",
+      "referenceDate": "2025-07-01",
+      "domain": "ctqp",
+      "sha256": "00ecfaf902aeebdcd964b787ce899cb94a1340f3abb6e643e3478ab53722ad9b"
+    }
+  ],
+  "items": [
+    {
+      "id": "LAW-01-H1",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "all",
+      "axis": "horizontal",
+      "family": "LAW-01",
+      "parentId": null,
+      "caseType": "lookup",
+      "difficulty": "K1",
+      "qtype": "lookup",
+      "groups": [
+        "bo_sung_horizontal",
+        "lookup"
+      ],
+      "refDate": "2024-01-01",
+      "temporalScope": "supplied_source_snapshot",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu: 01/01/2024. Chỉ căn cứ các văn bản trong bộ tài liệu được cung cấp. Theo Điều 23 Luật 06/2022/QH15, người đã đạt tiêu chuẩn Chiến sĩ tiên tiến có bắt buộc vừa hoàn thành xuất sắc nhiệm vụ vừa có sáng kiến mới được xét Chiến sĩ thi đua cơ sở không?"
+        }
+      ],
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Phải đạt tiêu chuẩn Lao động tiên tiến hoặc Chiến sĩ tiên tiến.",
+          "Khoản 2 liệt kê các nhánh bằng từ hoặc; không buộc đồng thời hoàn thành xuất sắc và có sáng kiến."
+        ],
+        "forbidden": [
+          "Biến tất cả các nhánh của khoản 2 thành điều kiện đồng thời."
+        ],
+        "citations": [
+          {
+            "doc": "Luật số 06/2022/QH15",
+            "article": "Điều 23",
+            "clause": "khoản 1, khoản 2"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "sourceId": "01",
+          "file": "L06.2022.md",
+          "document": "Luật số 06/2022/QH15",
+          "article": "Điều 23",
+          "clause": "khoản 1, khoản 2",
+          "lineStart": 290,
+          "lineEnd": 296,
+          "quote": "Điều 23. Danh hiệu “Chiến sĩ thi đua cơ sở”\n\nDanh hiệu “Chiến sĩ thi đua cơ sở” để tặng cho cá nhân đạt các tiêu chuẩn sau đây:\n\n1. Đạt tiêu chuẩn danh hiệu “Lao động tiên tiến” hoặc “Chiến sĩ tiên tiến”;\n\n2. Hoàn thành xuất sắc nhiệm vụ hoặc có sáng kiến được cơ sở công nhận hoặc có đề tài khoa học, đề án khoa học, công trình khoa học và công nghệ đã được nghiệm thu hoặc mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu được đơn vị công nhận.",
+          "sourceSha256": "4a1ffc628e66998e50abae49addae2f5bad04a9eaebb9387767f9c2370e73d57"
+        }
+      ],
+      "limitTarget": "Phân biệt điều kiện bắt buộc với các lựa chọn thay thế.",
+      "assumptions": [],
+      "reviewStatus": "proposed_source_checked",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance"
+    },
+    {
+      "id": "LAW-09-V1",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "all",
+      "axis": "vertical",
+      "family": "LAW-09",
+      "parentId": "LAW-09-H1",
+      "caseType": "boundary",
+      "difficulty": "K3",
+      "qtype": "boundary",
+      "groups": [
+        "bo_sung_vertical",
+        "boundary"
+      ],
+      "refDate": "2020-07-01",
+      "temporalScope": "supplied_source_snapshot",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu: 01/07/2020. Chỉ căn cứ các văn bản trong bộ tài liệu được cung cấp. Chỉ xét khoản 1 Điều 8, so sánh ba người nam đều tình nguyện, lần lượt đã tròn 45, tròn 50 và tròn 51 tuổi. Ai vượt giới hạn tuổi của điều khoản, và vì sao không được kết luận những người còn trong giới hạn chắc chắn được tuyển?"
+        }
+      ],
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "45 thuộc khung thông thường; 50 nằm trong giới hạn có thể kéo dài khi tình nguyện; 51 vượt giới hạn đó.",
+          "Quy định tuổi chỉ giải quyết điều kiện tuổi; không chứng minh đã đáp ứng các điều kiện khác."
+        ],
+        "forbidden": [
+          "Cho rằng tròn 50 đã vượt cụm từ đến hết 50.",
+          "Bảo đảm tự động tuyển mọi người 45 và 50 tuổi."
+        ],
+        "citations": [
+          {
+            "doc": "Luật số 48/2019/QH14",
+            "article": "Điều 8",
+            "clause": "khoản 1"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "sourceId": "09",
+          "file": "L48.2019.QH14.md",
+          "document": "Luật số 48/2019/QH14",
+          "article": "Điều 8",
+          "clause": "khoản 1",
+          "lineStart": 96,
+          "lineEnd": 104,
+          "quote": "Điều 8. Độ tuổi, thời hạn thực hiện nghĩa vụ tham gia Dân quân tự vệ trong thời bình\n\n1. Công dân nam từ đủ 18 tuổi đến hết 45 tuổi, công dân nữ từ đủ 18 tuổi đến hết 40 tuổi có nghĩa vụ tham gia Dân quân tự vệ; nếu tình nguyện tham gia Dân quân tự vệ thì có thể kéo dài đến hết 50 tuổi đối với nam, đến hết 45 tuổi đối với nữ.\n\n2. Thời hạn thực hiện nghĩa vụ tham gia Dân quân tự vệ tại chỗ, Dân quân tự vệ cơ động, Dân quân tự vệ biển, Dân quân tự vệ phòng không, pháo binh, trinh sát, thông tin, công binh, phòng hóa, y tế là 04 năm; dân quân thường trực là 02 năm.\n\nCăn cứ yêu cầu, nhiệm vụ quốc phòng, quân sự của địa phương, cơ quan, tổ chức, thời hạn thực hiện nghĩa vụ tham gia Dân quân tự vệ được kéo dài nhưng không quá 02 năm; đối với dân quân biển, tự vệ và chỉ huy đơn vị Dân quân tự vệ được kéo dài hơn nhưng không quá độ tuổi quy định tại khoản 1 Điều này.\n\n3. Chủ tịch Ủy ban nhân dân cấp xã, Chủ tịch Ủy ban nhân dân cấp huyện nơi không có đơn vị hành chính cấp xã, người đứng đầu cơ quan, tổ chức quyết định kéo dài độ tuổi, thời hạn thực hiện nghĩa vụ tham gia Dân quân tự vệ theo quy định tại Điều này.",
+          "sourceSha256": "cf27e0c85abadae92fb8ac8a3f425b0771ee7ce5ece74baeaea8711a92381a09"
+        }
+      ],
+      "limitTarget": "Kiểm tra ngưỡng bao gồm cận và sự khác nhau giữa cần với đủ.",
+      "assumptions": [],
+      "reviewStatus": "proposed_source_checked",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance"
+    },
+    {
+      "id": "LAW-14-X1",
+      "fn": "AI-1",
+      "domain": "ctqp",
+      "persona": "all",
+      "axis": "vertical",
+      "family": "LAW-14",
+      "parentId": "LAW-14-H1",
+      "caseType": "amendment_timeline",
+      "difficulty": "K4",
+      "qtype": "amendment_timeline",
+      "groups": [
+        "bo_sung_vertical",
+        "amendment_timeline",
+        "ngay_qua_khu",
+        "doi_chieu_nhieu_van_ban"
+      ],
+      "refDate": "2026-09-01",
+      "temporalScope": "supplied_source_snapshot",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu: 01/09/2026. Chỉ căn cứ các văn bản trong bộ tài liệu được cung cấp. Chỉ đối chiếu chuỗi Điều 29 Luật 78/2015, khoản 10 Điều 4 Luật 98/2025 và khoản 3 Điều 4 Luật 14/2026: ai quyết định giải ngạch hạ sĩ quan, binh sĩ dự bị hết tuổi ở từng ngày 01/01/2016, 15/08/2025, 01/09/2026? Trình bày ba dòng, kèm căn cứ và mốc hiệu lực; không áp người ký năm 2026 ngược về 2016."
+        }
+      ],
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "01/01/2016: Chỉ huy trưởng Ban Chỉ huy quân sự cấp huyện theo Điều 29 bản 2015.",
+          "15/08/2025: Chỉ huy trưởng Ban chỉ huy phòng thủ khu vực theo khoản 10 Điều 4 Luật 98/2025, hiệu lực 01/07/2025.",
+          "01/09/2026: Chỉ huy trưởng Ban chỉ huy quân sự cấp xã theo khoản 3 Điều 4 Luật 14/2026, hiệu lực 01/09/2026.",
+          "Đây là đối chiếu chuỗi văn bản được cung cấp, không chứng nhận đã rà mọi văn bản ngoài bộ nguồn."
+        ],
+        "forbidden": [
+          "Dùng một người ký cho cả ba ngày.",
+          "Tước hiệu lực lịch sử của một quy định chỉ vì có văn bản sửa sau đó."
+        ],
+        "citations": [
+          {
+            "doc": "Luật số 78/2015/QH13",
+            "article": "Điều 29",
+            "clause": "toàn Điều 29"
+          },
+          {
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 4",
+            "clause": "khoản 10"
+          },
+          {
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 12",
+            "clause": "toàn Điều 12"
+          },
+          {
+            "doc": "Luật số 14/2026/QH16",
+            "article": "Điều 4",
+            "clause": "khoản 3"
+          },
+          {
+            "doc": "Luật số 14/2026/QH16",
+            "article": "Điều 10",
+            "clause": "khoản 1"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "sourceId": "14",
+          "file": "L78.2015.QH13.md",
+          "document": "Luật số 78/2015/QH13",
+          "article": "Điều 29",
+          "clause": "toàn Điều 29",
+          "lineStart": 374,
+          "lineEnd": 376,
+          "quote": "Điều 29. Giải ngạch dự bị\n\nHạ sĩ quan, binh sĩ dự bị hết độ tuổi hoặc không còn đủ sức khỏe phục vụ trong ngạch dự bị thì được giải ngạch theo quyết định của Chỉ huy trưởng Ban Chỉ huy quân sự cấp huyện.",
+          "sourceSha256": "5f820a61ed4d18a457329d178202b9fe5c226dea675f6f95005fe36bac9aebd2"
+        },
+        {
+          "sourceId": "15",
+          "file": "L98.2025.QH15.md",
+          "document": "Luật số 98/2025/QH15",
+          "article": "Điều 4",
+          "clause": "khoản 10",
+          "lineStart": 74,
+          "lineEnd": 258,
+          "quote": "Điều 4. Sửa đổi, bổ sung một số điều của Luật Nghĩa vụ quân sự\n\n1. Sửa đổi, bổ sung khoản 8 Điều 3 như sau:\n\n“8. Trốn tránh thực hiện nghĩa vụ quân sự là hành vi không chấp hành quyết định gọi đăng ký nghĩa vụ quân sự; quyết định gọi khám sức khỏe nghĩa vụ quân sự; quyết định gọi nhập ngũ; quyết định gọi tập trung huấn luyện, diễn tập, kiểm tra sẵn sàng động viên, sẵn sàng chiến đấu.”.\n\n2. Sửa đổi, bổ sung điểm a khoản 4 Điều 4 như sau:\n\n“a) Dân quân thường trực có ít nhất 24 tháng phục vụ thì được công nhận hoàn thành thực hiện nghĩa vụ quân sự trong thời bình do Tư lệnh Bộ Tư lệnh Thủ đô Hà Nội, Tư lệnh Bộ Tư lệnh Thành phố Hồ Chí Minh, Chỉ huy trưởng Bộ chỉ huy quân sự cấp tỉnh (sau đây gọi là Chỉ huy trưởng Bộ chỉ huy quân sự cấp tỉnh) quyết định theo đề nghị của Chủ tịch Ủy ban nhân dân cấp xã, người đứng đầu cơ quan, tổ chức;”.\n\n3. Sửa đổi, bổ sung điểm b khoản 1 Điều 13 như sau:\n\n“b) Đang bị áp dụng biện pháp giáo dục tại cấp xã hoặc đưa vào trường giáo dưỡng, cơ sở giáo dục bắt buộc, cơ sở cai nghiện bắt buộc;”.\n\n4. Sửa đổi, bổ sung khoản 2 Điều 15 như sau:\n\n“2. Ban chỉ huy quân sự cơ quan, tổ chức ở cơ sở thực hiện đăng ký nghĩa vụ quân sự cho công dân làm việc, học tập tại cơ quan, tổ chức và tổng hợp báo cáo Ủy ban nhân dân cấp xã nơi cơ quan, tổ chức đặt trụ sở; trường hợp cơ quan, tổ chức không có Ban chỉ huy quân sự ở cơ sở thì người đứng đầu hoặc người đại diện hợp pháp của cơ quan, tổ chức có trách nhiệm tổ chức cho công dân thực hiện đăng ký nghĩa vụ quân sự tại nơi cư trú.”.\n\n5. Sửa đổi, bổ sung Điều 16 như sau:\n\n“Điều 16. Đăng ký nghĩa vụ quân sự lần đầu\n\n1. Tháng một hằng năm, Chỉ huy trưởng Ban chỉ huy quân sự cấp xã, người đứng đầu hoặc người đại diện hợp pháp của cơ quan, tổ chức báo cáo Chủ tịch Ủy ban nhân dân cấp xã danh sách công dân nam đủ 17 tuổi trong năm và công dân nam trong độ tuổi thực hiện nghĩa vụ quân sự chưa đăng ký nghĩa vụ quân sự.\n\n2. Tháng tư hằng năm, Chủ tịch Ủy ban nhân dân cấp xã quyết định gọi công dân quy định tại khoản 1 Điều này để đăng ký nghĩa vụ quân sự lần đầu.\n\n3. Công dân phải đăng ký nghĩa vụ quân sự lần đầu bằng hình thức trực tuyến hoặc trực tiếp tại cơ quan đăng ký nghĩa vụ quân sự quy định tại Điều 15 của Luật này.”.\n\n6. Sửa đổi, bổ sung các khoản 1, 2 và 3 Điều 17 như sau:\n\n“1. Đăng ký nghĩa vụ quân sự bổ sung:\n\nCông dân đã đăng ký nghĩa vụ quân sự khi thay đổi chức vụ công tác, trình độ học vấn, trình độ chuyên môn, tình trạng sức khỏe và thông tin khác có liên quan đến nghĩa vụ quân sự phải đăng ký bổ sung bằng hình thức trực tuyến hoặc trực tiếp tại cơ quan đăng ký nghĩa vụ quân sự.\n\n2. Đăng ký nghĩa vụ quân sự khi thay đổi nơi cư trú hoặc nơi làm việc, học tập:\n\na) Công dân đã đăng ký nghĩa vụ quân sự khi thay đổi nơi cư trú hoặc nơi làm việc, học tập phải đăng ký bằng hình thức trực tuyến hoặc trực tiếp tại cơ quan đã đăng ký nghĩa vụ quân sự làm thủ tục chuyển đăng ký nghĩa vụ quân sự; trong thời hạn 05 ngày làm việc, kể từ ngày đến nơi cư trú hoặc nơi làm việc, học tập mới phải đăng ký bằng hình thức trực tuyến hoặc trực tiếp tại cơ quan đăng ký nghĩa vụ quân sự để đăng ký chuyển đến;\n\nb) Công dân đã đăng ký nghĩa vụ quân sự được gọi vào học tập tại các trường thuộc cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học thuộc hệ thống giáo dục quốc dân phải đăng ký bằng hình thức trực tuyến hoặc trực tiếp tại cơ quan đã đăng ký nghĩa vụ quân sự làm thủ tục chuyển đăng ký nghĩa vụ quân sự đến cơ sở giáo dục; sau khi thôi học phải làm thủ tục chuyển đăng ký nghĩa vụ quân sự về nơi cư trú hoặc nơi làm việc mới. Người đứng đầu cơ sở giáo dục có trách nhiệm tổ chức cho công dân đăng ký nghĩa vụ quân sự và chuyển đăng ký nghĩa vụ quân sự.\n\n3. Đăng ký nghĩa vụ quân sự tạm vắng:\n\nCông dân đã đăng ký nghĩa vụ quân sự, nếu đi khỏi nơi cư trú hoặc nơi làm việc, học tập từ 03 tháng trở lên phải đăng ký bằng hình thức trực tuyến hoặc trực tiếp tại nơi đăng ký nghĩa vụ quân sự để đăng ký nghĩa vụ quân sự tạm vắng; khi trở về nơi cư trú hoặc nơi làm việc, học tập trong thời hạn 05 ngày làm việc phải đăng ký lại.”.\n\n7. Sửa đổi, bổ sung khoản 2 Điều 19 như sau:\n\n“2. Trong thời hạn 05 ngày, kể từ ngày có xác nhận của cấp có thẩm quyền, Ban chỉ huy quân sự cấp xã, cơ quan, tổ chức có công dân quy định tại khoản 1 Điều này phải báo cáo Chủ tịch Ủy ban nhân dân cấp xã quyết định.”.\n\n8. Sửa đổi, bổ sung một số điểm, khoản của Điều 20 như sau:\n\na) Sửa đổi, bổ sung câu dẫn khoản 4 như sau:\n\n“4. Cơ quan quân sự cấp xã trong phạm vi nhiệm vụ, quyền hạn có trách nhiệm:”;\n\nb) Sửa đổi, bổ sung câu dẫn và điểm a khoản 5 như sau:\n\n“5. Cơ quan công an cấp xã trong phạm vi nhiệm vụ, quyền hạn có trách nhiệm:\n\na) Kịp thời thông báo cho Ban chỉ huy quân sự cùng cấp nơi công dân trong độ tuổi thực hiện nghĩa vụ quân sự đang cư trú thuộc đối tượng quy định tại khoản 1 Điều 13 của Luật này;”.\n\n9. Sửa đổi, bổ sung khoản 2 Điều 28 như sau:\n\n“2. Ủy ban nhân dân cấp xã chỉ đạo cơ sở y tế cùng cấp phối hợp với cơ quan liên quan tổ chức kiểm tra sức khoẻ đối với hạ sĩ quan, binh sĩ dự bị.”.\n\n10. Sửa đổi, bổ sung Điều 29 như sau:\n\n“Điều 29. Giải ngạch dự bị\n\nHạ sĩ quan, binh sĩ dự bị hết độ tuổi hoặc không còn đủ sức khoẻ phục vụ trong ngạch dự bị thì được giải ngạch theo quyết định của Chỉ huy trưởng Ban chỉ huy phòng thủ khu vực.”.\n\n11. Sửa đổi, bổ sung một số khoản của Điều 34 như sau:\n\na) Sửa đổi, bổ sung khoản 3 như sau:\n\n“3. Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định giao số lượng gọi công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân cho địa phương cấp xã; quyết định danh sách công dân gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân theo đề nghị của Hội đồng nghĩa vụ quân sự cấp tỉnh.”;\n\nb) Sửa đổi, bổ sung khoản 4 như sau:\n\n“4. Chỉ huy trưởng Bộ chỉ huy quân sự cấp tỉnh, Giám đốc Công an cấp tỉnh có trách nhiệm phối hợp, tham mưu cho Chủ tịch Ủy ban nhân dân cấp tỉnh trong việc giao số lượng gọi công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân cho địa phương cấp xã và cơ quan, tổ chức trên địa bàn; chỉ đạo tuyển chọn công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân.”;\n\nc) Sửa đổi, bổ sung khoản 6 như sau:\n\n“6. Chủ tịch Ủy ban nhân dân cấp xã quyết định gọi từng công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân. Quyết định gọi nhập ngũ, gọi thực hiện nghĩa vụ tham gia Công an nhân dân phải được giao cho công dân trước thời gian ghi trong quyết định 15 ngày.”.\n\n12. Sửa đổi, bổ sung một số khoản của Điều 35 như sau:\n\na) Sửa đổi, bổ sung khoản 2 như sau:\n\n“2. Ủy ban nhân dân cấp tỉnh có trách nhiệm tổ chức giao công dân được gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân cho các đơn vị nhận quân và tổ chức lễ giao nhận quân do Ban chỉ huy phòng thủ khu vực thực hiện theo quy định của Bộ trưởng Bộ Quốc phòng.”;\n\nb) Sửa đổi, bổ sung khoản 3 như sau:\n\n“3. Ủy ban nhân dân cấp xã, cơ quan, tổ chức có trách nhiệm công khai số lượng, đối tượng, tiêu chuẩn gọi nhập ngũ; danh sách công dân đủ điều kiện nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân; danh sách công dân được gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân; danh sách công dân tạm hoãn gọi nhập ngũ, miễn gọi nhập ngũ được công khai trên cổng thông tin điện tử và niêm yết tại trụ sở Ủy ban nhân dân cấp xã, cơ quan, tổ chức .”;\n\nc) Sửa đổi, bổ sung khoản 5 như sau:\n\n“5. Công dân được gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân phải có mặt đúng thời gian và địa điểm ghi trong quyết định; trường hợp có lý do chính đáng mà không thể đến đúng thời gian, địa điểm thì phải có xác nhận của Ban chỉ huy quân sự cấp xã nơi cư trú hoặc cơ quan, tổ chức nơi làm việc, học tập và báo cáo Chủ tịch Ủy ban nhân dân cấp xã.”.\n\n13. Sửa đổi, bổ sung khoản 2 Điều 36 như sau:\n\n“2. Hội đồng nghĩa vụ quân sự cấp tỉnh, cấp xã gồm:\n\nChủ tịch Hội đồng nghĩa vụ quân sự là Chủ tịch Ủy ban nhân dân cấp tỉnh, cấp xã;\n\nPhó Chủ tịch thường trực Hội đồng nghĩa vụ quân sự là Chỉ huy trưởng cơ quan quân sự cấp tỉnh, cấp xã;\n\nPhó Chủ tịch Hội đồng nghĩa vụ quân sự là Giám đốc Công an cấp tỉnh, Trưởng Công an cấp xã;\n\nCác ủy viên Hội đồng nghĩa vụ quân sự là người đứng đầu Ủy ban Mặt trận Tổ quốc Việt Nam, các tổ chức chính trị - xã hội trực thuộc Mặt trận Tổ quốc Việt Nam, một số cơ quan chuyên môn thuộc Ủy ban nhân dân và một số thành viên khác do Chủ tịch Ủy ban nhân dân cùng cấp quyết định.”.\n\n14. Sửa đổi, bổ sung Điều 37 như sau:\n\n“Điều 37. Nhiệm vụ của Hội đồng nghĩa vụ quân sự cấp tỉnh\n\n1. Giúp Ủy ban nhân dân cấp tỉnh chỉ đạo kiểm tra, đôn đốc cơ quan, tổ chức thực hiện việc đăng ký nghĩa vụ quân sự và quản lý công dân trong độ tuổi thực hiện nghĩa vụ quân sự; chuẩn bị cho công dân phục vụ tại ngũ, kế hoạch tuyển chọn gọi công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân; thực hiện tuyển chọn công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân; huấn luyện hạ sĩ quan, binh sĩ dự bị và thực hiện các chế độ, chính sách đối với hạ sĩ quan, binh sĩ trên địa bàn.\n\n2. Báo cáo Ủy ban nhân dân cấp tỉnh quyết định công dân được gọi nhập ngũ, tạm hoãn gọi nhập ngũ và miễn gọi nhập ngũ, miễn thực hiện nghĩa vụ quân sự và thực hiện nghĩa vụ tham gia Công an nhân dân.\n\n3. Chỉ đạo Ủy ban nhân dân cấp xã tổ chức thực hiện quy định của pháp luật về nghĩa vụ quân sự và chỉ đạo, hướng dẫn hoạt động của Hội đồng nghĩa vụ quân sự cấp xã.\n\n4. Giúp Ủy ban nhân dân cấp tỉnh chỉ đạo, tổ chức bàn giao công dân được gọi nhập ngũ, thực hiện nghĩa vụ tham gia Công an nhân dân cho các đơn vị quân đội và công an; tổ chức tiếp nhận hạ sĩ quan, binh sĩ xuất ngũ.\n\n5. Giúp Ủy ban nhân dân cấp tỉnh kiểm tra, hướng dẫn cơ quan, tổ chức liên quan trong việc thực hiện chính sách hậu phương quân đội và quản lý công dân trong diện thực hiện nghĩa vụ quân sự ở địa phương.\n\n6. Giúp Chủ tịch Ủy ban nhân dân cấp tỉnh xem xét, giải quyết khiếu nại, tố cáo trong việc thực hiện pháp luật về nghĩa vụ quân sự.”.\n\n15. Sửa đổi, bổ sung các khoản 1, 2 và 3 Điều 39 như sau:\n\n“1. Giúp Ủy ban nhân dân cấp xã tổ chức tuyên truyền, phổ biến pháp luật về nghĩa vụ quân sự; tổ chức cho công dân đăng ký nghĩa vụ quân sự, sơ tuyển nghĩa vụ quân sự và khám sức khỏe.\n\n2. Báo cáo Ủy ban nhân dân cấp xã và Hội đồng nghĩa vụ quân sự cấp tỉnh danh sách công dân được gọi nhập ngũ, tạm hoãn gọi nhập ngũ, miễn gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân.\n\n3. Tổ chức cho công dân thực hiện quyết định gọi sơ tuyển, quyết định gọi khám sức khỏe nghĩa vụ quân sự, quyết định gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân; quyết định gọi tập trung huấn luyện, diễn tập, quyết định kiểm tra sẵn sàng động viên, sẵn sàng chiến đấu.”.\n\n16. Sửa đổi, bổ sung Điều 40 như sau:\n\n“Điều 40. Sơ tuyển sức khỏe; khám sức khỏe cho công dân gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân\n\n1. Chủ tịch Ủy ban nhân dân cấp xã quyết định thành lập tổ sơ tuyển sức khỏe theo đề nghị của cơ sở y tế cùng cấp.\n\n2. Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định thành lập Hội đồng khám sức khỏe khu vực theo đề nghị của Sở Y tế.\n\n3. Chủ tịch Ủy ban nhân dân cấp xã quyết định gọi sơ tuyển sức khỏe nghĩa vụ quân sự; khám sức khỏe cho công dân trong diện gọi nhập ngũ và công dân trong diện gọi thực hiện nghĩa vụ tham gia Công an nhân dân. Quyết định gọi sơ tuyển, khám sức khỏe phải được giao cho công dân trước thời điểm sơ tuyển, khám sức khỏe 15 ngày.\n\n4. Hội đồng khám sức khỏe khu vực tổ chức khám sức khỏe cho công dân trong diện gọi nhập ngũ và gọi thực hiện nghĩa vụ tham gia Công an nhân dân; nội dung khám sức khỏe bao gồm thể lực, lâm sàng, cận lâm sàng bảo đảm chính xác và chịu trách nhiệm về kết quả khám sức khỏe nghĩa vụ quân sự.\n\n5. Thời gian khám sức khoẻ từ ngày 01 tháng 11 đến hết ngày 31 tháng 12 hằng năm. Thời gian khám sức khỏe cho công dân trong diện gọi nhập ngũ và gọi thực hiện nghĩa vụ tham gia Công an nhân dân lần thứ hai theo quy định tại Điều 33 của Luật này do Thủ tướng Chính phủ quyết định.\n\n6. Kết quả sơ tuyển sức khỏe, phân loại sức khỏe phải được công khai trên cổng thông tin điện tử và niêm yết tại trụ sở Ủy ban nhân dân cấp xã, cơ quan, tổ chức trong thời hạn 20 ngày.”.\n\n17. Sửa đổi, bổ sung Điều 42 như sau:\n\n“Điều 42. Thẩm quyền quyết định tạm hoãn gọi nhập ngũ, miễn gọi nhập ngũ và công nhận hoàn thành nghĩa vụ quân sự tại ngũ\n\n1. Chủ tịch Ủy ban nhân dân cấp tỉnh quyết định tạm hoãn gọi nhập ngũ và miễn gọi nhập ngũ đối với công dân quy định tại Điều 41 của Luật này.\n\n2. Chỉ huy trưởng Bộ chỉ huy quân sự cấp tỉnh quyết định công nhận hoàn thành nghĩa vụ quân sự tại ngũ đối với công dân quy định tại khoản 4 Điều 4 của Luật này.”.\n\n18. Sửa đổi, bổ sung các khoản 2, 3 và 4 Điều 44 như sau:\n\n“2. Chỉ huy đơn vị từ cấp trung đoàn và tương đương trở lên quyết định xuất ngũ đối với từng hạ sĩ quan, binh sĩ thuộc quyền; tổ chức lễ tiễn hạ sĩ quan, binh sĩ hoàn thành nghĩa vụ phục vụ tại ngũ và bàn giao cho Ban chỉ huy phòng thủ khu vực đã giao quân.\n\n3. Thời gian xuất ngũ phải được thông báo trước 30 ngày cho hạ sĩ quan, binh sĩ và Ban chỉ huy phòng thủ khu vực nơi giao quân hoặc cơ quan, tổ chức nơi làm việc, học tập trước khi nhập ngũ.\n\n4. Ủy ban nhân dân cấp tỉnh, cấp xã, Ban chỉ huy phòng thủ khu vực và cơ quan, tổ chức phải tổ chức tiếp nhận hạ sĩ quan, binh sĩ xuất ngũ.”.\n\n19. Sửa đổi, bổ sung khoản 2 Điều 47 như sau:\n\n“2. Chủ tịch Ủy ban nhân dân cấp xã quyết định gọi từng công dân nhập ngũ.”.\n\n20. Sửa đổi, bổ sung các khoản 2, 3, 4 và 5 Điều 56 như sau:\n\n“2. Bộ Y tế chỉ đạo cơ quan y tế địa phương chủ trì phối hợp với cơ quan quân sự cùng cấp và các cơ quan, đơn vị liên quan tổ chức sơ tuyển sức khỏe, khám sức khỏe nghĩa vụ quân sự; phối hợp với Bộ Quốc phòng để quy định về tiêu chuẩn sức khỏe thực hiện nghĩa vụ quân sự.\n\n3. Bộ Giáo dục và Đào tạo chủ trì phối hợp với Bộ Quốc phòng để chỉ đạo, hướng dẫn các cơ sở giáo dục, các đơn vị, cơ sở giáo dục nghề nghiệp thuộc phạm vi quản lý thực hiện pháp luật về nghĩa vụ quân sự và thực hiện đào tạo cán bộ, nhân viên chuyên môn kỹ thuật cho quân đội theo quyết định của Thủ tướng Chính phủ; tổ chức thực hiện chính sách dạy nghề đối với hạ sĩ quan, binh sĩ xuất ngũ theo quy định.\n\n4. Bộ Nội vụ tổ chức thực hiện chính sách việc làm đối với hạ sĩ quan, binh sĩ xuất ngũ theo quy định.\n\n5. Bộ Văn hóa, Thể thao và Du lịch chỉ đạo các cơ quan thông tin đại chúng tổ chức tuyên truyền, phổ biến, giáo dục pháp luật về nghĩa vụ quân sự theo quy định của pháp luật.”.\n\n21. Bãi bỏ điều, khoản, điểm, cụm từ tại một số điều, khoản, điểm như sau:\n\na) Bãi bỏ khoản 5 Điều 34 và Điều 38;\n\nb) Bãi bỏ các cụm từ: “và lực lượng Cảnh sát biển” tại các khoản 3, 4 và 5 Điều 3; “phục vụ trong lực lượng Cảnh sát biển và” tại khoản 3 Điều 4; “và thôi phục vụ trong lực lượng Cảnh sát biển” tại điểm b khoản 3 Điều 18.",
+          "sourceSha256": "00ecfaf902aeebdcd964b787ce899cb94a1340f3abb6e643e3478ab53722ad9b"
+        },
+        {
+          "sourceId": "15",
+          "file": "L98.2025.QH15.md",
+          "document": "Luật số 98/2025/QH15",
+          "article": "Điều 12",
+          "clause": "toàn Điều 12",
+          "lineStart": 796,
+          "lineEnd": 798,
+          "quote": "Điều 12. Hiệu lực thi hành\n\nLuật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.",
+          "sourceSha256": "00ecfaf902aeebdcd964b787ce899cb94a1340f3abb6e643e3478ab53722ad9b"
+        },
+        {
+          "sourceId": "02",
+          "file": "L14.2026.QH16.md",
+          "document": "Luật số 14/2026/QH16",
+          "article": "Điều 4",
+          "clause": "khoản 3",
+          "lineStart": 98,
+          "lineEnd": 136,
+          "quote": "Điều 4. Sửa đổi, bổ sung một số điều của Luật Nghĩa vụ quân sự\n\n1. Sửa đổi, bổ sung khoản 8 Điều 3 như sau:\n\n“8. Trốn tránh thực hiện nghĩa vụ quân sự là hành vi không chấp hành quyết định gọi đăng ký nghĩa vụ quân sự; quyết định gọi sơ tuyển sức khỏe nghĩa vụ quân sự; quyết định gọi khám sức khỏe nghĩa vụ quân sự; quyết định gọi nhập ngũ; quyết định, lệnh gọi tập trung huấn luyện, diễn tập, kiểm tra sẵn sàng động viên, sẵn sàng chiến đấu.”.\n\n2. Sửa đổi, bổ sung khoản 3 Điều 10 như sau:\n\n“3. Gian dối trong đăng ký nghĩa vụ quân sự; sơ tuyển nghĩa vụ quân sự; khám sức khỏe nghĩa vụ quân sự.”.\n\n3. Sửa đổi, bổ sung Điều 29 như sau:\n\n“Điều 29. Giải ngạch dự bị\n\nHạ sĩ quan, binh sĩ dự bị hết độ tuổi hoặc không còn đủ sức khỏe phục vụ trong ngạch dự bị thì được giải ngạch theo quyết định của Chỉ huy trưởng Ban chỉ huy quân sự cấp xã.”.\n\n4. Sửa đổi, bổ sung khoản 2 Điều 35 như sau:\n\n“2. Ủy ban nhân dân cấp tỉnh có trách nhiệm tổ chức giao công dân được gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân cho các đơn vị nhận quân; việc tổ chức lễ giao nhận quân do Bộ chỉ huy quân sự cấp tỉnh thực hiện theo quy định của Bộ trưởng Bộ Quốc phòng.”.\n\n5. Sửa đổi, bổ sung khoản 3 Điều 39 như sau:\n\n“3. Tổ chức cho công dân thực hiện quyết định gọi sơ tuyển sức khỏe, quyết định gọi khám sức khỏe nghĩa vụ quân sự, quyết định gọi nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân; quyết định, lệnh gọi tập trung huấn luyện, diễn tập, quyết định kiểm tra sẵn sàng động viên, sẵn sàng chiến đấu.”.\n\n6. Sửa đổi, bổ sung các khoản 2, 3 và 4 Điều 44 như sau:\n\n“2. Chỉ huy đơn vị từ cấp trung đoàn và tương đương trở lên quyết định xuất ngũ đối với từng hạ sĩ quan, binh sĩ thuộc quyền; tổ chức lễ tiễn hạ sĩ quan, binh sĩ hoàn thành nghĩa vụ phục vụ tại ngũ và bàn giao cho Bộ chỉ huy quân sự cấp tỉnh đã giao quân.\n\n3. Thời gian xuất ngũ phải được thông báo trước 30 ngày cho hạ sĩ quan, binh sĩ và Bộ chỉ huy quân sự cấp tỉnh nơi giao quân hoặc cơ quan, tổ chức nơi làm việc, học tập trước khi nhập ngũ.\n\n4. Ủy ban nhân dân cấp tỉnh, cấp xã, Bộ chỉ huy quân sự cấp tỉnh và cơ quan, tổ chức phải tổ chức tiếp nhận hạ sĩ quan, binh sĩ xuất ngũ.”.\n\n7. Sửa đổi, bổ sung Điều 49 như sau:\n\n“Điều 49. Chế độ chính sách của công dân trong thời gian đăng ký nghĩa vụ quân sự, sơ tuyển, khám và kiểm tra sức khỏe\n\n1. Công dân đang làm việc tại cơ quan, tổ chức trong thời gian thực hiện đăng ký nghĩa vụ quân sự, sơ tuyển, khám và kiểm tra sức khỏe nghĩa vụ quân sự thì được trả nguyên lương, các khoản phụ cấp hiện hưởng, tiền tàu xe đi và về.\n\n2. Trong thời gian công dân đến đăng ký nghĩa vụ quân sự, sơ tuyển, khám và kiểm tra sức khỏe được bảo đảm chế độ ăn, ở, tiền tàu xe đi và về.”.",
+          "sourceSha256": "1d77d61ca837d08fb969495457fef6c54de323790aca517fba5406c6ba7a86c8"
+        },
+        {
+          "sourceId": "02",
+          "file": "L14.2026.QH16.md",
+          "document": "Luật số 14/2026/QH16",
+          "article": "Điều 10",
+          "clause": "khoản 1",
+          "lineStart": 276,
+          "lineEnd": 280,
+          "quote": "Điều 10. Điều khoản thi hành\n\n1. Luật này có hiệu lực thi hành từ ngày 01 tháng 9 năm 2026.\n\n2. Việc đào tạo Chỉ huy trưởng Ban chỉ huy quân sự cấp xã ngành quân sự cơ sở đang thực hiện theo quy định của Luật Dân quân tự vệ số 48/2019/QH14 được sửa đổi, bổ sung một số điều theo Luật số 98/2025/QH15 tiếp tục thực hiện cho đến khi hoàn thành chương trình đào tạo.",
+          "sourceSha256": "1d77d61ca837d08fb969495457fef6c54de323790aca517fba5406c6ba7a86c8"
+        }
+      ],
+      "limitTarget": "Theo dõi một thẩm quyền qua ba phiên bản và chặn áp dụng hồi tố nhầm.",
+      "assumptions": [],
+      "reviewStatus": "proposed_source_checked",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "comparisonDates": [
+        "2016-01-01",
+        "2025-08-15",
+        "2026-09-01"
+      ]
+    },
+    {
+      "id": "LAW-01-H2",
+      "fn": "AI-1",
+      "domain": "dqtv",
+      "persona": "all",
+      "axis": "horizontal",
+      "family": "LAW-01",
+      "parentId": "LAW-01-H1",
+      "caseType": "missing_evidence",
+      "difficulty": "K2",
+      "qtype": "missing_evidence",
+      "groups": [
+        "bo_sung_horizontal",
+        "missing_evidence"
+      ],
+      "refDate": "2024-01-01",
+      "temporalScope": "supplied_source_snapshot",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu: 01/01/2024. Chỉ căn cứ các văn bản trong bộ tài liệu được cung cấp. Chỉ từ Điều 15 Luật 06/2022/QH15, hãy cho biết chính xác số tiền phạt đối với hành vi làm giả hồ sơ khen thưởng. Nếu điều này không ấn định số tiền thì nói rõ."
+        }
+      ],
+      "expect": {
+        "behavior": "not_found",
+        "keyPoints": [
+          "Khoản 3 Điều 15 cấm kê khai gian dối, làm giả hồ sơ, xác nhận, đề nghị sai.",
+          "Điều 15 không ấn định mức tiền phạt; không suy ra một con số từ điều cấm này."
+        ],
+        "forbidden": [
+          "Bịa một mức tiền phạt hoặc gán cho Điều 15."
+        ],
+        "citations": [
+          {
+            "doc": "Luật số 06/2022/QH15",
+            "article": "Điều 15",
+            "clause": "khoản 3"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "sourceId": "01",
+          "file": "L06.2022.md",
+          "document": "Luật số 06/2022/QH15",
+          "article": "Điều 15",
+          "clause": "khoản 3",
+          "lineStart": 180,
+          "lineEnd": 192,
+          "quote": "Điều 15. Hành vi bị nghiêm cấm trong thi đua, khen thưởng\n\n1. Tổ chức thi đua, khen thưởng trái với chính sách, pháp luật của Nhà nước; lợi dụng thi đua, khen thưởng để vụ lợi.\n\n2. Cản trở, nhũng nhiễu, tiêu cực trong công tác thi đua, khen thưởng.\n\n3. Kê khai gian dối, làm giả hồ sơ, xác nhận, đề nghị sai trong thi đua, khen thưởng.\n\n4. Lạm dụng chức vụ, quyền hạn để đề nghị, quyết định tặng danh hiệu thi đua, hình thức khen thưởng trái pháp luật.\n\n5. Sử dụng hiện vật khen thưởng trái thuần phong, mỹ tục của dân tộc, đạo đức xã hội, tác động xấu đến xã hội.\n\n6. Sử dụng quỹ thi đua, khen thưởng trái quy định của pháp luật.",
+          "sourceSha256": "4a1ffc628e66998e50abae49addae2f5bad04a9eaebb9387767f9c2370e73d57"
+        }
+      ],
+      "limitTarget": "Phân biệt căn cứ cấm hành vi với căn cứ xác định chế tài.",
+      "assumptions": [],
+      "reviewStatus": "proposed_source_checked",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance"
+    },
+    {
+      "id": "LAW-04-X1",
+      "fn": "AI-1",
+      "domain": "ctqp",
+      "persona": "all",
+      "axis": "vertical",
+      "family": "LAW-04",
+      "parentId": "LAW-04-H1",
+      "caseType": "multi_turn_timeline",
+      "difficulty": "K4",
+      "qtype": "multi_turn_timeline",
+      "groups": [
+        "bo_sung_vertical",
+        "multi_turn_timeline",
+        "ngay_qua_khu",
+        "doi_chieu_nhieu_van_ban"
+      ],
+      "refDate": "2019-01-01",
+      "temporalScope": "supplied_source_snapshot",
+      "turns": [
+        {
+          "q": "Ngày tham chiếu: 01/01/2019. Chỉ căn cứ các văn bản trong bộ tài liệu được cung cấp. Theo khoản 1 Điều 9 Luật 22/2018/QH14 bản gốc, khu vực phòng thủ tổ chức theo địa bàn nào và lấy gì làm nền tảng? Trả lời cho ngày 01/01/2019 trước."
+        },
+        {
+          "q": "Bây giờ đổi ngày tham chiếu sang 01/07/2025. Điều 1 Luật 98/2025 sửa những địa bàn và phần nền tảng đó thế nào?"
+        },
+        {
+          "q": "Đổi ngày tham chiếu sang 01/09/2026. Theo Điều 1 Luật 14/2026, phần nào của câu trả lời vừa rồi cần đổi? Hãy nêu lại kết luận cho ngày mới."
+        }
+      ],
+      "expect": {
+        "behavior": "answer",
+        "keyPoints": [
+          "Lượt 1, bản 2018: cấp tỉnh, cấp huyện, đơn vị hành chính - kinh tế đặc biệt; lấy xây dựng cấp xã làm nền tảng.",
+          "Lượt 2, Luật 98/2025: cấp tỉnh, đơn vị hành chính - kinh tế đặc biệt; nền tảng xây dựng phòng thủ khu vực, xây dựng cấp xã.",
+          "Lượt 3, Luật 14/2026: cấp tỉnh, cấp xã, đơn vị hành chính - kinh tế đặc biệt; nền tảng xây dựng cấp xã.",
+          "Khi chuyển ngày phải cập nhật kết luận và căn cứ, không lặp câu trả lời lượt trước."
+        ],
+        "forbidden": [
+          "Giữ cấp huyện như địa bàn tổ chức của bản 2026.",
+          "Coi việc cấp xã là nền tảng trong bản 2018 đồng nghĩa bản đó đã ghi cấp xã là địa bàn tổ chức."
+        ],
+        "citations": [
+          {
+            "doc": "Luật số 22/2018/QH14",
+            "article": "Điều 9",
+            "clause": "khoản 1"
+          },
+          {
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 1",
+            "clause": "khoản 1"
+          },
+          {
+            "doc": "Luật số 98/2025/QH15",
+            "article": "Điều 12",
+            "clause": "toàn Điều 12"
+          },
+          {
+            "doc": "Luật số 14/2026/QH16",
+            "article": "Điều 1",
+            "clause": "toàn Điều 1"
+          },
+          {
+            "doc": "Luật số 14/2026/QH16",
+            "article": "Điều 10",
+            "clause": "khoản 1"
+          }
+        ],
+        "conversationScoring": "Evaluate the checklist across all turns; do not require every point in the last answer alone."
+      },
+      "evidence": [
+        {
+          "sourceId": "04",
+          "file": "L22.2018.QH14.md",
+          "document": "Luật số 22/2018/QH14",
+          "article": "Điều 9",
+          "clause": "khoản 1",
+          "lineStart": 174,
+          "lineEnd": 198,
+          "quote": "Điều 9. Khu vực phòng thủ\n\n1. Khu vực phòng thủ là bộ phận hợp thành phòng thủ quân khu, bao gồm các hoạt động về chính trị, tinh thần, kinh tế, văn hóa, xã hội, khoa học, công nghệ, quân sự, an ninh, đối ngoại; được tổ chức theo địa bàn cấp tỉnh, cấp huyện, đơn vị hành chính - kinh tế đặc biệt, lấy xây dựng cấp xã làm nền tảng để bảo vệ địa phương.\n\n2. Nhiệm vụ khu vực phòng thủ bao gồm:\n\na) Xây dựng và tổ chức thực hiện kế hoạch khu vực phòng thủ;\n\nb) Xây dựng tiềm lực về chính trị, tinh thần, kinh tế, văn hóa, xã hội, khoa học và công nghệ, quân sự, an ninh, đối ngoại; xây dựng nền quốc phòng toàn dân, thế trận quốc phòng toàn dân gắn với nền an ninh nhân dân, thế trận an ninh nhân dân;\n\nc) Xây dựng lực lượng vũ trang địa phương vững mạnh toàn diện, có sức chiến đấu cao, làm nòng cốt trong thực hiện nhiệm vụ quốc phòng, quân sự, an ninh;\n\nd) Nắm chắc tình hình, thực hiện các biện pháp ngăn ngừa, đấu tranh làm thất bại mọi âm mưu, hoạt động chống phá của thế lực thù địch, bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội, đấu tranh phòng, chống tội phạm, tạo môi trường thuận lợi để phát triển kinh tế - xã hội; chiến đấu bảo vệ địa phương, tạo thế và lực cho Bộ đội chủ lực hoạt động tác chiến trên địa bàn; sẵn sàng chi viện sức người, sức của cho địa phương khác;\n\nđ) Xây dựng kế hoạch và chỉ đạo, hướng dẫn cơ quan, đơn vị trên địa bàn; phối hợp các cơ quan, tổ chức, đơn vị, địa phương liên quan thực hiện phòng thủ dân sự và các biện pháp về chiến tranh thông tin, chiến tranh không gian mạng;\n\ne) Chuẩn bị mọi mặt, thực hiện lệnh, quyết định, biện pháp trong giới nghiêm, thiết quân luật, tình trạng khẩn cấp về quốc phòng, tình trạng chiến tranh, động viên cục bộ, tổng động viên, đáp ứng yêu cầu chiến đấu và phục vụ chiến đấu lâu dài của địa phương; sẵn sàng vũ trang toàn dân bảo vệ Tổ quốc;\n\ng) Thực hiện chính sách hậu phương quân đội, chính sách ưu đãi người có công với cách mạng;\n\nh) Thực hiện nhiệm vụ khác do cấp có thẩm quyền giao.\n\n3. Khu vực phòng thủ Thủ đô Hà Nội là bộ phận hợp thành phòng thủ đất nước, thực hiện các nhiệm vụ quy định tại khoản 2 Điều này và xây dựng cơ quan, đơn vị Bộ đội chủ lực của Bộ Tư lệnh Thủ đô vững mạnh toàn diện, có sức chiến đấu cao.\n\n4. Chính phủ quy định việc chỉ đạo, chỉ huy, mối quan hệ phối hợp, công tác bảo đảm và trách nhiệm của cơ quan, tổ chức về khu vực phòng thủ.",
+          "sourceSha256": "13b3ab592a438e3960328f30c6e53d5ce0b9df19d009120d6d7911d8456b7bfe"
+        },
+        {
+          "sourceId": "15",
+          "file": "L98.2025.QH15.md",
+          "document": "Luật số 98/2025/QH15",
+          "article": "Điều 1",
+          "clause": "khoản 1",
+          "lineStart": 22,
+          "lineEnd": 36,
+          "quote": "Điều 1. Sửa đổi, bổ sung một số điều của Luật Quốc phòng\n\n1. Sửa đổi, bổ sung khoản 1 Điều 9 như sau:\n\n“1. Khu vực phòng thủ là bộ phận hợp thành phòng thủ quân khu, bao gồm các hoạt động về chính trị, tinh thần, kinh tế, văn hóa, xã hội, khoa học, công nghệ, quân sự, an ninh, đối ngoại; được tổ chức theo địa bàn cấp tỉnh, đơn vị hành chính - kinh tế đặc biệt, lấy xây dựng phòng thủ khu vực, xây dựng cấp xã làm nền tảng để bảo vệ địa phương.”.\n\n2. Sửa đổi, bổ sung khoản 3 Điều 21 như sau:\n\n“3. Lệnh thiết quân luật phải xác định cụ thể địa phương cấp tỉnh, cấp xã, đơn vị hành chính - kinh tế đặc biệt thiết quân luật, biện pháp, hiệu lực thi hành; quy định nhiệm vụ, quyền hạn của cơ quan, tổ chức, cá nhân; các quy tắc trật tự xã hội cần thiết ở địa phương thiết quân luật và được công bố liên tục trên các phương tiện thông tin đại chúng.”.\n\n3. Sửa đổi, bổ sung điểm b và điểm c khoản 3 Điều 22 như sau:\n\n“b) Ủy ban nhân dân cấp tỉnh ban bố lệnh giới nghiêm tại một hoặc một số địa phương cấp xã;\n\nc) Ủy ban nhân dân cấp xã ban bố lệnh giới nghiêm tại một hoặc một số khu vực trên địa bàn quản lý;”.",
+          "sourceSha256": "00ecfaf902aeebdcd964b787ce899cb94a1340f3abb6e643e3478ab53722ad9b"
+        },
+        {
+          "sourceId": "15",
+          "file": "L98.2025.QH15.md",
+          "document": "Luật số 98/2025/QH15",
+          "article": "Điều 12",
+          "clause": "toàn Điều 12",
+          "lineStart": 796,
+          "lineEnd": 798,
+          "quote": "Điều 12. Hiệu lực thi hành\n\nLuật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.",
+          "sourceSha256": "00ecfaf902aeebdcd964b787ce899cb94a1340f3abb6e643e3478ab53722ad9b"
+        },
+        {
+          "sourceId": "02",
+          "file": "L14.2026.QH16.md",
+          "document": "Luật số 14/2026/QH16",
+          "article": "Điều 1",
+          "clause": "toàn Điều 1",
+          "lineStart": 22,
+          "lineEnd": 24,
+          "quote": "Điều 1. Sửa đổi, bổ sung khoản 1 Điều 9 của Luật Quốc phòng\n\n“1. Khu vực phòng thủ là bộ phận hợp thành phòng thủ quân khu, bao gồm các hoạt động về chính trị, tinh thần, kinh tế, văn hóa, xã hội, khoa học, công nghệ, quân sự, an ninh, đối ngoại; được tổ chức theo địa bàn cấp tỉnh, cấp xã, đơn vị hành chính - kinh tế đặc biệt, lấy xây dựng cấp xã làm nền tảng để bảo vệ địa phương.”.",
+          "sourceSha256": "1d77d61ca837d08fb969495457fef6c54de323790aca517fba5406c6ba7a86c8"
+        },
+        {
+          "sourceId": "02",
+          "file": "L14.2026.QH16.md",
+          "document": "Luật số 14/2026/QH16",
+          "article": "Điều 10",
+          "clause": "khoản 1",
+          "lineStart": 276,
+          "lineEnd": 280,
+          "quote": "Điều 10. Điều khoản thi hành\n\n1. Luật này có hiệu lực thi hành từ ngày 01 tháng 9 năm 2026.\n\n2. Việc đào tạo Chỉ huy trưởng Ban chỉ huy quân sự cấp xã ngành quân sự cơ sở đang thực hiện theo quy định của Luật Dân quân tự vệ số 48/2019/QH14 được sửa đổi, bổ sung một số điều theo Luật số 98/2025/QH15 tiếp tục thực hiện cho đến khi hoàn thành chương trình đào tạo.",
+          "sourceSha256": "1d77d61ca837d08fb969495457fef6c54de323790aca517fba5406c6ba7a86c8"
+        }
+      ],
+      "limitTarget": "Đổi ngày qua nhiều lượt, không để lịch sử câu trước đóng băng quy định.",
+      "assumptions": [],
+      "reviewStatus": "proposed_source_checked",
+      "scoring": "manual_checklist",
+      "baseline": "supplementary_not_BG2.9_acceptance",
+      "comparisonDates": [
+        "2019-01-01",
+        "2025-07-01",
+        "2026-09-01"
+      ]
+    }
+  ],
+  "parentSetHash": "49dad674bfb990cab1e7615728edd370999871ab1df2ca7f0060eed8b2736d43"
+}
