@@ -447,6 +447,7 @@
   // ═══ NẠP BỘ CÂU BA (.json) — chuyển giống hệt cong-cu/nhung-bo-cau.py ═══════════════════
   // Lấy câu khung hỏi đáp WEB: AI-1 (chung + trong hồ sơ) và AI-4 trừ vai di động. Bỏ AI-2 (ứng dụng di động), AI-3 (phân loại phản ánh).
   function chuyenBoCau(data) {
+    if (data && !Array.isArray(data.items) && data.bo_du_lieu && Array.isArray(data.chuc_nang)) throw new Error('Đây là báo cáo tổng hợp, không chứa câu hỏi. Hãy chọn tệp bộ câu có mảng «items», ví dụ BG2.9_GD1_bo-cau-hoi.json. AI-2 và AI-3 cần luồng kiểm thử riêng.');
     if (!data || !Array.isArray(data.items)) throw new Error('không thấy mảng «items» — cần tệp JSON bộ câu BA (cùng cấu trúc BG2.9_GD1_bo-cau-hoi.json)');
     const ngay = data.date || '';
     return data.items.filter(x => ['AI-1', 'AI-4'].includes(x.fn) && x.persona !== 'mobile_member').map(x => {
@@ -938,7 +939,7 @@
         <div class="col"><label>Bộ câu đang chọn <select id="c-chonbo"><option value="nhung">BG2.9 — 164 câu web nhúng sẵn</option>${THU_VIEN.map(b => '<option value="' + esc(b.hash) + '">' + esc(b.ten + ' · ' + b.hash.slice(0, 12) + ' · ' + (b.data.status || 'nạp từ tệp')) + '</option>').join('')}</select></label>
           <span class="muted">${esc(BO_CAU_PHIEN_BAN + ' · ' + CAU.length + ' câu · ' + (DU_LIEU_BO.status || 'BG2.9') + ' · SHA-256 ' + BO_CAU_HASH.slice(0, 12))}</span>
           <div class="r"><label class="g" style="padding:4px 8px;border:1px solid #bbb;border-radius:5px;cursor:pointer">⬆ Nạp bộ câu .json<input type="file" id="c-bocau" accept=".json,application/json" style="display:none"></label>${CAU === CAU_NHUNG ? '' : '<button class="g" id="c-bonhung">Về bộ nhúng sẵn</button>'}</div>
-          <div class="muted">Tệp JSON bộ câu của BA (vd BG2.9_GD1_bo-cau-hoi.json, không nhận .xlsx). Lấy câu AI-1, AI-4 cho khung web; bỏ AI-2, AI-3 và vai di động.</div></div>
+          <div class="muted">Chọn JSON bộ câu có mảng items (vd BG2.9_GD1_bo-cau-hoi.json); tệp tổng hợp kết quả không chứa câu hỏi. Chỉ chạy AI-1 và AI-4 trên web; AI-2, AI-3 và vai di động cần công cụ riêng.</div></div>
         <div class="col"><b>Câu hỏi bổ sung về suy luận (đề xuất)</b>
           <div class="r"><label class="g" style="padding:4px 8px;border:1px solid #bbb;border-radius:5px;cursor:pointer">⬆ Nạp bộ câu bổ sung .json<input type="file" id="c-bosung" accept=".json,application/json" style="display:none"></label></div>
           <div class="muted">Chọn tệp 04 - Bộ 66 ca kiểm thử bổ sung.json. Bộ này chưa được duyệt; đáp án và căn cứ cần người có chuyên môn kiểm tra. Nạp sẽ thay bộ câu đang chọn, không gộp vào BG2.9. Không dùng kết quả làm nghiệm thu.</div></div>
@@ -962,7 +963,7 @@
       g('c-xoamau').onclick = () => { ghiMau([]); veThe('cfg'); };
       g('c-bocau').onchange = g('c-bosung').onchange = async e => {
         e.stopPropagation(); const f = e.target.files[0], boSung = e.target.id === 'c-bosung'; if (!f) return;
-        try { const data = JSON.parse(await f.text()); if (boSung && data.schema !== 'dqtv-laws-supplement/1') throw new Error('Cần đúng cấu trúc bộ câu bổ sung dqtv-laws-supplement/1.'); const luu = await napBoCau({ text: async () => JSON.stringify(data) }); veThe('cfg'); root.getElementById('c-msg').textContent = 'Đã nạp ' + CAU.length + ' câu từ ' + f.name + '.' + (luu ? '' : ' Trình duyệt không cho lưu; hãy xuất kết quả trước khi tải lại trang.'); }
+        try { const data = JSON.parse(await f.text()); if (boSung && data.schema !== 'dqtv-laws-supplement/1') throw new Error('Cần đúng cấu trúc bộ câu bổ sung dqtv-laws-supplement/1.'); const luu = await napBoCau({ text: async () => JSON.stringify(data) }); const skipped = data.items.length - CAU.length; veThe('cfg'); root.getElementById('c-msg').textContent = 'Đã nạp ' + CAU.length + ' câu từ ' + f.name + '.' + (skipped ? ' Bỏ qua ' + skipped + ' câu không thuộc luồng hỏi đáp web (AI-2, AI-3 hoặc vai di động / chức năng khác).' : '') + (luu ? '' : ' Trình duyệt không cho lưu; hãy xuất kết quả trước khi tải lại trang.'); }
         catch (x) { root.getElementById('c-msg').textContent = 'Không nạp được ' + f.name + ': ' + x.message; }
       };
       g('c-tlpl').onchange = async e => {
