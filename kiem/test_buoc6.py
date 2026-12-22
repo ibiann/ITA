@@ -35,7 +35,7 @@ assert k1['loi_js'] == 'không' and k2['loi_js'] == 'không'
 assert 'loi_trang_thu' not in k1 and 'loi_trang_thu' not in k2, (k1.get('loi_trang_thu'), k2.get('loi_trang_thu'))
 assert k1['truoc'] == [], 'chưa nạp mà đã có bảng đặc tả'
 assert k1['nut'] == [True, True], 'bảng điều khiển thiếu nút Nạp tệp / Nạp thư mục'
-assert k1['bo_doc'] == ['ho-so', 'quy-cach', 'ho-so-mau', 'loi-da-biet', 'gioi-han-o', 'trang-thai-quy-trinh', 'dac-ta-json-2.1', 'quy-trinh-md', 'v7-tc-csv'], k1['bo_doc']   # bước 7 thêm hai bộ đọc: tài liệu quy trình, TC v7 (CSV); 13b hồ sơ dự án; 13e quy cách giao diện; [GĐ 8] bước 14–16 thêm hồ sơ mẫu, sổ lỗi đã biết, giới hạn ô, trạng thái quy trình
+assert k1['bo_doc'] == ['ho-so', 'quy-cach', 'ho-so-mau', 'loi-da-biet', 'gioi-han-o', 'trang-thai-quy-trinh', 'test-case-h1', 'dac-ta-json-2.1', 'quy-trinh-md', 'v7-tc-csv'], k1['bo_doc']   # bước 7 thêm hai bộ đọc: tài liệu quy trình, TC v7 (CSV); 13b hồ sơ dự án; 13e quy cách giao diện; [GĐ 8] bước 14–16 thêm hồ sơ mẫu, sổ lỗi đã biết, giới hạn ô, trạng thái quy trình
 print('đạt: chưa nạp gì thì không có bảng đặc tả; bảng điều khiển có nút «Nạp tệp», «Nạp thư mục»')
 assert k1['nap']['dung'] == [{'tep': 'mau-thu.json', 'bo_doc': 'dac-ta-json-2.1', 'so_bang': 1}], k1['nap']['dung']
 kn = dict(x.split(': ', 1) for x in k1['nap']['khong_nhan'])

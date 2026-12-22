@@ -32,8 +32,10 @@ const kq = await wB.ita.napTep(files);
 for (let i = 0; i < 6; i++) await ngu(300);
 const B = tomTat(wB.ita.duLieu());
 const sai = [];
+// 21/12: gói DQTV cố ý không kèm bộ TC (v7 đã cũ, H1 chưa nối với màn). Bảng đặc tả ghép từ TC nên cũng không có. Ba mục này: gói phải KHÔNG, nạp thư mục phải có.
+const KHONG_GOI = duAn === 'dqtv' ? ['TC', 'Test case H1', 'Bảng đặc tả (sau ghép)'] : [];
 console.log('Loại dữ liệu'.padEnd(26) + 'Đóng gói sẵn'.padEnd(34) + 'Nạp thư mục');
-for (const k of Object.keys(A)) { const ok = A[k] === B[k]; if (!ok) sai.push(k); console.log((ok ? '  ' : '≠ ') + k.padEnd(24) + String(A[k]).padEnd(34) + B[k]); }
+for (const k of Object.keys(A)) { const ok = KHONG_GOI.includes(k) ? A[k] === 'KHÔNG' && /^có/.test(B[k]) : A[k] === B[k]; if (!ok) sai.push(k); console.log((ok ? '  ' : '≠ ') + k.padEnd(24) + String(A[k]).padEnd(34) + B[k]); }
 const ly = {}; for (const x of kq.khong_nhan) { const r = x.ly_do.replace(/«[^»]*»/g, '«…»'); ly[r] = (ly[r] || 0) + 1; }
 console.log('Nạp thư mục: ' + kq.dung.length + ' tệp dùng, ' + kq.khong_nhan.length + ' tệp không dùng: ' + JSON.stringify(ly));
 console.log(sai.length ? 'TRƯỢT: khác nhau ở ' + sai.join(', ') : 'ĐẠT: nạp thư mục cho đúng dữ liệu như bản đóng gói');

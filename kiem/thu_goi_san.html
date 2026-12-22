@@ -13,7 +13,7 @@ addEventListener('load', () => setTimeout(async () => {
   const nap = T.NAP();
   kq.nap = { so_tep: nap.length, goi_san: nap.filter(x => x.goi_san).length, theo_bo_doc: nap.reduce((g, x) => (g[x.bo_doc] = (g[x.bo_doc] || 0) + 1, g), {}), so_muc_tc: nap.filter(x => x.bo_doc === 'v7-tc-csv').map(x => x.so_muc) };
   const DM = T.DM(); kq.dm = DM ? { so_tc: DM.tc.length, khong_chay: Object.keys(DM.khong_chay).length, nhom: Object.values(DM.khong_chay).reduce((g, x) => (g[x.nhom] = (g[x.nhom] || 0) + 1, g), {}), tep: DM.meta.tep } : null;
-  kq.dm_mau = DM ? ['7.campaign-registration.B1.DUNG', '16.registration-decision.B3.DUNG'].map(m => DM.khong_chay[m] || null) : null;
+  kq.dm_mau = DM ? [DM.khong_chay['7.campaign-registration.B1.DUNG'] || null, Object.values(DM.khong_chay).find(x => /không có trong khai báo quy trình.*rà soát/.test(x.ly_do)) || null] : null;
   kq.so_bang_dac_ta = T.docDacTa().length;
   const P = T.DP(); kq.do_phu = P ? { chua_co_tc_v7: P.chua_co_tc_v7.map(x => x.ma), tai_lieu_app_khong_co: P.tai_lieu_app_khong_co.map(x => x.ma), app_chua_co_tai_lieu: P.app_chua_co_tai_lieu.length, bk: P.so_buoc_app_khong_co, ck: P.so_buoc_chang_khac } : null;
   let loiChay = ''; try { await ita.chay({ kiemKeTruong: false, thuOTim: false, moHoSoDau: false, tuTaiBaoCao: false }); } catch (e) { loiChay = e.message; }
