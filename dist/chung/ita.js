@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10.8, đóng gói 2026-12-21T07:49:12+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10.12, đóng gói 2026-12-22T07:26:05+00:00; gói dự án: không (nạp bằng «Nạp thư mục»); kèm sẵn 0 tệp tài liệu / TC (nén)
 if (!window.axe) {
 /*! axe v4.14.0
  * Copyright (c) 2015 - 2026 Deque Systems, Inc.
@@ -412,7 +412,7 @@ const ngoaiQuyCach = (bang, cho) => Object.keys(bang).filter(v => v.split(/\s+/)
 // nút chuyển trang trơn («← Trước», «Tiếp theo →», «Next»): khoá ở trang đầu / cuối là bình thường. Nhãn có thêm chữ khác («Tiếp theo: Trình ký») thì không phải
 const laNutChuyenTrang = ten => /^\s*[←‹«<]?\s*(trang\s+)?(trước|sau|tiếp|tiếp theo|previous|prev|next)\s*[→›»>]?\s*$/i.test(String(ten || ''));
 
-const PHIEN_BAN = '1.10.8';
+const PHIEN_BAN = '1.10.12';
 const KEY_CFG = 'ita.cfg.v1', KEY_CKPT = 'ita.ckpt.v1', KEY_LAST = 'ita.last.v1', KEY_TAY = 'ita.truongtay.v1', KEY_SAP = 'ita.sap.v1';
 
 /* --- Nhận ra tài khoản đang đăng nhập, để điểm dừng và kết quả TÁCH RIÊNG theo tài khoản ---
@@ -1748,7 +1748,7 @@ async function itaAudit(over, trangThaiTiep) {
     return false;
   };
   const nutForm = root => { const tabs = new Set(tabCands()); return [...root.querySelectorAll('button,a,[role=button]')].filter(e => vis(e) && !inDialog(e) && !e.closest('table,[role=grid],nav') && ngoaiHeaderChung(e) && !trongMenu(e)
-    && !tabs.has(e) && !laNutGuiForm(e) && (!laTabHayLink(e) || (nvOk() && laLinkNghiepVu(e))) && !khopNut(e, C.boQuaNut) && !khopNut(e, NAV_SKIP)
+    && !tabs.has(e) && !e.matches(CT_SEL) && !laNutGuiForm(e) && (!laTabHayLink(e) || (nvOk() && laLinkNghiepVu(e))) && !khopNut(e, C.boQuaNut) && !khopNut(e, NAV_SKIP)
     && (khopNut(e, C.nutMoForm) && !khopNut(e, CAM_FORM)                       // nút mở form thông thường
       || (nvOk() && /\p{L}{2,}/u.test(tenNut(e)) && tenNut(e).length < 60))); };   // nút nghiệp vụ
   const DA_MO_FORM = new Set();
@@ -2111,7 +2111,9 @@ async function itaAudit(over, trangThaiTiep) {
       const nutLuu = timNutLuu(cont), khoaTruoc = !!(nutLuu && (nutLuu.disabled || nutLuu.getAttribute('aria-disabled') === 'true'));
       const r = await bamLuuThu(cont);
       const d = o ? docLoi(o.e, o.i) : { vb: '', aria: false, tn: [] };
-      const baoLoi = [r.loi.join(' / '), d.vb, d.aria && 'ô đánh dấu không hợp lệ', d.tn.length && 'trình duyệt: ' + d.tn.join(', ')].filter(Boolean).join('; ');
+      // trình duyệt chỉ hiện bong bóng báo khi nút gửi thuộc cùng <form> với ô và form không tắt kiểm (novalidate); ngoài ra ô thiếu chỉ là trạng thái ngầm, người dùng không thấy gì
+      const hienTN = !!(o && nutLuu && nutLuu.type === 'submit' && nutLuu.form && nutLuu.form === o.i.form && !nutLuu.form.noValidate && !nutLuu.formNoValidate);
+      const baoLoi = [r.loi.join(' / '), d.vb, d.aria && 'ô đánh dấu không hợp lệ', hienTN && d.tn.length && 'trình duyệt: ' + d.tn.join(', ')].filter(Boolean).join('; ');
       if (!r.bam) { if (/đang khoá/.test(r.ly_do) && !khoaTruoc) ghi('ĐẠT', ten, nhan, gt, 'nút Lưu bị khoá khi ô bắt buộc để trống'); else ghi('CHƯA KIỂM', ten, nhan, gt, 'không bấm được Lưu: ' + r.ly_do); return; }
       if (r.chan.length) ghi('SAI', ten, nhan, gt, 'để trống ô bắt buộc mà Lưu vẫn gửi lệnh ghi «' + r.chan[0].lenh + '»' + (baoLoi ? ' (màn có báo: ' + baoLoi + ')' : '; màn không báo lỗi') + ' — dữ liệu thiếu lọt xuống máy chủ');
       else if (baoLoi) ghi('ĐẠT', ten, nhan, gt, 'không gửi lệnh ghi; màn báo: ' + baoLoi);
@@ -5948,7 +5950,7 @@ Object.assign(window.ita, {
     }
     return ra;
   };
-  const nhan = (ten, chu) => chu.includes('<!-- máy sinh: vai-tro -->') && chu.includes('<!-- máy sinh: buoc -->');
+  const nhan = (ten, chu) => /\.md$/i.test(ten) && chu.includes('<!-- máy sinh: vai-tro -->') && chu.includes('<!-- máy sinh: buoc -->');
   BO_DOC.push({
     ten: 'quy-trinh-md',
     mo_ta: 'tài liệu quy trình Bên B (máy sinh), mục 4, 6, 7, 9',

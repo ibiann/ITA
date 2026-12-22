@@ -76,7 +76,7 @@ function tomTatDuLieu() {
     { muc: 'Quy cách giao diện', co: !!QUY_CACH, chi_tiet: QUY_CACH ? (QUY_CACH.nguon || 'quy-cach.json') : '', nguon: nguon('quy-cach'), dung_cho: 'lệch quy cách theo dự án (thiếu: chỉ «Cần xem» theo ngưỡng công cụ)' },
     { muc: 'Hồ sơ mẫu', co: !!(HO_SO_MAU && HO_SO_MAU.length), chi_tiet: HO_SO_MAU ? HO_SO_MAU.length + ' hồ sơ' : '', nguon: nguon('ho-so-mau') || (HO_SO_MAU ? 'đóng gói sẵn' : ''), dung_cho: 'mở thẳng hồ sơ theo chặng' },
     { muc: 'Tài liệu quy trình', co: md > 0, chi_tiet: md ? md + ' tệp' : '', nguon: nguon('quy-trinh-md'), dung_cho: 'căn cứ bước, vai, nút của quy trình' },
-    { muc: 'TC v7', co: !!DM_V7, chi_tiet: DM_V7 ? DM_V7.tc.length + ' TC' : '', nguon: nguon('v7-tc-csv'), dung_cho: 'đối chiếu theo bộ v7 đã nạp' },
+    { muc: 'TC', co: !!DM_V7, chi_tiet: DM_V7 ? DM_V7.tc.length + ' TC' : '', nguon: nguon('v7-tc-csv'), dung_cho: 'đối chiếu theo bộ v7 đã nạp' },
     { muc: 'Test case H1', co: !!DM_H1, chi_tiet: DM_H1 ? DM_H1.tc.length + ' ca; ' + DM_H1.uu_tien_de_xuat.length + ' dòng ưu tiên đề xuất' : '', nguon: nguon('test-case-h1'), dung_cho: 'tra cứu ca H1; chưa chạy và chưa chấm kết quả tự động' },
     { muc: 'Bảng đặc tả (sau ghép)', co: bang > 0, chi_tiet: bang ? bang + ' bảng' : '', nguon: bang ? 'ghép tài liệu × TC' : '', dung_cho: 'đối chiếu đặc tả quy trình' },
     { muc: 'Giới hạn ô', co: !!(gh && gh.o), chi_tiet: gh && gh.o ? Object.keys(gh.o).length + ' tên ô' : '', nguon: nguon('gioi-han-o') || (gh ? 'đóng gói sẵn' : ''), dung_cho: 'kiểm ô theo khai báo của app' },
@@ -172,7 +172,7 @@ async function apDungNap() {
   { const sau = k => gop[k] && gop[k].length ? gop[k][gop[k].length - 1] : null;
     if (sau('loi_da_biet')) window.__itaQuyTac = sau('loi_da_biet');
     if (sau('gioi_han_o')) window.__itaGioiHanO = sau('gioi_han_o');
-    const tt = sau('trang_thai_qt_tep') || window.__itaTrangThaiQT; if (tt) gop.trang_thai_qt = tt; TT_QT_CO = !!tt; }   // [13e]
+    const tt = sau('trang_thai_qt_tep') || window.__itaTrangThaiQT; if (tt) gop.trang_thai_qt = tt; TT_QT_CO = !!tt; ganLechApp(tt); }   // [13e]
   // [bước 7c] ghép: tài liệu quy trình × TC v7 → bảng cho phần đối chiếu + danh mục TC
   for (const g of GHEP) {
     try {

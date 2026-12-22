@@ -29,7 +29,7 @@ TRANG = """<!doctype html><meta charset="utf-8">
         fetch('/api/cau-hinh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ thongBao: moi === 'true' }) })
           .catch(() => { if (MODE !== 'lech') s.setAttribute('aria-checked', cu); if (MODE === 'tra_lai') document.getElementById('b').innerHTML = '<div role="alert">Không lưu được</div>'; });
       }
-      const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); } }, true);</script>
+      const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); document.getElementById('b').innerHTML = ''; } }, true);</script>
   <script>window.__itaHoSo = %s; window.__itaGioiHanO = { o: {}, _nguon: { tep: 'thử', ban: '', ghi_chu: '' } };</script>
   <script src="tool.js"></script>
   <script>

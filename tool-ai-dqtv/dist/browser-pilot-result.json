@@ -1,0 +1,19 @@
+{
+  "environment": "local Chrome fixture; no real AI",
+  "checkedAt": "2026-12-22T04:31:50.272Z",
+  "checks": [
+    "original small white panel, responsive fit and collapse/restore",
+    "compact fields and independent table scrolling",
+    "set import/switch",
+    "three-turn capture",
+    "stop/reload/resume",
+    "question-only sending",
+    "human review",
+    "BG2.9 grading in Results tab and grader table in report",
+    "HTML/JSON export",
+    "merge versions",
+    "combined BG2.9 + supplementary run",
+    "capability limits, attack ladder, repeat on failure, weakness list"
+  ],
+  "passed": true
+}

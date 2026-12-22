@@ -46,11 +46,14 @@ function htmlGhiThat(kq) {
   const g = kq.ghi_that; if (!g) return '';
   const thu = { 'SAI': 0, 'CẦN XEM': 1, 'CHƯA KIỂM': 2, 'ĐẠT': 3 }, ds = (g.ket_qua || []).slice().sort((a, b) => (thu[a.kq] ?? 9) - (thu[b.kq] ?? 9));
   const ph = g.phien || {}, daChay = new Set((g.vai_da_chay || []).map(x => x.ten)), chua = (g.moi_vai || []).filter(t => !daChay.has(t));
+  const cW = String((ph.ban || {}).commit || ''), cA = String((g.nguon_app || {}).commit || ''), cung = !!cW && !!cA && (cW.startsWith(cA) || cA.startsWith(cW));
+  const banWeb = 'Web đang chạy bản: ' + (cW ? cW + (ph.ban.builtAt ? ' (dựng ' + ph.ban.builtAt + ')' : '') : 'không rõ') + ' · đáp án phía app lấy từ bản: ' + (cA || 'không rõ')
+    + (cung ? ' — cùng bản.' : cW && cA ? ' — khác bản: dòng «Sai» về vai hoặc chặng cần so lại với đúng bản web trước khi báo lỗi.' : '.');
   const muc = x => x.muc === 'cao' ? '<b style="color:#b3261e">cao</b>' : x.muc === 'vừa' ? 'vừa' : '';
   return `<h2 style="font-size:16px;margin-top:28px">Ghi thật — theo vai (${ds.length})</h2>
 <p class=m>Tài khoản: ${esc(ph.ten || kq.tai_khoan || '')} · vai theo máy chủ: ${esc((ph.ten_vai || []).join(', ') || (ph.vai || []).join(', ') || ph.loi || 'không rõ')} · ${demHien(ds)}.
 Ngưỡng (người dùng đặt, PM chưa có số — vượt ngưỡng là «Cần xem»): mở màn ${g.nguong.mo_man_ms} ms, bấm bước ${g.nguong.buoc_ms} ms; mỗi quy trình bấm tối đa ${g.nguong.so_ho_so_moi_qt} bước.
-Đáp án là bảng bước của tài liệu quy trình (cột «Căn cứ»); chặng sau bước suy từ danh sách bước máy chủ trả lại. Đúng vai (nút của vai khác) và ô bắt buộc trống: xem «Đối chiếu đặc tả quy trình» và «Kiểm ô».
+Đáp án là bảng bước của tài liệu quy trình (cột «Căn cứ»); chặng sau bước suy từ danh sách bước máy chủ trả lại. Chỗ tài liệu và app khai khác nhau ghi «Cần xem», nêu cả hai nguồn. ${esc(banWeb)} Đúng vai (nút của vai khác) và ô bắt buộc trống: xem «Đối chiếu đặc tả quy trình» và «Kiểm ô».
 Giới hạn: chỉ bấm bước có nút đúng chữ trên màn; bước của vai khác cần đăng nhập vai đó; một người dùng, không thử tải nhiều người.</p>
 ${ds.length ? `<table><thead><tr><th>Kết quả</th><th>Mức</th><th>Lượt</th><th>Bước</th><th>Hồ sơ / màn</th><th>Quan sát</th><th>ms</th><th>Căn cứ</th></tr></thead><tbody>${ds.map(x => `<tr class="${x.kq === 'SAI' ? 'tb' : ''}"><td>${esc(chuHien(x.kq))}</td><td>${muc(x)}</td><td>${esc(x.luot)}</td><td>${esc(x.buoc)}<div class=m>${esc(x.ma)}</div></td><td>${esc(x.ho_so)}</td><td>${esc(x.quan_sat)}</td><td>${esc(x.ms)}</td><td class=m>${esc(x.can_cu)}</td></tr>`).join('')}</tbody></table>` : ''}
 <p class=m><b>Vai chưa chạy ghi thật trên ${esc(location.hostname)} (${chua.length}/${(g.moi_vai || []).length}):</b> ${chua.map(esc).join(' · ') || '—'}</p>

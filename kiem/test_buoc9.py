@@ -33,9 +33,10 @@ print('đạt: không bấm Nạp vẫn có 119 tài liệu quy trình, 44.124 T
 assert k['dm']['so_tc'] == 21425 + 285 + 245 + 15 and k['dm']['nhom'].get('QUY TRÌNH', 0) > 0
 assert k['so_bang_dac_ta'] == 112, k['so_bang_dac_ta']   # bước 11: + bảng KHUNG (TC KHUNG-CHUNG.* mọi vai) + 7 quy trình chỉ có TC giao diện chung chạy được   # 102 bảng ghép (test_buoc7) trừ 3 quy trình app không còn (mọi TC không chạy nên không dựng bảng), cộng 5 quy trình của bộ đề xuất 05/11
 assert k['dm_mau'][0] and 'campaign-registration.yaml' in k['dm_mau'][0]['ly_do'] and '214' in k['dm_mau'][0]['ly_do']
-assert k['dm_mau'][1] and 'markDecisionUsed' in k['dm_mau'][1]['ly_do'] and '204' in k['dm_mau'][1]['ly_do']
+mau = k['dm_mau'][1] and next((x for v in tt['buoc_app_khong_co'].values() for x in v if '(%s)' % x['ma_buoc'] in k['dm_mau'][1]['ly_do']), None)   # bước nào thì theo app hiện tại, không ghi cứng
+assert mau and mau['ra_soat'] and all(s in k['dm_mau'][1]['ly_do'] for s in mau['ra_soat']), (k['dm_mau'][1], mau)
 print('đạt: danh mục TC ghép tài liệu (21.425 TC M1 6 loại của v7 + 285 của bộ đề xuất); TC của quy trình app đã gỡ / bước app không có → chưa chạy, ghi lý do và số báo cáo rà soát')
 assert k['do_phu']['chua_co_tc_v7'] == []   # 5 quy trình mới đã có TC từ bộ đề xuất 05/11 (PM cho tự duyệt)
-assert sorted(k['do_phu']['tai_lieu_app_khong_co']) == ['7.campaign-registration', '8.bureau-receipt-notice', 'ngoai63.curriculum-dossier'] and k['do_phu']['app_chua_co_tai_lieu'] == 5
+assert sorted(k['do_phu']['tai_lieu_app_khong_co']) == ['7.campaign-registration', '8.bureau-receipt-notice', 'ngoai63.curriculum-dossier'] and k['do_phu']['app_chua_co_tai_lieu'] == len(tt['app_chua_co_tai_lieu'])
 assert k['kq_co_do_phu'] and all(k['html'].values()), k['html']
 print('đạt: kết quả lần chạy và báo cáo HTML có mục «Độ phủ quy trình»; dòng «Dữ liệu đã nạp» gom theo bộ đọc')

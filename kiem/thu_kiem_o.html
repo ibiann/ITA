@@ -51,7 +51,7 @@ addEventListener('load', () => setTimeout(async () => {
   kq.form_da_mo = kqChay ? kqChay.form_da_mo : [];
   kq.tc_nhap = kqChay ? (kqChay.tc_nhap_kq || []).map(x => ({ ma: x.ma, kq: x.kq, dg: x.dg, man: x.man })) : [];
   kq.nhan_o = kqChay ? (kqChay.danh_muc_truong || []).map(f => f.nhan) : [];
-  kq.html_co_muc = kqChay && window.__itaThu ? window.__itaThu.sangHTML(kqChay).includes('Kiểm ô theo khai báo giới hạn của app') : 'không dựng được HTML';
+  kq.html_co_muc = kqChay && window.__itaThu ? window.__itaThu.sangHTML(kqChay).includes('Kiểm ô: theo khai báo giới hạn của app') : 'không dựng được HTML';
   kq.gia_tri_sau = { title: document.getElementById('a').value, note: document.getElementById('b').value, decisionNumber: document.getElementById('c').value, quantity: document.getElementById('f').value };
   kq.gui_form = !!window.__guiForm;
   kq.loi_js = __loi.join(' | ') || 'không';

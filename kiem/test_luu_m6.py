@@ -19,7 +19,7 @@ TRANG = """<!doctype html><meta charset="utf-8">
     document.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (b && /^(Sửa kế hoạch|Thêm mới)$/.test(b.textContent.trim())) { const them = MODE === 'them_trong';
-        document.getElementById('f').innerHTML = '<div id="frm">'
+        document.getElementById('f').innerHTML = (MODE === 'bong_bong' ? '<form id="frm" onsubmit="return false">' : '<div id="frm">')
           + '<div class="form-group"><label>Tên * <input name="ten" required value="' + (them ? '' : 'A') + '"></label></div>'
           + '<div class="form-group"><label>Số lượng * <input name="so" type="number" required value="' + (them ? '' : '5') + '"></label></div>'
           + '<div class="form-group"><label>Ghi chú <input name="note" value="cũ"></label></div>'
@@ -27,7 +27,7 @@ TRANG = """<!doctype html><meta charset="utf-8">
       if (b && b.id === 'luu') {
         document.querySelectorAll('.error').forEach(x => x.remove());
         const sai = [...document.querySelectorAll('#frm [required]')].filter(x => x.value === '');
-        if (sai.length && MODE !== 'de_lot') { if (MODE !== 'im_lang') sai.forEach(x => x.parentElement.insertAdjacentHTML('afterend', '<div class="error">Bắt buộc</div>')); return; }
+        if (sai.length && MODE !== 'de_lot') { if (MODE !== 'im_lang' && MODE !== 'bong_bong') sai.forEach(x => x.parentElement.insertAdjacentHTML('afterend', '<div class="error">Bắt buộc</div>')); return; }
         fetch('/api/luu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ten: document.querySelector('[name=ten]').value }) }).catch(() => {});
       }
       const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); } }, true);</script>
@@ -70,7 +70,7 @@ def chay(mode, ho_so):
 
 
 HS = {'ten': 'thử', 'ten_mien': '127.0.0.1', 'post_cho_qua': [], 'kiem_luu': True}
-for mode, mong in (('chan_dung', 'ĐẠT'), ('de_lot', 'SAI'), ('im_lang', 'GHI NHẬN')):
+for mode, mong in (('chan_dung', 'ĐẠT'), ('de_lot', 'SAI'), ('im_lang', 'GHI NHẬN'), ('bong_bong', 'ĐẠT')):   # bong_bong: form thật, trình duyệt tự hiện câu báo
     k = chay(mode, HS)
     d = {x['name']: x for x in k['dong']}
     assert set(d) == {'ten', 'so'} and all(x['kq'] == mong for x in d.values()), (mode, k['dong'])

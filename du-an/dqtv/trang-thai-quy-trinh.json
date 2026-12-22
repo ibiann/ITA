@@ -139,48 +139,26 @@
     ]
    }
   ],
-  "ngoai63.cadre-qualification": [
+  "1": [
    {
-    "so": "7",
-    "ma_buoc": "recordQualificationFromGraduation",
-    "ten": "`recordQualificationFromGraduation`",
-    "ra_soat": [
-     "230",
-     "230 K-26",
-     "230 X-01",
-     "234"
-    ]
+    "so": "18",
+    "ma_buoc": "reopenTasking",
+    "ten": "Mở lại việc",
+    "ra_soat": []
+   },
+   {
+    "so": "19",
+    "ma_buoc": "reopenTaskingOnReview",
+    "ten": "Mở lại khi rà soát",
+    "ra_soat": []
    }
   ],
-  "12b": [
+  "1.outgoing-document": [
    {
-    "so": "29",
-    "ma_buoc": "authoriseClaimByBatch",
-    "ten": "`authoriseClaimByBatch`",
-    "ra_soat": [
-     "196",
-     "203",
-     "203 A-03",
-     "203 K-32"
-    ]
-   },
-   {
-    "so": "30",
-    "ma_buoc": "payClaimByBatch",
-    "ten": "`payClaimByBatch`",
-    "ra_soat": [
-     "196",
-     "203",
-     "203 K-32"
-    ]
-   },
-   {
-    "so": "31",
-    "ma_buoc": "unauthoriseClaimByBatch",
-    "ten": "`unauthoriseClaimByBatch`",
-    "ra_soat": [
-     "203 K-32"
-    ]
+    "so": "3",
+    "ma_buoc": "prepareSigningDossier",
+    "ten": "Chuẩn bị hồ sơ trình ký",
+    "ra_soat": []
    }
   ],
   "16.enlistment": [
@@ -197,39 +175,10 @@
   ],
   "16": [
    {
-    "so": "21",
-    "ma_buoc": "admitFromSelectionDrive",
-    "ten": "`admitFromSelectionDrive`",
-    "ra_soat": [
-     "215",
-     "215 K-19",
-     "218"
-    ]
-   },
-   {
-    "so": "23",
-    "ma_buoc": "releaseUnadmittedOnDriveClose",
-    "ten": "`releaseUnadmittedOnDriveClose`",
-    "ra_soat": [
-     "196",
-     "215",
-     "215 K-20"
-    ]
-   }
-  ],
-  "16.registration-decision": [
-   {
-    "so": "3",
-    "ma_buoc": "markDecisionUsed",
-    "ten": "`markDecisionUsed`",
-    "ra_soat": [
-     "196",
-     "204",
-     "204 K-16",
-     "204 L-02",
-     "215",
-     "234"
-    ]
+    "so": "20",
+    "ma_buoc": "reopenRegistration",
+    "ten": "Đưa vào lại sổ",
+    "ra_soat": []
    }
   ],
   "2": [
@@ -288,6 +237,56 @@
     ]
    }
   ],
+  "3.adjustment": [
+   {
+    "so": "9",
+    "ma_buoc": "returnRevocationDocumentByReceiver",
+    "ten": "Văn thư cấp nhận trả lại văn bản thu hồi",
+    "ra_soat": [
+     "208"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "so": "14",
+    "ma_buoc": "revertAssignmentAdjustment",
+    "ten": "Bản giao lùi về số, hạn trước điều chỉnh",
+    "ra_soat": [
+     "208"
+    ]
+   },
+   {
+    "so": "15",
+    "ma_buoc": "returnRevocationByReceiver",
+    "ten": "Bản giao đã nhận được khôi phục (văn bản thu hồi bị trả)",
+    "ra_soat": [
+     "208"
+    ]
+   },
+   {
+    "so": "16",
+    "ma_buoc": "returnUnacceptedRevocationByReceiver",
+    "ten": "Bản giao chưa nhận được khôi phục (văn bản thu hồi bị trả)",
+    "ra_soat": [
+     "208"
+    ]
+   }
+  ],
+  "33": [
+   {
+    "so": "6",
+    "ma_buoc": "approveVehicle",
+    "ten": "Duyệt, đăng ký và cấp giấy chứng nhận",
+    "ra_soat": []
+   },
+   {
+    "so": "7",
+    "ma_buoc": "rejectVehicle",
+    "ten": "Từ chối đăng ký",
+    "ra_soat": []
+   }
+  ],
   "D11.uniform": [
    {
     "so": "5",
@@ -336,41 +335,6 @@
   ]
  },
  "chang_khac_app": {
-  "14": [
-   {
-    "so": "20",
-    "ma_buoc": "estimateTrainingFunding",
-    "tu_tai_lieu": [
-     "APPROVED",
-     "DAYS_LOCKED",
-     "DRAFT",
-     "IN_PROGRESS",
-     "PROGRAMME_PENDING",
-     "PROGRAMME_SUBMITTED",
-     "REPORTED",
-     "SUBMITTED",
-     "SUMMONED"
-    ],
-    "tu_app": [
-     "APPROVED",
-     "DRAFT",
-     "IN_PROGRESS",
-     "PROGRAMME_PENDING",
-     "PROGRAMME_SUBMITTED",
-     "REPORTED",
-     "SIGNED",
-     "SIGNING",
-     "SUBMITTED",
-     "SUMMONED"
-    ],
-    "tep_app": "training/workflow/training.yaml",
-    "ra_soat": [
-     "228",
-     "228 A-02",
-     "228 L-05"
-    ]
-   }
-  ],
   "16.registration-decision": [
    {
     "so": "1",
@@ -408,6 +372,27 @@
      "204 K-14",
      "215",
      "215 K-17"
+    ]
+   },
+   {
+    "so": "3",
+    "ma_buoc": "markDecisionUsed",
+    "tu_tai_lieu": [
+     "VERIFIED"
+    ],
+    "tu_app": [
+     "DEFERRED",
+     "EXEMPTED",
+     "LEFT"
+    ],
+    "tep_app": "militia-enlistment/workflow/duty-registration.yaml",
+    "ra_soat": [
+     "196",
+     "204",
+     "204 K-16",
+     "204 L-02",
+     "215",
+     "234"
     ]
    }
   ],
@@ -669,50 +654,107 @@
     ]
    }
   ],
-  "30": [
+  "3.adjustment": [
    {
-    "so": "26",
-    "ma_buoc": "requestDismissalDecisionSignature",
+    "so": "2",
+    "ma_buoc": "editAssignmentAdjustment",
     "tu_tai_lieu": [
-     "DEMOTED",
-     "SERVING"
+     "ADJUSTMENT_RETURNED",
+     "DRAFT",
+     "REVOCATION_RETURNED"
     ],
     "tu_app": [
-     "DEMOTED",
-     "DISMISSAL_DOSSIER_ACCEPTED",
-     "SERVING"
+     "DRAFT"
     ],
-    "tep_app": "command-tenure/workflow/command-tenure.yaml",
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
+    "ra_soat": []
+   },
+   {
+    "so": "3",
+    "ma_buoc": "cancelAssignmentAdjustment",
+    "tu_tai_lieu": [
+     "ADJUSTMENT_RETURNED",
+     "DRAFT",
+     "REVOCATION_RETURNED"
+    ],
+    "tu_app": [
+     "DRAFT"
+    ],
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
+    "ra_soat": []
+   },
+   {
+    "so": "4",
+    "ma_buoc": "requestAssignmentAdjustmentSignature",
+    "tu_tai_lieu": [
+     "ADJUSTMENT_RETURNED",
+     "DRAFT",
+     "REVOCATION_RETURNED"
+    ],
+    "tu_app": [
+     "DRAFT"
+    ],
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
+    "ra_soat": []
+   },
+   {
+    "so": "5",
+    "ma_buoc": "requestAssignmentRevocationSignature",
+    "tu_tai_lieu": [
+     "ADJUSTMENT_RETURNED",
+     "DRAFT",
+     "REVOCATION_RETURNED"
+    ],
+    "tu_app": [
+     "DRAFT"
+    ],
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
+    "ra_soat": []
+   },
+   {
+    "so": "6",
+    "ma_buoc": "issueAssignmentAdjustment",
+    "tu_tai_lieu": [
+     "ADJUSTMENT_RETURNED",
+     "DRAFT",
+     "REVOCATION_RETURNED"
+    ],
+    "tu_app": [
+     "DRAFT"
+    ],
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
     "ra_soat": [
-     "199",
-     "199 K-14"
+     "208"
     ]
    },
    {
-    "so": "64",
-    "ma_buoc": "flagTenureOverdue",
+    "so": "7",
+    "ma_buoc": "issueAssignmentRevocation",
     "tu_tai_lieu": [
-     "APPOINTMENT_DOSSIER_ACCEPTED",
-     "AWAITING_CONSENT",
-     "AWAITING_SUPERIOR_DECISION",
-     "DEMOTED",
-     "DISMISSAL_DOSSIER_ACCEPTED",
-     "DISMISSAL_PROPOSED",
-     "PLANNED",
-     "SERVING"
+     "ADJUSTMENT_RETURNED",
+     "DRAFT",
+     "REVOCATION_RETURNED"
     ],
     "tu_app": [
-     "APPOINTMENT_DOSSIER_ACCEPTED",
-     "AWAITING_CONSENT",
-     "AWAITING_SUPERIOR_DECISION",
-     "DEMOTED",
-     "PLANNED",
-     "SERVING"
+     "DRAFT"
     ],
-    "tep_app": "command-tenure/workflow/command-tenure.yaml",
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
     "ra_soat": [
-     "199",
-     "199 L-04"
+     "208"
+    ]
+   },
+   {
+    "so": "8",
+    "ma_buoc": "returnAdjustmentByReceiver",
+    "tu_tai_lieu": [
+     "ADJUSTED"
+    ],
+    "tu_app": [
+     "AWAITING_RECEIPT"
+    ],
+    "tep_app": "assignment/workflow/assignment-adjustment.yaml",
+    "ra_soat": [
+     "208"
     ]
    }
   ],
@@ -811,9 +853,62 @@
      "200 L-21"
     ]
    }
+  ],
+  "D16": [
+   {
+    "so": "4",
+    "ma_buoc": "refreshArchiveWorkEndYearOnRecordEnd",
+    "tu_tai_lieu": [
+     "ARCHIVED",
+     "SHORTENING_PENDING"
+    ],
+    "tu_app": [
+     "ARCHIVED",
+     "AWAITING_HANDOVER",
+     "SHORTENING_PENDING"
+    ],
+    "tep_app": "archive/workflow/archive-dossier.yaml",
+    "ra_soat": [
+     "210",
+     "210 K-29",
+     "210 N-06"
+    ]
+   }
   ]
  },
  "app_chua_co_tai_lieu": [
+  {
+   "tep_app": "ai-knowledge/workflow/ai-answer-feedback.yaml",
+   "entity": "AiAnswerFeedback",
+   "buoc": [
+    "reportWrongAnswer",
+    "correctKnowledgeBase",
+    "returnRefusedCorrection",
+    "sendToDocumentReview",
+    "dismissFeedback"
+   ],
+   "ra_soat": []
+  },
+  {
+   "tep_app": "ai-knowledge/workflow/ai-legal-document.yaml",
+   "entity": "AiLegalDocument",
+   "buoc": [
+    "uploadLegalDocument",
+    "rejectSecretDocument",
+    "markReadingFailed",
+    "finishReading",
+    "editDocumentReading",
+    "submitForConfirmation",
+    "confirmDocument",
+    "returnDocument",
+    "withdrawDocument",
+    "skipDocument",
+    "purgeDocument",
+    "expireDocument",
+    "reopenDocumentFromFeedback"
+   ],
+   "ra_soat": []
+  },
   {
    "tep_app": "gdqp-refresher/workflow/gdqp-trainee.yaml",
    "entity": "GdqpTrainee",
@@ -856,6 +951,47 @@
    ]
   },
   {
+   "tep_app": "mobile-account/workflow/mobile-account.yaml",
+   "entity": "MobileAccount",
+   "buoc": [
+    "provisionMobileAccount",
+    "activateMobileAccount",
+    "lockMobileAccount",
+    "unlockMobileAccount",
+    "resetTwoFactor",
+    "resendMobileProfile",
+    "reissueActivationCode",
+    "revokeMobileAccount"
+   ],
+   "ra_soat": []
+  },
+  {
+   "tep_app": "news/workflow/news.yaml",
+   "entity": "News",
+   "buoc": [
+    "draftNews",
+    "editNews",
+    "submitNewsForApproval",
+    "cancelNews",
+    "returnNews",
+    "publishNews",
+    "unpublishNews"
+   ],
+   "ra_soat": []
+  },
+  {
+   "tep_app": "profile-correction/workflow/profile-correction.yaml",
+   "entity": "ProfileCorrectionRequest",
+   "buoc": [
+    "receiveProfileCorrection",
+    "proposeProfileCorrection",
+    "returnProfileCorrection",
+    "approveProfileCorrection",
+    "declineProfileCorrection"
+   ],
+   "ra_soat": []
+  },
+  {
    "tep_app": "superior-report/workflow/superior-report-request.yaml",
    "entity": "SuperiorReportRequest",
    "buoc": [
@@ -867,6 +1003,37 @@
     "196",
     "235"
    ]
+  },
+  {
+   "tep_app": "survey/workflow/survey-response.yaml",
+   "entity": "SurveyResponse",
+   "buoc": [
+    "submitSurveyResponse"
+   ],
+   "ra_soat": []
+  },
+  {
+   "tep_app": "survey/workflow/survey.yaml",
+   "entity": "Survey",
+   "buoc": [
+    "draftSurvey",
+    "editSurvey",
+    "submitSurveyForApproval",
+    "returnSurvey",
+    "publishSurvey",
+    "closeSurvey",
+    "closeExpiredSurvey"
+   ],
+   "ra_soat": []
+  },
+  {
+   "tep_app": "system-admin/workflow/public-holiday.yaml",
+   "entity": "Parameter",
+   "buoc": [
+    "addPublicHoliday",
+    "retirePublicHoliday"
+   ],
+   "ra_soat": []
   },
   {
    "tep_app": "unit-organisation/workflow/unit.yaml",
@@ -884,12 +1051,4708 @@
    ]
   }
  ],
+ "lech_app": {
+  "dm.citizen": {
+   "syncCitizenData": {
+    "khong_co": true
+   }
+  },
+  "dm.militia-unit": {
+   "establishMilitiaUnit": {
+    "khong_co": true
+   },
+   "disbandMilitiaUnit": {
+    "khong_co": true
+   }
+  },
+  "dm.mobilization-product": {
+   "addMobilizationProduct": {
+    "khong_co": true
+   },
+   "seedMobilizationProducts": {
+    "khong_co": true
+   }
+  },
+  "dm.org-unit": {
+   "registerOrgUnit": {
+    "khong_co": true
+   }
+  },
+  "dm.unit-staff": {
+   "assignUserToUnit": {
+    "khong_co": true
+   },
+   "mergeOrgUnit": {
+    "khong_co": true
+   },
+   "seedUnitStaff": {
+    "khong_co": true
+   }
+  },
+  "ngoai63.curriculum-dossier": {
+   "compileCurriculumDossier": {
+    "khong_co": true
+   },
+   "reviewCurriculumDossier": {
+    "khong_co": true
+   },
+   "rejectCurriculumDossier": {
+    "khong_co": true
+   },
+   "draftIssuanceDecision": {
+    "khong_co": true
+   },
+   "issueCurriculumDossier": {
+    "khong_co": true
+   },
+   "addCurriculumNote": {
+    "khong_co": true
+   }
+  },
+  "ngoai63.wage-rate": {
+   "approveRate": {
+    "vai_mo": true
+   },
+   "returnRate": {
+    "vai_mo": true
+   }
+  },
+  "1.incoming-document": {
+   "registerIncomingDocument": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-TTGD"
+    ]
+   },
+   "receiveDeliveredIncomingDocument": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-TTGD"
+    ]
+   },
+   "approveIncomingDocumentDistribution": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "forwardIncomingDocument": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-TTGD"
+    ]
+   },
+   "returnIncomingDocumentToSender": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-TTGD"
+    ]
+   },
+   "addIncomingDocumentNote": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-TTGD"
+    ]
+   },
+   "markDocumentTasking": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "nameSecretReaders": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "viewSecretContent": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-TTGD"
+    ]
+   },
+   "viewSecretContentAsSigner": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "1": {
+   "raiseTaskingFromDocument": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "openObligationTasking": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "assignTaskingHandler": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "editTasking": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "addTaskingTarget": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "placeTaskingOnFoundation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editTaskingTarget": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawTaskingTarget": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawTaskingTask": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editTaskingTask": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "splitTargetByPeriod": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "addTaskingTask": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "reopenTaskingBreakdown": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "confirmTaskingBreakdown": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnTasking": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "closeTaskingWithOutgoingDocument": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "reopenTasking": {
+    "khong_co": true
+   },
+   "reopenTaskingOnReview": {
+    "khong_co": true
+   }
+  },
+  "1.outgoing-document": {
+   "draftOutgoingDocument": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "initiateSigningRequest": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "prepareSigningDossier": {
+    "khong_co": true
+   },
+   "signOutgoingDocument": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ],
+    "vai_mo": true
+   },
+   "returnOutgoingDocument": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ],
+    "vai_mo": true
+   },
+   "withdrawOutgoingSubmission": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "releaseOutgoingSignature": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ],
+    "vai_mo": true
+   },
+   "cancelOutgoingDocument": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordSignedOutgoingDocument": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "enterSealedOrderInRegister": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "issueOutgoingDocument": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "addOutgoingDocumentNote": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "viewSecretContentAsClerk": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "openDelegationSubmission": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawDelegationSubmission": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "returnDelegationSubmission": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "issueDelegationDocument": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawDelegationDocument": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "viewSecretContent": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "viewSecretContentAsSigner": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ],
+    "vai_mo": true
+   }
+  },
+  "12b.compensation": {
+   "recordCompensationCollected": {
+    "den": ""
+   }
+  },
+  "12b": {
+   "recordVeteranAffairsResult": {
+    "den": "TRANSFERRED"
+   }
+  },
+  "13a": {
+   "proposeDeployment": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordDeploymentConsent": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestDeploymentSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "submitDeployment": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "approveDeployment": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "requestRejectDeploymentSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestDeploymentOrderSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueDeploymentOrder": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "editDeployment": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordConsentRefusal": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "reviseDeployment": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "cancelDeployment": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "startDeployment": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "receiveUpperDeploymentDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "setDeploymentRoster": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "confirmDeploymentRoster": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordCoordination": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestMobilizationRequestSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordMobilizationOutcome": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "completeDeployment": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "lockMissionDays": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "proposeDeploymentViolationHandling": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "13b": {
+   "issueSuperiorOrderInSystem": {
+    "vai_khac": [
+     "AC-TLqk"
+    ]
+   },
+   "acknowledgeSuperiorOrder": {
+    "vai_khac": [
+     "AC-CHT"
+    ]
+   },
+   "receiveSuperiorOrder": {
+    "vai_khac": [
+     "AC-CHT"
+    ]
+   }
+  },
+  "14": {
+   "createTrainingPlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editTrainingPlan": {
+    "den": "DRAFT",
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestTrainingPlanSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "submitTrainingPlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "recordLiveAmmoAuthorization": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveTrainingPlan": {
+    "vai_cap": [
+     "AC-CHTbn",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "approveOwnEventPlan": {
+    "vai_cap": [
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordSuperiorTrainingApproval": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestReturnTrainingPlanSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "reviseTrainingPlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestTrainingProgrammeSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveTrainingProgramme": {
+    "vai_cap": [
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "requestReturnTrainingProgrammeSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "summonMembers": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "confirmMaterials": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "estimateTrainingFunding": {
+    "vai_cap": [
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TCt"
+    ]
+   },
+   "confirmFunding": {
+    "vai_cap": [
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TCt"
+    ]
+   },
+   "recordAttendance": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "reportTrainingResult": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveTrainingResult": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "lockTrainingDays": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "draftTrainingResultReport": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestPrizeDecisionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordTrainingCertificates": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordOversight": {
+    "vai_cap": [
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "proposeTrainingViolationHandling": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "15": {
+   "approveInventoryCheck": {
+    "vai_mo": true
+   },
+   "requestRejectInventoryCheckSignature": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "16.enlistment": {
+   "applyDisciplineDecision": {
+    "khong_co": true
+   },
+   "completeService": {
+    "tu": [
+     "DECIDED"
+    ]
+   }
+  },
+  "16.gdqp-certificate": {
+   "recordPriorCertificate": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "verifyPriorCertificate": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnPriorCertificate": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "16": {
+   "reopenRegistration": {
+    "khong_co": true
+   }
+  },
+  "16.registration-decision": {
+   "recordDecisionRow": {
+    "tu": [
+     "EXAMINED",
+     "IN_POOL"
+    ],
+    "den": ""
+   },
+   "verifyDecisionRow": {
+    "tu": [
+     "EXAMINED",
+     "IN_POOL"
+    ],
+    "den": ""
+   },
+   "markDecisionUsed": {
+    "tu": [
+     "DEFERRED",
+     "EXEMPTED",
+     "LEFT"
+    ],
+    "den": ""
+   }
+  },
+  "17": {
+   "requestRequestCandidateListSupplementSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "2": {
+   "draftPlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editPlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "setPlanTransitionTimes": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "setPlanExpansionScale": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "linkPlanBasis": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "linkProvincePlanBasis": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordCoSigning": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnToDraft": {
+    "tu": [
+     "APPRAISED",
+     "CO_SIGNED",
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "addPlanArticle": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editPlanArticle": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "setPlanForces": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "confirmPlanDraftReady": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "cancelPlanDraft": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawPlanDraftReady": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestPlanSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueCommunePlan": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "recordCommitteeIssuedPlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "startImplementation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "startPlanReview": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "finishPlanReview": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "addPlannedSituation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editPlannedSituation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "removePlannedSituation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "expirePlan": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "openPlanAmendment": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "namePlanSecretReaders": {
+    "tu": [
+     "APPRAISED",
+     "APPROVED",
+     "CO_SIGNED",
+     "DRAFT",
+     "DRAFT_READY",
+     "IN_FORCE",
+     "SUBMITTED",
+     "UNDER_REVIEW"
+    ],
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "viewPlanSecretContent": {
+    "tu": [
+     "APPRAISED",
+     "APPROVED",
+     "CO_SIGNED",
+     "DRAFT",
+     "DRAFT_READY",
+     "IN_FORCE",
+     "SUBMITTED",
+     "UNDER_REVIEW"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "viewPlanSecretContentAsSigner": {
+    "tu": [
+     "APPRAISED",
+     "APPROVED",
+     "CO_SIGNED",
+     "DRAFT",
+     "DRAFT_READY",
+     "IN_FORCE",
+     "SUBMITTED",
+     "UNDER_REVIEW"
+    ],
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "viewPlanSecretContentAsClerk": {
+    "tu": [
+     "APPRAISED",
+     "APPROVED",
+     "CO_SIGNED",
+     "DRAFT",
+     "DRAFT_READY",
+     "IN_FORCE",
+     "SUBMITTED",
+     "UNDER_REVIEW"
+    ],
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "viewPlanSecretContentAsReader": {
+    "tu": [
+     "APPRAISED",
+     "APPROVED",
+     "CO_SIGNED",
+     "DRAFT",
+     "DRAFT_READY",
+     "IN_FORCE",
+     "SUBMITTED",
+     "UNDER_REVIEW"
+    ]
+   },
+   "markPlanApprovedBySuperior": {
+    "khong_co": true
+   },
+   "markPlanReturnedBySuperior": {
+    "khong_co": true
+   },
+   "removeRefresherQuota": {
+    "tu": [
+     "ACTIVE"
+    ],
+    "den": "REMOVED",
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "setRefresherQuota": {
+    "tu": [],
+    "den": "ACTIVE",
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "setRefresherSchedule": {
+    "tu": [],
+    "den": "ACTIVE",
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "2.submission": {
+   "returnPlanByReceiver": {
+    "tu": [
+     "SUBMITTED"
+    ],
+    "den": "DRAFT"
+   },
+   "appraisePlan": {
+    "tu": [
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "recordPlanApproval": {
+    "tu": [
+     "APPRAISED",
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveCommunePlan": {
+    "tu": [
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "requestReturnCommunePlanSignature": {
+    "tu": [
+     "APPRAISED",
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "returnCommunePlan": {
+    "tu": [
+     "APPRAISED",
+     "SUBMITTED"
+    ],
+    "den": "DRAFT"
+   }
+  },
+  "21": {
+   "proposeDefenceLevel": {
+    "vai_cap": [
+     "AC-BDQt"
+    ]
+   },
+   "editDefenceLevelProposal": {
+    "vai_cap": [
+     "AC-BDQt"
+    ]
+   },
+   "requestSubmitDefenceLevelProposalSignature": {
+    "vai_cap": [
+     "AC-BDQt"
+    ]
+   },
+   "withdrawDefenceLevelProposal": {
+    "vai_cap": [
+     "AC-BDQt"
+    ]
+   },
+   "dropDefenceLevelProposal": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordDefenceLevelDecision": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordDirectedDefenceLevel": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordDefenceLevelNotDeclared": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "announceDefenceLevel": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "extendDefenceLevel": {
+    "vai_cap": [
+     "AC-BDQt"
+    ]
+   },
+   "requestProposeRevokeDefenceLevelSignature": {
+    "vai_cap": [
+     "AC-BDQt"
+    ]
+   },
+   "recordRevokeDefenceLevel": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordDefenceLevelRevokeDeclined": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordUpperRevocation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "22": {
+   "openAbsenteeViolation": {
+    "tu": [
+     "HANDED_OVER"
+    ]
+   },
+   "openVehicleOwnerViolation": {
+    "khong_co": true
+   }
+  },
+  "28": {
+   "receivePetition": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "requestClassifyPetitionSignature": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "acceptRecommendationOrFeedback": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "rejectRecommendationOrFeedback": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "recordVerificationResult": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestNotifyDenouncerOfAcceptanceSignature": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "requestNotifyDenouncedOfContentSignature": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "requestSuspensionDecisionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "withdrawPetition": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "requestResolvePetitionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestAnswerPetitionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestNotifyPetitionerSignature": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   },
+   "recordPetitionDeliveryReceipt": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-PCTt",
+     "AC-PDQqk"
+    ]
+   }
+  },
+  "29.appraisal": {
+   "openAppraisalOfDissolution": {
+    "khong_co": true
+   },
+   "openAppraisalOfEstablishment": {
+    "khong_co": true
+   },
+   "openAppraisalOfSubmission": {
+    "khong_co": true
+   },
+   "checkDossier": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   },
+   "requestReturnDossierForSupplementSignature": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   },
+   "appraiseProposal": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   },
+   "receiveSupplementedDossier": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   },
+   "requestReturnAppraisalForSupplementSignature": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   },
+   "receiveRevisedDossierAfterAppraisal": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   },
+   "requestAppraisalNoticeSignature": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-PCTt"
+    ]
+   }
+  },
+  "29": {
+   "draftUnit": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "editUnit": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "requestUnitSignature": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "cancelUnitProposal": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "submitUnitProposal": {
+    "vai_khac": [
+     "AC-NVVTt"
+    ]
+   },
+   "withdrawUnitProposal": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "confirmUnitProposalValid": {
+    "vai_mo": true
+   },
+   "requestUnitProposalSupplement": {
+    "vai_mo": true
+   },
+   "recordEstablishmentDecision": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "recordEstablishmentRefusal": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "announceEstablishmentDecision": {
+    "vai_mo": true
+   },
+   "recordCommandersAppointed": {
+    "vai_mo": true
+   },
+   "placeListedMembers": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "recordCouncilCharter": {
+    "vai_khac": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordOrganizationMembers": {
+    "vai_khac": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordCouncilEstablishment": {
+    "vai_khac": [
+     "AC-CUC",
+     "AC-PDQqk"
+    ]
+   },
+   "recordCouncilReorganization": {
+    "vai_mo": true
+   },
+   "recordSeal": {
+    "tu": [
+     "PROVINCE_CONFIRMED"
+    ],
+    "vai_khac": [
+     "AC-NVVT"
+    ]
+   },
+   "setReadiness": {
+    "vai_khac": [
+     "AC-BCHt"
+    ]
+   }
+  },
+  "3.adjustment": {
+   "editAssignmentAdjustment": {
+    "tu": [
+     "DRAFT"
+    ]
+   },
+   "cancelAssignmentAdjustment": {
+    "tu": [
+     "DRAFT"
+    ]
+   },
+   "requestAssignmentAdjustmentSignature": {
+    "tu": [
+     "DRAFT"
+    ]
+   },
+   "requestAssignmentRevocationSignature": {
+    "tu": [
+     "DRAFT"
+    ]
+   },
+   "issueAssignmentAdjustment": {
+    "tu": [
+     "DRAFT"
+    ],
+    "den": "AWAITING_RECEIPT"
+   },
+   "issueAssignmentRevocation": {
+    "tu": [
+     "DRAFT"
+    ],
+    "den": "AWAITING_RECEIPT"
+   },
+   "returnAdjustmentByReceiver": {
+    "tu": [
+     "AWAITING_RECEIPT"
+    ]
+   },
+   "returnRevocationDocumentByReceiver": {
+    "khong_co": true
+   }
+  },
+  "3.assignment-result": {
+   "draftAssignmentResult": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editAssignmentResult": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "discardAssignmentResult": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveAssignmentResult": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "rejectAssignmentResult": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawAssignmentResult": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestRequestResultSupplementSignature": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "supersedeAssignmentResult": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "3": {
+   "draftAssignment": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "editDraftAssignment": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "discardDraftAssignment": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestAssignmentSignature": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "completeAssignment": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "confirmAssignmentDone": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "remindAssignment": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "answerReminder": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "revertAssignmentAdjustment": {
+    "khong_co": true
+   },
+   "returnRevocationByReceiver": {
+    "khong_co": true
+   },
+   "returnUnacceptedRevocationByReceiver": {
+    "khong_co": true
+   }
+  },
+  "3.target-actual": {
+   "reportActual": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "supersedeActual": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "30": {
+   "planTenure": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "editTenure": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "requestTenureSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "requestConsent": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "sendTenureProposal": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "recordTenureChairmanConsent": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "requestAppointmentDecisionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "appointTenure": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "requestAppointmentDecisionSignatureDirect": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordAppointmentDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "withdrawTenure": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "returnAppointmentDossierByProvince": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "returnAppointmentDossierByMilitaryRegion": {
+    "vai_khac": [
+     "AC-PDQqk"
+    ]
+   },
+   "disciplineTenure": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "restoreTenure": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestDismissalDecisionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueDismissalDecision": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "recordDismissalDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "requestDismissalProposalSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "sendDismissalProposal": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "returnDismissalDossierByProvince": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   },
+   "returnDismissalDossierByMilitaryRegion": {
+    "vai_khac": [
+     "AC-PDQqk"
+    ]
+   },
+   "returnAppointmentDossierByCommune": {
+    "vai_khac": [
+     "AC-CHT"
+    ]
+   },
+   "returnDismissalDossierByCommune": {
+    "vai_khac": [
+     "AC-CHT"
+    ]
+   },
+   "returnAppointmentDossierByCentral": {
+    "vai_khac": [
+     "AC-CUC"
+    ]
+   },
+   "returnDismissalDossierByCentral": {
+    "vai_khac": [
+     "AC-CUC"
+    ]
+   },
+   "endTenure": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "31": {
+   "requestDisbandSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "submitDisbandProposal": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "reviseDisbandProposal": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "cancelDisbandProposal": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordDisbandConsent": {
+    "tu": [
+     "ACCEPTED",
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordProvinceDisbandConsent": {
+    "tu": [
+     "ACCEPTED",
+     "SUBMITTED"
+    ]
+   },
+   "receiveDisbandDossier": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestReturnDisbandDossierSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestDisbandDecisionSignatureForCommune": {
+    "tu": [
+     "ACCEPTED",
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestDisbandDecisionSignatureForProvince": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestDisbandDecisionSignatureForMilitaryRegion": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "publishDisbandDecision": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "disbandUnit": {
+    "tu": [
+     "ACCEPTED",
+     "SUBMITTED",
+     "UNDER_APPRAISAL"
+    ]
+   },
+   "recordBoardDisbandDecision": {
+    "vai_cap": [
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ],
+    "vai_khac": [
+     "AC-TLQL"
+    ]
+   },
+   "requestDisbandRefusalSignatureForCommune": {
+    "tu": [
+     "ACCEPTED",
+     "SUBMITTED"
+    ],
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestDisbandRefusalSignatureForProvince": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestDisbandRefusalSignatureForMilitaryRegion": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-CUC",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-TTGD"
+    ]
+   },
+   "publishDisbandRefusal": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "refuseDisband": {
+    "tu": [
+     "ACCEPTED",
+     "SUBMITTED",
+     "UNDER_APPRAISAL"
+    ]
+   }
+  },
+  "33": {
+   "declareVehicle": {
+    "den": "REGISTERED"
+   },
+   "importRegistryVehicle": {
+    "den": "REGISTERED"
+   },
+   "approveVehicle": {
+    "khong_co": true
+   },
+   "rejectVehicle": {
+    "khong_co": true
+   },
+   "updateVehicle": {
+    "vai_khac": [
+     "AC-TLQL"
+    ]
+   },
+   "deregisterVehicle": {
+    "vai_khac": [
+     "AC-TLQL"
+    ]
+   }
+  },
+  "35": {
+   "openAbsenteeViolation": {
+    "tu": [
+     "HANDED_OVER"
+    ]
+   }
+  },
+  "38": {
+   "reportDroneSighting": {
+    "vai_khac": [
+     "AC-CHT",
+     "AC-CTV",
+     "AC-TLQL"
+    ]
+   },
+   "checkFlightPermit": {
+    "vai_khac": [
+     "AC-CHT",
+     "AC-CTV",
+     "AC-TLQL"
+    ]
+   },
+   "suspendDroneFlight": {
+    "vai_khac": [
+     "AC-CHT",
+     "AC-CTV",
+     "AC-TLQL"
+    ]
+   },
+   "jamAndSeizeDrone": {
+    "vai_khac": [
+     "AC-CHT",
+     "AC-CTV",
+     "AC-TLQL"
+    ]
+   },
+   "handOverSeizedDrone": {
+    "vai_khac": [
+     "AC-CHT",
+     "AC-CTV",
+     "AC-TLQL"
+    ]
+   },
+   "closeDroneCase": {
+    "vai_khac": [
+     "AC-CHT",
+     "AC-CTV",
+     "AC-TLQL"
+    ]
+   }
+  },
+  "39": {
+   "surveyFacility": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "markFacilityNotSelected": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "registerFacility": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestConfirmCapacityChangeSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordCapacityChangeOnBehalf": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "removeFacilityFromCatalogue": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "39.mobilization-line": {
+   "openMobilizationLine": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "activateMobilizationLine": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordLineEquipmentHandover": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordLineTarget": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestConfirmLineChangeSignature": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordCommitteeLineChangeReport": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordCommitteeReturnedLineChangeReport": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordLineChangeOnBehalf": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordLineWithdrawalDecision": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "cancelLineWithdrawal": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordLineEquipmentReturn": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordLineLossCompensation": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "closeLineWithdrawal": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "4.funding-request": {
+   "removeCommuneFundingRequestLine": {
+    "den": "ESTIMATED"
+   },
+   "removeProvinceFundingRequestLine": {
+    "den": "ESTIMATED"
+   }
+  },
+  "5": {
+   "prepareRoutineReport": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordReportFigures": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "consolidateSubordinateReports": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "remindMissingSubordinates": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestRoutineReportSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "addReportNote": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "acceptSubordinateReport": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "commentSubordinateReport": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestReturnRoutineReportSignature": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "6": {
+   "prepareAdHocReport": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordAdHocReportContent": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestAdHocReportSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "acceptAdHocReport": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "commentAdHocReport": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestReturnAdHocReportSignature": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "7.campaign-registration": {
+   "registerCampaignParticipant": {
+    "khong_co": true
+   },
+   "approveCampaignRegistration": {
+    "khong_co": true
+   },
+   "rejectCampaignRegistration": {
+    "khong_co": true
+   }
+  },
+  "7": {
+   "launchCampaign": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordCampaignApproval": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "updateCampaignProgress": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueInterimSummary": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "draftCampaignSummary": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueCampaignSummary": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "cancelCampaign": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "8.bureau-receipt-notice": {
+   "viewBureauReceiptNotice": {
+    "khong_co": true
+   },
+   "openBureauReceiptNotice": {
+    "khong_co": true
+   }
+  },
+  "8": {
+   "recordMemberSelection": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "recordUnitSelection": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "draftDossier": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "attachDossierPart": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "removeDossierPart": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "recordCouncilReview": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "recordPartyResolution": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "recordPartyRefusal": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "requestDossierSignature": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "publishDossier": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "recordCommuneAward": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "recordOwnLevelDecision": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "announceAward": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "organizeAward": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "approveAwardClosure": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "withdrawSubmittedAward": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "notifyAwardResult": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "disbursePayment": {
+    "vai_cap": [
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TCt"
+    ]
+   },
+   "closeCompletedAward": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "8.revocation": {
+   "recordAwardRevocation": {
+    "vai_khac": [
+     "AC-CCTqk",
+     "AC-CTV",
+     "AC-CUC"
+    ]
+   },
+   "recordAwardRecovery": {
+    "vai_khac": [
+     "AC-CCTqk",
+     "AC-CTV",
+     "AC-CUC"
+    ]
+   }
+  },
+  "8.submission": {
+   "openAwardSubmissionRound": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "draftReviewProposal": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-CUC"
+    ]
+   },
+   "requestForwardSignature": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-CUC"
+    ]
+   },
+   "forwardSubmission": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-CUC"
+    ]
+   },
+   "requestReviewingLevelDecisionSignature": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-CUC"
+    ]
+   },
+   "issueReviewingLevelDecision": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-CUC"
+    ]
+   },
+   "linkAuthorityProposalDocument": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTqk",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq"
+    ]
+   },
+   "linkAuthorityDecisionDocument": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "issueAuthorityDecision": {
+    "vai_cap": [
+     "AC-BCTc",
+     "AC-CCTqk",
+     "AC-CTVbn",
+     "AC-CTVcq",
+     "AC-PCTt",
+     "AC-TTGD"
+    ]
+   },
+   "refuseSubmission": {
+    "vai_cap": [
+     "AC-CCTqk",
+     "AC-CUC"
+    ]
+   }
+  },
+  "9": {
+   "openInspection": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "startInspection": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "concludeInspection": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "startRemediation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "reportRemediation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "reviewRemediation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "returnRemediation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "closeInspection": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "publishInspectionConclusion": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "openFromSupervisionConclusion": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "closeSupervisionFollowUp": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   }
+  },
+  "C1": {
+   "recordPersonDutyDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "verifyPersonDutyDecision": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "D11.training-allocation": {
+   "openTrainingAllocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "addAllocationLine": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "removeAllocationLine": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "finalizeAllocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "selfApproveAllocation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestAllocationSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "submitTrainingAllocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "approveTrainingAllocation": {
+    "vai_cap": [
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "issueAllocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestRejectTrainingAllocationSignature": {
+    "vai_cap": [
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "recordSettlement": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "closeAllocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "D11.uniform": {
+   "issueReissueOrder": {
+    "khong_co": true
+   }
+  },
+  "D13": {
+   "recordCompensationPaid": {
+    "den": "compensation_required"
+   }
+  },
+  "D15.complaint": {
+   "fileDisciplineComplaint": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "reviewComplaintEligibility": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "draftComplaintResolution": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestComplaintResolutionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordComplaintOffSystemDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "resolveComplaintOffSystemByCommune": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "resolveComplaintOffSystemBySquadLeader": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "resolveComplaintOffSystemByPlatoonLeader": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "escalateComplaintReport": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "D15": {
+   "openDisciplinaryCase": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "verifyCase": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordSelfReview": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordReviewMeeting": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordConclusionVerification": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "draftConclusion": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "endorseConclusion": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnConclusion": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "finalizeConclusion": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "proposeDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestProposalSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestDecisionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "publishDecision": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "recordSquadLeaderDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueDecisionBySquadLeader": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordPlatoonLeaderDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueDecisionByPlatoonLeader": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "revokeTitle": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "announceDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "discontinueCase": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "reproposeAfterRefusal": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "suspendCase": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "resumeCase": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "extendDisciplineDeadline": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordCaseHandover": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "exemptCaseHandover": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordEmergencyPrevention": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "markReviewMeetingNonCompliance": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordReviewMeetingByCommand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "D15.submission": {
+   "openSubmissionRound": {
+    "vai_cap": [
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-NVVTt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "recordTitleRevocationDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordOrgHeadDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordProposalRefusal": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "D16.archive-file": {
+   "recordArchiveFile": {
+    "khong_co": true
+   }
+  },
+  "D16": {
+   "refreshArchiveWorkEndYearOnRecordEnd": {
+    "tu": [
+     "ARCHIVED",
+     "AWAITING_HANDOVER",
+     "SHORTENING_PENDING"
+    ]
+   },
+   "recordPaperLocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "adjustRetention": {
+    "den": "",
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveRetentionShortening": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "rejectRetentionShortening": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "listExpiredArchiveByClerk": {
+    "khong_co": true
+   },
+   "listExpiredArchiveByCommander": {
+    "khong_co": true
+   }
+  },
+  "D4": {
+   "recordProposalSubmissionSigned": {
+    "den": "SIGNED"
+   },
+   "approveServiceRecognition": {
+    "vai_mo": true
+   },
+   "requestRejectServiceRecognitionProposalSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "D5": {
+   "recordExpansionOrder": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "addExpansionCandidates": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestExpansionListSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "closeExpansionList": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-NVVTc",
+     "AC-NVVTgd",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk"
+    ]
+   },
+   "recordExpansionDecision": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "verifyExpansionDecision": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "callUpBatch": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "dissolveExpansion": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "cancelExpansion": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "D6": {
+   "openAreaReadiness": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "raiseAreaReadinessToEnhanced": {
+    "den": "",
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "raiseAreaReadinessToHigh": {
+    "den": "",
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "raiseAreaReadinessToFull": {
+    "den": "",
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "lowerAreaReadinessToHigh": {
+    "den": "",
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "lowerAreaReadinessToEnhanced": {
+    "den": "",
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "lowerAreaReadinessToRoutine": {
+    "den": "",
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordTransitionComplete": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "setReadiness": {
+    "tu": [
+     "ESTABLISHED"
+    ],
+    "vai_khac": [
+     "AC-BCHt",
+     "AC-CHT"
+    ]
+   }
+  },
+  "D7": {
+   "openProvisionDemand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "noteProvisionDemandLine": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "resubmitProvisionDemand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "reconcileProvisionDemand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "returnProvisionDemand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "requestProvisionDemandSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "rejectProvisionDemand": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "aggregateSubordinateDemand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "remindMissingSubordinateDemand": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   }
+  },
+  "D8": {
+   "openProvisionIssue": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "addIssueLine": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "signIssueOrder": {
+    "vai_cap": [
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "deliverProvisionIssue": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "resolveIssueShortfall": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "closeProvisionIssue": {
+    "vai_cap": [
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "D9": {
+   "openProcurement": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   },
+   "priceProcurementLine": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   },
+   "budgetProcurement": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   },
+   "recordPurchaseListApproval": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   },
+   "requestRequestEquipmentPermitSignature": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   },
+   "recordPurchasePermit": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   },
+   "signProcurementContract": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "receiveProcurement": {
+    "vai_cap": [
+     "AC-NVQKt",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH"
+    ]
+   },
+   "settleProcurement": {
+    "vai_cap": [
+     "AC-TCt"
+    ]
+   }
+  },
+  "G1.course-attendance": {
+   "summonLearner": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ],
+    "vai_khac": [
+     "AC-BCHt",
+     "AC-CHT",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk"
+    ]
+   },
+   "recordLearnerCompletion": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "recordLearnerNotCompleted": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "G1": {
+   "createCoursePlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveCoursePlan": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "summonLearners": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "requestCoursePlanSubmissionSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "approveCoursePlanInSystem": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnCoursePlan": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "requestSummonsProposalSignature": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "signSummonsInSystem": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnSummons": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "recordCourseResult": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueCertificates": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "returnCertificateDecision": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "verifyCertificates": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "issueCertificatesDirect": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "proposeCertificates": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "signCertificatesInSystem": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "returnCertificateProposal": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "cancelCourse": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "G2": {
+   "receiveReissueRequest": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "decideCertificateRequest": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "rejectCertificateRequest": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   },
+   "reissueCertificate": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "issueCertificateCopy": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "correctCertificate": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "G3": {
+   "recordRevocationGround": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "decideRevocation": {
+    "vai_cap": [
+     "AC-BDQt",
+     "AC-PCHTbn",
+     "AC-PCHTcq",
+     "AC-PDQqk",
+     "AC-PKH",
+     "AC-TTGD"
+    ]
+   },
+   "dropRevocation": {
+    "vai_cap": [
+     "AC-BCHt",
+     "AC-CHTbn",
+     "AC-CHTcq",
+     "AC-CUC",
+     "AC-TLqk",
+     "AC-TTGD"
+    ]
+   }
+  },
+  "XT.commune-proposal": {
+   "requestReturnCommuneProposalSignature": {
+    "vai_khac": [
+     "AC-BDQt"
+    ]
+   }
+  }
+ },
  "_nguon": {
-  "app": "dqtv-app nhánh ux @ ac4d25ee (2026-11-06)",
-  "app_core_processes_giong_dev": "e161695e",
+  "app": "dqtv-app nhánh dev @ fc54ec9c3 (2026-12-21)",
+  "commit": "fc54ec9c3",
+  "app_core_processes_giong_dev": "fc54ec9c3",
   "tai_lieu": "du-an/dqtv/quy-trinh (119 tài liệu có bảng bước)",
   "ra_soat": "RA-QT-TOAN-BO.zip",
-  "sinh_luc": "2026-11-07T11:28:42",
+  "sinh_luc": "2026-12-22T11:54:04",
   "ghi_chu": "So máy móc hai bên. «Không có trong khai báo app» chưa chứng minh app không làm việc ấy (vd bước hệ thống app làm bằng mã riêng); dùng để tool không chấm các TC đó, không phải kết luận lỗi."
  }
 }

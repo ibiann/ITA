@@ -70,8 +70,8 @@ async function chayTiepSauTaiLai(choRaTruoc) {
 }
 window.__itaChoDangNhap = chayTiepSauTaiLai;
 // đọc lại dữ liệu đã nạp (IndexedDB) trước, để lượt chạy tiếp sau tải lại có đủ bảng đặc tả
-NAP_HUA = apDungNap().then(() => { capNhatTC_H1(); if (!window.__itaHoSo && docHoSoTam()) { apHoSo(docHoSoTam()); console.info('[ita] Dùng hồ sơ tạm «kiểm giao diện thuần» của ' + location.hostname + '.'); }   // 
-  if (!window.__itaHoSo) console.warn('[ita] Chưa có hồ sơ dự án: bấm «⇪ Nạp thư mục» chọn du-an/<tên dự án>/. Chưa nạp thì không chạy kiểm.'); chayTiepSauTaiLai(false); });   // 
+NAP_HUA = apDungNap().then(() => { capNhatTC_H1(); if (!window.__itaHoSo && docHoSoTam()) { apHoSo(docHoSoTam()); console.info('[ita] Dùng hồ sơ tạm «kiểm giao diện thuần» của ' + location.hostname + '.'); }
+  if (!window.__itaHoSo) console.warn('[ita] Chưa có hồ sơ dự án: bấm «⇪ Nạp thư mục» chọn du-an/<tên dự án>/. Chưa nạp thì không chạy kiểm.'); chayTiepSauTaiLai(false); });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', khoiDong, { once: true }); else khoiDong();
 
