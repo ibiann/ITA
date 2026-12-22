@@ -5,6 +5,30 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`), mục CHANGELOG và gói phát hành tương ứng phải khớp; các bản riêng có thể khác bản chung.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.14] — 22/12/2026 · Bản chung: bộ chữ Việt – Anh gom một chỗ
+
+Chỉ sửa bản chung. Bản PMS và bản DQTV không đổi. Chữ trên nút và câu báo trước nằm rải rác, phần lớn chỉ có tiếng Việt; nay ở `ma-nguon-chung/may/15-bo-chu.js`.
+
+- App tiếng Anh: nhận ra nút mở form («New», «Add», «Edit»), câu báo trống («No results found»), nút lưu / huỷ / lọc, cột trạng thái.
+- Nút nguy hiểm tiếng Anh («Delete», «Disable», «Archive», «Run»…) không bị bấm. Bản 1.10.13 chạy ghi thật trên app tiếng Anh giả đã gửi lệnh xoá.
+- Ghi thật: form «Edit» không bao giờ gửi; nút xoá nằm trong form không bị coi là nút gửi.
+- Hộp «lưu thay đổi không?»: không chọn «Yes» khi «Yes» nghĩa là lưu.
+- Cấu hình đã lưu từ bản cũ còn giữ mặc định chỉ có tiếng Việt thì được thay bằng mặc định mới.
+- Đo trên chữ của Mattermost, Directus, NocoDB, Redmine: nhãn xoá / tắt bị cấm bấm 14/114 → 107/114; nút mở form nhận ra 0/167 → 145/167; không nhãn xoá nào bị mở như form.
+- Thêm bài `test_bo_chu.mjs`, `test_app_tieng_anh.mjs` (đều đạt). Bộ kiểm đầy đủ CHƯA chạy xong lúc ghi mục này. Chưa chạy trên app thật.
+- Chưa sửa: lệnh ghi đi vòng bộ chặn, danh sách dạng thẻ đếm ra 0 dòng, đọc nhầm ô chọn. App có lệnh đi vòng (như Grafana) thì ITA vẫn ngừng mở form.
+
+## [1.10.13] — 22/12/2026 · Bản chung: chỗ «Ghi thật» hiện ngay khi dán
+
+Chỉ sửa bản chung (`ma-nguon-chung/may`, `dist/chung/ita.js`). Bản PMS và bản DQTV không đổi: hồ sơ gói sẵn trong tệp nên không gặp lỗi này.
+
+- Dán ITA khi hồ sơ dự án đã lưu từ trước: ô «✍ Ghi thật» và bộ «Ghi thật — theo vai» hiện ngay. Trước đây phải sang «Kết quả» rồi quay lại, vì bảng vẽ xong trước khi hồ sơ đọc xong.
+- Vừa nạp hồ sơ: bộ «Ghi thật — theo vai» cũng hiện ngay (trước chỉ có ô «✍ Ghi thật»).
+- Đổi tab rồi quay lại: dòng «Trạng thái» giữ nguyên, không về «Chưa chạy.».
+- Điều kiện mở ghi không đổi: không tự tích, sai tên miền hoặc tài khoản thì ô vẫn khoá.
+- Thêm bài `kiem/test_nut_ghi_lan_dau.py`; bài này trượt trên bản 1.10.12.
+- Kiểm: 43/43 bài đạt. Chưa chạy trên app thật.
+
 ## [Không đổi số bản] — 22/12/2026 · Sắp xếp lại thư mục, viết lại README
 
 Chỉ dời tệp và sửa đường dẫn. Ba tệp dán trong `dist/` không đổi, không đóng gói lại. Các mục cũ bên dưới giữ nguyên đường dẫn lúc viết; tra bảng này để tìm chỗ mới.

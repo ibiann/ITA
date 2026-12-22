@@ -34,7 +34,7 @@ const MAC_DINH = {
   /* --- KIỂM KÊ TRƯỜNG: quét đủ mọi trường trên giao diện --- */
   kiemKeTruong: true,           // ghi danh mục mọi ô nhập, ô chọn, cột bảng, trường hiển thị
   moFormDeKiemKe: true,         // bấm nút mở form (Thêm mới, Sửa…) CHỈ để đọc trường rồi đóng; chỉ chạy khi đang chặn ghi
-  nutMoForm: /(?<![\p{L}\d])(thêm mới|thêm|tạo mới|tạo|khai báo|lập mới|lập|soạn|soạn thảo|khởi tạo|đăng ký mới|sửa|chỉnh sửa|cập nhật|xem chi tiết|chi tiết)(?![\p{L}\d])/iu,
+  nutMoForm: RE_MO_FORM,         // chữ ở 15-bo-chu.js, nhóm mo_form
   maxFormMoiMan: 20,            // mỗi màn mở tối đa N form (nút có trong đặc tả không tính vào giới hạn này)
   tuTaiBaoCao: true,            // chạy xong tự tải báo cáo HTML (tên tệp có tên tài khoản)
   moHoSoMoiTrangThai: true,     // mở một hồ sơ cho mỗi trạng thái có dữ liệu (theo nút lọc trạng thái) và mỗi tab
@@ -44,7 +44,7 @@ const MAC_DINH = {
   moNutNghiepVu: true,
   // Nút không bao giờ bấm khi mở form (tải tệp, mở tệp, điều hướng, xoá/huỷ hồ sơ…)
   // "xuất" chỉ bỏ khi là xuất tệp (không bỏ "Nhận công văn báo xuất ngũ")
-  boQuaNut: /(?<![\p{L}\d])(đăng xuất|thoát|xuất(?=\s*$)|xuất (excel|pdf|word|tệp|file|dữ liệu|danh sách|báo cáo)|tải|in|download|export|import|nhập danh sách|nhập từ|xoá|xóa|huỷ|hủy|đóng hồ sơ|khoá|mở khoá|mở bản|mở tờ|đã ký|xem|ẩn|hiện|trạng thái|diện|về danh sách|mở danh sách|kỳ trước|kỳ sau|tuần trước|tuần này|tuần sau|tháng trước|tháng sau|thu gọn|mở rộng|cột|bỏ lọc|lọc|nâng cao|báo cáo tổng hợp|bảng kê|tra cứu|làm mới|tải lại|đặt lại|khôi phục|reset)(?![\p{L}\d])/iu,   // đặt lại / khôi phục / reset: thường tác động ngay, không qua hộp thoại — không bao giờ bấm
+  boQuaNut: RE_CAM_BAM,          // chữ ở 15-bo-chu.js, nhóm cam_bam + dang_xuat + pha; dự án chỉ cộng thêm được
   moDropdownTuyBien: true,      // mở ô chọn kiểu Ant/Element/MUI… để đọc danh sách lựa chọn
   maxMoChon: 25,                // mỗi vùng mở tối đa N ô chọn tuỳ biến
   maxLuaChon: 60,               // lưu tối đa N lựa chọn mỗi ô
@@ -159,7 +159,7 @@ const ngoaiQuyCach = (bang, cho) => Object.keys(bang).filter(v => v.split(/\s+/)
 // nút chuyển trang trơn («← Trước», «Tiếp theo →», «Next»): khoá ở trang đầu / cuối là bình thường. Nhãn có thêm chữ khác («Tiếp theo: Trình ký») thì không phải
 const laNutChuyenTrang = ten => /^\s*[←‹«<]?\s*(trang\s+)?(trước|sau|tiếp|tiếp theo|previous|prev|next)\s*[→›»>]?\s*$/i.test(String(ten || ''));
 
-const PHIEN_BAN = '1.10.12';
+const PHIEN_BAN = '1.10.14';
 const KEY_CFG = 'ita.cfg.v1', KEY_CKPT = 'ita.ckpt.v1', KEY_LAST = 'ita.last.v1', KEY_TAY = 'ita.truongtay.v1', KEY_SAP = 'ita.sap.v1';
 
 /* --- Nhận ra tài khoản đang đăng nhập, để điểm dừng và kết quả TÁCH RIÊNG theo tài khoản ---
@@ -329,6 +329,7 @@ function locHopLe(o, nguon) {
 // Cấu hình đang dùng. Trả kèm (không liệt kê) __bo: tên bộ, __nguon: nguồn của từng khoá khác mặc định — báo cáo ghi lại.
 function cfgHienTai(over) {
   const luu = locHopLe(docCfgLuu(), 'đã lưu bằng ita.dat'), mdDuAn = locHopLe(window.ITA_MAC_DINH, 'ITA_MAC_DINH'), tay = locHopLe(window.ITA_CONFIG, 'ITA_CONFIG'), lan = locHopLe(over, 'tham số ita.chay');
+  if (luu.nutMoForm && luu.nutMoForm.source === RE_MO_FORM_CHI_VIET) delete luu.nutMoForm;   // bấm «Áp dụng & lưu» ở bản cũ đã lưu cả mặc định chỉ có tiếng Việt
   const tenBo = BO_TEN[lan.__bo || CO.bo || ''] || '', bo = tenBo ? BO_CAU_HINH[tenBo] : {};
   const C = Object.assign({}, MAC_DINH, luu, bo, mdDuAn, tay, lan);
   C.boQuaNut = gopRe(MAC_DINH.boQuaNut, luu.boQuaNut, mdDuAn.boQuaNut, tay.boQuaNut, lan.boQuaNut);   // chỉ cộng thêm nút cấm bấm

@@ -91,7 +91,7 @@ function veThe(t) {
       </div>
       <div class="section"><span class="section-title">Tuỳ chọn chạy</span>
       <div class="r"><label>Bộ cấu hình:
-        <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option>${(window.__itaHoSo || {}).ghi_that ? '<option value="ghi-that">Ghi thật — theo vai</option>' : ''}</select></label>${(window.__itaHoSo || {}).ghi_that ? '<div class="muted" style="width:100%">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>' : ''}
+        <select id="r-hoso"><option value="chuan">chuẩn (mặc định)</option><option value="nhanh">nhanh — bề mặt mọi màn</option><option value="sau">sâu — trước bàn giao</option><option value="kiem-ke-truong">chỉ kiểm kê trường</option><option value="bao-mat">bảo mật (thêm XSS/SQL)</option><option value="ghi-that" id="r-gt-chon" hidden>Ghi thật — theo vai</option></select></label><div class="muted" id="r-gt-chu" style="width:100%;display:none">Ghi thật: chỉ bấm bước của vai đang đăng nhập; vai khác cần đăng nhập vai đó. Một người dùng, không thử tải nhiều người.</div>
       </div>
       <div class="r" id="r-ghi-dong" style="display:none"><label title="Cổng ghi của hồ sơ dự án: chỉ bật khi đúng tên miền và tài khoản trong mục «ghi» của hồ sơ, rồi bấm Chạy và xác nhận. Không lưu: tải lại trang là tắt." style="color:#b71c1c;font-weight:600"><input type="checkbox" id="r-ghi"> ✍ Ghi thật (lệnh ghi không bị chặn)</label> <span class="muted" id="r-ghi-ly"></span></div>
       <div class="r"><label title="Chụp ngay lúc kiểm, chỉ màn lỗi mức cao / trung bình, có khung đánh dấu chỗ lỗi. Trình duyệt sẽ hỏi chia sẻ tab: chọn tab hiện tại. Không tắt chia sẻ cho tới hết lần chạy."><input type="checkbox" id="r-chup"> 📷 Chụp ảnh màn lỗi (cao / trung bình)</label></div>
@@ -100,7 +100,7 @@ function veThe(t) {
       <div class="r"><button class="g" id="r-anh" disabled title="Tải một tệp ảnh có khung đánh dấu chỗ lỗi (riêng, không nằm trong báo cáo chính). Ảnh được lưu trong trình duyệt, giữ qua tải lại trang.">📷 Tải ảnh lỗi (0)</button><button class="g" id="r-xanh" disabled title="Xoá ảnh lỗi đã lưu của tài khoản này">🗑 Xoá ảnh</button></div>
       </div>
       <div class="section"><span class="section-title">Trạng thái</span>
-      <div class="prog" id="r-prog">Chưa chạy.</div>
+      <div class="prog" id="r-prog"></div>
       <div class="muted" id="r-note"></div>
       </div>
     </div>`));
@@ -124,6 +124,7 @@ function veThe(t) {
     root.getElementById('r-dau').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // [1.8] chạy lại từ đầu: bỏ ảnh đã lưu
     root.getElementById('r-anh').onclick = () => ita.taiAnhLoi();
     root.getElementById('r-xanh').onclick = () => { const d = demAnh(); if (window.confirm('Xoá ' + d.n + ' ảnh lỗi đã lưu của tài khoản này?')) ita.xoaAnhLoi(); };
+    root.getElementById('r-prog').textContent = dongTrangThai() || 'Chưa chạy.';   // [1.10.13] đổi tab rồi quay lại vẫn giữ dòng trạng thái
     capNhatNutAnh(); capNhatOGhi();   // [1.8.1]
     root.getElementById('r-tay').onclick = async () => { const n = root.getElementById('r-note'); n.textContent = 'Đang quét màn này…'; const ds = await ita.quetManNay(); n.textContent = 'Quét tay: ' + (ds ? ds.length : 0) + ' trường. Gom được ' + docTay().length + ' trường. Xuất: ita.xuat("truong-tay")'; };
     // gợi ý tiếp tục nếu có điểm dừng
@@ -227,17 +228,21 @@ function veThe(t) {
   }
 }
 
+const dongTrangThai = () => CO.dangChay ? 'Đang: ' + CO.tienDo : CO.tienDo;
 function capNhatBang() {
   if (!root) return;
-  const p = root.getElementById('r-prog'); if (p) p.textContent = CO.dangChay ? ('Đang: ' + CO.tienDo) : (CO.tienDo || 'Xong.');
+  const p = root.getElementById('r-prog'); if (p) p.textContent = dongTrangThai() || 'Xong.';
   const onRes = root.querySelector('.tabs button[data-t=res].on'); if (onRes) veThe('res');
   capNhatNutAnh();   // [1.8]
   capNhatOGhi();   // [1.8.1]
 }
 // [1.8.1] ô «✍ Ghi thật»: chỉ hiện khi hồ sơ khai «ghi»; khoá (kèm lý do) khi sai tên miền / tài khoản
+// [1.10.13] kèm bộ «Ghi thật — theo vai» (hồ sơ khai «ghi_that»). Hồ sơ đọc xong SAU khi vẽ bảng, nên 90-khoi-dong gọi lại hàm này
 function capNhatOGhi() {
   if (!root) return;
   const d = root.getElementById('r-ghi-dong'); if (!d) return;
+  const gt = root.getElementById('r-gt-chon'), coGT = !!(window.__itaHoSo || {}).ghi_that;
+  gt.hidden = !coGT; root.getElementById('r-gt-chu').style.display = coGT ? '' : 'none'; if (!coGT && gt.selected) root.getElementById('r-hoso').value = 'chuan';
   const dk = dieuKienGhi(taiKhoan()); d.style.display = dk.co ? '' : 'none';
   const o = root.getElementById('r-ghi'); if (o) { o.disabled = !dk.ok || !!CO.dangChay; if (!dk.ok) o.checked = false; }
   const ly = root.getElementById('r-ghi-ly'); if (ly) ly.textContent = dk.co && !dk.ok ? '(không bật được: ' + dk.ly_do + ')' : '';

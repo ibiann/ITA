@@ -10,7 +10,7 @@ ITA ra đời để người đặt hàng phần mềm tự kiểm giao diện t
 
 | Bản | Tệp để dán | Số bản | Dùng cho |
 |---|---|---|---|
-| Chung | [dist/chung/ita.js](dist/chung/ita.js) | 1.10.12 | Web bất kỳ, không kèm dữ liệu dự án |
+| Chung | [dist/chung/ita.js](dist/chung/ita.js) | 1.10.14 | Web bất kỳ, không kèm dữ liệu dự án |
 | PMS | [dist/rieng/ita-pms.js](dist/rieng/ita-pms.js) | 1.10.8-pms | Chỉ `pms.lab.linksafe.vn` |
 | DQTV | [dist/rieng/ita-dqtv.js](dist/rieng/ita-dqtv.js) | 1.10.11 | Chỉ `dqtv.linksafe.vn` |
 
