@@ -220,7 +220,7 @@ async function itaAudit(over, trangThaiTiep) {
     if (isWrite(m, url)) { BLOCK.push(m + ' ' + url.replace(location.origin, '')); hocChan(m, url); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh((init && init.body) !== undefined ? init.body : null)); if (init && typeof init.body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], init.body.slice(0, 50000)); } nk('chặn ghi', m + ' ' + url.replace(location.origin, '')); const e = new TypeError('itaAudit: chặn ' + m); e.__ita = true; return Promise.reject(e); }
     const ghi = ghiLenhGhi(m, url, init && init.body);   // [1.8.1] chỉ khi ghi thật
     const t0 = performance.now(); inflight++;
-    const p = of.apply(this, arguments);
+    let p; LC.qua++; try { p = of.apply(this, arguments); } finally { LC.qua--; }   // [1.10.15] đã xét ở trên: bẫy fetch gốc để đi
     p.then(r => {
       const entry = { u: url, m, s: r.status, ms: performance.now() - t0, j: null, t: Date.now(), ghi }; demDV(url); if (ghi) ghi.ma = r.status;
       LOG.push(entry); DEM_API++; hocNghe(m, url, r.status, null);
@@ -292,8 +292,9 @@ async function itaAudit(over, trangThaiTiep) {
   let DANG_MO_NUT = false;
   const onSubmit = e => {
     if (!chanGhi) return;
-    const f = e.target, m = ((f && f.getAttribute && f.getAttribute('method')) || 'get').toLowerCase();
-    if (m !== 'get') { e.preventDefault(); e.stopImmediatePropagation(); BLOCK.push('FORM ' + m.toUpperCase() + ' ' + String(f.action || '').replace(location.origin, '')); }
+    const f = e.target; if (!f || !f.getAttribute) return;
+    const { m, u } = kieuGuiForm(f, e.submitter);   // [1.10.15] tính cả formmethod / formaction của nút gửi
+    if (m !== 'get') { e.preventDefault(); e.stopImmediatePropagation(); BLOCK.push('FORM ' + m.toUpperCase() + ' ' + u.replace(location.origin, '')); }
   };
   document.addEventListener('submit', onSubmit, true);
   // bản 3.5: chặn cả form.submit() gọi thẳng (không phát sự kiện submit)
@@ -307,6 +308,26 @@ async function itaAudit(over, trangThaiTiep) {
   if (SB0) navigator.sendBeacon = function (u) { ghiQua(u); if (chanGhi) { BLOCK.push('BEACON ' + String(u).replace(location.origin, '')); return true; } return SB0.apply(navigator, arguments); };
   const WS0 = window.WebSocket && WebSocket.prototype.send;
   if (WS0) WebSocket.prototype.send = function () { if (chanGhi && DANG_MO_NUT) { BLOCK.push('WS send'); return; } return WS0.apply(this, arguments); };
+
+  // [1.10.15] lối đi vòng: fetch gốc app giữ sẵn, form POST trong shadow DOM, khung nhúng cùng tên miền (các hàm ở 10-la-chan.js)
+  const goDiVong = [], KHUNG_DA = new WeakSet();
+  const baoVong = (m, u) => { const l = String(m).toUpperCase() + ' ' + (u ? String(u).replace(location.origin, '') : '(app gọi fetch gốc, không rõ địa chỉ)'); BLOCK.push(l); if (u) hocChan(m, u); nk('chặn ghi', l); };
+  const quetKhung = goc => { if (!chanGhi) return;
+    for (const f of goc.querySelectorAll('iframe,frame')) try { const d = f.contentDocument, w = f.contentWindow; if (!d) continue;   // khác tên miền: không với tới, ITA cũng không bấm trong đó
+      if (!KHUNG_DA.has(w.Object)) { KHUNG_DA.add(w.Object); goDiVong.push(chanKhung(w, isWrite, baoVong)); }   // khung chuyển trang thì có w.Object mới → cài lại
+      if (!KHUNG_DA.has(d)) { KHUNG_DA.add(d); d.addEventListener('load', khungTai, true); goDiVong.push(() => d.removeEventListener('load', khungTai, true), chanFormKhung(w, d, isWrite, baoVong)); }
+      quetKhung(d); } catch (e) { nk('khung nhúng', 'không cài được bộ chặn: ' + (e && e.message || e)); } };
+  const khungTai = e => { if (/^I?FRAME$/.test((e.target && e.target.tagName) || '')) quetKhung(document); };
+  if (chanGhi) {
+    const bay = bayFetchGoc(window, isWrite, baoVong); goDiVong.push(bay.go, chanFormChuyenTrang(window, isWrite, baoVong));
+    if (!bay.chay) nk('chặn ghi', 'trình duyệt này không đọc tới bẫy fetch gốc: chỉ phát hiện được sau khi lệnh đã gửi');
+    document.addEventListener('load', khungTai, true); goDiVong.push(() => document.removeEventListener('load', khungTai, true));
+    quetKhung(document);
+    // khung vừa được thêm: cài ngay lúc còn là trang trắng, trước khi mã trong khung kịp chạy (đợi «load» là muộn)
+    const laKhung = n => n.nodeType === 1 && (/^I?FRAME$/.test(n.tagName) || !!n.querySelector('iframe,frame'));
+    const mo = new MutationObserver(ds => { if (ds.some(x => [...x.addedNodes].some(laKhung))) quetKhung(document); });
+    mo.observe(document, { childList: true, subtree: true }); goDiVong.push(() => mo.disconnect());
+  }
 
   // Phát hiện yêu cầu mạng KHÔNG đi qua móc (ứng dụng giữ tham chiếu fetch cũ, thư viện riêng…):
   // nếu có, bộ chặn ghi có thể không bảo vệ hết → cảnh báo to và ghi vào báo cáo.
@@ -334,6 +355,7 @@ async function itaAudit(over, trangThaiTiep) {
   // Gỡ toàn bộ móc theo dõi, trả trang về như cũ
   const goHook = () => {
     if (goHook.xong) return; goHook.xong = true;
+    for (const f of goDiVong) try { f(); } catch (e) {}   // [1.10.15]
     window.fetch = window.__itaFetchCong || of; window.__itaCong = null; try { PO && PO.disconnect(); } catch (e) {} XMLHttpRequest.prototype.open = XO; XMLHttpRequest.prototype.send = XS; console.error = oe;
     window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onErr);
     document.removeEventListener('submit', onSubmit, true);
@@ -1037,7 +1059,7 @@ async function itaAudit(over, trangThaiTiep) {
   // Bấm nút mở form, quét trường (cả các tab trong form), rồi đóng không lưu
   async function moVaQuetForm(e, mid, path, man, vung) {
     const before = location.href, dl0 = topDialog(), tenBam = tenNut(e);
-    const chan0 = BLOCK.length;
+    quetKhung(document); const chan0 = BLOCK.length;
     // nút đang bị khoá: ghi lại lý do (title/tooltip) — đây là thông tin quy trình (điều kiện để được làm bước này)
     if (e.disabled || e.getAttribute('aria-disabled') === 'true' || /(^|\s)(disabled|is-disabled)(\s|$)/.test(cls(e))) {
       if (laNutChuyenTrang(tenNut(e))) { skipped.push({ man, chu: tenNut(e), ly_do: 'nút chuyển trang đang khoá (đang ở trang đầu / cuối) — bình thường' }); return; }   // [1.7.1]

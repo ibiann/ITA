@@ -5,6 +5,17 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`), mục CHANGELOG và gói phát hành tương ứng phải khớp; các bản riêng có thể khác bản chung.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.16-pms] — 23/12/2026 · Bản riêng PMS: chặn lệnh ghi đi vòng
+
+Chỉ sửa `du-an/pms/ma-nguon` và `dist/rieng/ita-pms.js`. Bản chung và bản DQTV không đổi. Plan: P009, spec 2.
+
+- Mang phần chặn ghi của bản chung 1.10.15 sang, giống từng dòng; giới hạn cũng giống. Không kèm các sửa 1.10.12–1.10.14.
+- Trên trang giả: bản 1.10.8 để lọt 14 lệnh ghi, bản này không lọt lệnh nào. Khung nhúng vẫn hiện nội dung. Ô «✍ Ghi thật» cho kết quả như bản cũ ở mọi ca của `test_cong_ghi`.
+- Vá phòng xa: đọc mã app PMS (bản 26/10) chưa thấy chỗ nào lọt thật.
+- Thêm giới hạn: khung nằm trong khung khác, tự gửi ngay lúc đang tải thì chưa chặn được. Bản chung cũng vậy.
+- Thêm tuỳ chọn `--pms` cho `kiem/chay_chung.py`. `test_nut_ghi_lan_dau.py` xét theo mã, không theo số bản.
+- Kiểm: ba bài trượt có từ trước, là ba lỗi bản chung đã sửa ở 1.10.12 (`test_buoc16`, `test_luu_m5`, `test_luu_m6`). Không bài nào từ đạt thành trượt. Chưa chạy trên PMS thật.
+
 ## [1.10.15] — 23/12/2026 · Bản chung: chặn lệnh ghi đi vòng
 
 Chỉ sửa bản chung (`ma-nguon-chung/may`, `dist/chung/ita.js`). Bản PMS và bản DQTV không đổi, nên vẫn còn các lối lọt dưới đây.

@@ -1,13 +1,12 @@
 # [1.10.13] Chỗ «Ghi thật» hiện ngay khi dán, không đợi đổi tab; dòng trạng thái không mất khi đổi tab. Chạy: python3 -I kiem/test_nut_ghi_lan_dau.py [tệp ITA.js]
 # Bảng vẽ trước khi hồ sơ dự án đọc xong từ kho trình duyệt, nên bản trước 1.10.13 giấu ô «✍ Ghi thật» và bộ «Ghi thật — theo vai» tới khi đổi tab.
-import json, pathlib, re, socket, subprocess, sys, tempfile, time
+import json, pathlib, socket, subprocess, sys, tempfile, time
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
 tep = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else GOC / 'dist/chung/ita.js'
 ma = tep.read_text(encoding='utf-8')
-ban = tuple(map(int, re.search(r"const PHIEN_BAN = '(\d+)\.(\d+)\.(\d+)", ma).groups()))
-if len(sys.argv) < 2 and ban < (1, 10, 13):   # bản DQTV có mã riêng, hồ sơ gói sẵn nên không gặp lỗi này
-    print('BỎ: bản %d.%d.%d chưa có phần sửa 1.10.13 (chỉ sửa bản chung)' % ban)
+if len(sys.argv) < 2 and 'r-gt-chon' not in ma:   # xét theo mã, không theo số bản: bản DQTV, PMS đánh số riêng, hồ sơ gói sẵn nên không gặp lỗi này
+    print('BỎ: bản này chưa có phần sửa 1.10.13 (chỉ sửa bản chung)')
     sys.exit(0)
 
 with tempfile.TemporaryDirectory() as t:
