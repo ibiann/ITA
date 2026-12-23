@@ -5,6 +5,21 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`), mục CHANGELOG và gói phát hành tương ứng phải khớp; các bản riêng có thể khác bản chung.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.15] — 23/12/2026 · Bản chung: chặn lệnh ghi đi vòng
+
+Chỉ sửa bản chung (`ma-nguon-chung/may`, `dist/chung/ita.js`). Bản PMS và bản DQTV không đổi, nên vẫn còn các lối lọt dưới đây.
+
+- App giữ sẵn hàm gửi lệnh gốc (`fetch`) từ trước khi dán ITA: lệnh ghi nay bị chặn trước khi gửi. Trước đây ITA chỉ phát hiện sau khi lệnh đã tới máy chủ.
+- Khung nhúng (iframe) cùng tên miền: chặn đủ fetch, XHR, sendBeacon và form, kể cả khung app vừa thêm và tự gửi ngay lúc tải. Trước đây không chặn, cũng không phát hiện.
+- Form: tính cả nút gửi có `formmethod` / `formaction`, và form POST trong shadow DOM. Nút đóng hộp thoại (`method=dialog`) không còn bị chặn nhầm.
+- Lệnh ghi không rõ địa chỉ thì luôn bị chặn, kể cả lúc «Ghi thật — theo vai» đang bấm một bước. Lệnh đúng bước gọi theo cách thường vẫn đi.
+- Lệnh đọc và lệnh POST khai ở `post_cho_qua` vẫn đi. Chạy xong thì gỡ hết, app ghi lại được bình thường.
+- Thêm bài `kiem/test_ghi_di_vong.mjs`: bản 1.10.14 để lọt 14 lệnh, bản này không lọt lệnh nào.
+- Không đổi: thấy app có lệnh đi vòng, kể cả lệnh đọc (như Grafana), thì ITA vẫn ngừng mở form.
+- App giữ sẵn `fetch` gốc thì lệnh POST khai ở `post_cho_qua` cũng bị chặn, vì ITA không biết địa chỉ.
+- Chưa chặn được: lệnh gửi trong Worker; `sendBeacon` gốc app giữ sẵn; cửa sổ mở bằng `window.open`; khung nhúng tự gửi lúc tải sau khi đã chuyển trang; WebSocket ngoài lúc ITA mở form (roadmap GĐ 10).
+- Kiểm: 46/46 bài đạt; ba bài không chạy, lý do như mục 1.10.14. Chưa chạy trên app thật.
+
 ## [1.10.14] — 22/12/2026 · Bản chung: bộ chữ Việt – Anh gom một chỗ
 
 Chỉ sửa bản chung. Bản PMS và bản DQTV không đổi. Chữ trên nút và câu báo trước nằm rải rác, phần lớn chỉ có tiếng Việt; nay ở `ma-nguon-chung/may/15-bo-chu.js`.
@@ -15,8 +30,9 @@ Chỉ sửa bản chung. Bản PMS và bản DQTV không đổi. Chữ trên nú
 - Hộp «lưu thay đổi không?»: không chọn «Yes» khi «Yes» nghĩa là lưu.
 - Cấu hình đã lưu từ bản cũ còn giữ mặc định chỉ có tiếng Việt thì được thay bằng mặc định mới.
 - Đo trên chữ của Mattermost, Directus, NocoDB, Redmine: nhãn xoá / tắt bị cấm bấm 14/114 → 107/114; nút mở form nhận ra 0/167 → 145/167; không nhãn xoá nào bị mở như form.
-- Thêm bài `test_bo_chu.mjs`, `test_app_tieng_anh.mjs` (đều đạt). Bộ kiểm đầy đủ CHƯA chạy xong lúc ghi mục này. Chưa chạy trên app thật.
-- Chưa sửa: lệnh ghi đi vòng bộ chặn, danh sách dạng thẻ đếm ra 0 dòng, đọc nhầm ô chọn. App có lệnh đi vòng (như Grafana) thì ITA vẫn ngừng mở form.
+- Thêm bài `test_bo_chu.mjs`, `test_app_tieng_anh.mjs` (đều đạt). Chưa chạy trên app thật.
+- Kiểm (23/12/2026, sau commit `f116847`, không sửa mã): 45/45 bài đạt; ba bài không chạy: hai bài chỉ dành cho bản DQTV, một bài (`test_dqtv_hai_chang.py`) vì bản chung chưa sửa cửa ghi thật theo mã hồ sơ.
+- Chưa sửa: lệnh ghi đi vòng bộ chặn (sửa ở 1.10.15), danh sách dạng thẻ đếm ra 0 dòng, đọc nhầm ô chọn. App có lệnh đi vòng (như Grafana) thì ITA vẫn ngừng mở form.
 
 ## [1.10.13] — 22/12/2026 · Bản chung: chỗ «Ghi thật» hiện ngay khi dán
 
