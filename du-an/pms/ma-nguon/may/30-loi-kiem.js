@@ -1164,7 +1164,7 @@ async function itaAudit(over, trangThaiTiep) {
     return false;
   };
   const nutForm = root => { const tabs = new Set(tabCands()); return [...root.querySelectorAll('button,a,[role=button]')].filter(e => vis(e) && !inDialog(e) && !e.closest('table,[role=grid],nav') && ngoaiHeaderChung(e) && !trongMenu(e)
-    && !tabs.has(e) && !laNutGuiForm(e) && (!laTabHayLink(e) || (nvOk() && laLinkNghiepVu(e))) && !khopNut(e, C.boQuaNut) && !khopNut(e, NAV_SKIP)
+    && !tabs.has(e) && !e.matches(CT_SEL) && !laNutGuiForm(e) && (!laTabHayLink(e) || (nvOk() && laLinkNghiepVu(e))) && !khopNut(e, C.boQuaNut) && !khopNut(e, NAV_SKIP)
     && (khopNut(e, C.nutMoForm) && !khopNut(e, CAM_FORM)                       // nút mở form thông thường
       || (nvOk() && /\p{L}{2,}/u.test(tenNut(e)) && tenNut(e).length < 60))); };   // nút nghiệp vụ
   const DA_MO_FORM = new Set();
@@ -1527,7 +1527,9 @@ async function itaAudit(over, trangThaiTiep) {
       const nutLuu = timNutLuu(cont), khoaTruoc = !!(nutLuu && (nutLuu.disabled || nutLuu.getAttribute('aria-disabled') === 'true'));
       const r = await bamLuuThu(cont);
       const d = o ? docLoi(o.e, o.i) : { vb: '', aria: false, tn: [] };
-      const baoLoi = [r.loi.join(' / '), d.vb, d.aria && 'ô đánh dấu không hợp lệ', d.tn.length && 'trình duyệt: ' + d.tn.join(', ')].filter(Boolean).join('; ');
+      // trình duyệt chỉ hiện bong bóng báo khi nút gửi thuộc cùng <form> với ô và form không tắt kiểm (novalidate); ngoài ra ô thiếu chỉ là trạng thái ngầm, người dùng không thấy gì
+      const hienTN = !!(o && nutLuu && nutLuu.type === 'submit' && nutLuu.form && nutLuu.form === o.i.form && !nutLuu.form.noValidate && !nutLuu.formNoValidate);
+      const baoLoi = [r.loi.join(' / '), d.vb, d.aria && 'ô đánh dấu không hợp lệ', hienTN && d.tn.length && 'trình duyệt: ' + d.tn.join(', ')].filter(Boolean).join('; ');
       if (!r.bam) { if (/đang khoá/.test(r.ly_do) && !khoaTruoc) ghi('ĐẠT', ten, nhan, gt, 'nút Lưu bị khoá khi ô bắt buộc để trống'); else ghi('CHƯA KIỂM', ten, nhan, gt, 'không bấm được Lưu: ' + r.ly_do); return; }
       if (r.chan.length) ghi('SAI', ten, nhan, gt, 'để trống ô bắt buộc mà Lưu vẫn gửi lệnh ghi «' + r.chan[0].lenh + '»' + (baoLoi ? ' (màn có báo: ' + baoLoi + ')' : '; màn không báo lỗi') + ' — dữ liệu thiếu lọt xuống máy chủ');
       else if (baoLoi) ghi('ĐẠT', ten, nhan, gt, 'không gửi lệnh ghi; màn báo: ' + baoLoi);

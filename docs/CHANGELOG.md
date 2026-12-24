@@ -5,6 +5,18 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`), mục CHANGELOG và gói phát hành tương ứng phải khớp; các bản riêng có thể khác bản chung.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.17-pms] — 23/12/2026 · Bản riêng PMS: sửa ba lỗi có sẵn
+
+Chỉ sửa `du-an/pms/ma-nguon` và `dist/rieng/ita-pms.js`. Bản chung và bản DQTV không đổi. Plan: P011.
+
+- Để trống ô bắt buộc rồi bấm Lưu thử: chỉ tính bong bóng báo của trình duyệt khi nó thật sự hiện. Màn không báo gì và không gửi lệnh ghi thì ghi «Cần xem», không ghi «Đạt» nữa. Số «Đạt» trong báo cáo PMS có thể giảm so với bản trước.
+- Công tắc bật / tắt dạng nút không còn bị bấm như nút nghiệp vụ.
+- «Nạp thư mục» chỉ nhận tệp `.md` là tài liệu quy trình.
+- `test_luu_m6` thêm ca `tat_kiem`: form tắt kiểm của trình duyệt, như form Angular.
+- Giới hạn có từ trước, chưa sửa: dòng gợi ý có sẵn dưới ô, nếu tên lớp chứa «helper», «explain» hay «feedback», vẫn bị tính là lời báo lỗi. Form trống từ đầu mà chỉ có bong bóng của trình duyệt thì vào «Cần xem». Bản chung và bản DQTV cũng vậy.
+- Giới hạn mới: công tắc dạng nút nằm trong thanh công cụ hoặc bộ lọc, và từ công tắc thứ tư trên một màn, không được kiểm.
+- Kiểm trên mã PMS: 46/46, trong đó ba bài tự bỏ qua vì bản PMS không có phần đó. Chưa chạy trên PMS thật.
+
 ## [1.10.16-pms] — 23/12/2026 · Bản riêng PMS: chặn lệnh ghi đi vòng
 
 Chỉ sửa `du-an/pms/ma-nguon` và `dist/rieng/ita-pms.js`. Bản chung và bản DQTV không đổi. Plan: P009, spec 2.
