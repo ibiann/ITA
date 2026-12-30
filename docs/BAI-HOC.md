@@ -51,3 +51,13 @@
 - **Chuyện gì:** so thấy mã bản chung và bản PMS chỉ khác số bản, rồi gộp hai bản khi báo lỗi, như thể sửa bản này là phải sửa bản kia. Người dùng chỉ ra hai bản khác hẳn nhau và chưa cho phép sửa cả hai giống nhau.
 - **Đúng là:** bản chung (`dist/chung/ita.js`) dùng cho mọi app, không kèm dữ liệu dự án. Bản PMS (`dist/rieng/ita-pms.js`) chỉ phục vụ dự án PMS. Bản DQTV (`dist/rieng/ita-dqtv.js`) chỉ phục vụ DQTV.
 - **Lần sau:** mỗi bản xét riêng, kiểm riêng, báo riêng và xin phép riêng. Được phép sửa một bản thì chỉ sửa bản đó. Lỗi tìm thấy ở bản này chỉ là gợi ý để kiểm bản kia, không phải lý do để sửa theo.
+
+## 13. Máy chấm chỉ tìm số đúng, không báo số sai (23/12/2026)
+- **Chuyện gì:** tool kiểm thử AI DQTV chỉ xem số trong đáp án có mặt trong câu trả lời hay không. AI cộng 280.800 + 468.000 = 748.800 đồng trong khi đúng là 561.600 đồng (AI4-DQ-0006, lượt 22/12); máy thấy có 280.800 nên không nói gì về tiền. Kết quả đúng có sẵn ở cột «Ghi chú cho người chấm» của bộ câu, nhưng lúc nạp tool bỏ cột này. Khi đã bắt được, danh sách kết quả vẫn chỉ ghi «Có 3 dấu hiệu cần xem» nên người xem không biết.
+- **Lần sau:** câu có phép tính thì so cả hai chiều: số đúng có mặt không, và số AI đưa ra có lệch không. Nạp bộ câu thì đọc hết các cột, cột nào bỏ phải ghi lý do. Lỗi bắt được phải hiện ngay ở danh sách. Lấy chính câu trả lời sai thật làm bài kiểm.
+- **Đo cả họ lỗi, không vá một câu:** cố ý làm sai đáp án chuẩn theo 12 kiểu (tiền, ngày, phần trăm, cấp, người quyết, «được» thành «không được»…) rồi đếm. Bản cũ bỏ lọt 415/593 ca, bản sửa còn 11/599. Phép đo này nằm trong `thu.test.js`; gặp kiểu sai mới thì thêm một kiểu vào đó. Soi lại lượt 22/12 thì lộ thêm hai câu AI nói ngược luật mà lần đầu không ai thấy (AI1-GD-0016, AI1-DQ-0019).
+- **Giới hạn:** máy chỉ biết tính sai khi bộ câu có ghi kết quả. Soạn câu tính toán mới thì ghi kết quả cuối vào ý chính.
+
+## 14. Trộn hai bộ câu vào một cuộc chat làm lệch bộ chuẩn (23/12/2026)
+- **Chuyện gì:** tool rải câu của bộ 66 câu pháp luật vào giữa câu BG2.9 trong cùng một cuộc chat. Câu bộ 66 mở đầu «Ngày tham chiếu: 01/01/2019. Chỉ căn cứ…», câu BG2.9 đứng sau không ghi ngày vì hỏi luật hiện hành. AI nhớ câu trước thì trả lời theo luật cũ và bị chấm sai oan. Điểm có tách riêng nhưng câu trả lời đã lẫn. Người dùng nhận ra, bài kiểm thì không, vì nó chỉ kiểm việc rải có đều không.
+- **Lần sau:** trước khi chạy chung hai bộ, xem câu của bộ này có đặt điều kiện (ngày, phạm vi, vai) mà bộ kia không có không. Có thì mỗi bộ một cuộc, bộ dùng nghiệm thu hỏi trước.

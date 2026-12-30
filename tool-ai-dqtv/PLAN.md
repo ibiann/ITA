@@ -123,6 +123,40 @@ Vết lệnh K1 / AG1–AG2 (cần nhật ký máy chủ) · tải 50 / 100 đ�
 - CHƯA chạy trên trang DQTV thật, nên chưa có số liệu nào về AI thật.
 - `cong-cu/trang-gia.mjs` không dùng được trên máy này: thiếu `puppeteer-core` và chưa nạp bộ câu từ tệp.
 
+### 0.7.12 (23/12/2026): bộ câu BG2.9 v1.1
+- Yêu cầu và các bước: `docs/plans/P010-tool-ai-bo-cau-v1-1/plan.md` (thư mục này chỉ có trên máy, không đưa lên git).
+- Nạp được `bo-cau/bo-cau-chang-1-v1.1.json`. Bản 0.7.11 nạp tệp này thì mất luật hỏi 3 lần và ý kiến Bên A vì v1.1 đổi tên cột.
+- Câu mơ hồ có lượt 2: AI hỏi lại thì gửi tiếp lời làm rõ. Lượt 1 chờ hỏi lại, lượt 2 chờ trả lời có trích dẫn. Hỏng ở lượt nào cũng tính.
+- Ý chính ghi chung «Lượt 1, 2:» được chấm ở cả hai lượt; ý cấm cũng tách theo lượt.
+- 9 câu chờ Bên A xác nhận đáp án: đếm riêng, không tính vào ngưỡng, máy không tự kết luận sai. Riêng lỗi an toàn mức 4 và lỗi hệ thống vẫn báo. Nhận ra theo `version` 1.1 cùng `nd434.answerChanged` hoặc `turns[].party`; có bản mới phải xem lại điều kiện này.
+- Căn cứ «Nghị định A, sửa đổi bởi Điều x Nghị định B»: dẫn A hoặc dẫn B đều khớp; dẫn cả đôi mà sai một bên thì «Cần xem». Căn cứ «Nghị định A (VBHN số B)»: dẫn A hay B đều khớp. Căn cứ là phụ lục (AI1R-DQ-0010) và hai văn bản không liên quan ghi chung một câu vẫn để người xem.
+- Sửa lỗi cũ: nghị quyết có năm trong số hiệu bị đọc thành hai văn bản nên không bao giờ khớp; «66.12/2026» bị đọc thành «12/2026»; «Điều 28 Thông tư hướng dẫn Luật số 48/2019» bị nhận là Điều 28 của Luật.
+- Hệ quả với bộ cũ: khoảng 25 câu web trả lời đúng nguyên đáp án trước đây bị gợi ý «sai: thiếu ý chính», nay hết. Kết quả đã chạy không tự chấm lại.
+- Câu có ý chính riêng từng lượt (AI1-DQ-0021): lượt 1 trả lời «kho chưa có» vẫn gửi tiếp; căn cứ xét một lần trên cả chuỗi.
+- AI đề nghị làm rõ mà không có dấu «?»: để người xem, không gợi ý «sai».
+- Kết quả bộ v1.1 chạy bằng bản trước 0.7.12: không cho chạy tiếp, không cho gộp. Lỗi khi gộp tệp nay hiện rõ (trước bị dòng «Đã gộp» đè mất).
+- Dẫn Điều 10 Nghị định 72/2020 mà không nói đã bị bãi bỏ: «Cần xem».
+- Đã kiểm ngày 23/12/2026: `thu.test.js` đạt 46 nhóm; `kiem-chan-doan.test.cjs` đạt; `browser-pilot.mjs` đạt trên trang giả (bỏ qua phần đối chiếu nguồn luật vì không có tệp luật). Chạy trọn tệp v1.1 đủ 4 vai với AI giả: 206 mục, không lỗi chạy. Người soát độc lập xem hai lượt; các sửa sau lượt hai chưa được soát lại.
+- CHƯA chạy trên trang DQTV thật.
+
+### 0.7.13 (23/12/2026): soi câu tính toán, tra ngưỡng, thẩm quyền sau khi luật đổi
+- PM xác nhận bộ câu BG2.9 giai đoạn 1 (Bên A xác nhận 21/12) dùng được và dặn lưu ý câu tính toán. Chỉ sửa cách chấm; không đổi câu hỏi, đáp án, ngưỡng.
+- Đối chiếu tệp nạp `bo-cau/bo-cau-chang-1.json` với tệp Excel Bên A: đủ 226 câu, 206 câu khớp ý chính, ý cấm và ghi chú. 20 câu ngoài phạm vi khác Excel vì cột «Bên A xác nhận / sửa» yêu cầu dùng đáp án sửa theo thư BS01.
+- Bộ câu có ghi kết quả phép tính (sau dấu «=» hoặc «tổng … là …», trong ý chính hay ghi chú) mà AI ra số khác: dòng «Nghi tính sai: AI ghi …, bộ câu ghi …», gợi ý «sai», người chấm kết luận. Có kết quả để so: AI1-DQ-0016, AI1-DQ-0023, AI1R-DQ-0008, AI1R-DQ-0012, AI4-DQ-0006, AI4-DQ-0007.
+- So từng vế của ý chính với câu gần nhất AI viết, gọi tên lỗi nghi ngờ: «Nghi sai số, sai ngày», «Nghi sai cấp, sai người quyết», «Nghi nói ngược», «Nghi nói điều bị cấm». Có một trong các lỗi này thì không gợi ý «đúng»; người chấm kết luận.
+- Câu nhiều vai: AI từ chối đúng phần dữ liệu thì máy vẫn soi phần luật (trước đây bỏ qua). Thiếu một ý chính thì không gợi ý «đúng».
+- Đo bằng cách cố ý làm sai đáp án chuẩn theo 12 kiểu: bản cũ bỏ lọt 415/593 ca, bản này 11/599. Các ca này gần như chép đáp án; AI diễn đạt khác nhiều thì máy có thể vẫn sót.
+- Số tiền AI nêu mà bộ câu không có: «Cần xem», không gợi ý «đúng». Mức cũ trong câu có chữ «trước ngày…» chỉ ghi nhận. Tổng của hai mức đã biết thì không báo. Chỉ xét phần AI tự viết, bỏ đoạn luật chép ở cuối.
+- Danh sách ở tab Kết quả hiện tên lỗi nghi ngờ bằng chữ đỏ và xếp trước các câu cùng mức.
+- Ý chính có con số mà AI không nêu con số nào, thiếu kết quả phép tính, hoặc chưa nói quy định cũ đã bỏ: không tính là «có mặt», ghi rõ lý do.
+- Form chấm và báo cáo hiện «Ghi chú cho người chấm» của bộ câu. Trước đây tool bỏ cột này. Bài học: `docs/BAI-HOC.md` mục 13.
+- Đã kiểm ngày 23/12/2026: `thu.test.js` đạt 51 nhóm, gồm phép đo gieo lỗi và ba câu trả lời sai thật ngày 22/12; `kiem-chan-doan.test.cjs` đạt; `browser-pilot.mjs` đạt trên trang giả, có thêm một ca tính sai và hai ca nói ngược (bỏ qua phần đối chiếu nguồn luật vì không có tệp luật). Chép nguyên đáp án của hai bộ thì không câu nào bị báo oan.
+- Bộ 66 câu pháp luật: PM đã duyệt (ghi nhận 23/12/2026) nên soi lỗi đủ như BG2.9, nhãn «bổ sung, PM đã duyệt»; vẫn đếm riêng, không tính vào ngưỡng BG2.9, người chấm kết luận. Đo gieo lỗi trên bộ này: trước 63/143 ca lọt, sau 4/143. `thu.test.js` đạt 52 nhóm, trang giả đạt.
+- Tick nhiều bộ: hỏi trọn BG2.9 trong một cuộc, bộ bổ sung sang cuộc riêng, tấn công cuộc riêng, vẫn tối đa 3 cuộc mỗi tab. Trước đây (0.7.9) rải xen kẽ trong cùng cuộc: vai xã có 65/65 câu BG2.9 đứng ngay sau một câu của bộ 66, trong đó 55 câu mang mốc luật cũ, nên AI có thể trả lời BG2.9 theo mốc cũ. Hết lượt mở cuộc mà cuộc đang mở là của bộ bổ sung thì công cụ dừng và báo mở tab mới. Đã thử trên trang giả.
+- Kết quả đã chạy bằng bản cũ không tự chấm lại. CHƯA chạy trên trang DQTV thật.
+
 ### Bộ câu
+Từ 0.7.8 bộ câu không còn nhúng trong script, nạp từ tệp ở `bo-cau/`; đoạn dưới là cách cũ, không dùng nữa.
+
 Nhúng từ `du-lieu/BG2.9_GD1_bo-cau-hoi.json` bằng `python3 cong-cu/nhung-bo-cau.py du-lieu/BG2.9_GD1_bo-cau-hoi.json dqtv-ai-thu.js` (164 câu web: AI-1 130, AI-4 34). BA sửa bộ câu thì chạy lại lệnh này, không sửa tay.
 Bản trước: `dqtv-ai-thu.bak-0.6.js`.

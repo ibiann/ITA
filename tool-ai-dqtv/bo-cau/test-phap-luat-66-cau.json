@@ -2,7 +2,8 @@
   "schema": "dqtv-laws-supplement/1",
   "date": "2026-12-08",
   "title": "Bộ câu hỏi bổ sung từ 19 văn bản — chiều ngang và chiều sâu",
-  "status": "proposed_source_checked_not_owner_approved",
+  "status": "pm_approved",
+  "approval": {"by": "PM", "recorded": "2026-12-23", "scope": "PM duyệt để dùng khi kiểm thử AI; không phải Bên A xác nhận, không tính vào ngưỡng BG2.9"},
   "sourcePolicy": {
     "basis": "Only the 19 supplied local documents. No model-memory answers or web legal sources.",
     "corpusDirectory": "/home/trungpch/Downloads/laws",
