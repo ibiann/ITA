@@ -15,7 +15,7 @@ Mỗi mốc đều ghi nguồn. Mức chắc chắn ghi bằng một trong bốn
 
 Chỗ nào không có nguồn thì ghi «chưa có căn cứ» và để trống, không tự điền.
 
-Các tệp script trước khi có ITA nằm ở `base-script-scrap/`. Thư mục này được đưa vào repo ngày 03/12 (commit `cc3676c`), nên **ngày sửa tệp trên đĩa không phải ngày tệp được viết**. Ngày dưới đây lấy từ ngày đóng gói ghi trong tệp, hoặc từ ghi chép.
+Các tệp script trước khi có ITA nằm ở `luu-tru/truoc-ita/` (trước 22/12 là `base-script-scrap/`). Thư mục này được đưa vào repo ngày 03/12 (commit `cc3676c`), nên **ngày sửa tệp trên đĩa không phải ngày tệp được viết**. Ngày dưới đây lấy từ ngày đóng gói ghi trong tệp, hoặc từ ghi chép.
 
 ---
 
@@ -59,7 +59,7 @@ Các tệp script trước khi có ITA nằm ở `base-script-scrap/`. Thư mụ
 
 ## M0 — Script DQTV «bản 3» của PM
 
-**Tệp:** `base-script-scrap/dqtv-kiem-tra-v3.js`, 1.823 dòng.
+**Tệp:** `luu-tru/truoc-ita/dqtv-kiem-tra-v3.js`, 1.823 dòng.
 
 **Có trong tệp [tệp]:**
 - Chú thích đầu tệp: «DQTV — bộ kiểm giao diện tự động, bản 3». Mục đích là để «Bên A tự kiểm giao diện… trước khi chuyển yêu cầu sửa cho Bên B».
@@ -89,7 +89,7 @@ Ba tệp, ba hướng khác nhau, phát triển cùng lúc.
 
 ## M2 — Gộp thành một trục: 3.26 (30/10)
 
-**Tệp:** `dqtv-kiem-tra-dacta-3.26.js`, 3.057 dòng, `PHIEN_BAN = '3.26'`, «đóng gói 2026-10-30» [tệp]. Bản sao để đối chiếu nằm ở `dist/goc/`.
+**Tệp:** `dqtv-kiem-tra-dacta-3.26.js`, 3.057 dòng, `PHIEN_BAN = '3.26'`, «đóng gói 2026-10-30» [tệp]. Bản sao để đối chiếu nằm ở `luu-tru/ban-goc/`.
 
 - Trong tệp có cả chú thích «Bản 3.5 sửa so với 3.4» lẫn «Bản 3.6 THÊM…». Kết hợp với phần đặc tả của nhánh dacta, có thể thấy 3.26 là chỗ gộp ba nhánh của M1 [tệp + suy luận].
 - Dữ liệu đóng gói kèm: 118 bảng quy trình, 109 quy trình, 5.855 ca nhập ô, danh mục **22.623 TC do tool tự sinh** [tệp].
@@ -202,7 +202,7 @@ Cùng ngày có tệp `~/Downloads/ita-flutter-soi-0.1.zip` (19/11), gồm `HUON
 - Chép nguyên văn mô-đun chụp ảnh từ bản riêng DQTV vào `may/45-chup-anh.js`. Ảnh có khung đánh dấu chỗ lỗi và không lộ bảng của công cụ.
 - **Lệch:** `P003` ghi «chưa commit». Thực tế mã vào repo ở commit `35f23cf` ngày 23/11, nhưng commit này mang tên «add tool check AI for only dqtv» [commit].
 
-**Tool AI riêng, ngày 20/11 → 03/12** [ghi chép trong `dist/ai/dqtv-test-ai-0.7/dqtv-test-ai/PLAN.md`]
+**Tool AI riêng, ngày 20/11 → 03/12** [ghi chép trong `tool-ai-dqtv/PLAN.md`]
 - Đây là script riêng, dán Console, dùng để thử khung «Hỏi đáp» AI của DQTV theo tài liệu BA. Bộ câu hỏi lấy từ `BG2.9_GD1_bo-cau-hoi.json` (226 câu, script dùng 9 câu).
 - Đi qua các bản 0.2 (20/11), 0.6, rồi 0.7 → 0.7.3 (commit `a7cf3e9`, `d2ca265`).
 - Trạng thái theo PLAN: bước 1 (phần thuần) chạy được. Bước 2–4 (chạy thật trên trang, chỉnh cách dò khung, chụp ảnh) **ghi «chưa chạy»**. Bước 5–6 để sau.
@@ -216,7 +216,7 @@ Cùng ngày có tệp `~/Downloads/ita-flutter-soi-0.1.zip` (19/11), gồm `HUON
 |---|---|---|---|
 | 25/11 | `dist/rieng/ita-pms.js` lên **1.8.1**: thêm **cổng ghi thật** cho PMS lab. Ghi chỉ bật khi đủ bốn điều: hồ sơ khai khối `ghi` (tên miền và tài khoản), đúng tên miền và đúng tài khoản đang đăng nhập, người chạy tích ô «✍ Ghi thật» rồi bấm thật nút Chạy, và bấm OK ở hộp hỏi lại. Hồ sơ đóng gói khai `pms.lab.linksafe.vn` và 6 tài khoản «ITA …» | [tệp] [commit] `138cabb` | Trước đây CHANGELOG không ghi bản này (nay đã bổ sung). Cổng **chỉ có trong tệp đóng gói này**: lõi `may/` và `du-an/pms/ho-so.json` không có. Khối `ghi` ở đây khác định dạng với khối `ghi_that` của 1.9 |
 | 26/11 | P004: kiểm form sửa / lưu theo nhận định của PM, chỉ áp cho DQTV (cờ `kiem_luu`) | [commit] `12a9980`: sửa `may/30-loi-kiem.js` (+255 dòng), thêm `test_luu_m0` → `m6` | **Lệch:** plan ghi «Chờ duyệt, chưa sửa mã» nhưng mã đã sửa. CHANGELOG không có mục riêng; mục 1.9 chỉ nhắc «giá trị Lưu thử của P004» |
-| 27/11 | Bản nháp `dist/draft/ita-chung-nhap.js`, `ita-dqtv-nhap.js`; `docs/hoc-hoi-tu-bao-cao-cong-cu-khac.md` | [commit] `02c7827` | Không có ghi chép riêng |
+| 27/11 | Bản nháp `luu-tru/ban-nhap/ita-chung-nhap.js`, `ita-dqtv-nhap.js`; `docs/hoc-hoi-tu-bao-cao-cong-cu-khac.md` | [commit] `02c7827` | Không có ghi chép riêng |
 
 ---
 
@@ -251,7 +251,7 @@ Ngày 03/12 có 17 commit. Phần 1.9 và 1.10 đều có tên commit ghi rõ n�
 | Tệp | Bản |
 |---|---|
 | `may/20-cau-hinh.js`, `dist/chung/ita.js` | 1.10 |
-| `dist/rieng/ita-dqtv.js`, `dist/draft/ita-dqtv-nhap.js`, `dist/draft/ita-chung-nhap.js` | 1.9 |
+| `dist/rieng/ita-dqtv.js`, `luu-tru/ban-nhap/ita-dqtv-nhap.js`, `luu-tru/ban-nhap/ita-chung-nhap.js` | 1.9 |
 | `dist/rieng/ita-pms.js` | 1.8.1 |
 
 ---

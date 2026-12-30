@@ -22,7 +22,9 @@ TRANG = """<!doctype html><meta charset="utf-8">
           + '<label>Số lượng <input name="quantity" value="30"></label> <label>Ngày bắt đầu <input name="startDate" value="20/11/2026"></label>'
           + ' <label>Chủ đề <input name="subject" value="Kế hoạch A"></label> <label>Ghi chú <input name="note" value=""></label>'
           + ' <label>Khác <input name="zzz" value="x"></label></form>'; }
-      const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); fetch('/api/ke-hoach.json'); } }, true);</script>
+      const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href'));
+        document.getElementById('f').innerHTML = ''; document.querySelector('.toolbar').hidden = a.getAttribute('href') !== '/87';   // chỉ Trang chủ có form: ITA ghi kết quả theo từng màn
+        fetch('/api/ke-hoach.json'); } }, true);</script>
   <script>window.__itaHoSo = %s; window.__itaGioiHanO = { o: {}, _nguon: { tep: 'thử', ban: '', ghi_chu: '' } };</script>
   <script src="tool.js"></script>
   <script>

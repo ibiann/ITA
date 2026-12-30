@@ -51,7 +51,7 @@ assert not k['gui_form'] and k['loi_js'] == 'không' and not k['loi_chay']
 assert k['gia_tri_sau'] == {'title': 'Tiêu đề cũ', 'note': 'Ghi chú cũ', 'decisionNumber': '', 'quantity': ''}, k['gia_tri_sau']
 print('đạt: không bấm Lưu, không lỗi JS, mọi ô trả lại giá trị cũ')
 # mỗi dòng có căn cứ trỏ về khai báo của app
-assert o['dong'] and all(d['can_cu'].startswith('khai báo app «' + d['name'] + '»') and 'limits.gen.mjs @' in d['can_cu'] for d in o['dong'])
+assert o['dong'] and all(d['can_cu'].startswith('khai báo app «' + d['name'] + '»') and 'limits.gen.ts @' in d['can_cu'] for d in o['dong'] if d['name'])   # dòng không name: «chưa gặp» của P004 M4, M5
 assert o['dem']['o_khong_name'] >= 1 and o['dem']['o_khong_khai'] >= 1
 print('đạt: mỗi dòng có căn cứ là khai báo của app; ô không name / không có trong khai báo được đếm, không kết luận')
 # so thuộc tính

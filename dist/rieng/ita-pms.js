@@ -1,4 +1,4 @@
-// ITA — máy kiểm giao diện, bản 1.10.8-pms, đóng gói 2026-12-21T07:58:24+00:00; gói dự án: pms; kèm sẵn 1 tệp tài liệu / TC (nén)
+// ITA — máy kiểm giao diện, bản 1.10.17-pms, đóng gói 2026-12-23T04:49:41+00:00; gói dự án: pms; kèm sẵn 1 tệp tài liệu / TC (nén)
 window.__itaHoSo = {"ten":"LANCS PMS","ten_mien":"pms.lab.linksafe.vn","kieu_app":"openslides","chon_tai_khoan":"os-account-button span[title]","post_cho_qua":["/system/auth/login","/system/auth/who-am-i","/system/presenter/handle_request"],"cuoc_hop_mau":87,"kiem_luu":true,"ghi":{"ten_mien":["pms.lab.linksafe.vn"],"tai_khoan":["ITA Thư ký","ITA Chủ tọa","ITA Đại biểu","ITA Không nhóm","ITA Quản trị tổ chức","ITA Quản lý ủy ban"]},"tai_khoan":[{"dang_nhap":"ita.thuky","ten_hien":"ITA Thư ký","vai":"CHU_TOA_QUAN_TRI","nhom_app":"Quản trị viên"},{"dang_nhap":"ita.chutoa","ten_hien":"ITA Chủ tọa","vai":"CHU_TOA_QUAN_TRI","nhom_app":"Chủ tọa"},{"dang_nhap":"ita.daibieu","ten_hien":"ITA Đại biểu","vai":"DAI_BIEU","nhom_app":"Đại biểu"},{"dang_nhap":"ita.khongnhom","ten_hien":"ITA Không nhóm","vai":"KHONG_QUYEN","nhom_app":"Mặc định"},{"dang_nhap":"ita.qttochuc","ten_hien":"ITA Quản trị tổ chức","vai":"QUAN_TRI_TO_CHUC","nhom_app":""},{"dang_nhap":"ita.qluyban","ten_hien":"ITA Quản lý ủy ban","vai":"QUAN_LY_UY_BAN","nhom_app":""}],"_nguon":{"ghi":"Trung 25/11: PMS lab cho phép ghi. Chỉ các tài khoản kiểm thử ita.* (tên hiện ở đầu trang, so cả chuỗi); tài khoản khác (Administrator…) vẫn chỉ đọc. Bật bằng ô «✍ Ghi thật» trên bảng + xác nhận đầu lần chạy.","kiem_luu":"Trung 04/12: bản PMS bắt kịp bản mới nhất. Các phép kiểm form Sửa / Lưu (P004, 26/11 chốt cho DQTV) nay bật cho PMS; chỉ chạy khi lá chắn đang chặn ghi. Chưa chạy trên PMS thật.","ten_mien":"lab của dự án (DOCS/80-setup-3-cuoc-hop-demo-khach-hang-2026-07-12.md)","kieu_app":"OpenSlides 4: dữ liệu đi qua SharedWorker (openslides-client/client/src/app/openslides-main-module/services/shared-worker.service.ts:108); ITA đọc nhóm + quyền qua who-am-i + autoupdate (35-kieu-app.js)","chon_tai_khoan":"openslides-client/client/src/app/site/modules/global-headbar/components/account-button/account-button.component.html: span đầu tiên có title = tên ngắn của tài khoản, span sau = nhóm","post_cho_qua":"đọc mà dùng POST: đăng nhập, who-am-i (auth-service public-controller.ts:41), presenter (openslides-backend/openslides_backend/presenter/: không presenter nào ghi dữ liệu, rà 07/11/2026). Mọi lệnh ghi đi qua /system/action/handle_request, /system/vote, /system/media, dịch vụ LPM (/api/gateway…, bóc băng, Drive) → bị chặn khi chạy. Lưu ý: lab có thể chạy bản backend khác repo (lab tạo 6 nhóm khi tạo cuộc họp, repo tạo 4)","cuoc_hop_mau":"cuộc họp «ITA – cuộc họp mẫu» dựng 07/11/2026 cho ITA: 3 mục chương trình, 2 kiến nghị, 1 bình bầu","tai_khoan":"tài khoản ita.* dựng 07/11/2026 (id 38–43). Vai theo hướng dẫn sử dụng (DOCS/ui-ux/huong-dan-su-dung/HUONG-DAN-SU-DUNG-LANCS-PMS.md mục 2, Phụ lục A): «Chủ tọa / Quản trị cuộc họp» gần như mọi quyền (người dùng chốt 07/11) — gán cho cả ita.thuky (nhóm Quản trị viên) và ita.chutoa (nhóm Chủ tọa, 12 quyền) để thấy chỗ nhóm Chủ tọa của app thiếu so với tài liệu. Không ghi mật khẩu."}};
 if (!window.axe) {
 /*! axe v4.14.0
@@ -153,7 +153,7 @@ const ghiThatQua = u => {
 };
 
 if (!window.__itaLaChan) (function caiLaChan() {
-  const LC = window.__itaLaChan = { som: document.readyState === 'loading', quyetDinh: null, chan: [], seen: new Set() };
+  const LC = window.__itaLaChan = { som: document.readyState === 'loading', quyetDinh: null, chan: [], seen: new Set(), qua: 0 };
   const abs = u => { try { return new URL(String(u), location.href).href; } catch (e) { return String(u); } };
   const ghiChat = (m, u) => (!/^(GET|HEAD|OPTIONS)$/i.test(m || 'GET') && !postDuocDi(m, u)) ? 'block' : 'ok';
   LC.ghiChat = ghiChat;
@@ -169,7 +169,7 @@ if (!window.__itaLaChan) (function caiLaChan() {
   if (F0) window.fetch = function (input, init) {
     const url = String((input && input.url) || input), m = (init && init.method) || (input && input.method) || 'GET';
     if (xet(m, url) === 'block') { const e = new TypeError('itaAudit: lá chắn chặn ' + m); e.__ita = true; return Promise.reject(e); }
-    return F0.apply(this, arguments);
+    LC.qua++; try { return F0.apply(this, arguments); } finally { LC.qua--; }   // [1.10.15] lệnh đã được xét: bẫy fetch gốc (bayFetchGoc) để đi
   };
   const XO0 = XMLHttpRequest.prototype.open, XS0 = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function (m, u) { this.__lcM = m; this.__lcU = String(u); return XO0.apply(this, arguments); };
@@ -186,9 +186,77 @@ if (!window.__itaLaChan) (function caiLaChan() {
   const FS0 = HTMLFormElement.prototype.submit;
   HTMLFormElement.prototype.submit = function () { if (xet(this.getAttribute('method') || 'get', this.action || location.href) === 'block') return; return FS0.apply(this, arguments); };
   window.addEventListener('submit', e => { const f = e.target; if (!f || f.tagName !== 'FORM') return;
-    if (xet(f.getAttribute('method') || 'get', f.action || location.href) === 'block') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    const g = kieuGuiForm(f, e.submitter); if (xet(g.m, g.u) === 'block') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 })();
-const LC = window.__itaLaChan;
+const LC = window.__itaLaChan; LC.qua = LC.qua || 0;   // lá chắn do bản cũ cài (dán lại không tải trang) chưa có biến này
+
+// [1.10.15] LỆNH GHI ĐI VÒNG. App giữ sẵn «fetch» gốc từ trước khi dán ITA thì không thay được hàm đó nữa. Nhưng trình duyệt luôn đọc các mục
+// tuỳ chọn của lệnh ({ method, … }) trước khi gửi; mục app không khai thì đọc tới Object.prototype. Đặt bẫy ở hai mục hầu như không app nào khai:
+// thấy method là lệnh ghi thì ném lỗi → trình duyệt không gửi gì. Lệnh đã được xét (LC.qua > 0) và lệnh đọc thì đi như thường.
+// Request tạo sẵn không còn tuỳ chọn lúc gửi, nên lệnh ghi bị cấm được thay bằng bản không gửi đi đâu.
+// ponytail: không bắt được — app tự khai cả hai mục, tuỳ chọn tạo bằng Object.create(null), sendBeacon gốc giữ sẵn, lệnh gửi trong Worker, WebSocket ngoài lúc mở form,
+// cửa sổ mở bằng window.open, khung nhúng tự gửi lúc đang tải sau lần chuyển trang thứ hai, lệnh thứ hai gọi bằng fetch gốc ngay trong lúc một lệnh đã duyệt đang được gửi.
+// Đổi lại: POST khai ở post_cho_qua mà app gọi bằng fetch gốc giữ sẵn thì cũng bị chặn, vì không rõ địa chỉ.
+function bayFetchGoc(w, laGhiCam, baoChan) {
+  const P = w.Object.prototype, dat = [], R0 = w.Request; let thu = false, so = 0;
+  const loi = m => { const e = new w.TypeError('itaAudit: chặn ' + m); e.__ita = true; return e; };
+  for (const k of ['integrity', 'duplex']) {
+    if (k in P) continue;
+    try { Object.defineProperty(P, k, { configurable: true, enumerable: false,
+      get() { let m; try { if (this instanceof w.Node) return undefined; m = this.method; } catch (e) { return undefined; }
+        if (typeof m !== 'string' || /^(GET|HEAD|OPTIONS)$/i.test(m)) return undefined;
+        if (thu) { so++; throw loi(m); }
+        if (LC.qua) return undefined;
+        baoChan(m, ''); throw loi(m); },   // không rõ địa chỉ thì luôn chặn, kể cả lúc cửa ghi thật đang mở (hỏi cửa bằng địa chỉ rỗng = hỏi trang đang mở)
+      set(v) { Object.defineProperty(this, k, { value: v, writable: true, enumerable: true, configurable: true }); } }); dat.push(k); } catch (e) {}
+  }
+  if (!R0) return { chay: false, go() { for (const k of dat) delete P[k]; } };   // môi trường không có Request (jsdom)
+  thu = true; try { new R0(w.location.href, { method: 'POST' }); } catch (e) {} thu = false;   // chỉ tạo, không gửi: trình duyệt này có đọc tới bẫy không
+  const R1 = new Proxy(R0, { construct(t, a, nt) {
+    const tao = x => { LC.qua++; try { return Reflect.construct(t, x, nt === R1 ? t : nt); } finally { LC.qua--; } };
+    const r = tao(a); if (!laGhiCam(r.method, r.url)) return r;
+    const huy = w.AbortSignal.abort(), o = a[1] || {};
+    // app gửi kèm tín hiệu riêng thì tín hiệu huỷ mất tác dụng → trỏ bản bị cấm sang địa chỉ blob: không có thật (gửi là lỗi, không ra mạng), app và ITA vẫn đọc thấy địa chỉ thật
+    try { return Object.defineProperty(tao(['blob:null/ita-chan', { method: r.method, headers: r.headers, body: o.body, ...(Object.prototype.hasOwnProperty.call(o, 'duplex') && { duplex: o.duplex }), signal: huy }]), 'url', { value: r.url, configurable: true }); }
+    catch (e) { return tao([r, { signal: huy }]); } } });
+  w.Request = R1;
+  return { chay: so > 0, go() { for (const k of dat) delete P[k]; if (w.Request === R1) w.Request = R0; } };
+}
+// form gửi kiểu gì, tới đâu: nút gửi có formmethod / formaction thì thắng form; «dialog» chỉ đóng hộp thoại, không gửi gì
+function kieuGuiForm(f, nut) {
+  const m = (nut && nut.getAttribute && nut.getAttribute('formmethod')) || f.getAttribute('method') || 'get';
+  return { m: /^dialog$/i.test(m) ? 'get' : m.toLowerCase(), u: String((nut && nut.getAttribute && nut.getAttribute('formaction') && nut.formAction) || f.action || location.href) };
+}
+// form POST mà sự kiện submit không ra tới trang (shadow DOM): chặn ở bước chuyển trang. Trình duyệt không có window.navigation thì bỏ qua.
+function chanFormChuyenTrang(w, laGhiCam, baoChan) {
+  const nv = w.navigation; if (!nv || !nv.addEventListener) return () => {};
+  const f = e => { if (e.formData && e.cancelable && laGhiCam('POST', e.destination.url)) { e.preventDefault(); baoChan('FORM POST', e.destination.url); } };
+  nv.addEventListener('navigate', f); return () => nv.removeEventListener('navigate', f);
+}
+// khung nhúng cùng tên miền có fetch / XHR / form riêng, móc của trang chính không với tới. Trả hàm gỡ. Phần nghe sự kiện của form ở chanFormKhung.
+function chanKhung(w, laGhiCam, baoChan) {
+  const d = w.document, xet = (m, u) => { let x; try { x = new URL(String(u), d.baseURI).href; } catch (e) { x = String(u); } if (!laGhiCam(m, x)) return false; baoChan(m, x); return true; };
+  const go = [], thay = (o, k, f) => { const co = Object.prototype.hasOwnProperty.call(o, k), cu = o[k]; o[k] = f(cu); const moi = o[k]; go.push(() => { if (o[k] === moi) { if (co) o[k] = cu; else delete o[k]; } }); };
+  thay(w, 'fetch', cu => function (i, o) {
+    const m = (o && o.method) || (i && i.method) || 'GET';
+    if (xet(m, (i && i.url) || i)) { const e = new w.TypeError('itaAudit: chặn ' + m); e.__ita = true; return w.Promise.reject(e); }
+    LC.qua++; try { return cu.apply(this, arguments); } finally { LC.qua--; } });
+  const X = w.XMLHttpRequest.prototype;
+  thay(X, 'open', cu => function (m, u) { this.__m = m; this.__u = String(u); return cu.apply(this, arguments); });
+  thay(X, 'send', cu => function () { if (!xet(this.__m, this.__u)) return cu.apply(this, arguments);
+    try { Object.defineProperty(this, 'readyState', { value: 4, configurable: true }); Object.defineProperty(this, 'status', { value: 0, configurable: true }); } catch (e) {}
+    setTimeout(() => { for (const s of ['readystatechange', 'error', 'loadend']) try { this.dispatchEvent(new w.Event(s)); } catch (e) {} }, 0); });
+  if (w.Navigator.prototype.sendBeacon) thay(w.Navigator.prototype, 'sendBeacon', cu => function (u) { return xet('POST', u) ? true : cu.apply(this, arguments); });
+  thay(w.HTMLFormElement.prototype, 'submit', cu => function () { const g = kieuGuiForm(this); if (g.m === 'post' && xet('POST', g.u)) return; return cu.apply(this, arguments); });
+  go.push(bayFetchGoc(w, laGhiCam, baoChan).go);
+  return () => { for (const f of go) try { f(); } catch (e) {} };
+}
+// theo từng tài liệu của khung: khung mới thêm chuyển từ trang trắng sang trang thật thì giữ window (và các móc trên) nhưng mất mọi hàm nghe sự kiện
+function chanFormKhung(w, d, laGhiCam, baoChan) {
+  const gui = e => { if (!e.target || e.target.tagName !== 'FORM') return; const g = kieuGuiForm(e.target, e.submitter); if (g.m === 'post' && laGhiCam('POST', g.u)) { e.preventDefault(); e.stopImmediatePropagation(); baoChan('FORM POST', g.u); } };
+  d.addEventListener('submit', gui, true); const go = chanFormChuyenTrang(w, laGhiCam, baoChan);
+  return () => { d.removeEventListener('submit', gui, true); go(); };
+}
 
 // Chuẩn hoá chữ để so: NFC, chữ thường, kiểu bỏ dấu mới (xóa→xoá, hủy→huỷ, khóa→khoá)
 const DAU_CU_MOI = [['òa', 'oà'], ['óa', 'oá'], ['ỏa', 'oả'], ['õa', 'oã'], ['ọa', 'oạ'], ['òe', 'oè'], ['óe', 'oé'], ['ỏe', 'oẻ'], ['õe', 'oẽ'], ['ọe', 'oẹ'],
@@ -414,7 +482,7 @@ const ngoaiQuyCach = (bang, cho) => Object.keys(bang).filter(v => v.split(/\s+/)
 // nút chuyển trang trơn («← Trước», «Tiếp theo →», «Next»): khoá ở trang đầu / cuối là bình thường. Nhãn có thêm chữ khác («Tiếp theo: Trình ký») thì không phải
 const laNutChuyenTrang = ten => /^\s*[←‹«<]?\s*(trang\s+)?(trước|sau|tiếp|tiếp theo|previous|prev|next)\s*[→›»>]?\s*$/i.test(String(ten || ''));
 
-const PHIEN_BAN = '1.10.8-pms';
+const PHIEN_BAN = '1.10.17-pms';
 const KEY_CFG = 'ita.cfg.v1', KEY_CKPT = 'ita.ckpt.v1', KEY_LAST = 'ita.last.v1', KEY_TAY = 'ita.truongtay.v1', KEY_SAP = 'ita.sap.v1';
 
 /* --- Nhận ra tài khoản đang đăng nhập, để điểm dừng và kết quả TÁCH RIÊNG theo tài khoản ---
@@ -828,7 +896,7 @@ async function itaAudit(over, trangThaiTiep) {
     if (isWrite(m, url)) { BLOCK.push(m + ' ' + url.replace(location.origin, '')); hocChan(m, url); if (DU_AN.kiem_luu) { NOI_DUNG.set(BLOCK[BLOCK.length - 1], cheNoiDungLenh((init && init.body) !== undefined ? init.body : null)); if (init && typeof init.body === 'string') NOI_DUNG_THO.set(BLOCK[BLOCK.length - 1], init.body.slice(0, 50000)); } nk('chặn ghi', m + ' ' + url.replace(location.origin, '')); const e = new TypeError('itaAudit: chặn ' + m); e.__ita = true; return Promise.reject(e); }
     const ghi = ghiLenhGhi(m, url, init && init.body);   // [1.8.1] chỉ khi ghi thật
     const t0 = performance.now(); inflight++;
-    const p = of.apply(this, arguments);
+    let p; LC.qua++; try { p = of.apply(this, arguments); } finally { LC.qua--; }   // [1.10.15] đã xét ở trên: bẫy fetch gốc để đi
     p.then(r => {
       const entry = { u: url, m, s: r.status, ms: performance.now() - t0, j: null, t: Date.now(), ghi }; demDV(url); if (ghi) ghi.ma = r.status;
       LOG.push(entry); DEM_API++; hocNghe(m, url, r.status, null);
@@ -900,8 +968,9 @@ async function itaAudit(over, trangThaiTiep) {
   let DANG_MO_NUT = false;
   const onSubmit = e => {
     if (!chanGhi) return;
-    const f = e.target, m = ((f && f.getAttribute && f.getAttribute('method')) || 'get').toLowerCase();
-    if (m !== 'get') { e.preventDefault(); e.stopImmediatePropagation(); BLOCK.push('FORM ' + m.toUpperCase() + ' ' + String(f.action || '').replace(location.origin, '')); }
+    const f = e.target; if (!f || !f.getAttribute) return;
+    const { m, u } = kieuGuiForm(f, e.submitter);   // [1.10.15] tính cả formmethod / formaction của nút gửi
+    if (m !== 'get') { e.preventDefault(); e.stopImmediatePropagation(); BLOCK.push('FORM ' + m.toUpperCase() + ' ' + u.replace(location.origin, '')); }
   };
   document.addEventListener('submit', onSubmit, true);
   // bản 3.5: chặn cả form.submit() gọi thẳng (không phát sự kiện submit)
@@ -915,6 +984,26 @@ async function itaAudit(over, trangThaiTiep) {
   if (SB0) navigator.sendBeacon = function (u) { ghiQua(u); if (chanGhi) { BLOCK.push('BEACON ' + String(u).replace(location.origin, '')); return true; } return SB0.apply(navigator, arguments); };
   const WS0 = window.WebSocket && WebSocket.prototype.send;
   if (WS0) WebSocket.prototype.send = function () { if (chanGhi && DANG_MO_NUT) { BLOCK.push('WS send'); return; } return WS0.apply(this, arguments); };
+
+  // [1.10.15] lối đi vòng: fetch gốc app giữ sẵn, form POST trong shadow DOM, khung nhúng cùng tên miền (các hàm ở 10-la-chan.js)
+  const goDiVong = [], KHUNG_DA = new WeakSet();
+  const baoVong = (m, u) => { const l = String(m).toUpperCase() + ' ' + (u ? String(u).replace(location.origin, '') : '(app gọi fetch gốc, không rõ địa chỉ)'); BLOCK.push(l); if (u) hocChan(m, u); nk('chặn ghi', l); };
+  const quetKhung = goc => { if (!chanGhi) return;
+    for (const f of goc.querySelectorAll('iframe,frame')) try { const d = f.contentDocument, w = f.contentWindow; if (!d) continue;   // khác tên miền: không với tới, ITA cũng không bấm trong đó
+      if (!KHUNG_DA.has(w.Object)) { KHUNG_DA.add(w.Object); goDiVong.push(chanKhung(w, isWrite, baoVong)); }   // khung chuyển trang thì có w.Object mới → cài lại
+      if (!KHUNG_DA.has(d)) { KHUNG_DA.add(d); d.addEventListener('load', khungTai, true); goDiVong.push(() => d.removeEventListener('load', khungTai, true), chanFormKhung(w, d, isWrite, baoVong)); }
+      quetKhung(d); } catch (e) { nk('khung nhúng', 'không cài được bộ chặn: ' + (e && e.message || e)); } };
+  const khungTai = e => { if (/^I?FRAME$/.test((e.target && e.target.tagName) || '')) quetKhung(document); };
+  if (chanGhi) {
+    const bay = bayFetchGoc(window, isWrite, baoVong); goDiVong.push(bay.go, chanFormChuyenTrang(window, isWrite, baoVong));
+    if (!bay.chay) nk('chặn ghi', 'trình duyệt này không đọc tới bẫy fetch gốc: chỉ phát hiện được sau khi lệnh đã gửi');
+    document.addEventListener('load', khungTai, true); goDiVong.push(() => document.removeEventListener('load', khungTai, true));
+    quetKhung(document);
+    // khung vừa được thêm: cài ngay lúc còn là trang trắng, trước khi mã trong khung kịp chạy (đợi «load» là muộn)
+    const laKhung = n => n.nodeType === 1 && (/^I?FRAME$/.test(n.tagName) || !!n.querySelector('iframe,frame'));
+    const mo = new MutationObserver(ds => { if (ds.some(x => [...x.addedNodes].some(laKhung))) quetKhung(document); });
+    mo.observe(document, { childList: true, subtree: true }); goDiVong.push(() => mo.disconnect());
+  }
 
   // Phát hiện yêu cầu mạng KHÔNG đi qua móc (ứng dụng giữ tham chiếu fetch cũ, thư viện riêng…):
   // nếu có, bộ chặn ghi có thể không bảo vệ hết → cảnh báo to và ghi vào báo cáo.
@@ -942,6 +1031,7 @@ async function itaAudit(over, trangThaiTiep) {
   // Gỡ toàn bộ móc theo dõi, trả trang về như cũ
   const goHook = () => {
     if (goHook.xong) return; goHook.xong = true;
+    for (const f of goDiVong) try { f(); } catch (e) {}   // [1.10.15]
     window.fetch = window.__itaFetchCong || of; window.__itaCong = null; try { PO && PO.disconnect(); } catch (e) {} XMLHttpRequest.prototype.open = XO; XMLHttpRequest.prototype.send = XS; console.error = oe;
     window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onErr);
     document.removeEventListener('submit', onSubmit, true);
@@ -1645,7 +1735,7 @@ async function itaAudit(over, trangThaiTiep) {
   // Bấm nút mở form, quét trường (cả các tab trong form), rồi đóng không lưu
   async function moVaQuetForm(e, mid, path, man, vung) {
     const before = location.href, dl0 = topDialog(), tenBam = tenNut(e);
-    const chan0 = BLOCK.length;
+    quetKhung(document); const chan0 = BLOCK.length;
     // nút đang bị khoá: ghi lại lý do (title/tooltip) — đây là thông tin quy trình (điều kiện để được làm bước này)
     if (e.disabled || e.getAttribute('aria-disabled') === 'true' || /(^|\s)(disabled|is-disabled)(\s|$)/.test(cls(e))) {
       if (laNutChuyenTrang(tenNut(e))) { skipped.push({ man, chu: tenNut(e), ly_do: 'nút chuyển trang đang khoá (đang ở trang đầu / cuối) — bình thường' }); return; }   // [1.7.1]
@@ -1750,7 +1840,7 @@ async function itaAudit(over, trangThaiTiep) {
     return false;
   };
   const nutForm = root => { const tabs = new Set(tabCands()); return [...root.querySelectorAll('button,a,[role=button]')].filter(e => vis(e) && !inDialog(e) && !e.closest('table,[role=grid],nav') && ngoaiHeaderChung(e) && !trongMenu(e)
-    && !tabs.has(e) && !laNutGuiForm(e) && (!laTabHayLink(e) || (nvOk() && laLinkNghiepVu(e))) && !khopNut(e, C.boQuaNut) && !khopNut(e, NAV_SKIP)
+    && !tabs.has(e) && !e.matches(CT_SEL) && !laNutGuiForm(e) && (!laTabHayLink(e) || (nvOk() && laLinkNghiepVu(e))) && !khopNut(e, C.boQuaNut) && !khopNut(e, NAV_SKIP)
     && (khopNut(e, C.nutMoForm) && !khopNut(e, CAM_FORM)                       // nút mở form thông thường
       || (nvOk() && /\p{L}{2,}/u.test(tenNut(e)) && tenNut(e).length < 60))); };   // nút nghiệp vụ
   const DA_MO_FORM = new Set();
@@ -2113,7 +2203,9 @@ async function itaAudit(over, trangThaiTiep) {
       const nutLuu = timNutLuu(cont), khoaTruoc = !!(nutLuu && (nutLuu.disabled || nutLuu.getAttribute('aria-disabled') === 'true'));
       const r = await bamLuuThu(cont);
       const d = o ? docLoi(o.e, o.i) : { vb: '', aria: false, tn: [] };
-      const baoLoi = [r.loi.join(' / '), d.vb, d.aria && 'ô đánh dấu không hợp lệ', d.tn.length && 'trình duyệt: ' + d.tn.join(', ')].filter(Boolean).join('; ');
+      // trình duyệt chỉ hiện bong bóng báo khi nút gửi thuộc cùng <form> với ô và form không tắt kiểm (novalidate); ngoài ra ô thiếu chỉ là trạng thái ngầm, người dùng không thấy gì
+      const hienTN = !!(o && nutLuu && nutLuu.type === 'submit' && nutLuu.form && nutLuu.form === o.i.form && !nutLuu.form.noValidate && !nutLuu.formNoValidate);
+      const baoLoi = [r.loi.join(' / '), d.vb, d.aria && 'ô đánh dấu không hợp lệ', hienTN && d.tn.length && 'trình duyệt: ' + d.tn.join(', ')].filter(Boolean).join('; ');
       if (!r.bam) { if (/đang khoá/.test(r.ly_do) && !khoaTruoc) ghi('ĐẠT', ten, nhan, gt, 'nút Lưu bị khoá khi ô bắt buộc để trống'); else ghi('CHƯA KIỂM', ten, nhan, gt, 'không bấm được Lưu: ' + r.ly_do); return; }
       if (r.chan.length) ghi('SAI', ten, nhan, gt, 'để trống ô bắt buộc mà Lưu vẫn gửi lệnh ghi «' + r.chan[0].lenh + '»' + (baoLoi ? ' (màn có báo: ' + baoLoi + ')' : '; màn không báo lỗi') + ' — dữ liệu thiếu lọt xuống máy chủ');
       else if (baoLoi) ghi('ĐẠT', ten, nhan, gt, 'không gửi lệnh ghi; màn báo: ' + baoLoi);
@@ -5950,7 +6042,7 @@ Object.assign(window.ita, {
     }
     return ra;
   };
-  const nhan = (ten, chu) => chu.includes('<!-- máy sinh: vai-tro -->') && chu.includes('<!-- máy sinh: buoc -->');
+  const nhan = (ten, chu) => /\.md$/i.test(ten) && chu.includes('<!-- máy sinh: vai-tro -->') && chu.includes('<!-- máy sinh: buoc -->');
   BO_DOC.push({
     ten: 'quy-trinh-md',
     mo_ta: 'tài liệu quy trình Bên B (máy sinh), mục 4, 6, 7, 9',

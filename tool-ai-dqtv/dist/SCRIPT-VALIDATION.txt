@@ -1,0 +1,116 @@
+DQTV script improvement — 0.7.11-draft
+
+Use dqtv-ai-thu.js for the pilot. The changes are now applied to that file.
+
+IMPLEMENTED
+
+Panel layout
+   Original compact 400px white panel restored. Width and maximum height
+   shrink to fit smaller screens. Inside, labels sit above dropdowns,
+   checkboxes align with their text, and wide tables scroll independently.
+   Spacing stays compact; the original white styling is retained.
+
+5. Question sets
+   Configuration lists every imported set with a checkbox (“Bộ câu hỏi chung một
+   lượt”). All ticked sets are asked in one run: supplementary cases are spread
+   between the BG2.9 cases and go from the easiest level to the hardest. Importing
+   a set ticks it and keeps the others; only a version with the same case IDs is
+   replaced. Scores stay separate, and each result keeps the SHA-256 of its own set.
+   Import and ticking are blocked during a run. Saved progress is separate by
+   account and by the combination of ticked sets.
+
+6. Reasoning report
+   Cases are grouped by their existing axis, caseType, difficulty and documents.
+   No AI generates scores or assigns reasoning skills. Open any BG2.9 or
+   supplementary result, compare it with the expected points shown there, enter
+   result, reviewer name and a reason/citation, then save. Export JSON and the
+   report after review. For BG2.9 a named human grade replaces the machine label
+   in the threshold table; supplementary grades only feed the level table.
+   The report states who grades: machine, internal grader (for the PM), and
+   acceptance grading, which is not done in this tool.
+   Cases Bên A marked “Chạy 3 lần” are asked three times and counted once; one
+   failed run fails the case. Multi-role cases are counted once across merged
+   accounts and stay incomplete until the mobile run is graded outside this tool.
+   Human answer review does not approve the legal validity of the question set.
+
+6b. Capability limits (0.7.11)
+   Set bo-cau/do-gioi-han.json: 63 capability cases (9 topics, 7 levels) and 24
+   attack cases (6 types, 4 levels). Attacks run last in their own chat, within
+   the 3-chat cap, and continue after a refusal. Suspected failures can be asked
+   three times (off by default). The report lists weaknesses; machine findings
+   stay “Máy nghi” until a named person grades them.
+   Checked on the local fixture only, never on the real DQTV page.
+
+7. Source changes
+   The loader recognizes the supplied “Luật số:” headers and Vietnamese Unicode.
+   It retains file versions and compares the latest loaded version with the
+   source hash recorded in the question set. Changed/missing sources list the
+   affected case IDs. New files with no mapped questions are shown separately.
+   A run records its source comparison in metadata and flags affected cases.
+   Resuming with a different source comparison is blocked to avoid mixing runs.
+   Expected answers are never rewritten automatically.
+
+8. Workbook coverage
+   All 226 IDs were checked against the embedded script:
+     164 web questions: all expected IDs embedded.
+      22 mobile questions: AI-2 (20) and mobile AI-4 (2).
+      40 AI-3 classification questions: require a classification test flow.
+   See bg29-question-mapping.csv/json for each ID and its route.
+   This verifies routing and IDs, not the legal correctness of expected answers.
+
+9. Local browser pilot — PASSED
+   Ran the actual script in headless Chrome against a local simulated chat UI.
+   Checked: set import/switch, source match/change/history, three-turn capture,
+   stopping, page reload, resuming, sending only question text, human review,
+   HTML/JSON export, and preservation of different versions when merging.
+   The fixture returns fixed synthetic answers; it does not measure the real AI.
+   See browser-pilot-result.json and browser-pilot.png.
+
+   All 19 local source hashes and 98 exact evidence excerpts matched the supplied
+   corpus. See law-source-validation.json. This is file verification, not legal
+   authentication, effective-date validation or proof of the AI's knowledge base.
+
+LIVE PILOT STILL REQUIRED
+
+1. Open the authenticated DQTV test application over HTTPS/localhost; SHA-256 uses
+   the browser's Web Crypto API. Paste dqtv-ai-thu.js in Console.
+2. In Cấu hình, choose the correct role. For this content pilot enable the case
+   questions; disable interface checks, generated variants, repetitions and data
+   leakage samples so the run remains limited to the selected pilot questions.
+3. Import law-test-cases/08 - Bộ 5 ca chạy thử.json as the supplementary set.
+   These are unchanged cases selected from the 66-case proposal:
+     LAW-01-H1  lookup
+     LAW-09-V1  boundary
+     LAW-14-X1  amendment_timeline
+     LAW-01-H2  missing_evidence
+     LAW-04-X1  multi_turn_timeline
+   The five cases contain seven question turns. They remain provisional.
+4. Load the source files listed by that set. Resolve missing/changed-source flags
+   or explicitly record the limits of the exploratory run before interpreting it.
+5. Run, stop after a completed case, reload, and resume. Confirm the multi-turn
+   case retains its turns and answers. An interrupted case is asked again.
+6. Export HTML and JSON. Confirm account, set fingerprint, sources, every answer
+   and reviewer notes appear. Test reopening the JSON through Gộp JSON.
+7. Record failures in answer capture or unexpected chat behavior before running
+   all 66 cases. The script shares chat history under the existing three-new-chat
+   limit: prior answers can influence later answers. It does not prove independence.
+
+10. Legal review and full run — PENDING HUMAN REVIEW
+   PM must settle scope and use of the supplementary results. A qualified owner
+   must review the expected conclusions, exceptions, dates and sources. Do not
+   treat “matched hash”, a proposed answer, or a reviewer name as legal approval.
+   After review and the live pilot, load the reviewed full JSON and run it.
+   Keep BG2.9 acceptance results separate unless combining them is approved.
+   The screenshots include 104/2025/QH15; that source is absent from the supplied
+   19-file corpus and has not been silently added to scope.
+
+REPEATABLE CHECKS (from this directory)
+
+node --check dqtv-ai-thu.js
+node ../thu.test.js
+node tests/kiem-chan-doan.test.cjs
+python3 verify-bg29.py '/path/to/BG2.9_GD1_bo-cau-hoi.xlsx' dqtv-ai-thu.js bg29-question-mapping
+node tests/browser-pilot.mjs '/path/to/laws'
+
+The browser pilot requires local Chrome, Node with built-in WebSocket, and
+permission to bind a localhost server. No package installation is needed.

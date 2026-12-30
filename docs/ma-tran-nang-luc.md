@@ -1,6 +1,6 @@
 # Ma trận năng lực ITA
 
-Lập ngày 18/11/2026 (GĐ 8) bằng `cong-cu/ma_tran_nang_luc.py`. Mỗi ô «có» nghĩa là **mã của bản dựng có phần đó** (tìm theo mẫu ghi trong công cụ); ô không chứng minh phần đó chạy đúng — chạy đúng hay không xem ở test. Soát lại mỗi lần gộp hoặc nâng bản (roadmap, quy tắc 2).
+Lập ngày 18/11/2026 (GĐ 8) bằng `ma-nguon-chung/cong-cu/ma_tran_nang_luc.py`. Mỗi ô «có» nghĩa là **mã của bản dựng có phần đó** (tìm theo mẫu ghi trong công cụ); ô không chứng minh phần đó chạy đúng — chạy đúng hay không xem ở test. Soát lại mỗi lần gộp hoặc nâng bản (roadmap, quy tắc 2).
 
 Nguồn từng cột (đều lấy từ lịch sử git của repo, chạy lại được):
 
@@ -39,7 +39,7 @@ Nguồn từng cột (đều lấy từ lịch sử git của repo, chạy lại
 
 ## Chưa lập được
 
-- **Bản 3 của PM (≈ 3.4), `kiemui-v4.js`, 3.5/3.6 (`dqtv-kiem-tra-v3.6.user.js`), dacta 3.23:** không có tệp trong repo. Roadmap ghi các tệp này ở máy người dùng; đưa vào repo (ví dụ `dist/goc/`) rồi chạy lại công cụ thì thêm được 4 cột.
+- **Bản 3 của PM (≈ 3.4), `kiemui-v4.js`, 3.5/3.6 (`dqtv-kiem-tra-v3.6.user.js`), dacta 3.23:** không có tệp trong repo. Roadmap ghi các tệp này ở máy người dùng; đưa vào repo (ví dụ `luu-tru/ban-goc/`) rồi chạy lại công cụ thì thêm được 4 cột.
 - **«Ghi lại POST đã cho qua» (v4):** chưa có mẫu tìm đáng tin. `ghiQua` / `QUA_MOC` trong các bản trên chỉ dùng để phát hiện lệnh đi vòng bộ chặn, không phải tính năng này.
 - **Gói chữ vi/en (v4):** không bản nào ở trên có; chưa có tệp v4 để đối chiếu cách v4 đặt tên.
 

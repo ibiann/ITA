@@ -125,7 +125,7 @@ function veThe(t) {
     root.getElementById('r-dau').onclick = ev => { xinGhi(ev); const h = root.getElementById('r-hoso').value; (root.getElementById('r-chup').checked ? ita.batChup(undefined, true) : Promise.resolve(true)).then(() => ita.chayLaiTuDau(h ? { __bo: h } : undefined)); };   // chạy lại từ đầu: bỏ ảnh đã lưu
     root.getElementById('r-anh').onclick = () => ita.taiAnhLoi();
     root.getElementById('r-xanh').onclick = () => { const d = demAnh(); if (window.confirm('Xoá ' + d.n + ' ảnh lỗi đã lưu của tài khoản này?')) ita.xoaAnhLoi(); };
-    capNhatNutAnh(); capNhatOGhi(); capNhatTC_H1();   // 
+    capNhatNutAnh(); capNhatOGhi(); capNhatTC_H1();
     root.getElementById('r-tay').onclick = async () => { const n = root.getElementById('r-note'); n.textContent = 'Đang quét màn này…'; const ds = await ita.quetManNay(); n.textContent = 'Quét tay: ' + (ds ? ds.length : 0) + ' trường. Gom được ' + docTay().length + ' trường. Xuất: ita.xuat("truong-tay")'; };
     // gợi ý tiếp tục nếu có điểm dừng
     TK = taiKhoan();
@@ -232,8 +232,8 @@ function capNhatBang() {
   if (!root) return;
   const p = root.getElementById('r-prog'); if (p) p.textContent = CO.dangChay ? ('Đang: ' + CO.tienDo) : (CO.tienDo || 'Xong.');
   const onRes = root.querySelector('.tabs button[data-t=res].on'); if (onRes) veThe('res');
-  capNhatNutAnh();   // 
-  capNhatOGhi();   // 
+  capNhatNutAnh();
+  capNhatOGhi();
   capNhatTC_H1();
 }
 function capNhatTC_H1() {

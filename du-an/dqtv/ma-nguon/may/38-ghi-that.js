@@ -8,7 +8,14 @@
  *                 "vai", "ten" } }                                  *
  * Không khai thì bộ này không chạy được (máy kiểm vẫn chỉ đọc).    *
  * ============================================================= */
-let GT_PHIEN = null;   // { ten, vai: [mã], ten_vai: [tên], luc } — vai của tài khoản theo máy chủ, đọc lúc xác nhận
+let GT_PHIEN = null;   // { ten, vai: [mã], ten_vai: [tên], ban, luc } — vai của tài khoản và bản web đang chạy theo máy chủ, đọc lúc xác nhận
+let GT_NGUON_APP = null;   // _nguon của trang-thai-quy-trinh.json: đáp án phía app lấy từ commit nào
+
+// Gắn chỗ app khai khác tài liệu (lech_app, sinh từ mã app) vào từng bước tài liệu. Gọi ở 70-nap.js, ngay sau khi nạp tài liệu.
+function ganLechApp(tt) {
+  GT_NGUON_APP = (tt && tt._nguon) || null;
+  for (const d of QT_TL || []) for (const b of d.buoc || []) { const x = (((tt || {}).lech_app || {})[d.ma] || {})[b.ma]; if (x) b.app = x; }
+}
 const KEY_GT_VAI = 'ita.gt.vai.v1';   // vai đã chạy ghi thật trên tên miền này (để báo «vai chưa chạy»)
 
 // tên của một mã vai: theo ghi_that.vai của hồ sơ dự án, rồi theo bảng vai (mục 4) của tài liệu: «AC-TLQL» → «Trợ lý Quân lực»
@@ -25,7 +32,8 @@ const HE_TU_LAM_GT = /^hệ thống tự làm$/i;
 function vaiCuaBuoc(b) {
   const t = tenAi(b.ai); if (!t) return [];
   const ds = /^[A-Za-z][\w-]*(\/[A-Za-z][\w-]*)+$/.test(t) ? t.split('/') : [t];
-  return [...new Set(ds.map(x => tenVaiTL(x.trim()) || x.trim()))];
+  // tài liệu ghi tên vai cấp xã; «hồ sơ thuộc đơn vị cấp khác thì người làm là người giữ vai ấy ở đơn vị đó» → thêm vai cùng khoá ở cấp khác
+  return [...new Set(ds.concat((b.app || {}).vai_cap || []).map(x => tenVaiTL(x.trim()) || x.trim()))];
 }
 // bước tài liệu giao cho một trong các tên vai
 function buocCuaVai(tenVai) {
@@ -57,7 +65,8 @@ async function docPhienGT() {
     if (!r.ok) return { loi: 'GET ' + p.duong_dan + ' trả HTTP ' + r.status };
     const j = await r.json(), lay = k => String(k || '').split('.').reduce((o, x) => o == null ? o : o[x], j);
     const vai = [].concat(lay(p.vai || 'roles') || []).map(String);
-    return { ten: String(lay(p.ten || 'fullName') || ''), vai, ten_vai: [...new Set(vai.map(tenVaiTL).filter(Boolean))], luc: new Date().toLocaleString('vi-VN') };
+    let ban = null; const db = window.__itaHoSo.ghi_that.duong_ban; if (db) try { const v = await fetch(db, { credentials: 'include', headers: { accept: 'application/json' } }); if (v.ok) ban = await v.json(); } catch (e) {}   // không đọc được thì báo cáo ghi «không rõ»
+    return { ban, ten: String(lay(p.ten || 'fullName') || ''), vai, ten_vai: [...new Set(vai.map(tenVaiTL).filter(Boolean))], luc: new Date().toLocaleString('vi-VN') };
   } catch (e) { return { loi: 'không đọc được ' + p.duong_dan + ': ' + e.message }; }
 }
 

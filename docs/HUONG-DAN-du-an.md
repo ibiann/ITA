@@ -9,7 +9,7 @@ Mỗi dự án là một thư mục `du-an/<tên>/`. Trên trang của dự án:
 | `ho-so-mau.json` | Không | (bản 1.1) mở thẳng từng hồ sơ mẫu theo chặng — dataset của TC (mã `HSM-…`) → hồ sơ thật trên môi trường kiểm |
 | `quy-trinh/`, `uc/`, `tc/` | Không | nút theo vai, bước quy trình, trường của form, kết quả theo mã TC (`tc/` nhận `.csv` hoặc `.zip` chứa `.csv`) |
 | `loi-da-biet.json` | Không | bỏ qua màn đã biết là sập (thiếu: tool mở màn đó, app sập có thể làm dừng lần chạy) |
-| `gioi-han-o.json`, `trang-thai-quy-trinh.json` | Không | kiểm ô theo giới hạn khai báo của app; độ phủ tài liệu × workflow. Sinh bằng script từ mã nguồn app (`cong-cu/sinh_gioi_han_o.mjs`, `cong-cu/sinh_trang_thai_qt.py`) |
+| `gioi-han-o.json`, `trang-thai-quy-trinh.json` | Không | kiểm ô theo giới hạn khai báo của app; độ phủ tài liệu × workflow. Sinh bằng script từ mã nguồn app (`ma-nguon-chung/cong-cu/sinh_gioi_han_o.mjs`, `ma-nguon-chung/cong-cu/sinh_trang_thai_qt.py`) |
 
 Không có quy trình / UC / TC thì tool vẫn kiểm: màn sập, lỗi máy chủ, lỗi trang, lộ dữ liệu, trợ năng WCAG. Phần cần tài liệu ghi «Chưa kiểm» kèm lý do.
 

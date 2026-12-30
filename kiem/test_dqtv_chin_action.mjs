@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
-import * as incoming from '/tmp/ita-dqtv-sandbox-check/core/processes/tasking/server/functions/incoming-document.ts'
-import * as outgoing from '/tmp/ita-dqtv-sandbox-check/core/processes/tasking/server/functions/outgoing-document.ts'
+import { registerHooks } from 'node:module'
+// Đọc thẳng mã app (chỉ nạp hàm, không ghi gì): DQTV_APP, mặc định ~/dqtv/dqtv-app
+// Máy chưa cài lại gói theo tên mới @dqtv/* thì dùng gói cùng bản dưới tên cũ @dqa-ai-solutions/* (xem du-an/dqtv/ra-soat/DIEU-TRA-20-ACTION.md)
+registerHooks({ resolve: (ten, ctx, tiep) => {
+  try { return tiep(ten, ctx) } catch (e) { if (!ten.startsWith('@dqtv/')) throw e; return tiep(ten.replace('@dqtv/', '@dqa-ai-solutions/'), ctx) }
+} })
+const ham = `${process.env.DQTV_APP || process.env.HOME + '/dqtv/dqtv-app'}/core/processes/tasking/server/functions`
+const incoming = await import(`${ham}/incoming-document.ts`)
+const outgoing = await import(`${ham}/outgoing-document.ts`)
 
 const calls = []
 const io = { update: async (...args) => { calls.push(args) } }

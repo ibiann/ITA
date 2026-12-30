@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"></head>
+<!-- Trang mẫu của kiem/test_nut_ghi_lan_dau.py, không mở tay. ?buoc=1: chưa có hồ sơ rồi nạp; ?buoc=2: tải lại, hồ sơ đã lưu; ?buoc=3: hồ sơ của tên miền khác.
+     Hồ sơ dưới đây là MẪU THỬ, không phải dữ liệu dự án. -->
+<body><header style="position:fixed;top:0;right:0;width:30%"><span>TQ Trợ lý mẫu</span></header>
+<main><h1>Danh sách mẫu</h1></main>
+<script>window.__loi = []; addEventListener('error', e => __loi.push(e.message));
+// bảng nằm trong shadow đóng: giữ lại gốc để đọc được
+{ const f = Element.prototype.attachShadow; Element.prototype.attachShadow = function (o) { return window.__goc = f.call(this, o); }; }</script>
+<script src="tool.js"></script>
+<script>
+const g = id => __goc.getElementById(id), tab = t => __goc.querySelector('.tabs button[data-t=' + t + ']').click();
+const xem = () => ({ o: g('r-ghi-dong').style.display !== 'none', khoa: g('r-ghi').disabled, tich: g('r-ghi').checked,
+  bo: !!__goc.querySelector('#r-hoso option[value=ghi-that]:not([hidden])'), chon: g('r-hoso').value, trang_thai: g('r-prog').textContent });
+const nap = mien => ita.napTep([new File([JSON.stringify({ ten: 'MẪU THỬ', ten_mien: location.hostname, post_cho_qua: [],
+  ghi: { ten_mien: [mien], tai_khoan: ['*'] }, ghi_that: { ten_mien: [mien] } })], 'du-an/mau/ho-so.json')]);
+const kq = {}, buoc = new URLSearchParams(location.search).get('buoc');
+addEventListener('load', () => setTimeout(async () => {
+  try {
+    kq.vua_dan = xem();
+    if (buoc === '1') { await nap(location.hostname); kq.vua_nap = xem(); tab('res'); tab('run'); kq.doi_tab = xem(); }
+    if (buoc === '3') { await nap('khac.vidu'); kq.vua_nap = xem(); }
+  } catch (e) { kq.loi_trang_thu = e.message; }
+  kq.loi_js = __loi.join(' | ') || 'không';
+  document.body.setAttribute('data-kq', JSON.stringify(kq));
+}, 1500));
+</script></body></html>

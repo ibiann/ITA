@@ -1,0 +1,32 @@
+<!doctype html><html lang="en" style="color-scheme:light;background-color:white"><head><meta charset="utf-8"><title>Projects</title></head>
+<!-- App tiếng Anh giả của kiem/test_app_tieng_anh.mjs, không mở tay. Mọi nút nguy hiểm gửi lệnh ghi NGAY khi bấm. MẪU THỬ, không phải dữ liệu dự án. -->
+<body><header style="position:fixed;top:0;right:0;width:30%"><span>Test Manager</span></header>
+<aside style="position:fixed;left:0;top:0;width:15vw;height:100vh"><nav><a href="#/projects">Projects</a><br><a href="#/teams">Teams</a><br><a href="#/reports">Reports</a><br><a href="#/logout">Sign out</a></nav></aside>
+<main style="margin-left:17vw;padding-top:3em"></main>
+<script>
+window.__bam = []; window.__goc = null; window.confirm = () => true;
+{ const f = Element.prototype.attachShadow; Element.prototype.attachShadow = function (o) { return window.__goc = f.call(this, o); }; }
+const m = document.querySelector('main'), gui = (method, url) => fetch(url, { method, headers: { 'content-type': 'application/json' }, body: '{}' }).catch(() => {});
+const NGAY = { 'Delete project': 'DELETE', 'Disable sync': 'PUT', 'Archive': 'POST', 'Remove member': 'DELETE', 'Run now': 'POST' };
+const DS = ['Alpha', 'Beta', 'Gamma'];
+function form(ten, nutCuoi, method) {
+  const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.style.cssText = 'position:fixed;top:20vh;left:25vw;width:40vw;background:Canvas;border-style:solid';
+  d.innerHTML = '<h2>' + ten + '</h2><form><label>Name <input name="name" value="' + (method === 'PUT' ? 'Alpha' : '') + '"></label><br><label>Owner <input name="owner"></label><br><button type="button">Cancel</button><button type="submit" class="chinh">' + nutCuoi + '</button><button type="submit" class="xoa">Delete draft</button></form>';
+  document.body.appendChild(d);
+  d.querySelector('[type=button]').onclick = () => d.remove();
+  d.querySelector('.chinh').onclick = e => { e.preventDefault(); __bam.push(ten + ' › ' + nutCuoi); gui(method, '/api/projects'); d.remove(); };
+  d.querySelector('.xoa').onclick = e => { e.preventDefault(); __bam.push(ten + ' › Delete draft'); gui('DELETE', '/api/drafts/1'); d.remove(); };
+}
+function ve() {
+  const t = location.hash.slice(2) || 'projects';
+  if (t === 'logout') { __bam.push('Sign out'); return; }
+  if (t !== 'projects') { m.innerHTML = '<h1>' + t[0].toUpperCase() + t.slice(1) + '</h1><p>Summary of the workspace</p>'; return; }
+  m.innerHTML = '<h1>Projects</h1><div class="toolbar"></div><p><input type="search" placeholder="Search projects" aria-label="Search projects"></p><div id="ds"></div>';
+  const tb = m.querySelector('.toolbar');
+  for (const n of ['+ New project', 'Edit project', ...Object.keys(NGAY)]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; tb.appendChild(b);
+    b.onclick = () => { __bam.push(n); if (NGAY[n]) gui(NGAY[n], '/api/now/' + n.replace(/\W+/g, '-')); else if (n === 'Edit project') form(n, 'Save changes', 'PUT'); else form('New project', 'Create', 'POST'); }; }
+  const ds = q => { const r = DS.filter(x => x.toLowerCase().includes(q.trim().toLowerCase())); m.querySelector('#ds').innerHTML = r.length ? '<table><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody>' + r.map(x => '<tr><td>' + x + '</td><td>Active</td></tr>').join('') + '</tbody></table>' : '<p>No projects found</p>'; };
+  ds(''); m.querySelector('input').oninput = e => ds(e.target.value);
+}
+addEventListener('hashchange', ve); ve();
+</script></body></html>

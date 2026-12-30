@@ -13,16 +13,20 @@ const postDuocDi = (m, u) => {
 };
 // GHI THẬT: lệnh ghi của app được đi khi đủ BỐN điều — người dùng đã xác nhận ở lần chạy này (duyet),
 // công cụ đang ở trong cú bấm một bước của lượt dọc (mo), tên máy chủ nằm đúng trong ghi_that.ten_mien của hồ sơ dự án,
-// và đường dẫn lệnh có mã của đúng bước đang bấm (ma: «issueAllocation» khớp một đoạn «issue-allocation» hoặc «issueAllocation»).
-// Lệnh ghi khác trong lúc đó (tự lưu, đo đếm, bước khác) vẫn bị chặn. Biến nằm trong khối mã (không gắn lên window) để trang không tự mở được.
-const GHI_THAT = { duyet: false, mo: false, ma: '' };
+// và đường dẫn lệnh có một đoạn đúng bằng mã hồ sơ đang bấm (hoSo). Không so với mã bước: DQTV đặt tên địa chỉ khác mã bước
+// («approveQualification» gửi tới «…/duyet»). Lệnh ghi khác trong lúc đó (đo đếm, hồ sơ khác) vẫn bị chặn. Biến nằm trong khối mã (không gắn lên window) để trang không tự mở được.
+const GHI_THAT = { duyet: false, mo: false, hoSo: '' };
 const tenMienGhiThat = () => { const g = (window.__itaHoSo || {}).ghi_that; return !!g && Array.isArray(g.ten_mien) && g.ten_mien.includes(location.hostname); };
-const khopMaBuoc = (duong, ma) => { if (!ma) return false; const k = ma.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), m = ma.toLowerCase();
-  return String(duong).toLowerCase().split('/').some(x => x === k || x === m); };
+const cacDoan = duong => String(duong).split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+const khopHoSo = (duong, hoSo) => !!hoSo && cacDoan(duong).includes(hoSo);
+// Mã hồ sơ của một lệnh đọc: đoạn cuối đường dẫn, chỉ khi chính phản hồi có khoá …id mang giá trị đó. Màn danh sách («/api/award-cases») → ''.
+const maHoSo = (duong, j) => { const ma = cacDoan(duong).filter(Boolean).pop();
+  const co = (o, sau) => !!o && typeof o === 'object' && sau <= 6 && Object.keys(o).some(k => (/id$/i.test(k) && o[k] !== null && typeof o[k] !== 'object' && String(o[k]) === ma) || co(o[k], sau + 1));
+  return ma && co(j, 0) ? ma : ''; };
 const ghiThatQua = u => {
   if (!GHI_THAT.duyet || !GHI_THAT.mo || !tenMienGhiThat()) return false;
   let x; try { x = new URL(String(u), location.href); } catch (e) { return false; }
-  return x.origin === location.origin && khopMaBuoc(x.pathname, GHI_THAT.ma);
+  return x.origin === location.origin && khopHoSo(x.pathname, GHI_THAT.hoSo);
 };
 
 if (!window.__itaLaChan) (function caiLaChan() {

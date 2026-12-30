@@ -5,6 +5,133 @@ số chính chỉ tăng khi qua cổng (2.0 = an toàn trên app lạ, 3.0 = dù
 Số bản trong mã (`PHIEN_BAN`), mục CHANGELOG và gói phát hành tương ứng phải khớp; các bản riêng có thể khác bản chung.
 Chi tiết từng bước: `PLAN.md`. Lịch sử trước ITA (bản 3 của PM → 3.26.6): roadmap, GĐ 1–5.
 
+## [1.10.17-pms] — 23/12/2026 · Bản riêng PMS: sửa ba lỗi có sẵn
+
+Chỉ sửa `du-an/pms/ma-nguon` và `dist/rieng/ita-pms.js`. Bản chung và bản DQTV không đổi. Plan: P011.
+
+- Để trống ô bắt buộc rồi bấm Lưu thử: chỉ tính bong bóng báo của trình duyệt khi nó thật sự hiện. Màn không báo gì và không gửi lệnh ghi thì ghi «Cần xem», không ghi «Đạt» nữa. Số «Đạt» trong báo cáo PMS có thể giảm so với bản trước.
+- Công tắc bật / tắt dạng nút không còn bị bấm như nút nghiệp vụ.
+- «Nạp thư mục» chỉ nhận tệp `.md` là tài liệu quy trình.
+- `test_luu_m6` thêm ca `tat_kiem`: form tắt kiểm của trình duyệt, như form Angular.
+- Giới hạn có từ trước, chưa sửa: dòng gợi ý có sẵn dưới ô, nếu tên lớp chứa «helper», «explain» hay «feedback», vẫn bị tính là lời báo lỗi. Form trống từ đầu mà chỉ có bong bóng của trình duyệt thì vào «Cần xem». Bản chung và bản DQTV cũng vậy.
+- Giới hạn mới: công tắc dạng nút nằm trong thanh công cụ hoặc bộ lọc, và từ công tắc thứ tư trên một màn, không được kiểm.
+- Kiểm trên mã PMS: 46/46, trong đó ba bài tự bỏ qua vì bản PMS không có phần đó. Chưa chạy trên PMS thật.
+
+## [1.10.16-pms] — 23/12/2026 · Bản riêng PMS: chặn lệnh ghi đi vòng
+
+Chỉ sửa `du-an/pms/ma-nguon` và `dist/rieng/ita-pms.js`. Bản chung và bản DQTV không đổi. Plan: P009, spec 2.
+
+- Mang phần chặn ghi của bản chung 1.10.15 sang, giống từng dòng; giới hạn cũng giống. Không kèm các sửa 1.10.12–1.10.14.
+- Trên trang giả: bản 1.10.8 để lọt 14 lệnh ghi, bản này không lọt lệnh nào. Khung nhúng vẫn hiện nội dung. Ô «✍ Ghi thật» cho kết quả như bản cũ ở mọi ca của `test_cong_ghi`.
+- Vá phòng xa: đọc mã app PMS (bản 26/10) chưa thấy chỗ nào lọt thật.
+- Thêm giới hạn: khung nằm trong khung khác, tự gửi ngay lúc đang tải thì chưa chặn được. Bản chung cũng vậy.
+- Thêm tuỳ chọn `--pms` cho `kiem/chay_chung.py`. `test_nut_ghi_lan_dau.py` xét theo mã, không theo số bản.
+- Kiểm: ba bài trượt có từ trước, là ba lỗi bản chung đã sửa ở 1.10.12 (`test_buoc16`, `test_luu_m5`, `test_luu_m6`). Không bài nào từ đạt thành trượt. Chưa chạy trên PMS thật.
+
+## [1.10.15] — 23/12/2026 · Bản chung: chặn lệnh ghi đi vòng
+
+Chỉ sửa bản chung (`ma-nguon-chung/may`, `dist/chung/ita.js`). Bản PMS và bản DQTV không đổi, nên vẫn còn các lối lọt dưới đây.
+
+- App giữ sẵn hàm gửi lệnh gốc (`fetch`) từ trước khi dán ITA: lệnh ghi nay bị chặn trước khi gửi. Trước đây ITA chỉ phát hiện sau khi lệnh đã tới máy chủ.
+- Khung nhúng (iframe) cùng tên miền: chặn đủ fetch, XHR, sendBeacon và form, kể cả khung app vừa thêm và tự gửi ngay lúc tải. Trước đây không chặn, cũng không phát hiện.
+- Form: tính cả nút gửi có `formmethod` / `formaction`, và form POST trong shadow DOM. Nút đóng hộp thoại (`method=dialog`) không còn bị chặn nhầm.
+- Lệnh ghi không rõ địa chỉ thì luôn bị chặn, kể cả lúc «Ghi thật — theo vai» đang bấm một bước. Lệnh đúng bước gọi theo cách thường vẫn đi.
+- Lệnh đọc và lệnh POST khai ở `post_cho_qua` vẫn đi. Chạy xong thì gỡ hết, app ghi lại được bình thường.
+- Thêm bài `kiem/test_ghi_di_vong.mjs`: bản 1.10.14 để lọt 14 lệnh, bản này không lọt lệnh nào.
+- Không đổi: thấy app có lệnh đi vòng, kể cả lệnh đọc (như Grafana), thì ITA vẫn ngừng mở form.
+- App giữ sẵn `fetch` gốc thì lệnh POST khai ở `post_cho_qua` cũng bị chặn, vì ITA không biết địa chỉ.
+- Chưa chặn được: lệnh gửi trong Worker; `sendBeacon` gốc app giữ sẵn; cửa sổ mở bằng `window.open`; khung nhúng tự gửi lúc tải sau khi đã chuyển trang; WebSocket ngoài lúc ITA mở form (roadmap GĐ 10).
+- Kiểm: 46/46 bài đạt; ba bài không chạy, lý do như mục 1.10.14. Chưa chạy trên app thật.
+
+## [1.10.14] — 22/12/2026 · Bản chung: bộ chữ Việt – Anh gom một chỗ
+
+Chỉ sửa bản chung. Bản PMS và bản DQTV không đổi. Chữ trên nút và câu báo trước nằm rải rác, phần lớn chỉ có tiếng Việt; nay ở `ma-nguon-chung/may/15-bo-chu.js`.
+
+- App tiếng Anh: nhận ra nút mở form («New», «Add», «Edit»), câu báo trống («No results found»), nút lưu / huỷ / lọc, cột trạng thái.
+- Nút nguy hiểm tiếng Anh («Delete», «Disable», «Archive», «Run»…) không bị bấm. Bản 1.10.13 chạy ghi thật trên app tiếng Anh giả đã gửi lệnh xoá.
+- Ghi thật: form «Edit» không bao giờ gửi; nút xoá nằm trong form không bị coi là nút gửi.
+- Hộp «lưu thay đổi không?»: không chọn «Yes» khi «Yes» nghĩa là lưu.
+- Cấu hình đã lưu từ bản cũ còn giữ mặc định chỉ có tiếng Việt thì được thay bằng mặc định mới.
+- Đo trên chữ của Mattermost, Directus, NocoDB, Redmine: nhãn xoá / tắt bị cấm bấm 14/114 → 107/114; nút mở form nhận ra 0/167 → 145/167; không nhãn xoá nào bị mở như form.
+- Thêm bài `test_bo_chu.mjs`, `test_app_tieng_anh.mjs` (đều đạt). Chưa chạy trên app thật.
+- Kiểm (23/12/2026, sau commit `f116847`, không sửa mã): 45/45 bài đạt; ba bài không chạy: hai bài chỉ dành cho bản DQTV, một bài (`test_dqtv_hai_chang.py`) vì bản chung chưa sửa cửa ghi thật theo mã hồ sơ.
+- Chưa sửa: lệnh ghi đi vòng bộ chặn (sửa ở 1.10.15), danh sách dạng thẻ đếm ra 0 dòng, đọc nhầm ô chọn. App có lệnh đi vòng (như Grafana) thì ITA vẫn ngừng mở form.
+
+## [1.10.13] — 22/12/2026 · Bản chung: chỗ «Ghi thật» hiện ngay khi dán
+
+Chỉ sửa bản chung (`ma-nguon-chung/may`, `dist/chung/ita.js`). Bản PMS và bản DQTV không đổi: hồ sơ gói sẵn trong tệp nên không gặp lỗi này.
+
+- Dán ITA khi hồ sơ dự án đã lưu từ trước: ô «✍ Ghi thật» và bộ «Ghi thật — theo vai» hiện ngay. Trước đây phải sang «Kết quả» rồi quay lại, vì bảng vẽ xong trước khi hồ sơ đọc xong.
+- Vừa nạp hồ sơ: bộ «Ghi thật — theo vai» cũng hiện ngay (trước chỉ có ô «✍ Ghi thật»).
+- Đổi tab rồi quay lại: dòng «Trạng thái» giữ nguyên, không về «Chưa chạy.».
+- Điều kiện mở ghi không đổi: không tự tích, sai tên miền hoặc tài khoản thì ô vẫn khoá.
+- Thêm bài `kiem/test_nut_ghi_lan_dau.py`; bài này trượt trên bản 1.10.12.
+- Kiểm: 43/43 bài đạt. Chưa chạy trên app thật.
+
+## [Không đổi số bản] — 22/12/2026 · Sắp xếp lại thư mục, viết lại README
+
+Chỉ dời tệp và sửa đường dẫn. Ba tệp dán trong `dist/` không đổi, không đóng gói lại. Các mục cũ bên dưới giữ nguyên đường dẫn lúc viết; tra bảng này để tìm chỗ mới.
+
+| Trước | Nay |
+|---|---|
+| `docs/may`, `docs/bo-doc`, `docs/cong-cu`, `docs/thu-vien` | `ma-nguon-chung/…` |
+| `dist/ai/dqtv-test-ai-0.7/dqtv-test-ai` | `tool-ai-dqtv` |
+| `base-script-scrap` | `luu-tru/truoc-ita` |
+| `dist/goc` | `luu-tru/ban-goc` |
+| `dist/draft` | `luu-tru/ban-nhap` |
+| Tệp điều tra, đối chiếu, ma trận ở gốc `du-an/dqtv` | `du-an/dqtv/ra-soat` |
+
+Kiểm sau khi dời: bản DQTV 45/45 bài đạt, bản chung 42/42 bài đạt. Lệnh đóng gói PMS đã sửa đường dẫn, chưa chạy thử.
+
+## [1.10.12] — 22/12/2026 · Bản chung: sửa ba lỗi, thêm lệnh chạy bộ kiểm và hướng dẫn sử dụng
+
+Chỉ sửa bản chung (`docs/may`, `docs/bo-doc`, `dist/chung/ita.js`). Bản PMS và bản DQTV không đổi. Bản chung đi thẳng từ 1.10.8; số 1.10.9–1.10.11 là của bản DQTV.
+
+- Ô bắt buộc để trống: lỗi do trình duyệt đánh dấu chỉ tính «Đạt» khi bong bóng báo thật sự hiện (nút gửi trong cùng form, form không tắt kiểm). Không thấy gì trên màn → «Cần xem».
+- Công tắc bật / tắt không còn bị bấm như nút thường trước phép kiểm công tắc.
+- Nạp thư mục: bộ đọc tài liệu quy trình chỉ nhận tệp `.md`, không nhận nhầm mã nguồn của ITA.
+- Thêm `kiem/chay_chung.py`: chạy bộ kiểm trên mã bản chung. Ba bài không áp dụng được in kèm lý do.
+- Thêm `HDSD.md` ở thư mục gốc: dùng bản chung và từng bản riêng thế nào.
+- Chưa sửa: cửa «Ghi thật — theo vai» của bản chung vẫn đòi địa chỉ lệnh trùng mã bước. Chờ bản DQTV chạy thật một vai.
+- Kiểm: 42/42 bài đạt. Trước khi sửa, `test_buoc16`, `test_luu_m5`, `test_luu_m6` trượt. Chưa chạy trên app thật.
+
+## [1.10.11] — 22/12/2026 · Bản riêng DQTV: đáp án của lượt ghi thật theo đúng app hiện tại
+
+Chỉ sửa `du-an/dqtv`, `dist/rieng/ita-dqtv.js` và công cụ sinh dữ liệu DQTV; bản chung và PMS không đổi. Plan: P008 B4.
+
+- Sinh lại từ app `fc54ec9c3` (21/12): `trang-thai-quy-trinh.json` (trước: 06/11) và `gioi-han-o.json` (995 → 1.071 tên ô, trước: 04/11).
+- `trang-thai-quy-trinh.json` thêm khối `lech_app`: 549 bước app khai khác tài liệu. Vai theo cấp lấy bằng cách gọi thẳng hàm `roleByLevel` của app.
+- «Ghi thật — theo vai»: tài liệu và app khác nhau (bước không còn, chặng sau, vai) thì ghi «Cần xem», nêu cả hai nguồn. Không nguồn nào khai như thế thì vẫn «Sai».
+- Tài liệu chỉ ghi tên vai cấp xã. 434 bước nay nhận thêm người giữ đúng vai ấy ở tỉnh, quân khu, Cục, cơ quan, bộ ngành.
+- Chặng hiện tại của hồ sơ suy theo «từ chặng» app khai khi khác tài liệu (37 bước).
+- Báo cáo ghi bản web đang chạy (`ghi_that.duong_ban`) cạnh bản app dùng làm đáp án, và nhắc khi hai bản khác nhau.
+- Giới hạn: chỉ so tên vai, chưa so cấp của tài khoản với cấp của hồ sơ.
+- Kiểm: thêm bốn ca vào `kiem/test_dqtv_hai_chang.py`; 45/45 bài đạt. Chưa chạy trên DQTV thật.
+- Kiểm lại (chiều 22/12/2026, không sửa mã): 45/45 bài đạt; đóng gói lại chỉ khác dòng ghi giờ; số liệu ở trên khớp với tệp dữ liệu.
+- Kiểm lại bằng cách đọc mã app `fc54ec9c3`: phần lớn địa chỉ đọc có kèm danh sách bước kết thúc bằng mã hồ sơ, đúng dạng cửa ghi cần (đếm nhanh lần này 87/90; lần đo ở `ghi-chu.md` B3 là 89/97, hai cách đếm khác nhau); còn lại chủ yếu là màn danh sách. Lệnh mở hồ sơ mới và lệnh gửi theo lô không mang mã hồ sơ trên địa chỉ nên vẫn bị chặn, báo cáo ghi «Chưa kiểm».
+
+## [1.10.10] — 22/12/2026 · Bản riêng DQTV: cửa ghi thật nhận đúng lệnh của DQTV
+
+Chỉ sửa `du-an/dqtv/ma-nguon` và `dist/rieng/ita-dqtv.js`; bản chung và PMS không đổi. Plan: P008 B3.
+
+- Bộ «Ghi thật — theo vai»: lệnh ghi được đi khi địa chỉ mang mã của hồ sơ đang bấm. Trước đây địa chỉ phải trùng mã bước, mà DQTV đặt tên khác («approveQualification» gửi tới «…/duyet») nên phần lớn bước bị chặn oan. Vẫn cần xác nhận, đúng tên miền, và cửa chỉ mở trong lúc bấm một bước.
+- Mã hồ sơ chỉ được nhận khi chính phản hồi của máy chủ có mã đó. Bước chỉ thấy ở màn danh sách thì không bấm ở đó mà tìm màn hồ sơ; không có thì ghi «Chưa kiểm» kèm lý do.
+- Lệnh bị chặn: báo cáo nêu một địa chỉ làm ví dụ.
+- Chưa làm: bước mở hồ sơ mới và lệnh chỉ mang mã hồ sơ trong thân. Cả hai ghi «Chưa kiểm».
+- Kiểm: `kiem/test_dqtv_hai_chang.py` dùng địa chỉ kiểu DQTV, có màn danh sách, lệnh của hồ sơ khác và lệnh đo đếm. 45/45 bài đạt. Chưa chạy trên DQTV thật.
+
+## [1.10.9] — 22/12/2026 · Bản riêng DQTV: sửa bốn lỗi bộ kiểm chỉ ra, bỏ ghi chú khi đóng gói
+
+Chỉ sửa `du-an/dqtv/ma-nguon` và `dist/rieng/ita-dqtv.js`; bản chung (1.10.8) và PMS không đổi. Chi tiết, căn cứ: `docs/plans/P008-don-gon-ma-ita/ghi-chu.md`.
+
+- Công tắc bật / tắt không còn bị bấm như nút thường trước phép kiểm công tắc (`nutForm`).
+- Ô bắt buộc để trống: lỗi do trình duyệt đánh dấu chỉ tính «Đạt» khi bong bóng báo thật sự hiện (nút gửi trong cùng form, form không tắt kiểm). Không thấy gì trên màn → «Cần xem». Việc này thu hẹp chốt 26/11 (P004 M6), trả lời câu «Chờ người dùng quyết» ở mục 1.10.1.
+- Nạp thư mục: bộ đọc tài liệu quy trình chỉ nhận tệp `.md`, không nhận nhầm mã nguồn của ITA.
+- Báo cáo: mục dữ liệu ghi «TC», không còn «TC v7».
+- Đóng gói DQTV bỏ ghi chú trong mã (nhẹ khoảng 120 KB). `kiem/test_bo_chu_thich.mjs` so cú pháp hai bản, bảo đảm mã không đổi.
+- Bộ kiểm: `python3 -I kiem/chay_dqtv.py`, chạy mọi bài trên mã DQTV trong thư mục tạm.
+- Chưa chạy trên DQTV thật.
+
 ## [1.10.8-pms] — 21/12/2026 · Bản riêng PMS
 
 - Dựng lại `dist/rieng/ita-pms.js` từ nguồn riêng chụp tại 1.10.8, thay bản 1.10.1. Nguồn ở `du-an/pms/ma-nguon/`; dựng lại bằng `python3 -I du-an/pms/dong_goi.py`. Lần cập nhật PMS không sửa bản chung hay bản DQTV.

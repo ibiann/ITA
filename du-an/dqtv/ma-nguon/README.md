@@ -1,6 +1,8 @@
 # Nguồn riêng ITA DQTV
 
-Thư mục này là bản tách từ `docs/may` và `docs/bo-doc` ở phiên bản 1.10.5. Các sửa tiếp theo cho DQTV nằm tại đây. Bản chung và PMS không dùng thư mục này.
+Thư mục này là bản tách từ `ma-nguon-chung/may` và `ma-nguon-chung/bo-doc` ở phiên bản 1.10.5. Các sửa tiếp theo cho DQTV nằm tại đây. Bản chung và PMS không dùng thư mục này.
+
+Ghi chú trong mã giữ ở đây; bản đóng gói bỏ ghi chú cho nhẹ. Lịch sử bản 3.5–3.26 (gồm nghĩa các nhãn `[S1]`, `[S7]`…) và danh sách lệnh Console nằm ở đầu `ma-nguon-chung/may/00-mo-dau.js`; nhãn `[1.x]`, `[GĐ 8]` tra ở `docs/CHANGELOG.md`; nhãn `[P004 …]` tra ở plan P004.
 
 Đóng gói từ gốc kho:
 

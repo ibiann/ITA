@@ -18,10 +18,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix='ita-dqtv-dong-goi-') as directory:
         stage = Path(directory)
         (stage / 'cong-cu').mkdir()
-        shutil.copy2(ROOT / 'docs/cong-cu/dong_goi.py', stage / 'cong-cu/dong_goi.py')
+        shutil.copy2(ROOT / 'ma-nguon-chung/cong-cu/dong_goi.py', stage / 'cong-cu/dong_goi.py')
         for name in ('may', 'bo-doc'):
             (stage / name).symlink_to(PROJECT / 'ma-nguon' / name, target_is_directory=True)
-        (stage / 'thu-vien').symlink_to(ROOT / 'docs/thu-vien', target_is_directory=True)
+        (stage / 'thu-vien').symlink_to(ROOT / 'ma-nguon-chung/thu-vien', target_is_directory=True)
         project = stage / 'du-an/dqtv'
         project.mkdir(parents=True)
         for name in ('ho-so.json', 'loi-da-biet.json', 'gioi-han-o.json', 'trang-thai-quy-trinh.json', 'ho-so-mau.json'):
@@ -31,7 +31,7 @@ def main():
         if (PROJECT / 'quy-trinh').is_dir():
             (project / 'quy-trinh').symlink_to(PROJECT / 'quy-trinh', target_is_directory=True)
         built = stage / 'ita-dqtv.js'
-        subprocess.run([sys.executable, '-I', str(stage / 'cong-cu/dong_goi.py'), '--du-an', 'dqtv', '--ra', str(built)], check=True)
+        subprocess.run([sys.executable, '-I', str(stage / 'cong-cu/dong_goi.py'), '--du-an', 'dqtv', '--bo-chu-thich', '--ra', str(built)], check=True)
         subprocess.run(['node', '--check', str(built)], check=True)
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=destination.parent, prefix='.ita-dqtv-', delete=False) as output:

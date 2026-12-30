@@ -330,7 +330,7 @@ function doiChieuDacTa(kq, dsDT) {
       for (const mt of q.truong_an) {
         const nh = (truong[mt] || {}).nhan; if (!nh) { ghi('Trường ẩn', ma + '.AN.' + mt, 'CHƯA KIỂM', 'đặc tả chưa có nhãn của trường "' + mt + '"', q.nguon); continue; }
         const thay = TR.some(t => chuanDT(t.nhan) === chuanDT(nh) && (!duoi || duoi.has(t.man)));
-        if (!thay && !(duoi && duoi.size)) { ghi('Trường ẩn', ma + '.AN.' + mt, 'CHƯA KIỂM', 'không đủ căn cứ: chưa mở được màn của quy trình để biết trường "' + nh + '" có ẩn không', q.nguon); continue; }   // 
+        if (!thay && !(duoi && duoi.size)) { ghi('Trường ẩn', ma + '.AN.' + mt, 'CHƯA KIỂM', 'không đủ căn cứ: chưa mở được màn của quy trình để biết trường "' + nh + '" có ẩn không', q.nguon); continue; }
         ghi('Trường ẩn', ma + '.AN.' + mt, thay ? lech(q.nguon) : 'ĐẠT', thay ? 'trường "' + nh + '" phải ẩn với vai này nhưng đang hiện' : 'không thấy trường "' + nh + '"', q.nguon);
       }
     }

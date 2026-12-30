@@ -23,7 +23,7 @@
     }
     return ra;
   };
-  const nhan = (ten, chu) => chu.includes('<!-- máy sinh: vai-tro -->') && chu.includes('<!-- máy sinh: buoc -->');
+  const nhan = (ten, chu) => /\.md$/i.test(ten) && chu.includes('<!-- máy sinh: vai-tro -->') && chu.includes('<!-- máy sinh: buoc -->');
   BO_DOC.push({
     ten: 'quy-trinh-md',
     mo_ta: 'tài liệu quy trình Bên B (máy sinh), mục 4, 6, 7, 9',

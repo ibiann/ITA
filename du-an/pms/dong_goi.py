@@ -17,7 +17,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='ita-pms-dong-goi-') as directory:
         stage = Path(directory)
         (stage / 'cong-cu').mkdir()
-        source = (ROOT / 'docs/cong-cu/dong_goi.py').read_text(encoding='utf-8')
+        source = (ROOT / 'ma-nguon-chung/cong-cu/dong_goi.py').read_text(encoding='utf-8')
         old = '    gs = goi_san(a.du_an) if a.du_an else []\n'
         extra = '''    if a.du_an == 'pms':
         qc = GOC / 'du-an/pms/quy-cach.json'
@@ -31,7 +31,7 @@ def main():
         (stage / 'cong-cu/dong_goi.py').write_text(source.replace(old, old + extra), encoding='utf-8')
         for name in ('may', 'bo-doc'):
             (stage / name).symlink_to(PROJECT / 'ma-nguon' / name, target_is_directory=True)
-        (stage / 'thu-vien').symlink_to(ROOT / 'docs/thu-vien', target_is_directory=True)
+        (stage / 'thu-vien').symlink_to(ROOT / 'ma-nguon-chung/thu-vien', target_is_directory=True)
         project = stage / 'du-an/pms'
         project.mkdir(parents=True)
         for name in ('ho-so.json', 'quy-cach.json'):

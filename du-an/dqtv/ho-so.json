@@ -47,6 +47,7 @@
       "vai": "roles",
       "ten": "fullName"
     },
+    "duong_ban": "/api/version",
     "vai": {
       "AC-BCHt": "Bộ CHQS cấp tỉnh",
       "AC-BDQt": "Ban Dân quân tự vệ, Bộ CHQS cấp tỉnh",
