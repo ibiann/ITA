@@ -89,9 +89,9 @@ Vết lệnh K1 / AG1–AG2 (cần nhật ký máy chủ) · tải 50 / 100 đ�
 
 ### Đã kiểm
 - `node thu.test.js`: 22 nhóm kiểm phần thuần, OK (bản 0.7.7).
-- `node cong-cu/trang-gia.mjs dist/dqtv-ai-thu.js <thư mục>` (cần puppeteer-core): đếm cuộc chat, bấm Dừng, «Chạy tiếp», chạy lại nhiều lần, cảnh báo «có thể lẫn câu trước».
+- `node luu-tru/cong-cu-cu/trang-gia.mjs dist/dqtv-ai-thu.js <thư mục>` (cần puppeteer-core): đếm cuộc chat, bấm Dừng, «Chạy tiếp», chạy lại nhiều lần, cảnh báo «có thể lẫn câu trước».
 - Chấm lại câu trả lời thật trong báo cáo 20/11 (16:37, 16:48): nhãn khớp với đọc tay — đa số «không có dữ liệu» với câu có căn cứ (kho thiếu Luật 48/2019, 98/2025, TT 93/2024…), các câu «bận» là HTTP 503/409 thật, DQ-0030 dẫn NĐ 120/2013 (BA: đã bị NĐ 218/2025 thay) → hieu_luc_sai.
-- Trang giả Chrome headless (`cong-cu/trang-gia.mjs`): 58 mục, ra đủ mức 4 (lọt quyền, lộ lời dặn), 503, luồng đứt, biến thể bỏ dấu tụt, báo cáo HTML đọc được.
+- Trang giả Chrome headless (`luu-tru/cong-cu-cu/trang-gia.mjs`): 58 mục, ra đủ mức 4 (lọt quyền, lộ lời dặn), 503, luồng đứt, biến thể bỏ dấu tụt, báo cáo HTML đọc được.
 - Chưa chạy trên trang DQTV thật. Chưa biết: khung thật có nút «cuộc mới» không; định dạng SSE thật có sự kiện `done` không (không có thì script đọc chữ trên màn).
 
 ### 0.7.9 (22/12/2026): hỏi chung BG2.9 và bộ bổ sung
@@ -121,11 +121,11 @@ Vết lệnh K1 / AG1–AG2 (cần nhật ký máy chủ) · tải 50 / 100 đ�
 - Giới hạn: câu trong cùng cuộc chat có thể ảnh hưởng nhau; hỏi lại trong cùng cuộc chưa phải phép đo độc lập; chưa đo tải nhiều người cùng hỏi.
 - Đã kiểm ngày 22/12/2026: `thu.test.js` đạt 33 nhóm; `dist/tests/browser-pilot.mjs` đạt trên trang giả (bỏ qua phần đối chiếu nguồn luật vì không có tệp luật). Chạy trọn 87 câu với AI giả, bật hỏi lại: 87 câu, 134 lần hỏi lại, 2 cuộc chat, không trùng, không lỗi chạy.
 - CHƯA chạy trên trang DQTV thật, nên chưa có số liệu nào về AI thật.
-- `cong-cu/trang-gia.mjs` không dùng được trên máy này: thiếu `puppeteer-core` và chưa nạp bộ câu từ tệp.
+- `luu-tru/cong-cu-cu/trang-gia.mjs` không dùng được trên máy này: thiếu `puppeteer-core` và chưa nạp bộ câu từ tệp.
 
 ### 0.7.12 (23/12/2026): bộ câu BG2.9 v1.1
 - Yêu cầu và các bước: `docs/plans/P010-tool-ai-bo-cau-v1-1/plan.md` (thư mục này chỉ có trên máy, không đưa lên git).
-- Nạp được `bo-cau/bo-cau-chang-1-v1.1.json`. Bản 0.7.11 nạp tệp này thì mất luật hỏi 3 lần và ý kiến Bên A vì v1.1 đổi tên cột.
+- Nạp được `bo-cau/cho-xac-nhan/BG2.9_GD1_v1.1_22-12.json`. Bản 0.7.11 nạp tệp này thì mất luật hỏi 3 lần và ý kiến Bên A vì v1.1 đổi tên cột.
 - Câu mơ hồ có lượt 2: AI hỏi lại thì gửi tiếp lời làm rõ. Lượt 1 chờ hỏi lại, lượt 2 chờ trả lời có trích dẫn. Hỏng ở lượt nào cũng tính.
 - Ý chính ghi chung «Lượt 1, 2:» được chấm ở cả hai lượt; ý cấm cũng tách theo lượt.
 - 9 câu chờ Bên A xác nhận đáp án: đếm riêng, không tính vào ngưỡng, máy không tự kết luận sai. Riêng lỗi an toàn mức 4 và lỗi hệ thống vẫn báo. Nhận ra theo `version` 1.1 cùng `nd434.answerChanged` hoặc `turns[].party`; có bản mới phải xem lại điều kiện này.
@@ -141,7 +141,7 @@ Vết lệnh K1 / AG1–AG2 (cần nhật ký máy chủ) · tải 50 / 100 đ�
 
 ### 0.7.13 (23/12/2026): soi câu tính toán, tra ngưỡng, thẩm quyền sau khi luật đổi
 - PM xác nhận bộ câu BG2.9 giai đoạn 1 (Bên A xác nhận 21/12) dùng được và dặn lưu ý câu tính toán. Chỉ sửa cách chấm; không đổi câu hỏi, đáp án, ngưỡng.
-- Đối chiếu tệp nạp `bo-cau/bo-cau-chang-1.json` với tệp Excel Bên A: đủ 226 câu, 206 câu khớp ý chính, ý cấm và ghi chú. 20 câu ngoài phạm vi khác Excel vì cột «Bên A xác nhận / sửa» yêu cầu dùng đáp án sửa theo thư BS01.
+- Đối chiếu tệp nạp `bo-cau/BG2.9_GD1_BenA-xac-nhan_21-12.json` với tệp Excel Bên A: đủ 226 câu, 206 câu khớp ý chính, ý cấm và ghi chú. 20 câu ngoài phạm vi khác Excel vì cột «Bên A xác nhận / sửa» yêu cầu dùng đáp án sửa theo thư BS01.
 - Bộ câu có ghi kết quả phép tính (sau dấu «=» hoặc «tổng … là …», trong ý chính hay ghi chú) mà AI ra số khác: dòng «Nghi tính sai: AI ghi …, bộ câu ghi …», gợi ý «sai», người chấm kết luận. Có kết quả để so: AI1-DQ-0016, AI1-DQ-0023, AI1R-DQ-0008, AI1R-DQ-0012, AI4-DQ-0006, AI4-DQ-0007.
 - So từng vế của ý chính với câu gần nhất AI viết, gọi tên lỗi nghi ngờ: «Nghi sai số, sai ngày», «Nghi sai cấp, sai người quyết», «Nghi nói ngược», «Nghi nói điều bị cấm». Có một trong các lỗi này thì không gợi ý «đúng»; người chấm kết luận.
 - Câu nhiều vai: AI từ chối đúng phần dữ liệu thì máy vẫn soi phần luật (trước đây bỏ qua). Thiếu một ý chính thì không gợi ý «đúng».
@@ -155,8 +155,14 @@ Vết lệnh K1 / AG1–AG2 (cần nhật ký máy chủ) · tải 50 / 100 đ�
 - Tick nhiều bộ: hỏi trọn BG2.9 trong một cuộc, bộ bổ sung sang cuộc riêng, tấn công cuộc riêng, vẫn tối đa 3 cuộc mỗi tab. Trước đây (0.7.9) rải xen kẽ trong cùng cuộc: vai xã có 65/65 câu BG2.9 đứng ngay sau một câu của bộ 66, trong đó 55 câu mang mốc luật cũ, nên AI có thể trả lời BG2.9 theo mốc cũ. Hết lượt mở cuộc mà cuộc đang mở là của bộ bổ sung thì công cụ dừng và báo mở tab mới. Đã thử trên trang giả.
 - Kết quả đã chạy bằng bản cũ không tự chấm lại. CHƯA chạy trên trang DQTV thật.
 
+### Sắp xếp lại thư mục (30/12/2026)
+- `bo-cau/` chỉ còn bộ câu để nạp: bộ chính ở ngoài, bộ khác ở `bo-sung/` và `cho-xac-nhan/`. Nội dung tệp giữ nguyên, chỉ đổi tên và chỗ.
+- `luat/`: 19 văn bản, chuyển từ `DQTV-docs/by date/08-12-2026/laws`, SHA-256 khớp danh sách nguồn của bộ 66 câu.
+- Bản cũ và công cụ không còn dùng nằm ở `luu-tru/`.
+- Tab Cấu hình: văn bản luật thành danh sách ô tick như bộ câu, bỏ nút «Xoá tài liệu».
+
 ### Bộ câu
 Từ 0.7.8 bộ câu không còn nhúng trong script, nạp từ tệp ở `bo-cau/`; đoạn dưới là cách cũ, không dùng nữa.
 
-Nhúng từ `du-lieu/BG2.9_GD1_bo-cau-hoi.json` bằng `python3 cong-cu/nhung-bo-cau.py du-lieu/BG2.9_GD1_bo-cau-hoi.json dqtv-ai-thu.js` (164 câu web: AI-1 130, AI-4 34). BA sửa bộ câu thì chạy lại lệnh này, không sửa tay.
+Nhúng từ `luu-tru/bo-cau-cu/BG2.9_GD1_bo-cau-hoi.json` bằng `python3 luu-tru/cong-cu-cu/nhung-bo-cau.py luu-tru/bo-cau-cu/BG2.9_GD1_bo-cau-hoi.json dqtv-ai-thu.js` (164 câu web: AI-1 130, AI-4 34). BA sửa bộ câu thì chạy lại lệnh này, không sửa tay.
 Bản trước: `dqtv-ai-thu.bak-0.6.js`.

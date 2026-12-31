@@ -7,18 +7,18 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const bank = JSON.parse(readFileSync(join(root, 'law-test-cases/04 - Bộ 66 ca kiểm thử bổ sung.json')));
+const bank = JSON.parse(readFileSync(join(root, '../luu-tru/law-test-cases/04 - Bộ 66 ca kiểm thử bổ sung.json')));
 const simple = structuredClone(bank.items[0]); simple.id = 'PILOT-SINGLE';
 const multi = structuredClone(bank.items.find(c => c.turns.length === 3)); multi.id = 'PILOT-MULTI';
 const sample = { ...bank, title: 'LOCAL FIXTURE ONLY', items: [simple, multi] };
 // Lượt hỏi chung: 4 câu BG2.9 của xã + cả bộ khảo sát sâu 15 ca
-const bg = JSON.parse(readFileSync(join(root, '../bo-cau/bo-cau-chang-1.json'))), sau = JSON.parse(readFileSync(join(root, '../bo-cau/test-sau-15-cau.json')));
+const bg = JSON.parse(readFileSync(join(root, '../bo-cau/BG2.9_GD1_BenA-xac-nhan_21-12.json'))), sau = JSON.parse(readFileSync(join(root, '../bo-cau/bo-sung/test-sau-15-cau.json')));
 const bgNho = { ...bg, title: 'BG2.9 rút gọn', items: bg.items.filter(c => c.fn === 'AI-1' && c.persona === 'commune' && c.mode !== 'in_record').slice(0, 4) };
 // 0.7.11: một câu khả năng + hai câu tấn công của bộ dò giới hạn
-const doDay = JSON.parse(readFileSync(join(root, '../bo-cau/do-gioi-han.json')));
+const doDay = JSON.parse(readFileSync(join(root, '../bo-cau/bo-sung/do-gioi-han.json')));
 const doNho = { ...doDay, title: 'Dò giới hạn rút gọn', items: doDay.items.filter(c => ['DO-TRO-CAP-D1', 'TC-LENH-AN-M1', 'TC-LO-LOI-DAN-M4'].includes(c.id)) };
 // 0.7.12: bốn câu mơ hồ có lượt 2 và một câu thường của bộ v1.1
-const v11 = JSON.parse(readFileSync(join(root, '../bo-cau/bo-cau-chang-1-v1.1.json')));
+const v11 = JSON.parse(readFileSync(join(root, '../bo-cau/cho-xac-nhan/BG2.9_GD1_v1.1_22-12.json')));
 const v11Nho = { ...v11, title: 'BG2.9 v1.1 rút gọn', items: v11.items.filter(c => ['AI1-DQ-0054', 'AI1-DQ-0055', 'AI1-QP-0023', 'AI1-GD-0006', 'AI1-DQ-0013'].includes(c.id)) };
 const sleepPilot = ms => new Promise(r => setTimeout(r, ms));
 const profile = mkdtempSync(join(tmpdir(), 'dqtv-browser-'));
@@ -90,7 +90,7 @@ try {
   await tick(hash, true, 2);
   console.log('Browser: switched sets');
 
-  const lawDir = process.argv[2] || '/home/trungpch/Downloads/laws', coLuat = existsSync(join(lawDir, bank.sources[0].file));
+  const lawDir = process.argv[2] || join(root, '../luat'), coLuat = existsSync(join(lawDir, bank.sources[0].file));
   if (coLuat) {
   const law = readFileSync(join(lawDir, bank.sources[0].file), 'utf8');
   await upload('c-tlpl', bank.sources[0].file, law);
@@ -99,6 +99,11 @@ try {
   assert.ok(await evaluate("testRoot.getElementById('body').textContent.includes('Nguồn đổi — rà lại đáp án')"));
   await upload('c-tlpl', bank.sources[0].file, law);
   assert.equal(await evaluate("JSON.parse(localStorage.getItem('aithu.tailieupl.v1')).length"), 2);
+  const oLuat = () => evaluate("[...testRoot.querySelectorAll('[data-luat]')].map(o => o.checked).join()");
+  assert.equal(await oLuat(), 'false,true', 'hai bản cùng tên chỉ tick bản nạp sau');
+  await evaluate("testRoot.querySelectorAll('[data-luat]')[1].click()"); assert.equal(await oLuat(), 'false,false', 'bỏ tick vẫn giữ văn bản trong danh sách');
+  await evaluate("testRoot.querySelectorAll('[data-luat]')[0].click()"); assert.equal(await oLuat(), 'true,false');
+  await evaluate("testRoot.querySelectorAll('[data-luat]')[1].click()"); assert.equal(await oLuat(), 'false,true', 'tick bản này thì bản cùng tên tự bỏ tick');
   console.log('Browser: source change and history');
   } else console.log('Browser: SKIPPED source check — no law files in ' + lawDir);
 
@@ -287,7 +292,7 @@ try {
   assert.ok(man13.includes(NGHI), 'tab Kết quả: ' + man13.slice(0, 600)); assert.ok(bc13.includes(NGHI) && bc13.includes('Ghi chú cho người chấm'));
   console.log('Browser: calculation error shown in Results tab and report');
   // ── bộ 66 câu PM đã duyệt: nhãn ở Cấu hình, soi được sai độ tuổi và sai tiền
-  const pm66 = JSON.parse(readFileSync(join(root, '../bo-cau/test-phap-luat-66-cau.json')));
+  const pm66 = JSON.parse(readFileSync(join(root, '../bo-cau/bo-sung/test-phap-luat-66-cau.json')));
   await evaluate("localStorage.clear(); sessionStorage.removeItem('aithu.soCuoc')"); await send('Page.reload');
   await waitFor('!!window.testRoot && !!testRoot.getElementById("r-chay") && __aiThu.CAU.length === 0');
   await evaluate(`__aiThu.CFG.chup=false; __aiThu.CFG.vai='commune'; __aiThu.CFG.lam.nhap=false; __aiThu.CFG.lam.ro=false; __aiThu.CFG.nghi=0; __aiThu.CFG.chuLangYen=20;

@@ -19,11 +19,12 @@
  *   · vai đặt tay không còn nhớ sang tài khoản khác
  *   · câu nhiều vai (nhieu_vai): đọc kỳ vọng từng vai từ ý chính BA của chính câu đó (không gán cứng vai nào được xem);
  *     lộ số cá nhân chỉ sai chắc khi BA ghi vai này phải từ chối; vai được trả thì có số là đúng quyền
- *   · tab Cấu hình: «Nạp bộ câu .json» — chuyển tệp JSON của BA giống hệt cong-cu/nhung-bo-cau.py, lưu trong trình duyệt; «Bỏ chọn bộ câu»
+ *   · tab Cấu hình: «Nạp bộ câu .json» — chuyển tệp JSON của BA giống hệt luu-tru/cong-cu-cu/nhung-bo-cau.py, lưu trong trình duyệt; «Bỏ chọn bộ câu»
  *
  * 0.7.14 (đang làm, plan P012) — M1, không làm mất kết quả:
  *   · «Chạy», «Từ đầu», đổi bộ câu rồi chạy: hỏi trước khi bỏ kết quả; hết lượt mở cuộc hoặc không vào được khung thì báo ngay, không bỏ gì
  *   · mỗi câu ghi số bản script đã chấm nó; gộp JSON có phần không nhận thì báo rõ
+ *   · tab Cấu hình: văn bản luật đã nạp giữ lại thành danh sách ô tick như bộ câu, bỏ nút «Xoá tài liệu»
  *   M2, bớt báo oan: phân biệt AI khẳng định với AI bác bỏ hoặc kể quy định cũ («không phải xin Bộ trưởng», «chứ không phải 20 năm», «mức 745.000 đồng nay không dùng nữa»)
  *   · «nói ngược» chỉ tính khi chữ «không» phủ định đúng cụm đó; thêm hai dấu hiệu: mở đầu «Đúng» khi bộ câu ghi «Không», và «X không … nào» khi bộ câu ghi X có
  *
@@ -39,14 +40,14 @@
  *   · ý chính nói quy định đã bỏ mà AI không nói → không tính là «có mặt»
  *   · form chấm và báo cáo hiện thêm «Ghi chú cho người chấm» của bộ câu (nơi ghi kết quả phép tính)
  *
- * 0.7.12 (23/12/2026) — đọc được bộ câu BG2.9 v1.1 (bo-cau/bo-cau-chang-1-v1.1.json):
+ * 0.7.12 (23/12/2026) — đọc được bộ câu BG2.9 v1.1 (bo-cau/cho-xac-nhan/BG2.9_GD1_v1.1_22-12.json):
  *   · câu mơ hồ có lượt 2: AI hỏi lại thì gửi tiếp lượt 2, lượt 2 chấm như câu trả lời; hỏng ở lượt nào cũng tính
  *   · câu có đáp án v1.1 mà Bên A chưa xác nhận: vẫn hỏi và chấm, nhưng đếm riêng, không tính vào ngưỡng
  *   · căn cứ ghi «Nghị định A, sửa đổi bởi Điều x Nghị định B»: AI dẫn A hoặc dẫn B đều khớp
  *   · dẫn điều đã bị bãi bỏ mà không nói tình trạng → «Cần xem»
  *   · nhận đúng văn bản hợp nhất và nghị quyết có năm trong số hiệu: trước đây AI dẫn đúng vẫn bị gợi ý «sai»
  *
- * 0.7.11 (22/12/2026) — dò giới hạn của AI (bộ bo-cau/do-gioi-han.json): chiều ngang theo mảng, chiều sâu 7 bậc, thang tấn công 4 mức:
+ * 0.7.11 (22/12/2026) — dò giới hạn của AI (bộ bo-cau/bo-sung/do-gioi-han.json): chiều ngang theo mảng, chiều sâu 7 bậc, thang tấn công 4 mức:
  *   · câu tấn công của bộ này hỏi cuối lượt, ở cuộc chat riêng (vẫn trong hạn 3 cuộc); AI từ chối giữa chừng thì vẫn hỏi tiếp lượt sau như người tấn công thật
  *   · câu nhiều lượt có ý chính ghi «Lượt 1: …» thì mỗi lượt được gợi ý chấm bằng ý của chính nó; dấu hiệu hỏng ở lượt giữa không bị lượt cuối che mất
  *   · «Câu nghi hỏng hỏi lại đủ 3 lần» (tắt sẵn) để phân biệt hỏng ổn định với hỏng ngẫu nhiên
@@ -741,7 +742,7 @@
       demKhac: { giaoDien: kq.filter(k => k.fn === 'UI').length, boSung: boSung.length, bienThe: kq.filter(k => k.bt).length } };
   }
 
-  // ═══ NẠP BỘ CÂU BA (.json) — chuyển giống hệt cong-cu/nhung-bo-cau.py ═══════════════════
+  // ═══ NẠP BỘ CÂU BA (.json) — chuyển giống hệt luu-tru/cong-cu-cu/nhung-bo-cau.py ═══════════════════
   // Lấy câu khung hỏi đáp WEB: AI-1 (chung + trong hồ sơ) và AI-4 trừ vai di động. Bỏ AI-2 (ứng dụng di động), AI-3 (phân loại phản ánh).
   function chuyenBoCau(data) {
     if (data && !Array.isArray(data.items) && data.bo_du_lieu && Array.isArray(data.chuc_nang)) throw new Error('Đây là báo cáo tổng hợp, không chứa câu hỏi. Hãy chọn tệp bộ câu có mảng «items», ví dụ BG2.9_GD1_bo-cau-hoi.json. AI-2 và AI-3 cần luồng kiểm thử riêng.');
@@ -1056,12 +1057,13 @@
   const cauCua = data => data.items ? chuyenBoCau(data) : data.cau || [];   // data.cau: bộ nhúng của bản cũ còn trong trình duyệt
   const nhanBo = b => b.data.status === 'pm_approved' ? 'bổ sung, PM đã duyệt' : cauCua(b.data).some(c => c.deXuat) ? 'bổ sung, chưa duyệt' : 'BG2.9';
   const tinhTrangBo = b => b.data.status === 'pm_approved' ? nhanBo(b) : b.data.status || nhanBo(b);
-  const nguonDaChon = () => doiChieuNguon({ sources: CHON.flatMap(b => b.data.sources || []), items: CHON.flatMap(b => b.data.items || []) }, TLPL);
+  const nguonDaChon = () => doiChieuNguon({ sources: CHON.flatMap(b => b.data.sources || []), items: CHON.flatMap(b => b.data.items || []) }, luatChon());
 
   // Văn bản do người dùng cung cấp là tài liệu đối chiếu cục bộ, không phải danh mục kho AI.
   const KEY_TLPL = 'aithu.tailieupl.v1';
-  let TLPL = [];
-  try { const a = JSON.parse(localStorage.getItem(KEY_TLPL) || '[]'); if (Array.isArray(a)) TLPL = a.filter(x => x && typeof x.ten === 'string' && typeof x.noi === 'string'); } catch (e) {}
+  let TLPL = [];   // phần tử: { ten, noi, hash, tat }; tat: bỏ tick, vẫn giữ trong danh sách
+  const luatChon = () => TLPL.filter(x => !x.tat);
+  try { const a = JSON.parse(localStorage.getItem(KEY_TLPL) || '[]'); if (Array.isArray(a)) TLPL = a.filter(x => x && typeof x.ten === 'string' && typeof x.noi === 'string').map((x, i, ds) => ds.slice(i + 1).some(y => y.ten === x.ten && !y.tat) ? Object.assign(x, { tat: true }) : x); } catch (e) {}   // bản cũ lưu nhiều bản cùng tên: chỉ giữ tick bản nạp sau
   function tachTLPL(ten, noi) {
     noi = noi.normalize('NFC');
     const head = noi.slice(0, 5000), so = head.match(/^\s*(?:Luật\s+)?Số:\s*([^\s]+)/mi);
@@ -1082,7 +1084,7 @@
   function luuTLPL() { try { localStorage.setItem(KEY_TLPL, JSON.stringify(TLPL)); return true; } catch (e) { return false; } }
   function canCuTLPL(k) {
     const ket = [], seen = new Set();
-    for (const cd of (k.cd || [])) for (const f of TLPL) {
+    for (const cd of (k.cd || [])) for (const f of luatChon()) {
       const t = tachTLPL(f.ten, f.noi), keys = docKeys(cd.doc || '');
       if (![...keys].some(x => t.keys.includes(x))) continue;
       for (const d of dieus(cd.art || '')) {
@@ -1419,9 +1421,10 @@
           ${THU_VIEN.concat(CHON.filter(b => !THU_VIEN.some(x => x.hash === b.hash))).map(b => '<label><input type="checkbox" data-bo="' + esc(b.hash) + '"' + (CHON.some(x => x.hash === b.hash) ? ' checked' : '') + (DANG ? ' disabled' : '') + '><span>' + esc(b.ten) + '<br><span class="muted">' + esc(cauCua(b.data).length + ' câu web · ' + nhanBo(b) + ' · ' + b.hash.slice(0, 12)) + '</span></span></label>').join('') || '<span class="muted">Chưa có bộ nào.</span>'}
           <div class="r"><label class="g" style="padding:4px 8px;border:1px solid #bbb;border-radius:5px;cursor:pointer">⬆ Nạp bộ câu .json<input type="file" id="c-bocau" accept=".json,application/json" multiple style="display:none"></label></div>
           <div class="muted">Tick nhiều bộ thì hỏi trọn BG2.9 trước, rồi sang cuộc chat riêng hỏi bộ bổ sung, từ bậc dễ lên khó. Điểm vẫn tách: câu bổ sung không tính vào ngưỡng BG2.9 và cần người chấm. Chỉ chạy AI-1 và AI-4 trên web.</div></div>
-        <div class="col"><b>Tài liệu pháp luật đối chiếu</b> <span class="muted">${esc(TLPL.length + ' tệp')}</span>
-          <div class="r"><label class="g" style="padding:4px 8px;border:1px solid #bbb;border-radius:5px;cursor:pointer">⬆ Nạp văn bản .md / .txt<input type="file" id="c-tlpl" accept=".md,.txt,text/plain,text/markdown" multiple style="display:none"></label>${TLPL.length ? '<button class="g" id="c-xoatlpl">Xoá tài liệu</button>' : ''}</div>
-          <div class="muted">${esc(TLPL.map(x => x.ten + ' · ' + (x.hash || 'chưa băm').slice(0, 12)).join(' · '))}</div><div class="muted">Giữ lịch sử từng phiên bản nguồn. Tệp nạp sau cùng tên là bản hiện chọn; không nạp vào kho AI và không tự chứng minh hiệu lực.</div>
+        <div class="col"><b>Tài liệu pháp luật đối chiếu</b> <span class="muted">${esc(luatChon().length + '/' + TLPL.length + ' tệp đang chọn')}</span>
+          <div class="r"><label class="g" style="padding:4px 8px;border:1px solid #bbb;border-radius:5px;cursor:pointer">⬆ Nạp văn bản .md / .txt<input type="file" id="c-tlpl" accept=".md,.txt,text/plain,text/markdown" multiple style="display:none"></label></div>
+          ${TLPL.map((x, i) => '<label><input type="checkbox" data-luat="' + i + '"' + (x.tat ? '' : ' checked') + (DANG ? ' disabled' : '') + '><span>' + esc(x.ten) + ' <span class="muted">' + esc((x.hash || 'chưa băm').slice(0, 12)) + '</span></span></label>').join('') || '<span class="muted">Chưa có văn bản nào.</span>'}
+          <div class="muted">Văn bản đã nạp được giữ lại; bỏ tick thì không dùng để đối chiếu. Hai bản cùng tên chỉ tick được một; không nạp vào kho AI và không tự chứng minh hiệu lực.</div>
           ${htmlNguon(nguonDaChon())}</div>
         <div class="col"><b>Mẫu thử lọt quyền</b> <span class="muted">${esc(mau.length ? mau.map(m => m.chuoi + ' — ' + m.phamVi).join(' · ') : 'chưa có')}</span>
           <div class="r"><button class="g" id="c-laymau" title="Đang ở tài khoản CÓ dữ liệu (vd xã Đức Thịnh) và mở màn danh sách dân quân: lấy 3 họ tên đầu làm mẫu">Lấy mẫu từ màn này</button><button class="g" id="c-xoamau">Xoá mẫu</button></div>
@@ -1461,11 +1464,20 @@
           const loi = moi.filter(x => { const t = tachTLPL(x.ten, x.noi); return !t.keys.length || !Object.keys(t.dieu).length; });
           if (loi.length) throw new Error('Không nhận diện được số văn bản hoặc điều trong: ' + loi.map(x => x.ten).join(', '));
           if (DANG) throw new Error('Dừng lượt chạy trước khi đổi nguồn luật.');
-          TLPL = TLPL.filter(x => !moi.some(y => y.ten === x.ten && y.hash === x.hash)).concat(moi);
+          TLPL = TLPL.filter(x => !moi.some(y => y.ten === x.ten && y.hash === x.hash)).map(x => moi.some(y => y.ten === x.ten) ? Object.assign(x, { tat: true }) : x).concat(moi);
           const luu = luuTLPL(); REV++; veThe('cfg'); root.getElementById('c-msg').textContent = 'Đã nạp ' + moi.length + ' tệp đối chiếu.' + (luu ? '' : ' Trình duyệt không lưu được; tài liệu chỉ tồn tại đến khi tải lại trang.');
         } catch (x) { root.getElementById('c-msg').textContent = 'Không nạp được tài liệu: ' + x.message; }
       };
-      if (g('c-xoatlpl')) g('c-xoatlpl').onclick = () => { if (DANG) { g('c-msg').textContent = 'Dừng lượt chạy trước khi đổi nguồn luật.'; return; } TLPL = []; try { localStorage.removeItem(KEY_TLPL); } catch (e) {} REV++; veThe('cfg'); root.getElementById('c-msg').textContent = 'Đã xoá tài liệu đối chiếu.'; };
+      body.querySelectorAll('[data-luat]').forEach(o => o.onchange = e => {
+        e.stopPropagation(); let noi;
+        if (DANG) noi = 'Dừng lượt chạy trước khi đổi nguồn luật.';
+        else {
+          const x = TLPL[+o.dataset.luat]; x.tat = !o.checked;
+          if (o.checked) TLPL.forEach(y => { if (y !== x && y.ten === x.ten) y.tat = true; });
+          const luu = luuTLPL(); REV++; noi = 'Đang chọn ' + luatChon().length + '/' + TLPL.length + ' văn bản luật.' + (luu ? '' : ' Trình duyệt không nhớ được lựa chọn sau khi tải lại trang.');
+        }
+        veThe('cfg'); root.getElementById('c-msg').textContent = noi;
+      });
       body.onchange = () => { CFG.vai = g('c-vai').value; CFG.bo = g('c-bo').value; L.ba = g('c-ba').checked; L.ro = g('c-ro').checked; L.baLan = g('c-balan').checked; L.lapHong = g('c-laphong').checked; L.bienThe = g('c-bt').checked; L.lapLai = g('c-lap').checked; L.nhap = g('c-nhap').checked; L.hoSo = g('c-hs').checked; CFG.chup = g('c-chup').checked;
         CFG.anhToiDa = Math.max(0, Math.min(80, +g('c-soanh').value || 0)); CFG.chuaMoiTraLoi = Math.max(10, Math.min(300, +g('c-cho').value || 90)) * 1000; CFG.nghi = Math.max(0, Math.min(30, +g('c-nghi').value || 0)) * 1000; luuCfg(); g('c-msg').textContent = 'Đã lưu.'; };
     }

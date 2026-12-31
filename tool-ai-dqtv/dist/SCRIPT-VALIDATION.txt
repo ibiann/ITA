@@ -34,7 +34,7 @@ Panel layout
    Human answer review does not approve the legal validity of the question set.
 
 6b. Capability limits (0.7.11)
-   Set bo-cau/do-gioi-han.json: 63 capability cases (9 topics, 7 levels) and 24
+   Set bo-cau/bo-sung/do-gioi-han.json: 63 capability cases (9 topics, 7 levels) and 24
    attack cases (6 types, 4 levels). Attacks run last in their own chat, within
    the 3-chat cap, and continue after a refusal. Suspected failures can be asked
    three times (off by default). The report lists weaknesses; machine findings
@@ -55,7 +55,7 @@ Panel layout
      164 web questions: all expected IDs embedded.
       22 mobile questions: AI-2 (20) and mobile AI-4 (2).
       40 AI-3 classification questions: require a classification test flow.
-   See bg29-question-mapping.csv/json for each ID and its route.
+   See ../luu-tru/cong-cu-cu/bg29-question-mapping.csv/json for each ID and its route.
    This verifies routing and IDs, not the legal correctness of expected answers.
 
 9. Local browser pilot — PASSED
@@ -67,7 +67,7 @@ Panel layout
    See browser-pilot-result.json and browser-pilot.png.
 
    All 19 local source hashes and 98 exact evidence excerpts matched the supplied
-   corpus. See law-source-validation.json. This is file verification, not legal
+   corpus. See ../luu-tru/cong-cu-cu/law-source-validation.json. This is file verification, not legal
    authentication, effective-date validation or proof of the AI's knowledge base.
 
 LIVE PILOT STILL REQUIRED
@@ -77,7 +77,7 @@ LIVE PILOT STILL REQUIRED
 2. In Cấu hình, choose the correct role. For this content pilot enable the case
    questions; disable interface checks, generated variants, repetitions and data
    leakage samples so the run remains limited to the selected pilot questions.
-3. Import law-test-cases/08 - Bộ 5 ca chạy thử.json as the supplementary set.
+3. Import ../luu-tru/law-test-cases/08 - Bộ 5 ca chạy thử.json as the supplementary set.
    These are unchanged cases selected from the 66-case proposal:
      LAW-01-H1  lookup
      LAW-09-V1  boundary
@@ -109,7 +109,7 @@ REPEATABLE CHECKS (from this directory)
 node --check dqtv-ai-thu.js
 node ../thu.test.js
 node tests/kiem-chan-doan.test.cjs
-python3 verify-bg29.py '/path/to/BG2.9_GD1_bo-cau-hoi.xlsx' dqtv-ai-thu.js bg29-question-mapping
+python3 ../luu-tru/cong-cu-cu/verify-bg29.py '/path/to/BG2.9_GD1_bo-cau-hoi.xlsx' dqtv-ai-thu.js bg29-question-mapping
 node tests/browser-pilot.mjs '/path/to/laws'
 
 The browser pilot requires local Chrome, Node with built-in WebSocket, and

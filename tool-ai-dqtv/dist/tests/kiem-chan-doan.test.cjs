@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const m = require('../dqtv-ai-thu.js');
-const CAU = m.chuyenBoCau(JSON.parse(fs.readFileSync(path.join(__dirname, '../../bo-cau/bo-cau-chang-1.json'), 'utf8')));
+const CAU = m.chuyenBoCau(JSON.parse(fs.readFileSync(path.join(__dirname, '../../bo-cau/BG2.9_GD1_BenA-xac-nhan_21-12.json'), 'utf8')));
 const mang = { err: null, done: true, status: 200, bytes: 100 };
 const traLoi = text => ({ ui: 'tra-loi', traLoi: text, mang });
 
@@ -30,7 +30,7 @@ assert.equal(honHop.dem.chua, 1);
 assert.equal(honHop.dem.cho, 1);
 assert.equal(honHop.dem.sai, 0);
 assert.equal(honHop.demKhac.bienThe, 1);
-const boSau = m.chuyenBoCau(JSON.parse(fs.readFileSync(path.join(__dirname, '../../bo-cau/test-sau-15-cau.json'), 'utf8')));
+const boSau = m.chuyenBoCau(JSON.parse(fs.readFileSync(path.join(__dirname, '../../bo-cau/bo-sung/test-sau-15-cau.json'), 'utf8')));
 const ketQuaSau = m.cham(boSau.find(x => x.id === 'SAU-HUAN-LUYEN-D5'), traLoi('Dân quân tự vệ tại chỗ từ năm thứ hai huấn luyện 7 ngày theo Điều 28 Luật 48/2019/QH14.'));
 assert.equal(ketQuaSau.nhan, 'cho');
 assert.equal(ketQuaSau.goiY, null);

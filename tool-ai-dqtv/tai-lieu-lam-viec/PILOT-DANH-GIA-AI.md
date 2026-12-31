@@ -10,7 +10,7 @@ Ngày lập: 21/12/2026. Đây là danh sách đề xuất, chưa chạy và ch�
 - Yêu cầu và cách kiểm: `/home/trungpch/dqtv/dqtv-docs/docs/thiet-ke-ai-h1/DQTV-SRS-AI-v1.0.md`, `/home/trungpch/dqtv/dqtv-docs/docs/tai-lieu-ai-h1/DQTV-TP-H2-v1.0.md`.
 - Báo cáo lượt trước: `/home/trungpch/dqtv/dqtv-docs/docs/danh-gia-ai/bg2.10-gd1/DQTV-TR-H2-danh-gia-ai-gd1-v1.0.md`; không xem là kết quả lần chạy mới.
 - Tài khoản dự kiến: `/home/trungpch/dqtv/dqtv-app/seed/keycloak-realm.json`. Đây là cấu hình nhập, cần xác minh phiên và quyền tại môi trường chạy.
-- Bộ 66 ca pháp luật tại `dist/law-test-cases/` là đề xuất bổ sung, chưa phải đáp án duyệt.
+- Bộ 66 ca pháp luật tại `luu-tru/law-test-cases/` là đề xuất bổ sung, chưa phải đáp án duyệt.
 
 ## Danh sách ca
 
