@@ -4,7 +4,7 @@ ITA là công cụ kiểm giao diện web, chạy ngay trong trình duyệt. B�
 
 ITA ra đời để người đặt hàng phần mềm tự kiểm giao diện trước khi gửi yêu cầu sửa cho bên làm. Công cụ bắt hai loại lỗi: **lỗi của giao diện** (màn sập, chữ bị cắt, ô thiếu nhãn…) và **lỗi quy trình** (thiếu nút, sai bước, sai vai).
 
-**Cách dùng từng bước: [HDSD.md](HDSD.md).**
+**Cách dùng từng bước: [docs/HDSD.md](docs/HDSD.md).**
 
 ## Ba bản, ba mục đích
 
@@ -56,18 +56,16 @@ ITA đang ở giai đoạn **alpha**: đã chạy thật trên DQTV và PMS, tí
 | Thư mục | Chứa gì | Khi nào mở |
 |---|---|---|
 | [dist/](dist/) | Ba tệp ITA đã đóng gói | Cần tệp để dán |
-| [du-an/](du-an/) | Hồ sơ, tài liệu và mã riêng của DQTV, PMS | Làm việc với một dự án |
-| [ma-nguon-chung/](ma-nguon-chung/) | Mã của bản chung và công cụ đóng gói dùng cho cả ba bản | Sửa bản chung |
-| [kiem/](kiem/) | Bộ bài kiểm của chính ITA | Sau khi sửa mã |
-| [docs/](docs/) | Tài liệu: hướng dẫn, lịch sử, bài học | Cần đọc thêm |
+| [ma-nguon/](ma-nguon/) | Toàn bộ mã: `chung/` (bản chung), `du-an/` (riêng DQTV, PMS), `kiem/` (bài kiểm của ITA) | Sửa mã |
+| [docs/](docs/) | Tài liệu: hướng dẫn, lịch sử, bài học; `dqtv/` là căn cứ nghiệp vụ, rà soát, nguồn H1 | Cần đọc thêm |
 | [tool-ai-dqtv/](tool-ai-dqtv/) | Công cụ khác, dùng để kiểm khung hỏi đáp AI của DQTV | Kiểm phần AI |
 | [luu-tru/](luu-tru/) | Bản cũ và bản nháp, **không dùng để chạy** | Tra lại lịch sử |
 
-Bên trong `ma-nguon-chung/`: `may` là máy kiểm, `bo-doc` là phần đọc dữ liệu dự án, `cong-cu` là công cụ đóng gói và sinh dữ liệu, `thu-vien` là axe-core.
+Bên trong `ma-nguon/chung/`: `may` là máy kiểm, `bo-doc` là phần đọc dữ liệu dự án, `cong-cu` là công cụ đóng gói và sinh dữ liệu, `thu-vien` là axe-core.
 
 ## Đọc tiếp
 
-- [HDSD.md](HDSD.md): cách chạy, đọc kết quả, xử lý trục trặc, lệnh đóng gói.
+- [docs/HDSD.md](docs/HDSD.md): cách chạy, đọc kết quả, xử lý trục trặc, lệnh đóng gói.
 - [docs/HUONG-DAN-du-an.md](docs/HUONG-DAN-du-an.md): làm hồ sơ cho một dự án mới.
 - [docs/BAI-HOC.md](docs/BAI-HOC.md): đọc trước khi sửa ITA.
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): lịch sử từng bản.

@@ -1,6 +1,6 @@
 # Làm gói dự án cho ITA
 
-Mỗi dự án là một thư mục `du-an/<tên>/`. Trên trang của dự án: dán `dist/chung/ita.js` vào Console (MỘT tệp cho mọi dự án), bấm «⇪ Nạp thư mục», chọn thư mục này — chỉ lần đầu: dữ liệu lưu trong trình duyệt theo tên miền, lần sau tự đọc lại. Tool nhận từng tệp theo nội dung, tệp nào không nhận ra thì báo «không nhận ra» và bỏ qua. Từ bản 1.3, nạp thư mục cho ĐÚNG dữ liệu như bản đóng gói `dist/rieng/ita-<dự án>.js` (đọc cả TC trong `.zip`, sổ lỗi đã biết, giới hạn ô, trạng thái quy trình); bản đóng gói chỉ còn là cách tiện thêm. Gõ `ita.duLieu()` để xem loại dữ liệu nào đang có / thiếu; báo cáo có mục «Dữ liệu dự án».
+Mỗi dự án là một thư mục `ma-nguon/du-an/<tên>/`. Trên trang của dự án: dán `dist/chung/ita.js` vào Console (MỘT tệp cho mọi dự án), bấm «⇪ Nạp thư mục», chọn thư mục này — chỉ lần đầu: dữ liệu lưu trong trình duyệt theo tên miền, lần sau tự đọc lại. Tool nhận từng tệp theo nội dung, tệp nào không nhận ra thì báo «không nhận ra» và bỏ qua. Từ bản 1.3, nạp thư mục cho ĐÚNG dữ liệu như bản đóng gói `dist/rieng/ita-<dự án>.js` (đọc cả TC trong `.zip`, sổ lỗi đã biết, giới hạn ô, trạng thái quy trình); bản đóng gói chỉ còn là cách tiện thêm. Gõ `ita.duLieu()` để xem loại dữ liệu nào đang có / thiếu; báo cáo có mục «Dữ liệu dự án».
 
 | Tệp | Bắt buộc | Có thì tool chấm thêm |
 |---|---|---|
@@ -9,7 +9,7 @@ Mỗi dự án là một thư mục `du-an/<tên>/`. Trên trang của dự án:
 | `ho-so-mau.json` | Không | (bản 1.1) mở thẳng từng hồ sơ mẫu theo chặng — dataset của TC (mã `HSM-…`) → hồ sơ thật trên môi trường kiểm |
 | `quy-trinh/`, `uc/`, `tc/` | Không | nút theo vai, bước quy trình, trường của form, kết quả theo mã TC (`tc/` nhận `.csv` hoặc `.zip` chứa `.csv`) |
 | `loi-da-biet.json` | Không | bỏ qua màn đã biết là sập (thiếu: tool mở màn đó, app sập có thể làm dừng lần chạy) |
-| `gioi-han-o.json`, `trang-thai-quy-trinh.json` | Không | kiểm ô theo giới hạn khai báo của app; độ phủ tài liệu × workflow. Sinh bằng script từ mã nguồn app (`ma-nguon-chung/cong-cu/sinh_gioi_han_o.mjs`, `ma-nguon-chung/cong-cu/sinh_trang_thai_qt.py`) |
+| `gioi-han-o.json`, `trang-thai-quy-trinh.json` | Không | kiểm ô theo giới hạn khai báo của app; độ phủ tài liệu × workflow. Sinh bằng script từ mã nguồn app (`ma-nguon/chung/cong-cu/sinh_gioi_han_o.mjs`, `ma-nguon/chung/cong-cu/sinh_trang_thai_qt.py`) |
 
 Không có quy trình / UC / TC thì tool vẫn kiểm: màn sập, lỗi máy chủ, lỗi trang, lộ dữ liệu, trợ năng WCAG. Phần cần tài liệu ghi «Chưa kiểm» kèm lý do.
 
@@ -49,7 +49,7 @@ Mẫu tối thiểu (chép ra rồi sửa):
 4. Không chắc thì **không đưa vào**. Lệnh bị chặn thì màn đó có thể báo lỗi, báo cáo ghi «chặn ghi», không tính là lỗi app. Đưa nhầm lệnh ghi vào thì tool có thể làm thay đổi dữ liệu thật.
 5. Một đường dẫn dùng chung cho cả đọc lẫn ghi (phân biệt bằng nội dung gửi) thì không đưa vào.
 
-Ví dụ đã làm: `du-an/dqtv/ho-so.json` (kiểu `rest-buoc`), `du-an/pms/ho-so.json` (kiểu `openslides`).
+Ví dụ đã làm: `ma-nguon/du-an/dqtv/ho-so.json` (kiểu `rest-buoc`), `ma-nguon/du-an/pms/ho-so.json` (kiểu `openslides`).
 
 ## quy-cach.json (không bắt buộc)
 
@@ -63,7 +63,7 @@ Ví dụ đã làm: `du-an/dqtv/ho-so.json` (kiểu `rest-buoc`), `du-an/pms/ho-
 }
 ```
 
-`loai` phải đúng `quy-cach-giao-dien` để tool nhận ra. `luoi`: khoảng cách phải là bội của số px này. `co_chu_px`, `bo_goc_px`: các giá trị được phép (9999 = bo tròn hẳn); giá trị khác hiện trong báo cáo ở mục «Lệch quy cách dự án». Chỉ ghi số có trong tài liệu quy cách của dự án, không tự đặt. Ví dụ: `du-an/pms/quy-cach.json`.
+`loai` phải đúng `quy-cach-giao-dien` để tool nhận ra. `luoi`: khoảng cách phải là bội của số px này. `co_chu_px`, `bo_goc_px`: các giá trị được phép (9999 = bo tròn hẳn); giá trị khác hiện trong báo cáo ở mục «Lệch quy cách dự án». Chỉ ghi số có trong tài liệu quy cách của dự án, không tự đặt. Ví dụ: `ma-nguon/du-an/pms/quy-cach.json`.
 
 ## ho-so-mau.json (không bắt buộc, bản 1.1)
 

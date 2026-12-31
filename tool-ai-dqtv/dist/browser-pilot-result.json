@@ -1,6 +1,6 @@
 {
   "environment": "local Chrome fixture; no real AI",
-  "checkedAt": "2026-12-31T03:09:14.143Z",
+  "checkedAt": "2026-12-31T04:12:12.895Z",
   "checks": [
     "original small white panel, responsive fit and collapse/restore",
     "compact fields and independent table scrolling",

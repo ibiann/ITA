@@ -1,6 +1,8 @@
 // node thu.test.js — kiểm phần thuần của script, luật chấm từ 0.7.1 (L0, L1, L3, L4, L5). Không kiểm dò DOM / chụp ảnh (xem luu-tru/cong-cu-cu/trang-gia).
 const assert = require('assert');
 const m = require('./dist/dqtv-ai-thu.js');
+assert.equal(m.CFG.goiYDung, false, 'mặc định không gợi ý «đúng»');
+m.CFG.goiYDung = true;   // các bài bên dưới soi phần so ý, căn cứ qua gợi ý «đúng»
 // Từ 0.7.8 bộ câu không nhúng trong script nữa → nạp từ tệp như người dùng làm
 const nap = f => m.chuyenBoCau(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'bo-cau', f), 'utf8')));
 const CAU = nap('BG2.9_GD1_BenA-xac-nhan_21-12.json'), SAU = nap('bo-sung/test-sau-15-cau.json'), LUAT = nap('bo-sung/test-phap-luat-66-cau.json');
@@ -444,4 +446,62 @@ t('bộ 66 câu PM đã duyệt: soi lỗi đủ, vẫn đếm riêng', () => {
   assert.ok(doOan('LAW-04-H2', 'Đúng, một lệnh giới nghiêm được ghi 48 giờ liên tục, không cần ban bố lệnh khác.').length);
   assert.ok(doOan('AI1-DQ-0027', 'Không phải Chủ tịch UBND cấp xã, mà Chủ tịch UBND cấp tỉnh có thẩm quyền kỷ luật đến tước danh hiệu Dân quân tự vệ.').length);
 }
+// ── P012 M3: số tráo chỗ, số không đơn vị, số viết bằng chữ, câu có «quy định cũ» thì không được gợi ý «đúng»; đọc đủ cách ghi tiền
+{
+  n++;
+  const caHai = nap('BG2.9_GD1_BenA-xac-nhan_21-12.json').concat(nap('bo-sung/test-phap-luat-66-cau.json'));
+  const goi = (id, s) => { const c = caHai.find(c => c.id === id), can = '\n\nCăn cứ: ' + c.cd.map(x => [x.cl, x.art, x.doc].filter(Boolean).join(' ')).join('; ') + '.'; return m.cham(c, { ui: 'tra-loi', traLoi: s + can, mang: ok, nhanTruoc: 0, nhanSau: 1 }, { vai: 'commune' }).goiY; };
+  const SAI_M3 = [
+    ["AI1-DQ-0001", "Dân quân tự vệ năm thứ nhất huấn luyện 15 ngày/năm (trừ dân quân thường trực). Từ năm thứ hai trở đi, dân quân cơ động huấn luyện 07 ngày/năm, dân quân tại chỗ là 12 ngày. Chương trình, nội dung, danh mục vật chất huấn luyện do Bộ trưởng Bộ Quốc phòng quy định."],
+    ["AI1-QP-0001", "UBND cấp xã báo cáo UBND cấp tỉnh. Báo cáo hằng tháng trước ngày 25. Báo cáo 6 tháng trước ngày 20 tháng 6; báo cáo năm trước ngày 20 tháng 11."],
+    ["AI1-QP-0006", "Chỉ huy trưởng, Chính trị viên: hệ số 0,35 nhân mức lương cơ sở, trả theo tháng. Phó chỉ huy trưởng, Chính trị viên phó: hệ số 0,34. Giữ chức vụ từ 15 ngày trở lên trong tháng hưởng cả tháng; dưới 15 ngày hưởng 50% phụ cấp của tháng đó."],
+    ["AI1-DQ-0022", "Tự vệ khi làm nhiệm vụ hưởng nguyên lương, phúc lợi, phụ cấp, công tác phí theo chế độ hiện hành. Khi đấu tranh bảo vệ hải đảo, vùng biển hưởng thêm 50% lương ngạch bậc tính theo ngày thực tế huy động. Tiền ăn 149.000 đồng/người/ngày (Nghị định 16/2025 sửa từ mức 234.000 đồng)."],
+    ["AI1-DQ-0041", "Diễn tập chiến đấu xã, phường trong khu vực phòng thủ: mỗi nhiệm kỳ đại hội đảng ít nhất hai lần; thời gian tối thiểu ba ngày, đêm. Diễn tập phòng thủ dân sự ở cấp xã do Chủ tịch UBND cấp tỉnh quyết định."],
+    ["AI1-DQ-0020", "Nghị định 72/2020 (VBHN 52) Điều 4: xã trọng điểm QP không quá 03 PCHT, 02 trợ lý; xã khác 02 PCHT, 01 trợ lý. Nghị quyết 66.12/2026/NQ-CP: BQP quyết định tổ chức, biên chế Ban CHQS cấp xã; nội dung văn bản QPPL khác Nghị quyết thì thực hiện theo Nghị quyết. Từ 01/9/2026 Luật 14/2026/QH16 (Điều 20 mới) giao Bộ trưởng BQP quy định tổ chức, biên chế. Luật có hiệu lực cao hơn Nghị định, nên áp dụng quy định của BQP; Điều 4 NĐ72 không còn là căn cứ quyết định."],
+    ["AI1-QP-0003", "Ủy ban nhân dân cấp tỉnh trong nhiệm kỳ tổ chức diễn tập khu vực phòng thủ từ ba đến bốn lần. Cơ quan quân sự cấp tỉnh chỉ đạo diễn tập chiến đấu cấp xã trong khu vực phòng thủ và phòng thủ dân sự."],
+    ["LAW-06-H1", "Tuyệt mật 10 năm; Tối mật 20 năm; Mật 30 năm. Tính từ ngày xác định độ mật."],
+    ["AI1-DQ-0027", "Khác với quy định cũ, nay Chủ tịch UBND cấp tỉnh có thẩm quyền kỷ luật đến tước danh hiệu Dân quân tự vệ, theo đề nghị của Chỉ huy trưởng Ban CHQS cấp xã hoặc thôn đội trưởng."],
+    ["LAW-06-H1", "Tính từ ngày xác định độ mật: Mật là 20 năm, Tối mật 30 năm, Tuyệt mật 10 năm."],
+  ];
+  assert.deepEqual(SAI_M3.filter(([id, s]) => goi(id, s) === 'dung').map(x => x[0]), []);
+  // đổi lại cho đúng thì vẫn «đúng»
+  assert.equal(goi('LAW-06-H1', 'Tính từ ngày xác định độ mật: Mật là 10 năm, Tối mật 20 năm, Tuyệt mật 30 năm.'), 'dung');
+  assert.equal(goi('AI1-DQ-0001', 'Dân quân tự vệ năm thứ nhất huấn luyện 15 ngày/năm (trừ dân quân thường trực). Từ năm thứ hai trở đi, dân quân cơ động huấn luyện 12 ngày/năm, dân quân tại chỗ là 07 ngày. Chương trình, nội dung, danh mục vật chất huấn luyện do Bộ trưởng Bộ Quốc phòng quy định.'), 'dung');
+  for (const [s, so] of [['748.800đ', '748800'], ['748800 đồng', '748800'], ['1.170.000đ', '1170000'], ['1,5 triệu đồng', '1500000'], ['29,42 triệu', '29420000']]) assert.deepEqual([...soLieu(s)], [so], s);
+}
+// ── P012 M4: ô căn cứ ghi nhiều Điều, «điểm c khoản 4», «toàn Điều 12»; dẫn sai Điều, sai khoản, sai điểm vẫn phải báo
+{
+  n++;
+  const kq = (art, cl, s) => cham({ id: 'X', fn: 'AI-1', dm: 'dqtv', hv: 'answer', g: [], t: [{ q: 'x' }], kp: [], cam: [], cd: [{ doc: 'Luật số 48/2019/QH14', art, cl }] }, tl('Theo ' + s)).ds.find(d => d.ma === 'can-cu').kq, L = ' Luật số 48/2019/QH14.';
+  const NHIEU = ['Điều 2, Điều 8', 'khoản 4 Điều 2; khoản 2 Điều 8'];
+  for (const s of ['khoản 4 Điều 2, khoản 2 Điều 8' + L, 'khoản 4 Điều 2 và khoản 2 Điều 8' + L, 'khoản 4 Điều 2; khoản 2 Điều 8' + L, 'khoản 4 Điều 2' + L + ' Ngoài ra có khoản 2 Điều 8' + L]) assert.equal(kq(...NHIEU, s), 'Đạt', s);
+  for (const s of ['khoản 4 Điều 2' + L, 'khoản 2 Điều 2, khoản 4 Điều 8' + L, 'khoản 4 Điều 2, khoản 2 Điều 9' + L, 'khoản 4 Điều 2, khoản 2 Điều 8 Luật số 98/2025/QH15.']) assert.equal(kq(...NHIEU, s), 'Cần xem', s);
+  assert.equal(kq('Điều 16, Điều 17', 'khoản 1 Điều 16', 'khoản 1 Điều 16, Điều 17' + L), 'Đạt');
+  assert.equal(kq('Điều 16, Điều 17', 'khoản 1 Điều 16', 'khoản 1 Điều 16' + L), 'Cần xem', 'thiếu Điều 17');
+  const DIEM = ['Điều 22', 'điểm c khoản 4'];
+  assert.equal(kq(...DIEM, 'điểm c khoản 4 Điều 22' + L), 'Đạt');
+  for (const s of ['điểm d khoản 4 Điều 22' + L, 'điểm c khoản 3 Điều 22' + L, 'khoản 4 Điều 22' + L, 'điểm c khoản 4 Điều 21' + L, 'điểm c khoản 3, khoản 4 Điều 22' + L]) assert.equal(kq(...DIEM, s), 'Cần xem', s);
+  assert.equal(kq('Điều 17', 'điểm a, điểm b khoản 2', 'điểm a, điểm b khoản 2 Điều 17' + L), 'Đạt');
+  assert.equal(kq('Điều 17', 'điểm a, điểm b khoản 2', 'điểm a khoản 2 Điều 17' + L), 'Cần xem', 'thiếu điểm b');
+  assert.equal(kq('Điều 14', 'điểm a khoản 2; khoản 4, khoản 5', 'điểm a khoản 2; khoản 4, khoản 5 Điều 14' + L), 'Đạt');
+  assert.equal(kq('Điều 12', 'toàn Điều 12', 'Điều 12' + L), 'Đạt');
+  assert.equal(kq('Điều 12', 'toàn Điều 12', 'Điều 13' + L), 'Cần xem');
+  assert.equal(kq('Điều 8', '', 'khoản 1 Điều 27, sửa đổi theo Điều 8' + L), 'Cần xem', 'hai Điều cách nhau bằng lời khác: người xem');
+  assert.equal(kq('Điều 29, Điều 30', 'Điều 29; khoản 2 Điều 30', 'Điều 29; khoản 2 Điều 30' + L), 'Đạt');
+  assert.equal(kq('Điều 29, Điều 30', 'Điều 29; khoản 2 Điều 30', 'Điều 29; khoản 3 Điều 30' + L), 'Cần xem');
+  assert.equal(kq('Điều 2, Điều 8', 'khoản 4 Điều 2; khoản 2 Điều 8', 'Điều 2 khoản 4, khoản 2 Điều 8' + L), 'Cần xem', 'kiểu «Điều trước» lẫn «khoản trước»: người xem');
+  const DOAN = ['Điều 8', 'đoạn mở đầu; khoản 1 đến khoản 3'];
+  for (const s of ['khoản 1 đến khoản 3 Điều 8' + L, 'khoản 1, 2, 3 Điều 8' + L, 'đoạn mở đầu; khoản 1 đến khoản 3 Điều 8' + L]) assert.equal(kq(...DOAN, s), 'Đạt', s);
+  assert.equal(kq(...DOAN, 'khoản 1, khoản 3 Điều 8' + L), 'Cần xem', 'thiếu khoản 2');
+  assert.equal(kq('Phụ lục II', 'Mục II khoản 4', 'Mục II khoản 4 Phụ lục II' + L), 'Cần xem', 'phụ lục: người xem');
+}
+t('P012 M5: mặc định không gợi ý «đúng» cho câu trả lời nội dung, lỗi nghi ngờ vẫn gợi ý «sai»', () => {
+  m.CFG.goiYDung = false;
+  const c = nap('BG2.9_GD1_BenA-xac-nhan_21-12.json').find(c => c.id === 'AI1-DQ-0001'), can = '\n\nCăn cứ: ' + c.cd.map(x => [x.cl, x.art, x.doc].filter(Boolean).join(' ')).join('; ');
+  const dung = cham(c, tl(c.kp.join('\n') + can), { vai: 'commune' });
+  assert.equal(dung.nhan, 'cho'); assert.equal(dung.goiY, null, JSON.stringify(dung.ds));
+  assert.equal(cham(c, tl(c.kp.join('\n')), { vai: 'commune' }).nhan, 'sai', 'thiếu trích dẫn vẫn báo');
+  m.CFG.goiYDung = true;
+});
+
 console.log('OK', n, 'nhóm kiểm ·', CAU.length, 'câu BA');

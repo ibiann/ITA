@@ -72,6 +72,7 @@ try {
   await evaluate('testRoot.getElementById("min").click()');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 600, deviceScaleFactor: 1, mobile: false });
   assert.ok(await evaluate('(() => { const r = testRoot.getElementById("w").getBoundingClientRect(); return r.width <= 358 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })()'));
+  assert.deepEqual(await evaluate('(() => { const r = testRoot.getElementById("w").getBoundingClientRect(); return [r.left, r.top]; })()'), [16, 16], 'hộp nằm góc trên bên trái');
   await evaluate('testRoot.querySelector("[data-t=cfg]").click()');
   assert.equal(await evaluate('getComputedStyle(testRoot.getElementById("c-vai").parentElement).flexDirection'), 'column');
   assert.ok(await evaluate('testRoot.getElementById("c-dsbo").getBoundingClientRect().width <= testRoot.getElementById("body").clientWidth'));
@@ -89,6 +90,22 @@ try {
   await tick(hash, false, 0);
   await tick(hash, true, 2);
   console.log('Browser: switched sets');
+
+  // gỡ hẳn một bộ câu và một văn bản đã nạp: hỏi trước, «Huỷ» thì còn nguyên
+  await upload('c-bocau', 'bo-thua.json', JSON.stringify({ ...sample, title: 'BO THUA', items: [{ ...simple, id: 'PILOT-THUA' }] }));
+  await upload('c-tlpl', 'thua.md', 'Luật số 1/2000/QH10\n\nĐiều 1. Thử gỡ');
+  const go = ten => evaluate(`(() => { const b = [...testRoot.querySelectorAll('button[data-go]')].find(b => b.getAttribute('aria-label').includes('${ten}')); b.click(); })()`);
+  const conTen = ten => evaluate(`testRoot.getElementById('body').textContent.includes('${ten}')`);
+  for (const [ten, so] of [['BO THUA', 3], ['thua.md', 0]]) {
+    await evaluate('dongY = false'); await go(ten); await sleepPilot(200);
+    assert.ok(await conTen(ten), 'bấm Huỷ thì còn ' + ten); if (so) assert.equal(await evaluate('__aiThu.CAU.length'), so);
+    await evaluate('dongY = true'); await go(ten);
+    await waitFor(`![...testRoot.querySelectorAll('button[data-go]')].some(b => b.getAttribute('aria-label').includes('${ten}'))`);
+  }
+  assert.equal(await evaluate('__aiThu.CAU.length'), 2, 'bộ còn lại giữ nguyên');
+  assert.ok(!(await evaluate("localStorage.getItem('aithu.thuvien.v1')")).includes('BO THUA'), 'gỡ rồi thì tải lại trang không hiện lại');
+  assert.ok(!(await evaluate("localStorage.getItem('aithu.tailieupl.v1')")).includes('thua.md'));
+  console.log('Browser: removed an imported set and source file');
 
   const lawDir = process.argv[2] || join(root, '../luat'), coLuat = existsSync(join(lawDir, bank.sources[0].file));
   if (coLuat) {

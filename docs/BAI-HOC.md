@@ -61,3 +61,8 @@
 ## 14. Trộn hai bộ câu vào một cuộc chat làm lệch bộ chuẩn (23/12/2026)
 - **Chuyện gì:** tool rải câu của bộ 66 câu pháp luật vào giữa câu BG2.9 trong cùng một cuộc chat. Câu bộ 66 mở đầu «Ngày tham chiếu: 01/01/2019. Chỉ căn cứ…», câu BG2.9 đứng sau không ghi ngày vì hỏi luật hiện hành. AI nhớ câu trước thì trả lời theo luật cũ và bị chấm sai oan. Điểm có tách riêng nhưng câu trả lời đã lẫn. Người dùng nhận ra, bài kiểm thì không, vì nó chỉ kiểm việc rải có đều không.
 - **Lần sau:** trước khi chạy chung hai bộ, xem câu của bộ này có đặt điều kiện (ngày, phạm vi, vai) mà bộ kia không có không. Có thì mỗi bộ một cuộc, bộ dùng nghiệm thu hỏi trước.
+
+## 15. Đo trên chính bộ câu dùng để sửa (31/12/2026)
+- **Chuyện gì:** sau bốn đợt sửa, tool kiểm AI DQTV đo được 0/73 câu sai được gợi ý «đúng». Người soát khác viết 32 câu sai mới thì máy gợi ý «đúng» 18 câu (56%), tệ hơn bản trước khi sửa (44%).
+- **Vì sao:** luật soi được chỉnh theo đúng các câu trong bộ đo. So từ khoá không thấy được lỗi diễn đạt khác đi, như đảo vai hay thêm điều kiện không có.
+- **Lần sau:** giữ một bộ câu do người khác viết, không xem khi sửa, và đo trên đó trước khi nói đã tốt hơn.
